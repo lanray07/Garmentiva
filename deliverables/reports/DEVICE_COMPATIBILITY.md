@@ -1,6 +1,13 @@
 # Device and voice report
 
-## PASS — isolated QA, version 0.4.0
+## PASS — isolated QA, version 0.4.1
+
+All 43 Android cases passed on the physical Fire HD 10 KFTRWI/API 28 and AOSP API 36 tablet emulator, including English/French public support controls and preserved QA identity. Fresh JVM execution passed 64 cases: 107 distinct cases and 150 successful primary executions with no failures/errors/skips. Debug, unsigned release, QA and preview builds passed; debug/QA/preview lint each has zero errors and 116 warnings.
+
+Two additional native preview capture cases passed on the Fire. Sixteen 1920×1200 screenshots in English/French and transparent original icons were exported from the isolated `.preview` package with fictional records. Source APK hash and native metadata accompany them. Preview-only presentation hides unrelated system bars; ordinary product/QA behavior is unchanged. No screenshot or functional result certifies recognition, billing, physical voice/camera behavior, accessibility combinations or other devices. The personal product package was checked only for version/UID preservation; no personal database was accessed.
+
+
+## PASS — historical isolated QA, version 0.4.0
 
 All 42 Android cases passed on the same physical Fire HD 10/API 28 and AOSP API 36 tablet configurations described below. Eight new persistence/safety cases exercise planned-load replacement, current care/composition checks, stale metadata/member snapshots, locked reminder states, input limits and forced write-failure rollback. Four new UI journeys exercise save/cancel, archived-member removal, stale-editor recovery and French editing. The fresh 64-case JVM suite passed: 106 distinct cases and 148 primary successful executions, zero failures/skips. Screenshot reruns are reported separately in `validation/SCREENSHOTS.md`.
 

@@ -80,4 +80,9 @@
     <string name="edit_load_failed">This load could not be saved. Its details or care records may have changed. Your edits are still here. Close and reopen the editor to review the latest saved load.</string>
     <string name="save_load">Save planned load</string>
     <string name="edit_load_unavailable">This load could not be opened for editing. It may have been started, completed or removed.</string>
+    <string name="privacy_policy_link">Read the privacy policy on GitHub</string>
+    <string name="support_project">Get support on GitHub</string>
+    <string name="support_email_link">Email support</string>
+    <string name="support_contact">Support: %1$s</string>
+    <string name="external_unavailable">No suitable browser or email app is available. Support: banksmi@mail.com</string>
 </resources>

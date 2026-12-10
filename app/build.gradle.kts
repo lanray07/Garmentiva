@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.garmentiva.app"
     compileSdk = 35
-    defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; targetSdk = 35; versionCode = 4; versionName = "0.4.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; resValue("string", "launcher_name", "Garmentiva") }
+    defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; targetSdk = 35; versionCode = 5; versionName = "0.4.1"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; resValue("string", "launcher_name", "Garmentiva"); resValue("string", "presentation_title", "Garmentiva"); resValue("bool", "store_capture", "false") }
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     buildFeatures { compose = true }
     bundle { language { enableSplit = false } }
@@ -21,10 +21,22 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("debug")
             resValue("string", "launcher_name", "Garmentiva QA")
+            resValue("string", "presentation_title", "Garmentiva QA")
+        }
+        create("storePreview") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".preview"
+            versionNameSuffix = "-preview"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("debug")
+            resValue("string", "launcher_name", "Garmentiva Preview")
+            resValue("bool", "store_capture", "true")
         }
         release { isMinifyEnabled = false }
     }
-    testBuildType = "qa"
+    val storeCapture = providers.gradleProperty("storeCapture").orNull == "true"
+    testBuildType = if (storeCapture) "storePreview" else "qa"
+    if (storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/storeCaptureAndroidTest/java")
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
@@ -37,6 +49,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     "qaImplementation"("androidx.compose.ui:ui-tooling")
+    "storePreviewImplementation"("androidx.compose.ui:ui-tooling")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.room:room-runtime:2.6.1")
@@ -48,4 +61,5 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     "qaImplementation"("androidx.compose.ui:ui-test-manifest")
+    "storePreviewImplementation"("androidx.compose.ui:ui-test-manifest")
 }

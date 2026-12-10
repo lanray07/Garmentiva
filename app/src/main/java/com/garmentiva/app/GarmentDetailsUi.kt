@@ -59,6 +59,7 @@ import java.util.Locale
     fun reload() { scope.launch { try { details = vm.profileDetails(garment.id); failed = false } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { failed = true } } }
     LaunchedEffect(garment.id) { try { details = vm.profileDetails(garment.id) } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { failed = true } }
     Dialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        StoreCapturePresentation()
         Surface(Modifier.widthIn(max = 760.dp).fillMaxWidth(.94f).fillMaxHeight(.94f), shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Heading(s(R.string.garment_details)); Text(garment.name, style = MaterialTheme.typography.titleLarge)

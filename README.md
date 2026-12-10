@@ -11,7 +11,7 @@ Use JDK 17, Android SDK platform 35 / build tools 35, and the checked-in Gradle 
 .\gradlew.bat :app:connectedQaAndroidTest
 ```
 
-No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.4.0 retains database schema 3 with migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; release signing is intentionally not configured. No existing user keystore is used.
+No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.4.1 retains database schema 3 with migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; release signing is intentionally not configured. No existing user keystore is used.
 
 ## Architecture
 
@@ -42,3 +42,11 @@ English and French resource files are present. Other required locales, independe
 Recognition licensing, model procurement and accuracy evaluation; reviewed stain treatments; Amazon IAP; full onboarding preferences; household profiles; schedules; background notifications; laundry expense management; backup/restore; secure documents; PDF reports; all localized store assets and metadata remain release requirements. See `deliverables/reports/RELEASE_READINESS.md` for evidence and blockers.
 
 No release artifact is signed, submitted or published. No purchasing price/SKU or permanent application ID is commercially approved. `com.garmentiva.app` is the development product ID. Tests now target the separate `com.garmentiva.app.qa` application, labelled **Garmentiva QA**, with its own database/photos/preferences and Android UID. `testBuildType` is `qa`; do not change it to test against personal product records. For connected tests, select the intended device explicitly with `$env:ANDROID_SERIAL = 'emulator-5554'` in the current PowerShell process. Connected test installation may remove **QA** records, while the personal application remains separate.
+
+## Amazon submission draft (0.4.1)
+
+The editable local form is `deliverables/store-assets/amazon/submission/index.html`. Its English/French copy describes implemented features and explicitly discloses unavailable automatic recognition, billing and background notifications. The adjacent JSON and `Garmentiva-Amazon-Draft-0.4.1.zip` contain sixteen untouched native Fire screenshots, two icon sizes and provenance. These files have not been saved to an Amazon account or submitted. Open release gates still apply.
+
+Settings provide the owner-supplied support email, GitHub Issues support and public GitHub privacy-policy links. External browser/mail apps handle those links; no app network permission was added. See `docs/PRIVACY_POLICY.md` and `docs/SUPPORT.md`.
+
+Default instrumentation still targets the separate QA package. An explicitly opted-in `storePreview` variant provides a separately installed preview package with fictional records for screenshots. See `docs/STORE_CAPTURE.md`; never upload QA, preview or unsigned APKs. Run `python scripts/prepare_submission.py --check` to validate the current native screenshot inventory, icon dimensions and metadata budgets. Regenerate the local form/ZIP with `python scripts/prepare_submission.py` after editing `store/listings.json`.

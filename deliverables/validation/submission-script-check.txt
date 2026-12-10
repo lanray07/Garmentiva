@@ -1,0 +1,1 @@
+PASS: local draft scripts initialize, locale panels and edited JSON preserve five feature lines and contact/reviewer fields

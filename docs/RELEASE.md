@@ -1,6 +1,6 @@
 # Release instructions
 
-Do not submit version 0.4.0. It is an unsigned development build with documented incomplete features and release gates. Never submit the separate `com.garmentiva.app.qa` test application.
+Do not submit version 0.4.1. It is an unsigned development build with documented incomplete features and release gates. Never submit the separate `com.garmentiva.app.qa` test application or `com.garmentiva.app.preview` screenshot application.
 
 1. Resolve every item in `deliverables/reports/RELEASE_READINESS.md`, with actual verification evidence.
 2. Clear the proposed Garmentiva name, relevant symbol use, datasets, models and content rights. Approve the final application ID, markets and language set.

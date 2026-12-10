@@ -19,6 +19,7 @@ import java.util.Date
     val revisions by remember(garment.id) { vm.history(garment.id) }.collectAsStateWithLifecycle(initialValue = emptyList())
     val locale = LocalConfiguration.current.locales[0]
     Dialog(onDismissRequest = close, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        StoreCapturePresentation()
         Surface(Modifier.widthIn(max = 720.dp).fillMaxWidth(.94f).fillMaxHeight(.92f), shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Heading(s(R.string.care_history))

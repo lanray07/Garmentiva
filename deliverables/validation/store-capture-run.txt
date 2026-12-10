@@ -1,0 +1,6 @@
+
+com.garmentiva.app.StoreScreenshotTest:..
+
+Time: 40.049
+
+OK (2 tests)

@@ -1,5 +1,7 @@
 # Draft listing copy — BLOCKED for submission
 
+Historical initial copy is preserved below. The current editable English/French source is `store/listings.json`; use `deliverables/store-assets/amazon/submission/index.html` and its draft JSON for version 0.4.1. No live Amazon form has been saved.
+
 These drafts describe the current development functionality, not the complete product vision. No automated recognition, stain removal, Fire compatibility, Premium purchase or worldwide-language claim is approved. Keyword demand and competitive positioning have not been validated. Final copy and field limits require verification against the current Amazon console before submission.
 
 ## English

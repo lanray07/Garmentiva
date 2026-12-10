@@ -146,6 +146,7 @@ import java.util.Locale
     val decision = if (archived || missing) LoadDecision(null, null, candidate.issues + if (archived) "ARCHIVED_GARMENT" else "UNCONFIRMED") else candidate
     val minutes = duration.toIntOrNull()
     androidx.compose.ui.window.Dialog(onDismissRequest = { if (!saving) onClose() }, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+      StoreCapturePresentation()
       // A dialog has its own input window; use its controller, not the activity's.
       val keyboard = LocalSoftwareKeyboardController.current
       val focus = LocalFocusManager.current

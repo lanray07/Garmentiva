@@ -1,6 +1,6 @@
 # PASS — planned-load editing, version 0.4.0
 
-64 JVM cases and all 42 Android cases passed on both physical Fire HD 10/API 28 and AOSP API 36. Current primary XML reports contain 106 distinct cases and 148 successful executions, with no final failures/errors/skips. The JVM suite was explicitly rerun, rather than counted from an older cached execution. Screenshot-only reruns are separate.
+64 JVM cases and all 42 Android cases passed on both physical Fire HD 10/API 28 and AOSP API 36. Archived v0.4 primary XML reports contain 106 distinct cases and 148 successful executions, with no final failures/errors/skips. The JVM suite was explicitly rerun, rather than counted from an older cached execution. Screenshot-only reruns are separate.
 
 Eight new persistence/safety cases verify:
 

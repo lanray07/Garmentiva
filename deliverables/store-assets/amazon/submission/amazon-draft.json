@@ -1,0 +1,142 @@
+{
+  "status": "LOCAL_DRAFT_NOT_SAVED_TO_AMAZON",
+  "verified_on": "2026-12-10",
+  "app_version": "0.4.1",
+  "console_access": {
+    "status": "UNAVAILABLE",
+    "observed_error": "failed to write kernel assets: The system cannot find the path specified. (os error 3)",
+    "forms_saved": false,
+    "files_uploaded": false,
+    "submitted": false
+  },
+  "general": {
+    "app_title": "Garmentiva",
+    "app_sku": "garmentiva-fire",
+    "suggested_app_sku": "garmentiva-fire",
+    "sku_status": "Proposed only; owner must approve before registering an identifier",
+    "category_suggestion": "Lifestyle",
+    "category_status": "Verify available console categories",
+    "supported_languages_current_resources": [
+      "English",
+      "French"
+    ],
+    "language_release_approval": "Independent safety review pending",
+    "support_email": "banksmi@mail.com",
+    "support_website": "https://github.com/lanray07/Garmentiva/issues",
+    "privacy_policy_url": "https://github.com/lanray07/Garmentiva/blob/main/docs/PRIVACY_POLICY.md",
+    "support_phone": null,
+    "publisher_legal_name": null,
+    "amazon_app_id": null,
+    "asin": null
+  },
+  "listings": {
+    "en": {
+      "display_title": "Garmentiva — Clothing Care & Laundry Planner",
+      "short_description": "Keep care labels organized, plan laundry from confirmed instructions, and track clothing repairs and recorded wear costs.",
+      "long_description": "Care. Repair. Rewear.\n\nKeep the clothes you love in good company. Garmentiva brings your clothing care notes, laundry plans and repair records together in one private place on your device.\n\nKeep label details close\nAdd garments and private label photos. Read the original label and manually confirm its instructions. Missing information stays unknown. Review previous confirmed records without replacing the current restrictions.\n\nPlan laundry with your records\nSelect garments for a conservative machine-wash candidate based on confirmed temperatures, cycles, colour groups and fabric details. Edit a planned load before starting; its settings are checked again against current records. Add an in-app reminder with pause, resume and cancellation controls.\n\nSee recorded clothing costs\nSave an optional purchase price, record the days you wear a garment and view cost per recorded wear day. Log repairs as planned, in progress, completed or cancelled. Actual spending stays separate from estimated replacement costs avoided. Different currencies are never combined or converted.\n\nYour records, on your device\nNo Garmentiva account, advertising or cloud AI is included. English and French interfaces are available. Optional device speech shortcuts and spoken safety information depend on installed speech services; touch controls remain available.\n\nImportant limits\nAutomatic label recognition is not available: you enter and confirm the original care instructions. Reminders work while the app is open; background notifications are not enabled. Garmentiva does not control washing machines or choose an appliance programme. It does not provide validated stain-treatment recipes. This development build does not offer purchases. Always follow the original label and appliance/product instructions.",
+      "feature_bullets": [
+        "Keep garment care instructions and private label photos together",
+        "Plan laundry candidates from confirmed care records",
+        "Edit planned loads and use reminders while the app is open",
+        "Record repair spending and cost per recorded wear day",
+        "Keep records on your device with English and French interfaces"
+      ],
+      "keywords": "clothing care, laundry planner, care label notes, garment organizer, repair tracker, cost per wear",
+      "screenshot_captions": [
+        "Clothing care in one place",
+        "Keep your garments organized",
+        "Confirm the original care label",
+        "Plan laundry from confirmed instructions",
+        "Adjust a load before starting",
+        "See cost per recorded wear day",
+        "Keep track of clothing repairs",
+        "Review your confirmed label history"
+      ]
+    },
+    "fr": {
+      "display_title": "Garmentiva — Entretien et lessive",
+      "short_description": "Gardez les consignes de vos vêtements, préparez vos lessives et suivez les réparations et le coût par jour de port enregistré.",
+      "long_description": "Entretenir. Réparer. Reporter.\n\nRetrouvez les consignes, lessives prévues et réparations de vos vêtements au même endroit, dans l’espace privé de l’application sur votre appareil.\n\nGardez les consignes à portée de main\nAjoutez vos vêtements et des photos privées de leurs étiquettes. Lisez l’étiquette d’origine et confirmez manuellement ses consignes. Les informations manquantes restent inconnues. Consultez les anciennes fiches confirmées sans remplacer les restrictions actuelles.\n\nPréparez vos lessives\nSélectionnez des vêtements pour obtenir une proposition prudente de lavage en machine selon les températures, cycles, couleurs et matières confirmés. Modifiez une lessive prévue avant de la démarrer : les consignes actuelles sont vérifiées à nouveau. Utilisez un rappel dans l’application, avec pause, reprise et annulation.\n\nSuivez les coûts enregistrés\nNotez un prix d’achat facultatif et les jours où vous portez un vêtement pour consulter son coût par jour de port enregistré. Classez les réparations comme prévues, en cours, terminées ou annulées. Les dépenses réelles restent distinctes des estimations de remplacement évité. Les devises ne sont ni regroupées ni converties.\n\nVos données sur votre appareil\nCette version ne comporte ni compte Garmentiva, ni publicité, ni IA dans le cloud. Les interfaces française et anglaise sont disponibles. Les raccourcis vocaux et la lecture des consignes dépendent des services vocaux installés. Les commandes tactiles restent disponibles.\n\nLimites importantes\nLa reconnaissance automatique des étiquettes est indisponible : vous saisissez et confirmez les consignes d’origine. Les rappels fonctionnent lorsque l’application est ouverte ; les notifications en arrière-plan ne sont pas activées. Garmentiva ne commande pas le lave-linge et ne choisit pas son programme. Elle ne fournit pas de recettes de détachage validées. Cette version de développement ne propose pas d’achats. Respectez toujours l’étiquette d’origine et les instructions de l’appareil et des produits.",
+      "feature_bullets": [
+        "Conservez les consignes des vêtements et les photos privées des étiquettes",
+        "Préparez vos lessives à partir de consignes confirmées",
+        "Modifiez les lessives prévues et utilisez des rappels dans l’application",
+        "Notez les réparations et le coût par jour de port enregistré",
+        "Gardez vos données sur l’appareil, avec une interface française ou anglaise"
+      ],
+      "keywords": "entretien vêtements, organisation lessive, consignes étiquette, carnet vêtements, suivi réparations, coût par port",
+      "screenshot_captions": [
+        "L’entretien des vêtements au même endroit",
+        "Organisez votre collection de vêtements",
+        "Confirmez les consignes de l’étiquette",
+        "Préparez vos lessives avec les consignes confirmées",
+        "Ajustez une lessive avant de la démarrer",
+        "Consultez le coût par jour de port enregistré",
+        "Gardez une trace des réparations",
+        "Retrouvez l’historique des consignes confirmées"
+      ]
+    }
+  },
+  "pricing_and_availability": {
+    "recommended_base_price": "Free",
+    "owner_approval": "Required",
+    "purchases_in_current_build": false,
+    "premium_product_sku": null,
+    "future_model": "One-time Premium entitlement, not implemented or approved",
+    "countries": "Owner selection and rights review required",
+    "release_date": null
+  },
+  "policy_and_compliance": {
+    "rating_questionnaire_suggestions": {
+      "violence": "None in bundled content",
+      "drugs": "None in bundled content",
+      "nudity_or_sex": "None in bundled content",
+      "profanity_or_intolerance": "None in bundled content",
+      "gambling": false,
+      "advertising": false,
+      "location_access": false,
+      "in_app_account_creation": false,
+      "in_app_user_to_user_communication": false
+    },
+    "final_rating": null,
+    "privacy_questionnaire_answer": "OWNER_REVIEW_REQUIRED",
+    "privacy_notes": "Records/photos remain on-device; no app network permission or app-owned server. Optional device speech may process audio with its provider. User-chosen GitHub/browser/email links use external services. Local user-created records are not a public sharing feature. Review Amazon definitions before attesting.",
+    "intellectual_property_certification": null,
+    "export_compliance_certification": null,
+    "children_directed_declaration": null,
+    "legal_review": "Not completed"
+  },
+  "release": {
+    "track": "Fire OS / Android APK",
+    "product_package": "com.garmentiva.app",
+    "version_code": 5,
+    "min_api": 26,
+    "target_api": 35,
+    "binary_to_upload": null,
+    "release_id": null,
+    "prohibited_binaries": [
+      "com.garmentiva.app.qa",
+      "com.garmentiva.app.preview",
+      "unsigned release artifact"
+    ],
+    "device_selection": "Exact signed-product verification required; do not select Fire TV or Vega OS for this tablet build",
+    "testing_instructions": "No login is required. Add a garment, read its original label and enter/confirm its restrictions manually. Laundry candidates use confirmed current care records; unknown or restrictive records can block a shared load. Planned loads can be edited before starting a reminder. Reminders run in-app only and do not control appliances. Record a purchase price, wear days and actual repair spending to view cost-per-recorded-wear figures; replacement costs avoided are estimates. Automatic recognition, validated stain recipes, purchases and background notifications are unavailable. Review RELEASE_READINESS.md before using this draft; do not submit the current development build."
+  },
+  "search_strategy": "Intent-based hypotheses, not measured search volumes or a ranking promise. Do not target AI scanner, stain-removal recipes, background alerts, household profiles or purchases as enabled features.",
+  "blocking_items": [
+    "Store-console access unavailable",
+    "Final publisher legal identity/attestations",
+    "SKU, territories and pricing approval",
+    "Independent safety/translation review",
+    "Unimplemented master-brief requirements",
+    "Production signing and exact-artifact validation"
+  ],
+  "sources": {
+    "assets_and_copy": "https://developer.amazon.com/docs/app-submission/add-store-listing-information",
+    "general_fields": "https://developer.amazon.com/docs/app-submission/add-general-information",
+    "privacy_and_rating": "https://developer.amazon.com/docs/app-submission/add-policy-and-compliance-details",
+    "release_fields": "https://developer.amazon.com/docs/app-submission/add-release-details",
+    "aso": "https://developer.amazon.com/apps-and-games/blogs/2024/06/app-store-optimization",
+    "listing_policy": "https://developer.amazon.com/docs/policy-center/listing-promo.html"
+  }
+}

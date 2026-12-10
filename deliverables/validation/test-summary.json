@@ -1,12 +1,12 @@
 {
   "date": "2026-12-10",
-  "app_version": "0.4.0",
+  "app_version": "0.4.1",
   "instrumentation_package": "com.garmentiva.app.qa",
   "test_build_type": "qa",
   "suites": [
     {
       "name": "com.garmentiva.app.CareAndTimerTest",
-      "tests": "42",
+      "tests": "43",
       "failures": "0",
       "errors": "0",
       "skipped": "0",
@@ -23,6 +23,7 @@
         "com.garmentiva.app.PersistenceTest",
         "com.garmentiva.app.ProfilePersistenceTest",
         "com.garmentiva.app.ProfileWorkflowTest",
+        "com.garmentiva.app.SupportWorkflowTest",
         "com.garmentiva.app.WorkflowTest"
       ]
     },
@@ -61,7 +62,7 @@
     },
     {
       "name": "com.garmentiva.app.CareAndTimerTest",
-      "tests": "42",
+      "tests": "43",
       "failures": "0",
       "errors": "0",
       "skipped": "0",
@@ -78,11 +79,12 @@
         "com.garmentiva.app.PersistenceTest",
         "com.garmentiva.app.ProfilePersistenceTest",
         "com.garmentiva.app.ProfileWorkflowTest",
+        "com.garmentiva.app.SupportWorkflowTest",
         "com.garmentiva.app.WorkflowTest"
       ]
     }
   ],
-  "unique_tests": 106,
-  "total": 148,
+  "unique_tests": 107,
+  "total": 150,
   "failures": 0
 }

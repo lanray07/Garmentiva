@@ -79,4 +79,9 @@
     <string name="edit_load_failed">Impossible d’enregistrer cette lessive. Ses détails ou les consignes ont peut-être changé. Vos modifications sont conservées ici. Fermez et rouvrez cet écran pour consulter la dernière lessive enregistrée.</string>
     <string name="save_load">Enregistrer la lessive prévue</string>
     <string name="edit_load_unavailable">Impossible d’ouvrir cette lessive pour la modifier. Elle a peut-être été démarrée, terminée ou supprimée.</string>
+    <string name="privacy_policy_link">Lire la politique de confidentialité sur GitHub</string>
+    <string name="support_project">Obtenir de l’aide sur GitHub</string>
+    <string name="support_email_link">Contacter l’assistance par e-mail</string>
+    <string name="support_contact">Assistance : %1$s</string>
+    <string name="external_unavailable">Aucun navigateur ou client e-mail adapté n’est disponible. Assistance : banksmi@mail.com</string>
 </resources>

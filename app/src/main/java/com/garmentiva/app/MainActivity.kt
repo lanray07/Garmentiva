@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.garmentiva.core.*
@@ -57,7 +59,22 @@ class MainActivity : ComponentActivity() {
         if (language.isNotEmpty()) { val locale = Locale.forLanguageTag(language); config.setLocale(locale); config.setLayoutDirection(locale) }
         super.attachBaseContext(base.createConfigurationContext(config))
     }
-    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { Garmentiva() } }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (resources.getBoolean(R.bool.store_capture)) {
+            WindowCompat.getInsetsController(window, window.decorView).apply {
+                systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                hide(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+        setContent { Garmentiva() }
+    }
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && resources.getBoolean(R.bool.store_capture)) {
+            WindowCompat.getInsetsController(window, window.decorView).hide(WindowInsetsCompat.Type.systemBars())
+        }
+    }
 }
 
 @Composable fun Garmentiva(vm: GarmentViewModel = viewModel()) {
@@ -115,7 +132,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     Scaffold(
-                        topBar = { Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(s(R.string.launcher_name), fontFamily = FontFamily.Serif, fontSize = 29.sp, color = MaterialTheme.colorScheme.primary); Text(s(R.string.tagline), style = MaterialTheme.typography.labelMedium) }; IconButton(onClick = { voiceNotice = true }) { Icon(Icons.Outlined.MicNone, s(R.string.voice)) } } },
+                        topBar = { Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(s(R.string.presentation_title), fontFamily = FontFamily.Serif, fontSize = 29.sp, color = MaterialTheme.colorScheme.primary); Text(s(R.string.tagline), style = MaterialTheme.typography.labelMedium) }; IconButton(onClick = { voiceNotice = true }) { Icon(Icons.Outlined.MicNone, s(R.string.voice)) } } },
                         bottomBar = { if (!tablet) NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected = page == index, onClick = { page = index }, icon = { Icon(icons[index], null) }, label = { Text(s(label), maxLines = 1) }) } } }
                     ) { padding ->
                         LazyColumn(Modifier.padding(padding).fillMaxSize(), state = pageScroll[page], contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -209,6 +226,7 @@ class MainActivity : ComponentActivity() {
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { import(it) } }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success -> if (success) cameraFile?.let { file -> import(FileProvider.getUriForFile(context, "${context.packageName}.files", file)) } }
     Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        StoreCapturePresentation()
         Surface(Modifier.widthIn(max = 720.dp).fillMaxWidth(.94f).fillMaxHeight(.95f), shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.padding(20.dp)) {
                 Heading(s(R.string.edit))
@@ -336,6 +354,10 @@ fun parseAmount(text: String, locale: Locale): BigDecimal {
         Choice(s(R.string.language), listOf("", "en", "fr"), prefs.getString("language", "") ?: "", { when(it) { "en" -> "English"; "fr" -> "Français"; else -> s(R.string.system_language) } }) { prefs.edit().putString("language", it).apply(); (context as? Activity)?.recreate() }
         Text(s(R.string.language_note))
         Heading(s(R.string.privacy)); Text(s(R.string.privacy_detail))
+        OutlinedButton(onClick = { SupportLinks.open(context, SupportLinks.PRIVACY) }) { Text(s(R.string.privacy_policy_link)) }
+        OutlinedButton(onClick = { SupportLinks.open(context, SupportLinks.SUPPORT) }) { Text(s(R.string.support_project)) }
+        OutlinedButton(onClick = { SupportLinks.open(context, SupportLinks.EMAIL_URI) }) { Text(s(R.string.support_email_link)) }
+        Text(s(R.string.support_contact, SupportLinks.EMAIL))
         OutlinedButton(onClick = { val engine = tts; if (speechReady && engine != null && engine.setLanguage(locale) >= 0) engine.speak(speechText, TextToSpeech.QUEUE_FLUSH, null, "safety") else Toast.makeText(context, ttsUnavailable, Toast.LENGTH_LONG).show() }) { Text(s(R.string.speak)) }
         TextButton(onClick = { tts?.stop() }) { Text(s(R.string.stop_speaking)) }
         Heading(s(R.string.premium)); Text(s(R.string.premium_detail))

@@ -11,3 +11,4 @@ deliverables/android/**/*.apk
 .env.*
 !.env.example
 .qa-avd/
+__pycache__/

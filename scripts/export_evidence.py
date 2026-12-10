@@ -13,12 +13,15 @@ for src, dest in [
     ('app/build/outputs/apk/debug/app-debug.apk', 'android/debug/Garmentiva-debug.apk'),
     ('app/build/outputs/apk/release/app-release-unsigned.apk', 'android/release/Garmentiva-release-unsigned.apk'),
     ('app/build/outputs/apk/qa/app-qa.apk', 'android/qa/Garmentiva-QA.apk'),
+    ('app/build/outputs/apk/storePreview/app-storePreview.apk', 'android/store-preview/Garmentiva-Preview.apk'),
+    ('store-capture-run.log', 'validation/store-capture-run.txt'),
     ('build-validation.log', 'android/build-logs/build-validation.txt'),
     ('instrumentation.log', 'android/build-logs/instrumentation.txt'),
     ('instrumentation-fire.log', 'android/build-logs/instrumentation-fire.txt'),
     ('instrumentation-emulator.log', 'android/build-logs/instrumentation-emulator.txt'),
     ('app/build/reports/lint-results-debug.html', 'validation/lint-results-debug.html'),
     ('app/build/reports/lint-results-qa.html', 'validation/lint-results-qa.html'),
+    ('app/build/reports/lint-results-storePreview.html', 'validation/lint-results-storePreview.html'),
 ]:
     source = root / src
     if source.exists():

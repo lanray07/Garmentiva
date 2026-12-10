@@ -20,3 +20,7 @@ Version 0.4.0 captures are in `screenshots/v04-qa-fire`, using synthetic records
 # BLOCKED — store screenshot delivery
 
 These are raw development screenshots, not approved Amazon store compositions. No approved eight-composition package per locale, independent translation approval, complete functionality claim or full store dimension review exists. Do not publish these as final store assets.
+
+## Current 0.4.1 Amazon draft assets
+
+Sixteen actual native Fire screenshots (eight each in English and French) and two original icon PNGs are delivered in `../store-assets/amazon`. The local editable form and ZIP are ready for review; nothing has been uploaded. This supersedes the earlier absence of a draft screenshot package, while independent translation/owner approval and remaining product release gates still block final submission. See `SUBMISSION_PREPARATION.md` for exact capture evidence and limitations. Earlier QA images above remain historical validation evidence.
