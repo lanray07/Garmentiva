@@ -88,6 +88,8 @@ class MainActivity : ComponentActivity() {
         var page by rememberSaveable { mutableIntStateOf(0) }
         var editing by remember { mutableStateOf<Garment?>(null) }
         var historyGarment by remember { mutableStateOf<Garment?>(null) }
+        var detailsGarment by remember { mutableStateOf<Garment?>(null) }
+        var editingRepair by remember { mutableStateOf<Repair?>(null) }
         val garments by vm.garments.collectAsStateWithLifecycle()
         val repairs by vm.repairs.collectAsStateWithLifecycle()
         val loads by vm.loads.collectAsStateWithLifecycle()
@@ -111,7 +113,7 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                     Scaffold(
-                        topBar = { Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("Garmentiva", fontFamily = FontFamily.Serif, fontSize = 29.sp, color = MaterialTheme.colorScheme.primary); Text(s(R.string.tagline), style = MaterialTheme.typography.labelMedium) }; IconButton(onClick = { voiceNotice = true }) { Icon(Icons.Outlined.MicNone, s(R.string.voice)) } } },
+                        topBar = { Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(s(R.string.launcher_name), fontFamily = FontFamily.Serif, fontSize = 29.sp, color = MaterialTheme.colorScheme.primary); Text(s(R.string.tagline), style = MaterialTheme.typography.labelMedium) }; IconButton(onClick = { voiceNotice = true }) { Icon(Icons.Outlined.MicNone, s(R.string.voice)) } } },
                         bottomBar = { if (!tablet) NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected = page == index, onClick = { page = index }, icon = { Icon(icons[index], null) }, label = { Text(s(label), maxLines = 1) }) } } }
                     ) { padding ->
                         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -138,6 +140,7 @@ class MainActivity : ComponentActivity() {
                                             Text(enumLabel("wash", garment.wash))
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { TextButton(onClick = { editing = garment }) { Text(s(R.string.edit)) }; TextButton(onClick = { vm.archive(garment.id, !garment.archived) }) { Text(s(if (garment.archived) R.string.restore else R.string.archive)) } }
                                             TextButton(onClick = { historyGarment = garment }) { Text(s(R.string.care_history)) }
+                                            TextButton(onClick = { detailsGarment = garment }) { Text(s(R.string.garment_details)) }
                                         } }
                                     }
                                 }
@@ -147,7 +150,7 @@ class MainActivity : ComponentActivity() {
                                     item { Section(s(R.string.recognition_blocked)) }
                                     item { Stains(garments.filter { !it.archived }) }
                                     item { RepairForm(garments, vm) }
-                                    items(repairs, key = { it.id }) { repair -> RepairCard(repair, garments.find { it.id == repair.garmentId }?.name.orEmpty()) }
+                                    items(repairs, key = { it.id }) { repair -> RepairCard(repair, garments.find { it.id == repair.garmentId }?.name.orEmpty()) { editingRepair = repair } }
                                 }
                                 4 -> item { Settings(vm) }
                             }
@@ -159,6 +162,8 @@ class MainActivity : ComponentActivity() {
         }
         editing?.let { garment -> GarmentEditor(garment, onClose = { editing = null }, onSave = { record, done -> vm.save(record, done) }) }
         historyGarment?.let { garment -> CareHistoryDialog(garment, vm) { historyGarment = null } }
+        detailsGarment?.let { garment -> GarmentDetailsDialog(garment, vm) { detailsGarment = null } }
+        editingRepair?.let { repair -> RepairEditorDialog(garments, vm, repair) { editingRepair = null } }
         if (onboarding) AlertDialog(onDismissRequest = {}, title = { Text(s(R.string.onboarding_title)) }, text = { Text(s(R.string.onboarding_detail)) }, confirmButton = { TextButton(onClick = { prefs.edit().putBoolean("onboarded", true).apply(); onboarding = false }) { Text(s(R.string.begin)) } })
         if (error) AlertDialog(onDismissRequest = { vm.error.value = false }, text = { Text(s(R.string.operation_error)) }, confirmButton = { TextButton(onClick = { vm.error.value = false }) { Text(s(R.string.close)) } })
         if (voiceNotice) AlertDialog(onDismissRequest = { voiceNotice = false }, title = { Text(s(R.string.voice_notice)) }, text = { Text(s(R.string.voice_detail)) }, dismissButton = { TextButton(onClick = { voiceNotice = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = {
@@ -275,28 +280,43 @@ fun parseAmount(text: String, locale: Locale): BigDecimal {
     require(normalized.matches(Regex("[0-9]+(?:\\.[0-9]+)?")))
     return BigDecimal(normalized)
 }
-@Composable fun RepairForm(garments: List<Garment>, vm: GarmentViewModel) {
+@Composable fun RepairForm(garments: List<Garment>, vm: GarmentViewModel, initial: Repair? = null, onSaved: () -> Unit = {}) {
     val locale = LocalConfiguration.current.locales[0]
-    var id by remember { mutableStateOf("") }; var description by remember { mutableStateOf("") }; var cost by remember { mutableStateOf("") }; var replacement by remember { mutableStateOf("") }; var currency by remember { mutableStateOf("GBP") }; var error by remember { mutableStateOf(false) }
+    var id by remember { mutableStateOf(initial?.garmentId ?: "") }; var description by remember { mutableStateOf(initial?.description ?: "") }; var cost by remember { mutableStateOf(initial?.takeIf { it.costRecorded }?.cost ?: "") }; var replacement by remember { mutableStateOf(initial?.replacement ?: "") }; var currency by remember { mutableStateOf(initial?.currency ?: "GBP") }; var error by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf(initial?.status ?: "PLANNED") }
+    var saving by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Heading(s(R.string.repairs))
-        Choice(s(R.string.select_garment), listOf("") + garments.map { it.id }, id, { value -> garments.find { it.id == value }?.name ?: s(R.string.unknown) }) { id = it }
+        if (initial == null) Choice(s(R.string.select_garment), listOf("") + garments.map { it.id }, id, { value -> garments.find { it.id == value }?.name ?: s(R.string.unknown) }) { id = it }
+        else Text(garments.find { it.id == id }?.name ?: s(R.string.unknown))
+        Choice(s(R.string.repair_status), RepairStatus.entries.map { it.name }, status, { enumLabel("repair_status", it) }) { status = it }
         OutlinedTextField(description, { description = it.take(1000) }, label = { Text(s(R.string.repair_description)) }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(cost, { cost = it.take(18) }, label = { Text(s(R.string.cost)) }, modifier = Modifier.fillMaxWidth())
+        Text(s(R.string.repair_cost_notice))
         OutlinedTextField(replacement, { replacement = it.take(18) }, label = { Text(s(R.string.replacement)) }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(currency, { currency = it.uppercase(Locale.ROOT).take(3) }, label = { Text(s(R.string.currency)) }, modifier = Modifier.fillMaxWidth())
         if (error) Text(s(R.string.money_error), color = MaterialTheme.colorScheme.error)
-        Button(enabled = garments.any { it.id == id } && description.isNotBlank(), onClick = {
-            try { val paid = parseAmount(cost, locale); val estimate = replacement.takeIf { it.isNotBlank() }?.let { parseAmount(it, locale) }; Money(paid, currency); estimate?.let { Money(it, currency) }; vm.repair(Repair(garmentId = id, description = description.trim(), cost = paid.toPlainString(), replacement = estimate?.toPlainString(), currency = currency)); description = ""; cost = ""; replacement = ""; error = false } catch (_: Exception) { error = true }
+        Button(enabled = !saving && garments.any { it.id == id } && description.isNotBlank(), onClick = {
+            try {
+                val paid = cost.takeIf { it.isNotBlank() }?.let { parseAmount(it, locale) }
+                require(status != "COMPLETED" || paid != null)
+                val estimate = replacement.takeIf { it.isNotBlank() }?.let { parseAmount(it, locale) }
+                Money(paid ?: BigDecimal.ZERO, currency); estimate?.let { Money(it, currency) }
+                val record = (initial ?: Repair(garmentId = id, description = "", cost = "0", replacement = null, currency = currency)).copy(description = description.trim(), cost = (paid ?: BigDecimal.ZERO).toPlainString(), costRecorded = paid != null, replacement = estimate?.toPlainString(), currency = currency, status = status)
+                saving = true
+                vm.repair(record) { success -> saving = false; if (success) { description = ""; cost = ""; replacement = ""; error = false; onSaved() } }
+            } catch (_: Exception) { error = true }
         }) { Text(s(R.string.record_repair)) }
     }
 }
-@Composable fun RepairCard(repair: Repair, garment: String) {
+@Composable fun RepairCard(repair: Repair, garment: String, edit: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
-    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Card(Modifier.fillMaxWidth().testTag("repair-${repair.id}")) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(garment, style = MaterialTheme.typography.titleLarge); Text(repair.description)
-        Text(s(R.string.recorded_cost, money(repair.cost, repair.currency, locale)))
-        repair.replacement?.let { val avoided = Finances.potentialAvoided(Money(BigDecimal(it), repair.currency), Money(BigDecimal(repair.cost), repair.currency)); Text(s(R.string.avoided, money(avoided.amount.toPlainString(), avoided.currency, locale))) }
+        Text(enumLabel("repair_status", repair.status))
+        Text(if (repair.costRecorded) s(R.string.recorded_cost, money(repair.cost, repair.currency, locale)) else s(R.string.cost_not_recorded))
+        if (repair.status == "COMPLETED" && repair.costRecorded) repair.replacement?.let { val avoided = Finances.potentialAvoided(Money(BigDecimal(it), repair.currency), Money(BigDecimal(repair.cost), repair.currency)); Text(s(R.string.avoided, money(avoided.amount.toPlainString(), avoided.currency, locale))) }
+        TextButton(onClick = edit) { Text(s(R.string.edit_repair)) }
     } }
 }
 @Composable fun Settings(vm: GarmentViewModel) {

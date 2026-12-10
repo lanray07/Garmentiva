@@ -1,0 +1,264 @@
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :app:processDebugResources
+> Task :core:test
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs UP-TO-DATE
+> Task :app:stripReleaseDebugSymbols UP-TO-DATE
+> Task :app:extractReleaseNativeSymbolTables UP-TO-DATE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:kspDebugKotlin
+> Task :app:mergeReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:processReleaseResources
+> Task :app:kspReleaseKotlin
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compileReleaseKotlin
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderRelease
+> Task :app:desugarReleaseFileDependencies UP-TO-DATE
+> Task :app:mergeReleaseStartupProfile UP-TO-DATE
+> Task :app:mergeExtDexRelease UP-TO-DATE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:mergeReleaseArtProfile UP-TO-DATE
+> Task :app:mergeReleaseGlobalSynthetics UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:compressReleaseAssets UP-TO-DATE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:processReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:optimizeReleaseResources
+> Task :app:collectReleaseDependencies UP-TO-DATE
+> Task :app:sdkReleaseDependencyData UP-TO-DATE
+> Task :app:writeReleaseAppMetadata UP-TO-DATE
+> Task :app:writeReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:preQaBuild UP-TO-DATE
+> Task :app:checkQaAarMetadata
+> Task :app:generateQaResValues
+> Task :app:mapQaSourceSetPaths
+> Task :app:generateQaResources
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:mergeQaResources
+> Task :app:packageQaResources
+> Task :app:parseQaLocalResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :app:createQaCompatibleScreenManifests
+> Task :app:extractDeepLinksQa
+> Task :app:processQaMainManifest
+> Task :app:processQaManifest
+> Task :app:processQaManifestForPackage
+> Task :app:javaPreCompileQa
+> Task :app:preQaAndroidTestBuild SKIPPED
+> Task :app:checkQaAndroidTestAarMetadata
+> Task :app:generateQaAndroidTestResValues
+> Task :app:mapQaAndroidTestSourceSetPaths
+> Task :app:generateQaAndroidTestResources
+> Task :app:processQaResources
+> Task :app:mergeQaAndroidTestResources
+> Task :app:processQaAndroidTestManifest
+> Task :app:processQaAndroidTestResources
+> Task :app:javaPreCompileQaAndroidTest
+> Task :app:mergeQaAndroidTestShaders
+> Task :app:compileQaAndroidTestShaders NO-SOURCE
+> Task :app:generateQaAndroidTestAssets UP-TO-DATE
+> Task :app:mergeQaAndroidTestAssets
+> Task :app:compressQaAndroidTestAssets
+> Task :app:checkQaAndroidTestDuplicateClasses
+> Task :app:desugarQaAndroidTestFileDependencies
+> Task :app:mergeExtDexQaAndroidTest
+> Task :app:mergeLibDexQaAndroidTest
+> Task :app:mergeQaAndroidTestJniLibFolders
+> Task :app:kspQaKotlin
+> Task :app:mergeQaJniLibFolders
+> Task :app:mergeQaNativeLibs
+> Task :app:mergeQaAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripQaAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningQaAndroidTest
+> Task :app:writeQaAndroidTestSigningConfigVersions
+> Task :app:generateDebugLintReportModel
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:compileQaKotlin
+> Task :app:compileQaJavaWithJavac
+> Task :app:bundleQaClassesToCompileJar
+> Task :app:kspQaAndroidTestKotlin
+> Task :app:lintAnalyzeDebug
+> Task :app:compileQaAndroidTestKotlin
+> Task :app:compileQaAndroidTestJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderQaAndroidTest
+> Task :app:mergeProjectDexQaAndroidTest
+> Task :app:mergeQaAndroidTestGlobalSynthetics
+> Task :app:processQaAndroidTestJavaRes
+> Task :app:mergeQaAndroidTestJavaResource
+> Task :app:packageQaAndroidTest
+> Task :app:createQaAndroidTestApkListingFileRedirect
+> Task :app:assembleQaAndroidTest
+> Task :app:generateQaAndroidTestLintModel
+> Task :app:generateQaLintReportModel
+> Task :app:preQaUnitTestBuild UP-TO-DATE
+> Task :app:generateQaUnitTestLintModel
+> Task :app:lintAnalyzeDebugUnitTest
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug FAILED
+Lint found 1 errors, 115 warnings. First failure:
+
+D:\App Projects\Garmentiva\app\src\main\res\values-fr\strings.xml:65: Error: Incorrect formatting string composition_error; missing conversion character in '% e'? [StringFormatInvalid]
+    <string name="composition_error">Indiquez chaque mati�re une seule fois. Les pourcentages connus doivent �tre sup�rieurs � z�ro, totaliser au plus 100 % et comporter au plus deux d�cimales. Une source inconnue n�cessite une composition vide.</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "StringFormatInvalid":
+   If a string contains a '%' character, then the string may be a formatting
+   string which will be passed to String.format from Java code to replace each
+   '%' occurrence with specific values.
+
+   This lint warning checks for two related problems:
+   (1) Formatting strings that are invalid, meaning that String.format will
+   throw exceptions at runtime when attempting to use the format string.
+   (2) Strings containing '%' that are not formatting strings getting passed
+   to a String.format call. In this case the '%' will need to be escaped as
+   '%%'.
+
+   NOTE: Not all Strings which look like formatting strings are intended for
+   use by String.format; for example, they may contain date formats intended
+   for android.text.format.Time#format(). Lint cannot always figure out that a
+   String is a date format, so you may get false warnings in those scenarios.
+   See the suppress help topic for information on how to suppress errors in
+   that case.
+
+
+The full lint text report is located at:
+  D:\App Projects\Garmentiva\app\build\intermediates\lint_intermediate_text_report\debug\lintReportDebug\lint-results-debug.txt
+
+> Task :app:lintAnalyzeQa
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:lintDebug'.
+> Lint found errors in the project; aborting build.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 1 errors, 115 warnings. First failure:
+  
+  D:\App Projects\Garmentiva\app\src\main\res\values-fr\strings.xml:65: Error: Incorrect formatting string composition_error; missing conversion character in '% e'? [StringFormatInvalid]
+      <string name="composition_error">Indiquez chaque mati�re une seule fois. Les pourcentages connus doivent �tre sup�rieurs � z�ro, totaliser au plus 100 % et comporter au plus deux d�cimales. Une source inconnue n�cessite une composition vide.</string>
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  
+     Explanation for issues of type "StringFormatInvalid":
+     If a string contains a '%' character, then the string may be a formatting
+     string which will be passed to String.format from Java code to replace each
+     '%' occurrence with specific values.
+  
+     This lint warning checks for two related problems:
+     (1) Formatting strings that are invalid, meaning that String.format will
+     throw exceptions at runtime when attempting to use the format string.
+     (2) Strings containing '%' that are not formatting strings getting passed
+     to a String.format call. In this case the '%' will need to be escaped as
+     '%%'.
+  
+     NOTE: Not all Strings which look like formatting strings are intended for
+     use by String.format; for example, they may contain date formats intended
+     for android.text.format.Time#format(). Lint cannot always figure out that a
+     String is a date format, so you may get false warnings in those scenarios.
+     See the suppress help topic for information on how to suppress errors in
+     that case.
+  
+  
+  The full lint text report is located at:
+    D:\App Projects\Garmentiva\app\build\intermediates\lint_intermediate_text_report\debug\lintReportDebug\lint-results-debug.txt
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+148 actionable tasks: 110 executed, 38 up-to-date
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 4m 55s

@@ -13,6 +13,8 @@ Screenshots were visually inspected for translated text and controls. Instrument
 
 Version 0.2.0 physical Fire HD 10 captures are in `screenshots/fire-hd10`: English confirmed-care history, cancelled laundry load and home; French home and manual label review. The original phone/tablet captures above are the earlier version 0.1.0 evidence. Fire UI cases are rerun with a window-idle wait to avoid capturing dialog-dismissal transitions. These remain QA evidence rather than release artwork.
 
+Version 0.3.0 captures are in `screenshots/v03-qa-fire` and display the isolated **Garmentiva QA** build. Seven images cover garment cost-per-recorded-wear metrics, a completed repair and estimated replacement cost avoided, confirmed-label history, cancelled loads, English/French home and French manual label review. Eight UI cases passed in the screenshot run. New composition/profile/repair resources have English/French key coverage, but the new detailed feature journeys were tested in English; independent safety/translation review remains outstanding.
+
 # BLOCKED — store screenshot delivery
 
 These are raw development screenshots, not approved Amazon store compositions. No eight-screenshot package, independent translation approval, complete functionality claim, Fire-hardware screenshot or full store dimension review exists. Do not publish these as final store assets.

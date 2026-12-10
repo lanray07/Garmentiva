@@ -1,10 +1,12 @@
 {
   "date": "2026-12-10",
-  "app_version": "0.2.0",
+  "app_version": "0.3.0",
+  "instrumentation_package": "com.garmentiva.app.qa",
+  "test_build_type": "qa",
   "suites": [
     {
       "name": "com.garmentiva.app.CareAndTimerTest",
-      "tests": "20",
+      "tests": "30",
       "failures": "0",
       "errors": "0",
       "skipped": "0",
@@ -17,7 +19,20 @@
         "com.garmentiva.app.LocaleWorkflowTest",
         "com.garmentiva.app.MigrationTest",
         "com.garmentiva.app.PersistenceTest",
+        "com.garmentiva.app.ProfilePersistenceTest",
+        "com.garmentiva.app.ProfileWorkflowTest",
         "com.garmentiva.app.WorkflowTest"
+      ]
+    },
+    {
+      "name": "com.garmentiva.core.GarmentDetailsTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "file": "TEST-com.garmentiva.core.GarmentDetailsTest.xml",
+      "classes": [
+        "com.garmentiva.core.GarmentDetailsTest"
       ]
     },
     {
@@ -44,7 +59,7 @@
     },
     {
       "name": "com.garmentiva.app.CareAndTimerTest",
-      "tests": "20",
+      "tests": "30",
       "failures": "0",
       "errors": "0",
       "skipped": "0",
@@ -57,11 +72,13 @@
         "com.garmentiva.app.LocaleWorkflowTest",
         "com.garmentiva.app.MigrationTest",
         "com.garmentiva.app.PersistenceTest",
+        "com.garmentiva.app.ProfilePersistenceTest",
+        "com.garmentiva.app.ProfileWorkflowTest",
         "com.garmentiva.app.WorkflowTest"
       ]
     }
   ],
-  "unique_tests": 75,
-  "total": 95,
+  "unique_tests": 94,
+  "total": 124,
   "failures": 0
 }

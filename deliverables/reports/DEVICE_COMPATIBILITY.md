@@ -1,12 +1,20 @@
 # Device and voice report
 
-## PASS — physical Fire HD 10, version 0.2.0
+## PASS — isolated QA, version 0.3.0
+
+All 30 Android cases passed in `com.garmentiva.app.qa` on both the physical KFTRWI Fire HD 10 (Android 9/API 28, arm64-v8a, build PS7331.4463N) and the AOSP API 36 x86_64 emulator. They include schema 1→3 and 2→3 upgrades, composition validation, purchase/wear persistence, duplicate wear-day handling, repair-state/cost editing, cost-per-wear UI and the earlier safety/timer journeys. The 64-case JVM suite also passed: 94 unique cases, 124 successful suite executions. Eight UI cases were repeated for the current QA screenshots.
+
+The QA APK has a distinct application ID, launcher label and Android UID; instrumentation explicitly targets that package. The Fire's personal `com.garmentiva.app` package remained installed at version 0.2.0 with the same UID before and after testing. Personal database contents were not read or modified by the test harness. The 0.3.0 product debug APK is delivered separately; it has not been installed over that personal build.
+
+Physical captures use the same landscape 1920×1200 Fire display configuration, 240 dpi. Current screenshots are in `validation/screenshots/v03-qa-fire`; previous results/captures below are historical. See `docs/QA_ISOLATION.md` for future test commands. Product release signing, other Fire models, camera/microphone capabilities and store purchasing remain outside this verification.
+
+## PASS — historical physical Fire HD 10, version 0.2.0
 
 Amazon Fire HD 10 (KFTRWI), Android 9/API 28, arm64-v8a, build PS7331.4463N. The reported physical display is 1200×1920 at 240 dpi; the tested/captured orientation was landscape at 1920×1200. All 20 instrumented functional cases passed, including schema 1→2 migration, care revision history, stale-edit rejection, pause/resume/extension/cancellation persistence, safety rechecks, image processing, English/French UI and monetary parsing. Five UI cases were also repeated for screenshots; raw captures and logs are retained. These are synthetic QA records.
 
 This is evidence for the tested workflows on this configuration, not complete Fire certification. Camera capture through the device camera app, microphone speech input, audible TTS, background notifications, Amazon purchasing, physical garment recognition and independent recognition accuracy remain NOT TESTED or BLOCKED as applicable. The app was absent before this verification, so no pre-existing Garmentiva household records were used.
 
-## PASS — AOSP emulator verification
+## PASS — historical AOSP emulator verification
 
 Emulator `Carmaintro_API36`, Android API 36, x86_64, landscape 1280×800 at 160 dpi, 3072 MB RAM override, two virtual cores, software graphics, Windows Hypervisor Platform. Version 0.2.0: all 20 instrumented cases passed with zero failures or skips, covering the same functional suite as the Fire device, including migration, revision history and timer transitions. An initial load-control test assumed the target card was already composed; the harness now scrolls to its specific lazy-list item. The unsuccessful run is retained separately.
 

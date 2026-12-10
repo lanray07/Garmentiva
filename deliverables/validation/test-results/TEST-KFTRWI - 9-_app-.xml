@@ -1,28 +1,38 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuite name="com.garmentiva.app.CareAndTimerTest" tests="20" failures="0" errors="0" skipped="0" time="26.213" timestamp="2026-12-10T12:29:48" hostname="localhost">
+<testsuite name="com.garmentiva.app.CareAndTimerTest" tests="30" failures="0" errors="0" skipped="0" time="38.902" timestamp="2026-12-10T14:40:59" hostname="localhost">
   <properties>
     <property name="device" value="KFTRWI - 9" />
     <property name="flavor" value="" />
     <property name="project" value=":app" />
   </properties>
-  <testcase name="changedCareBlocksResumeAndRetainsPausedState" classname="com.garmentiva.app.CareAndTimerTest" time="0.094" />
-  <testcase name="configurableTimerTransitionsPersistAcrossReopen" classname="com.garmentiva.app.CareAndTimerTest" time="0.075" />
-  <testcase name="historyAndCurrentRecordAreWrittenTogetherAndStaleEditsReject" classname="com.garmentiva.app.CareAndTimerTest" time="0.125" />
-  <testcase name="darkImageReceivesLightingWarning" classname="com.garmentiva.app.ImageTest" time="0.031" />
-  <testcase name="unreadableImageDoesNotBecomeCareInstructions" classname="com.garmentiva.app.ImageTest" time="0.025" />
-  <testcase name="importedPhotosAreBoundedAndTransformsPersist" classname="com.garmentiva.app.ImageTest" time="0.884" />
-  <testcase name="confirmedHistoryIsVisibleAndReadOnly" classname="com.garmentiva.app.LaundryWorkflowTest" time="6.222" />
-  <testcase name="timerControlsPersistTheirActions" classname="com.garmentiva.app.LaundryWorkflowTest" time="4.863" />
-  <testcase name="frenchDecimalInputUsesComma" classname="com.garmentiva.app.LocaleMoneyTest" time="0.052" />
-  <testcase name="englishDecimalInputUsesPoint" classname="com.garmentiva.app.LocaleMoneyTest" time="0.058" />
-  <testcase name="ambiguousGroupingIsRejected" classname="com.garmentiva.app.LocaleMoneyTest" time="0.055" />
-  <testcase name="yenDisplayHasNoFractionalPart" classname="com.garmentiva.app.LocaleMoneyTest" time="0.06" />
-  <testcase name="frenchHomeAndManualReviewRender" classname="com.garmentiva.app.LocaleWorkflowTest" time="2.41" />
-  <testcase name="versionOneRecordsAndUncertainDatesSurviveMigration" classname="com.garmentiva.app.MigrationTest" time="0.239" />
-  <testcase name="changedRestrictionBlocksPreviouslySavedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.083" />
-  <testcase name="unknownCareCannotBePersistedAsPlannedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.073" />
-  <testcase name="garmentRepairAndTimerSurviveDatabaseReopen" classname="com.garmentiva.app.PersistenceTest" time="0.084" />
-  <testcase name="archivedGarmentCannotStartPlannedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.073" />
-  <testcase name="manualCareEntryRequiresConfirmationAndPersists" classname="com.garmentiva.app.WorkflowTest" time="4.389" />
-  <testcase name="touchNavigationWorksWithoutVoiceOrCamera" classname="com.garmentiva.app.WorkflowTest" time="1.531" />
+  <testcase name="changedCareBlocksResumeAndRetainsPausedState" classname="com.garmentiva.app.CareAndTimerTest" time="0.415" />
+  <testcase name="configurableTimerTransitionsPersistAcrossReopen" classname="com.garmentiva.app.CareAndTimerTest" time="0.165" />
+  <testcase name="historyAndCurrentRecordAreWrittenTogetherAndStaleEditsReject" classname="com.garmentiva.app.CareAndTimerTest" time="0.285" />
+  <testcase name="darkImageReceivesLightingWarning" classname="com.garmentiva.app.ImageTest" time="0.044" />
+  <testcase name="unreadableImageDoesNotBecomeCareInstructions" classname="com.garmentiva.app.ImageTest" time="0.045" />
+  <testcase name="importedPhotosAreBoundedAndTransformsPersist" classname="com.garmentiva.app.ImageTest" time="0.753" />
+  <testcase name="confirmedHistoryIsVisibleAndReadOnly" classname="com.garmentiva.app.LaundryWorkflowTest" time="5.658" />
+  <testcase name="timerControlsPersistTheirActions" classname="com.garmentiva.app.LaundryWorkflowTest" time="4.507" />
+  <testcase name="frenchDecimalInputUsesComma" classname="com.garmentiva.app.LocaleMoneyTest" time="0.069" />
+  <testcase name="englishDecimalInputUsesPoint" classname="com.garmentiva.app.LocaleMoneyTest" time="0.069" />
+  <testcase name="ambiguousGroupingIsRejected" classname="com.garmentiva.app.LocaleMoneyTest" time="0.032" />
+  <testcase name="yenDisplayHasNoFractionalPart" classname="com.garmentiva.app.LocaleMoneyTest" time="0.029" />
+  <testcase name="frenchHomeAndManualReviewRender" classname="com.garmentiva.app.LocaleWorkflowTest" time="3.114" />
+  <testcase name="versionOneRecordsAndUncertainDatesSurviveMigration" classname="com.garmentiva.app.MigrationTest" time="0.163" />
+  <testcase name="versionTwoUpgradePreservesCareHistoryAndDoesNotInventPurchaseOrWearData" classname="com.garmentiva.app.MigrationTest" time="0.109" />
+  <testcase name="changedRestrictionBlocksPreviouslySavedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.093" />
+  <testcase name="unknownCareCannotBePersistedAsPlannedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.139" />
+  <testcase name="garmentRepairAndTimerSurviveDatabaseReopen" classname="com.garmentiva.app.PersistenceTest" time="0.186" />
+  <testcase name="archivedGarmentCannotStartPlannedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.037" />
+  <testcase name="instrumentationUsesAnIsolatedQaPackage" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.032" />
+  <testcase name="profilesCompositionWearsAndRepairsPersistWithoutChangingCare" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.522" />
+  <testcase name="futureAndArchivedWearDaysAreRejected" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.035" />
+  <testcase name="compositionChangeInvalidatesAnExistingMixedLoad" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.067" />
+  <testcase name="unknownCostsStayUnknownAndCompletedRepairsRequireAnAmount" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.06" />
+  <testcase name="invalidCompositionAndStaleEditsRollbackAtomically" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.093" />
+  <testcase name="compositionAboveOneHundredDisablesSaveAndValidCorrectionPersists" classname="com.garmentiva.app.ProfileWorkflowTest" time="3.995" />
+  <testcase name="plannedRepairCanBeCompletedWithAnExplicitActualCost" classname="com.garmentiva.app.ProfileWorkflowTest" time="4.299" />
+  <testcase name="purchaseAndDuplicateWearEntryDriveRecordedCostPerWear" classname="com.garmentiva.app.ProfileWorkflowTest" time="3.859" />
+  <testcase name="manualCareEntryRequiresConfirmationAndPersists" classname="com.garmentiva.app.WorkflowTest" time="3.048" />
+  <testcase name="touchNavigationWorksWithoutVoiceOrCamera" classname="com.garmentiva.app.WorkflowTest" time="1.985" />
 </testsuite>

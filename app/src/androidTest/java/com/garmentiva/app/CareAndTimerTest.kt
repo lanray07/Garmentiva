@@ -12,7 +12,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class CareAndTimerTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
-    private fun database(name: String) = Room.databaseBuilder(context, GarmentDatabase::class.java, name).addMigrations(GarmentDatabase.MIGRATION_1_2).build()
+    private fun database(name: String) = Room.databaseBuilder(context, GarmentDatabase::class.java, name).addMigrations(*GarmentDatabase.ALL_MIGRATIONS).build()
     private fun garment() = Garment(name = "QA care history", colour = "dark", fabric = "cotton", wash = "MACHINE", maxCelsius = 40, cycle = "NORMAL", confirmed = true, confirmedAt = 1000)
 
     @Test fun historyAndCurrentRecordAreWrittenTogetherAndStaleEditsReject() = runBlocking {

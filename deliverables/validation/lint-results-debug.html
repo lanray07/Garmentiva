@@ -177,9 +177,9 @@ document.getElementById(id).style.display = 'none';
 <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
   <header class="mdl-layout__header">
     <div class="mdl-layout__header-row">
-      <span class="mdl-layout-title">Lint Report: 71 warnings</span>
+      <span class="mdl-layout-title">Lint Report: 115 warnings</span>
       <div class="mdl-layout-spacer"></div>
-      <nav class="mdl-navigation mdl-layout--large-screen-only">Check performed at Thu Dec 10 12:25:25 GMT 2026 by AGP (8.9.2)</nav>
+      <nav class="mdl-navigation mdl-layout--large-screen-only">Check performed at Thu Dec 10 14:39:42 GMT 2026 by AGP (8.9.2)</nav>
     </div>
   </header>
   <div class="mdl-layout__drawer">
@@ -189,10 +189,10 @@ document.getElementById(id).style.display = 'none';
       <a class="mdl-navigation__link" href="#OldTargetApi"><i class="material-icons warning-icon">warning</i>Target SDK attribute is not targeting latest version (1)</a>
       <a class="mdl-navigation__link" href="#GradleDependency"><i class="material-icons warning-icon">warning</i>Obsolete Gradle Dependency (11)</a>
       <a class="mdl-navigation__link" href="#DiscouragedApi"><i class="material-icons warning-icon">warning</i>Using discouraged APIs (2)</a>
-      <a class="mdl-navigation__link" href="#MissingQuantity"><i class="material-icons warning-icon">warning</i>Missing quantity translation (1)</a>
+      <a class="mdl-navigation__link" href="#MissingQuantity"><i class="material-icons warning-icon">warning</i>Missing quantity translation (2)</a>
       <a class="mdl-navigation__link" href="#PluralsCandidate"><i class="material-icons warning-icon">warning</i>Potential Plurals (2)</a>
       <a class="mdl-navigation__link" href="#DataExtractionRules"><i class="material-icons warning-icon">warning</i>Missing data extraction rules (1)</a>
-      <a class="mdl-navigation__link" href="#UnusedResources"><i class="material-icons warning-icon">warning</i>Unused resources (50)</a>
+      <a class="mdl-navigation__link" href="#UnusedResources"><i class="material-icons warning-icon">warning</i>Unused resources (93)</a>
       <a class="mdl-navigation__link" href="#UseKtx"><i class="material-icons warning-icon">warning</i>Use KTX extension function (3)</a>
     </nav>
   </div>
@@ -220,7 +220,7 @@ document.getElementById(id).style.display = 'none';
 <tr><td class="countColumn"></td><td class="categoryColumn"><a href="#Correctness:Messages">Correctness:Messages</a>
 </td></tr>
 <tr>
-<td class="countColumn">1</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
+<td class="countColumn">2</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
 <a href="#MissingQuantity">MissingQuantity</a>: Missing quantity translation</td></tr>
 <tr>
 <td class="countColumn">2</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
@@ -233,7 +233,7 @@ document.getElementById(id).style.display = 'none';
 <tr><td class="countColumn"></td><td class="categoryColumn"><a href="#Performance">Performance</a>
 </td></tr>
 <tr>
-<td class="countColumn">50</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
+<td class="countColumn">93</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
 <a href="#UnusedResources">UnusedResources</a>: Unused resources</td></tr>
 <tr><td class="countColumn"></td><td class="categoryColumn"><a href="#Productivity">Productivity</a>
 </td></tr>
@@ -265,7 +265,7 @@ Dismiss</button>            </div>
 <span class="lineno">  7 </span>android {
 <span class="lineno">  8 </span>    namespace = "com.garmentiva.app"
 <span class="lineno">  9 </span>    compileSdk = 35
-<span class="caretline"><span class="lineno"> 10 </span>    defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; <span class="warning">targetSdk = 35</span>; versionCode = 2; versionName = "0.2.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }</span>
+<span class="caretline"><span class="lineno"> 10 </span>    defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; <span class="warning">targetSdk = 35</span>; versionCode = 3; versionName = "0.3.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; resValue("string", "launcher_name", "Garmentiva") }</span>
 <span class="lineno"> 11 </span>    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 <span class="lineno"> 12 </span>    buildFeatures { compose = true }
 <span class="lineno"> 13 </span>    bundle { language { enableSplit = false } }
@@ -312,116 +312,116 @@ Dismiss</button>            </div>
               <div class="mdl-card__supporting-text">
 <div class="issue">
 <div class="warningslist">
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:21</span>: <span class="message">A newer version of androidx.compose:compose-bom than 2025.04.01 is available: 2026.12.00</span><br /><pre class="errorlines">
-<span class="lineno"> 18 </span>ksp { arg("room.schemaLocation", "$projectDir/schemas") }
-<span class="lineno"> 19 </span>dependencies {
-<span class="lineno"> 20 </span>    implementation(project(":core"))
-<span class="caretline"><span class="lineno"> 21 </span>    implementation(<span class="warning">platform("androidx.compose:compose-bom:2025.04.01")</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 22 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2025.04.01"))
-<span class="lineno"> 23 </span>    implementation("androidx.activity:activity-compose:1.10.1")
-<span class="lineno"> 24 </span>    implementation("androidx.compose.material3:material3")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:32</span>: <span class="message">A newer version of androidx.compose:compose-bom than 2025.04.01 is available: 2026.12.00</span><br /><pre class="errorlines">
+<span class="lineno"> 29 </span>ksp { arg("room.schemaLocation", "$projectDir/schemas") }
+<span class="lineno"> 30 </span>dependencies {
+<span class="lineno"> 31 </span>    implementation(project(":core"))
+<span class="caretline"><span class="lineno"> 32 </span>    implementation(<span class="warning">platform("androidx.compose:compose-bom:2025.04.01")</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 33 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2025.04.01"))
+<span class="lineno"> 34 </span>    implementation("androidx.activity:activity-compose:1.10.1")
+<span class="lineno"> 35 </span>    implementation("androidx.compose.material3:material3")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:22</span>: <span class="message">A newer version of androidx.compose:compose-bom than 2025.04.01 is available: 2026.12.00</span><br /><pre class="errorlines">
-<span class="lineno"> 19 </span>dependencies {
-<span class="lineno"> 20 </span>    implementation(project(":core"))
-<span class="lineno"> 21 </span>    implementation(platform("androidx.compose:compose-bom:2025.04.01"))
-<span class="caretline"><span class="lineno"> 22 </span>    androidTestImplementation(<span class="warning">platform("androidx.compose:compose-bom:2025.04.01")</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 23 </span>    implementation("androidx.activity:activity-compose:1.10.1")
-<span class="lineno"> 24 </span>    implementation("androidx.compose.material3:material3")
-<span class="lineno"> 25 </span>    implementation("androidx.compose.material:material-icons-extended")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:33</span>: <span class="message">A newer version of androidx.compose:compose-bom than 2025.04.01 is available: 2026.12.00</span><br /><pre class="errorlines">
+<span class="lineno"> 30 </span>dependencies {
+<span class="lineno"> 31 </span>    implementation(project(":core"))
+<span class="lineno"> 32 </span>    implementation(platform("androidx.compose:compose-bom:2025.04.01"))
+<span class="caretline"><span class="lineno"> 33 </span>    androidTestImplementation(<span class="warning">platform("androidx.compose:compose-bom:2025.04.01")</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 34 </span>    implementation("androidx.activity:activity-compose:1.10.1")
+<span class="lineno"> 35 </span>    implementation("androidx.compose.material3:material3")
+<span class="lineno"> 36 </span>    implementation("androidx.compose.material:material-icons-extended")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:23</span>: <span class="message">A newer version of androidx.activity:activity-compose than 1.10.1 is available: 1.13.0</span><br /><pre class="errorlines">
-<span class="lineno"> 20 </span>    implementation(project(":core"))
-<span class="lineno"> 21 </span>    implementation(platform("androidx.compose:compose-bom:2025.04.01"))
-<span class="lineno"> 22 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2025.04.01"))
-<span class="caretline"><span class="lineno"> 23 </span>    implementation(<span class="warning">"androidx.activity:activity-compose:1.10.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 24 </span>    implementation("androidx.compose.material3:material3")
-<span class="lineno"> 25 </span>    implementation("androidx.compose.material:material-icons-extended")
-<span class="lineno"> 26 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:34</span>: <span class="message">A newer version of androidx.activity:activity-compose than 1.10.1 is available: 1.13.0</span><br /><pre class="errorlines">
+<span class="lineno"> 31 </span>    implementation(project(":core"))
+<span class="lineno"> 32 </span>    implementation(platform("androidx.compose:compose-bom:2025.04.01"))
+<span class="lineno"> 33 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2025.04.01"))
+<span class="caretline"><span class="lineno"> 34 </span>    implementation(<span class="warning">"androidx.activity:activity-compose:1.10.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 35 </span>    implementation("androidx.compose.material3:material3")
+<span class="lineno"> 36 </span>    implementation("androidx.compose.material:material-icons-extended")
+<span class="lineno"> 37 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:28</span>: <span class="message">A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1</span><br /><pre class="errorlines">
-<span class="lineno"> 25 </span>    implementation("androidx.compose.material:material-icons-extended")
-<span class="lineno"> 26 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
-<span class="lineno"> 27 </span>    debugImplementation("androidx.compose.ui:ui-tooling")
-<span class="caretline"><span class="lineno"> 28 </span>    implementation(<span class="warning">"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 29 </span>    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
-<span class="lineno"> 30 </span>    implementation("androidx.room:room-runtime:2.6.1")
-<span class="lineno"> 31 </span>    implementation("androidx.room:room-ktx:2.6.1")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:40</span>: <span class="message">A newer version of androidx.lifecycle:lifecycle-viewmodel-compose than 2.8.7 is available: 2.11.1</span><br /><pre class="errorlines">
+<span class="lineno"> 37 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
+<span class="lineno"> 38 </span>    debugImplementation("androidx.compose.ui:ui-tooling")
+<span class="lineno"> 39 </span>    "qaImplementation"("androidx.compose.ui:ui-tooling")
+<span class="caretline"><span class="lineno"> 40 </span>    implementation(<span class="warning">"androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 41 </span>    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+<span class="lineno"> 42 </span>    implementation("androidx.room:room-runtime:2.6.1")
+<span class="lineno"> 43 </span>    implementation("androidx.room:room-ktx:2.6.1")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:29</span>: <span class="message">A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.7 is available: 2.11.1</span><br /><pre class="errorlines">
-<span class="lineno"> 26 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
-<span class="lineno"> 27 </span>    debugImplementation("androidx.compose.ui:ui-tooling")
-<span class="lineno"> 28 </span>    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
-<span class="caretline"><span class="lineno"> 29 </span>    implementation(<span class="warning">"androidx.lifecycle:lifecycle-runtime-compose:2.8.7"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 30 </span>    implementation("androidx.room:room-runtime:2.6.1")
-<span class="lineno"> 31 </span>    implementation("androidx.room:room-ktx:2.6.1")
-<span class="lineno"> 32 </span>    ksp("androidx.room:room-compiler:2.6.1")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:41</span>: <span class="message">A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.7 is available: 2.11.1</span><br /><pre class="errorlines">
+<span class="lineno"> 38 </span>    debugImplementation("androidx.compose.ui:ui-tooling")
+<span class="lineno"> 39 </span>    "qaImplementation"("androidx.compose.ui:ui-tooling")
+<span class="lineno"> 40 </span>    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+<span class="caretline"><span class="lineno"> 41 </span>    implementation(<span class="warning">"androidx.lifecycle:lifecycle-runtime-compose:2.8.7"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 42 </span>    implementation("androidx.room:room-runtime:2.6.1")
+<span class="lineno"> 43 </span>    implementation("androidx.room:room-ktx:2.6.1")
+<span class="lineno"> 44 </span>    ksp("androidx.room:room-compiler:2.6.1")
 </pre>
 
 <button class="mdl-button mdl-js-button mdl-button--primary" id="GradleDependencyDivLink" onclick="reveal('GradleDependencyDiv');" />+ 6 More Occurrences...</button>
 <div id="GradleDependencyDiv" style="display: none">
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:30</span>: <span class="message">A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5</span><br /><pre class="errorlines">
-<span class="lineno"> 27 </span>    debugImplementation("androidx.compose.ui:ui-tooling")
-<span class="lineno"> 28 </span>    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
-<span class="lineno"> 29 </span>    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
-<span class="caretline"><span class="lineno"> 30 </span>    implementation(<span class="warning">"androidx.room:room-runtime:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 31 </span>    implementation("androidx.room:room-ktx:2.6.1")
-<span class="lineno"> 32 </span>    ksp("androidx.room:room-compiler:2.6.1")
-<span class="lineno"> 33 </span>    implementation("androidx.core:core-ktx:1.15.0")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:42</span>: <span class="message">A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5</span><br /><pre class="errorlines">
+<span class="lineno"> 39 </span>    "qaImplementation"("androidx.compose.ui:ui-tooling")
+<span class="lineno"> 40 </span>    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+<span class="lineno"> 41 </span>    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+<span class="caretline"><span class="lineno"> 42 </span>    implementation(<span class="warning">"androidx.room:room-runtime:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 43 </span>    implementation("androidx.room:room-ktx:2.6.1")
+<span class="lineno"> 44 </span>    ksp("androidx.room:room-compiler:2.6.1")
+<span class="lineno"> 45 </span>    implementation("androidx.core:core-ktx:1.15.0")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:31</span>: <span class="message">A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5</span><br /><pre class="errorlines">
-<span class="lineno"> 28 </span>    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
-<span class="lineno"> 29 </span>    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
-<span class="lineno"> 30 </span>    implementation("androidx.room:room-runtime:2.6.1")
-<span class="caretline"><span class="lineno"> 31 </span>    implementation(<span class="warning">"androidx.room:room-ktx:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 32 </span>    ksp("androidx.room:room-compiler:2.6.1")
-<span class="lineno"> 33 </span>    implementation("androidx.core:core-ktx:1.15.0")
-<span class="lineno"> 34 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:43</span>: <span class="message">A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.8.5</span><br /><pre class="errorlines">
+<span class="lineno"> 40 </span>    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+<span class="lineno"> 41 </span>    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+<span class="lineno"> 42 </span>    implementation("androidx.room:room-runtime:2.6.1")
+<span class="caretline"><span class="lineno"> 43 </span>    implementation(<span class="warning">"androidx.room:room-ktx:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 44 </span>    ksp("androidx.room:room-compiler:2.6.1")
+<span class="lineno"> 45 </span>    implementation("androidx.core:core-ktx:1.15.0")
+<span class="lineno"> 46 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:32</span>: <span class="message">A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5</span><br /><pre class="errorlines">
-<span class="lineno"> 29 </span>    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
-<span class="lineno"> 30 </span>    implementation("androidx.room:room-runtime:2.6.1")
-<span class="lineno"> 31 </span>    implementation("androidx.room:room-ktx:2.6.1")
-<span class="caretline"><span class="lineno"> 32 </span>    ksp(<span class="warning">"androidx.room:room-compiler:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 33 </span>    implementation("androidx.core:core-ktx:1.15.0")
-<span class="lineno"> 34 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
-<span class="lineno"> 35 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:44</span>: <span class="message">A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5</span><br /><pre class="errorlines">
+<span class="lineno"> 41 </span>    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+<span class="lineno"> 42 </span>    implementation("androidx.room:room-runtime:2.6.1")
+<span class="lineno"> 43 </span>    implementation("androidx.room:room-ktx:2.6.1")
+<span class="caretline"><span class="lineno"> 44 </span>    ksp(<span class="warning">"androidx.room:room-compiler:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 45 </span>    implementation("androidx.core:core-ktx:1.15.0")
+<span class="lineno"> 46 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+<span class="lineno"> 47 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:33</span>: <span class="message">A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1</span><br /><pre class="errorlines">
-<span class="lineno"> 30 </span>    implementation("androidx.room:room-runtime:2.6.1")
-<span class="lineno"> 31 </span>    implementation("androidx.room:room-ktx:2.6.1")
-<span class="lineno"> 32 </span>    ksp("androidx.room:room-compiler:2.6.1")
-<span class="caretline"><span class="lineno"> 33 </span>    implementation(<span class="warning">"androidx.core:core-ktx:1.15.0"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 34 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
-<span class="lineno"> 35 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
-<span class="lineno"> 36 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:45</span>: <span class="message">A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1</span><br /><pre class="errorlines">
+<span class="lineno"> 42 </span>    implementation("androidx.room:room-runtime:2.6.1")
+<span class="lineno"> 43 </span>    implementation("androidx.room:room-ktx:2.6.1")
+<span class="lineno"> 44 </span>    ksp("androidx.room:room-compiler:2.6.1")
+<span class="caretline"><span class="lineno"> 45 </span>    implementation(<span class="warning">"androidx.core:core-ktx:1.15.0"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 46 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+<span class="lineno"> 47 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
+<span class="lineno"> 48 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:34</span>: <span class="message">A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0</span><br /><pre class="errorlines">
-<span class="lineno"> 31 </span>    implementation("androidx.room:room-ktx:2.6.1")
-<span class="lineno"> 32 </span>    ksp("androidx.room:room-compiler:2.6.1")
-<span class="lineno"> 33 </span>    implementation("androidx.core:core-ktx:1.15.0")
-<span class="caretline"><span class="lineno"> 34 </span>    androidTestImplementation(<span class="warning">"androidx.test.ext:junit:1.2.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 35 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
-<span class="lineno"> 36 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-<span class="lineno"> 37 </span>    debugImplementation("androidx.compose.ui:ui-test-manifest")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:46</span>: <span class="message">A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0</span><br /><pre class="errorlines">
+<span class="lineno"> 43 </span>    implementation("androidx.room:room-ktx:2.6.1")
+<span class="lineno"> 44 </span>    ksp("androidx.room:room-compiler:2.6.1")
+<span class="lineno"> 45 </span>    implementation("androidx.core:core-ktx:1.15.0")
+<span class="caretline"><span class="lineno"> 46 </span>    androidTestImplementation(<span class="warning">"androidx.test.ext:junit:1.2.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 47 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
+<span class="lineno"> 48 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+<span class="lineno"> 49 </span>    debugImplementation("androidx.compose.ui:ui-test-manifest")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:35</span>: <span class="message">A newer version of androidx.test:runner than 1.6.2 is available: 1.7.0</span><br /><pre class="errorlines">
-<span class="lineno"> 32 </span>    ksp("androidx.room:room-compiler:2.6.1")
-<span class="lineno"> 33 </span>    implementation("androidx.core:core-ktx:1.15.0")
-<span class="lineno"> 34 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
-<span class="caretline"><span class="lineno"> 35 </span>    androidTestImplementation(<span class="warning">"androidx.test:runner:1.6.2"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 36 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-<span class="lineno"> 37 </span>    debugImplementation("androidx.compose.ui:ui-test-manifest")
-<span class="lineno"> 38 </span>}
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:47</span>: <span class="message">A newer version of androidx.test:runner than 1.6.2 is available: 1.7.0</span><br /><pre class="errorlines">
+<span class="lineno"> 44 </span>    ksp("androidx.room:room-compiler:2.6.1")
+<span class="lineno"> 45 </span>    implementation("androidx.core:core-ktx:1.15.0")
+<span class="lineno"> 46 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+<span class="caretline"><span class="lineno"> 47 </span>    androidTestImplementation(<span class="warning">"androidx.test:runner:1.6.2"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 48 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+<span class="lineno"> 49 </span>    debugImplementation("androidx.compose.ui:ui-test-manifest")
+<span class="lineno"> 50 </span>    "qaImplementation"("androidx.compose.ui:ui-test-manifest")
 </pre>
 
 </div>
@@ -461,24 +461,24 @@ Dismiss</button>            </div>
               <div class="mdl-card__supporting-text">
 <div class="issue">
 <div class="warningslist">
-<span class="location"><a href="../../src/main/java/com/garmentiva/app/MainActivity.kt">../../src/main/java/com/garmentiva/app/MainActivity.kt</a>:184</span>: <span class="message">Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. <code>R.foo.bar</code>) than by name (e.g. <code>getIdentifier("bar", "foo", null)</code>).</span><br /><pre class="errorlines">
-<span class="lineno"> 181 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> EmptyCollection(add: () -> Unit) { Section(s(R.string.empty_detail)); TextButton(onClick = add) { Text(s(R.string.add)) } }
-<span class="lineno"> 182 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> enumLabel(prefix: String, name: String): String {
-<span class="lineno"> 183 </span>    <span class="keyword">val</span> context = LocalContext.current
-<span class="caretline"><span class="lineno"> 184 </span>    <span class="keyword">val</span> id = context.resources.<span class="warning">getIdentifier</span>(<span class="string">"${</span>prefix<span class="string">}_${</span>name.lowercase(Locale.ROOT)<span class="string">}"</span>, <span class="string">"string"</span>, context.packageName)</span>
-<span class="lineno"> 185 </span>    <span class="keyword">return</span> <span class="keyword">if</span> (id == <span class="number">0</span>) s(R.string.unknown) <span class="keyword">else</span> s(id)
-<span class="lineno"> 186 </span>}
-<span class="lineno"> 187 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> Choice(label: String, values: List&lt;String>, selected: String, text: <span class="annotation">@Composable</span> (String) -> String = { it }, onSelect: (String) -> Unit) {
+<span class="location"><a href="../../src/main/java/com/garmentiva/app/MainActivity.kt">../../src/main/java/com/garmentiva/app/MainActivity.kt</a>:189</span>: <span class="message">Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. <code>R.foo.bar</code>) than by name (e.g. <code>getIdentifier("bar", "foo", null)</code>).</span><br /><pre class="errorlines">
+<span class="lineno"> 186 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> EmptyCollection(add: () -> Unit) { Section(s(R.string.empty_detail)); TextButton(onClick = add) { Text(s(R.string.add)) } }
+<span class="lineno"> 187 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> enumLabel(prefix: String, name: String): String {
+<span class="lineno"> 188 </span>    <span class="keyword">val</span> context = LocalContext.current
+<span class="caretline"><span class="lineno"> 189 </span>    <span class="keyword">val</span> id = context.resources.<span class="warning">getIdentifier</span>(<span class="string">"${</span>prefix<span class="string">}_${</span>name.lowercase(Locale.ROOT)<span class="string">}"</span>, <span class="string">"string"</span>, context.packageName)</span>
+<span class="lineno"> 190 </span>    <span class="keyword">return</span> <span class="keyword">if</span> (id == <span class="number">0</span>) s(R.string.unknown) <span class="keyword">else</span> s(id)
+<span class="lineno"> 191 </span>}
+<span class="lineno"> 192 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> Choice(label: String, values: List&lt;String>, selected: String, text: <span class="annotation">@Composable</span> (String) -> String = { it }, onSelect: (String) -> Unit) {
 </pre>
 
-<span class="location"><a href="../../src/main/java/com/garmentiva/app/MainActivity.kt">../../src/main/java/com/garmentiva/app/MainActivity.kt</a>:249</span>: <span class="message">Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. <code>R.foo.bar</code>) than by name (e.g. <code>getIdentifier("bar", "foo", null)</code>).</span><br /><pre class="errorlines">
-<span class="lineno"> 246 </span>        }
-<span class="lineno"> 247 </span>    }
-<span class="lineno"> 248 </span>}
-<span class="caretline"><span class="lineno"> 249 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> resourceLabel(key: String): String { <span class="keyword">val</span> context = LocalContext.current; <span class="keyword">val</span> id = context.resources.<span class="warning">getIdentifier</span>(key, <span class="string">"string"</span>, context.packageName); <span class="keyword">return</span> <span class="keyword">if</span> (id != <span class="number">0</span>) s(id) <span class="keyword">else</span> s(R.string.unknown) }</span>
-<span class="lineno"> 250 </span>
-<span class="lineno"> 251 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> Stains(garments: List&lt;Garment>) {
-<span class="lineno"> 252 </span>    <span class="keyword">var</span> id by remember { mutableStateOf(<span class="string">""</span>) }; <span class="keyword">var</span> previous by remember { mutableStateOf(<span class="keyword">false</span>) }; <span class="keyword">var</span> products by remember { mutableStateOf(setOf&lt;Product>()) }; <span class="keyword">var</span> result by remember { mutableStateOf&lt;StainDecision?>(<span class="keyword">null</span>) }
+<span class="location"><a href="../../src/main/java/com/garmentiva/app/MainActivity.kt">../../src/main/java/com/garmentiva/app/MainActivity.kt</a>:254</span>: <span class="message">Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. <code>R.foo.bar</code>) than by name (e.g. <code>getIdentifier("bar", "foo", null)</code>).</span><br /><pre class="errorlines">
+<span class="lineno"> 251 </span>        }
+<span class="lineno"> 252 </span>    }
+<span class="lineno"> 253 </span>}
+<span class="caretline"><span class="lineno"> 254 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> resourceLabel(key: String): String { <span class="keyword">val</span> context = LocalContext.current; <span class="keyword">val</span> id = context.resources.<span class="warning">getIdentifier</span>(key, <span class="string">"string"</span>, context.packageName); <span class="keyword">return</span> <span class="keyword">if</span> (id != <span class="number">0</span>) s(id) <span class="keyword">else</span> s(R.string.unknown) }</span>
+<span class="lineno"> 255 </span>
+<span class="lineno"> 256 </span><span class="annotation">@Composable</span> <span class="keyword">fun</span> Stains(garments: List&lt;Garment>) {
+<span class="lineno"> 257 </span>    <span class="keyword">var</span> id by remember { mutableStateOf(<span class="string">""</span>) }; <span class="keyword">var</span> previous by remember { mutableStateOf(<span class="keyword">false</span>) }; <span class="keyword">var</span> products by remember { mutableStateOf(setOf&lt;Product>()) }; <span class="keyword">var</span> result by remember { mutableStateOf&lt;StainDecision?>(<span class="keyword">null</span>) }
 </pre>
 
 </div>
@@ -519,11 +519,21 @@ Dismiss</button>            </div>
 <div class="issue">
 <div class="warningslist">
 <span class="location"><a href="../../src/main/res/values-fr/strings.xml">../../src/main/res/values-fr/strings.xml</a>:58</span>: <span class="message">For locale "fr" (French) the following quantity should also be defined: <code>many</code> (e.g. "1000000 de jours")</span><br /><pre class="errorlines">
-<span class="lineno"> 55 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_availability"</span>>Les rappels s’affichent lorsque cette application est ouverte. Les notifications en arrière-plan ne sont pas activées dans cette version de développement.<span class="tag">&lt;/string></span>
-<span class="lineno"> 56 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"issue_planned_settings_changed"</span>>La température ou le cycle enregistré ne respecte plus les consignes actuelles. Annulez cette lessive et préparez-en une nouvelle.<span class="tag">&lt;/string></span>
-<span class="lineno"> 57 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"issue_archived_garment"</span>>Cette lessive contient un vêtement archivé. Annulez-la et préparez-en une nouvelle.<span class="tag">&lt;/string></span>
-<span class="caretline"><span class="lineno"> 58 </span>    <span class="warning"><span class="tag">&lt;plurals</span><span class="attribute"> name</span>=<span class="value">"reminder_minutes"</span>><span class="tag">&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"one"</span>>Rappel dans %1$d minute<span class="tag">&lt;/item>&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"other"</span>>Rappel dans %1$d minutes<span class="tag">&lt;/item>&lt;/plurals></span></span></span>
-<span class="lineno"> 59 </span><span class="tag">&lt;/resources></span>
+<span class="lineno"> 55 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_availability"</span>>Les rappels s’affichent lorsque cette application est ouverte. Les notifications en arrière-plan ne sont pas activées dans cette version de développement.<span class="tag">&lt;/string></span>
+<span class="lineno"> 56 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"issue_planned_settings_changed"</span>>La température ou le cycle enregistré ne respecte plus les consignes actuelles. Annulez cette lessive et préparez-en une nouvelle.<span class="tag">&lt;/string></span>
+<span class="lineno"> 57 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"issue_archived_garment"</span>>Cette lessive contient un vêtement archivé. Annulez-la et préparez-en une nouvelle.<span class="tag">&lt;/string></span>
+<span class="caretline"><span class="lineno"> 58 </span>  <span class="warning"><span class="tag">&lt;plurals</span><span class="attribute"> name</span>=<span class="value">"reminder_minutes"</span>><span class="tag">&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"one"</span>>Rappel dans %1$d minute<span class="tag">&lt;/item>&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"other"</span>>Rappel dans %1$d minutes<span class="tag">&lt;/item>&lt;/plurals></span></span></span>
+<span class="lineno"> 59 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"garment_details"</span>>Détails, ports et coûts<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"edit_details"</span>>Modifier les détails du vêtement<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"save_details"</span>>Enregistrer les détails<span class="tag">&lt;/string></span>
+<span class="lineno"> 60 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"brand"</span>>Marque (facultatif)<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"garment_size"</span>>Taille (facultatif)<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"category"</span>>Catégorie du vêtement<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"purchase_price"</span>>Prix d’achat (facultatif)<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"purchase_date"</span>>Date d’achat (facultatif)<span class="tag">&lt;/string></span>
+<span class="lineno"> 61 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"choose_date"</span>>Choisir une date<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"clear_date"</span>>Effacer la date<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"date_not_recorded"</span>>Date non enregistrée<span class="tag">&lt;/string></span></pre>
+
+<span class="location"><a href="../../src/main/res/values-fr/strings.xml">../../src/main/res/values-fr/strings.xml</a>:74</span>: <span class="message">For locale "fr" (French) the following quantity should also be defined: <code>many</code> (e.g. "1000000 de jours")</span><br /><pre class="errorlines">
+<span class="lineno"> 71 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"purchase_per_wear"</span>>Coût d’achat par jour de port enregistré : %1$s<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"total_per_wear"</span>>Achat et réparations par jour de port enregistré : %1$s<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"repair_total"</span>>Dépenses de réparation enregistrées : %1$s<span class="tag">&lt;/string></span>
+<span class="lineno"> 72 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"per_wear_unavailable"</span>>Le coût par jour de port nécessite un prix d’achat et au moins un jour de port enregistré.<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"mixed_currency_cost"</span>>Le coût total par jour de port est indisponible car les devises des réparations diffèrent de celle de l’achat. Aucun taux de change n’est appliqué.<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"cost_scope"</span>>Ces chiffres utilisent uniquement le prix d’achat enregistré et les coûts réels des réparations. Les frais de lessive et coûts non enregistrés sont exclus. Aucune économie hypothétique n’est comptée.<span class="tag">&lt;/string></span>
+<span class="lineno"> 73 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"repair_status"</span>>État de la réparation<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"repair_status_planned"</span>>Prévue<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"repair_status_in_progress"</span>>En cours<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"repair_status_completed"</span>>Terminée<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"repair_status_cancelled"</span>>Annulée<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"edit_repair"</span>>Modifier la réparation<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"cost_not_recorded"</span>>Coût réel de réparation non enregistré<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"repair_cost_notice"</span>>Indiquez uniquement les dépenses réelles, y compris les montants déjà payés. Une réparation terminée nécessite un coût explicite, même si elle était gratuite. Les coûts de remplacement potentiellement évités s’affichent uniquement pour les réparations terminées.<span class="tag">&lt;/string></span>
+<span class="caretline"><span class="lineno"> 74 </span>    <span class="warning"><span class="tag">&lt;plurals</span><span class="attribute"> name</span>=<span class="value">"recorded_wear_days"</span>><span class="tag">&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"one"</span>>%1$d jour de port enregistré<span class="tag">&lt;/item>&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"other"</span>>%1$d jours de port enregistrés<span class="tag">&lt;/item>&lt;/plurals></span></span></span>
+<span class="lineno"> 75 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"retry_load"</span>>Réessayer le chargement<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"remove_wear_on"</span>>Retirer le jour de port du %1$s<span class="tag">&lt;/string></span>
+<span class="lineno"> 76 </span><span class="tag">&lt;/resources></span>
 </pre>
 
 </div>
@@ -647,7 +657,7 @@ Dismiss</button>            </div>
 <span class="lineno">  5 </span>      <span class="tag">&lt;intent>&lt;action</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">"android.speech.action.RECOGNIZE_SPEECH"</span> /><span class="tag">&lt;/intent></span>
 <span class="lineno">  6 </span>      <span class="tag">&lt;intent>&lt;action</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">"android.intent.action.TTS_SERVICE"</span> /><span class="tag">&lt;/intent></span>
 <span class="lineno">  7 </span>  <span class="tag">&lt;/queries></span>
-<span class="caretline"><span class="lineno">  8 </span>  <span class="tag">&lt;application</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">theme</span>=<span class="value">"@android:style/Theme.Material.Light.NoActionBar"</span> <span class="prefix">android:</span><span class="attribute">label</span>=<span class="value">"Garmentiva"</span> <span class="prefix">android:</span><span class="attribute">icon</span>=<span class="value">"@drawable/ic_garmentiva"</span> <span class="prefix">android:</span><span class="attribute">allowBackup</span>=<span class="value">"</span><span class="warning"><span class="value">false</span></span><span class="value">"</span> <span class="prefix">android:</span><span class="attribute">supportsRtl</span>=<span class="value">"true"</span> <span class="prefix">android:</span><span class="attribute">usesCleartextTraffic</span>=<span class="value">"false"</span>></span>
+<span class="caretline"><span class="lineno">  8 </span>  <span class="tag">&lt;application</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">theme</span>=<span class="value">"@android:style/Theme.Material.Light.NoActionBar"</span> <span class="prefix">android:</span><span class="attribute">label</span>=<span class="value">"@string/launcher_name"</span> <span class="prefix">android:</span><span class="attribute">icon</span>=<span class="value">"@drawable/ic_garmentiva"</span> <span class="prefix">android:</span><span class="attribute">allowBackup</span>=<span class="value">"</span><span class="warning"><span class="value">false</span></span><span class="value">"</span> <span class="prefix">android:</span><span class="attribute">supportsRtl</span>=<span class="value">"true"</span> <span class="prefix">android:</span><span class="attribute">usesCleartextTraffic</span>=<span class="value">"false"</span>></span>
 <span class="lineno">  9 </span>      <span class="tag">&lt;activity</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">".MainActivity"</span> <span class="prefix">android:</span><span class="attribute">exported</span>=<span class="value">"true"</span> <span class="prefix">android:</span><span class="attribute">configChanges</span>=<span class="value">"locale|layoutDirection"</span> >
 <span class="lineno"> 10 </span>          <span class="tag">&lt;intent-filter>&lt;action</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">"android.intent.action.MAIN"</span> /><span class="tag">&lt;category</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">"android.intent.category.LAUNCHER"</span> /><span class="tag">&lt;/intent-filter></span>
 <span class="lineno"> 11 </span>      <span class="tag">&lt;/activity></span></pre>
@@ -737,7 +747,7 @@ Dismiss</button>            </div>
 <span class="lineno"> 12 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"temperature"</span>>Maximum label temperature (°C)<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"cycle"</span>>Required cycle<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"cycle_normal"</span>>Normal<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"cycle_gentle"</span>>Gentle<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"cycle_very_gentle"</span>>Very gentle<span class="tag">&lt;/string></span>
 <span class="lineno"> 13 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"bleach"</span>>Bleaching permission<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"tumble"</span>>Tumble drying permission<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"iron"</span>>Ironing permission<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"restriction_unknown"</span>>Unknown / qualified instruction<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"restriction_allowed"</span>>Explicitly permitted without extra restrictions<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"restriction_forbidden"</span>>Forbidden<span class="tag">&lt;/string></span></pre>
 
-<button class="mdl-button mdl-js-button mdl-button--primary" id="UnusedResourcesDivLink" onclick="reveal('UnusedResourcesDiv');" />+ 45 More Occurrences...</button>
+<button class="mdl-button mdl-js-button mdl-button--primary" id="UnusedResourcesDivLink" onclick="reveal('UnusedResourcesDiv');" />+ 88 More Occurrences...</button>
 <div id="UnusedResourcesDiv" style="display: none">
 <span class="location"><a href="../../src/main/res/values/strings.xml">../../src/main/res/values/strings.xml</a>:10</span>: <span class="message">The resource <code>R.string.mixed</code> appears to be unused</span><br /><pre class="errorlines">
 <span class="lineno">  7 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"empty"</span>>Your collection starts here<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"empty_detail"</span>>Add a garment and confirm its label before planning a wash.<span class="tag">&lt;/string></span>
@@ -1127,24 +1137,24 @@ Dismiss</button>            </div>
 <span class="lineno"> 28 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"language"</span>>App language<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"system_language"</span>>Device language<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"language_note"</span>>English and French interface resources are available. Safety translations still require independent review. Other priority languages are not ready for release.<span class="tag">&lt;/string></span></pre>
 
 <span class="location"><a href="../../src/main/res/values/strings.xml">../../src/main/res/values/strings.xml</a>:57</span>: <span class="message">The resource <code>R.string.issue_planned_settings_changed</code> appears to be unused</span><br /><pre class="errorlines">
-<span class="lineno"> 54 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_completed"</span>>Marked completed by you<span class="tag">&lt;/string></span>
-<span class="lineno"> 55 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_duration"</span>>Reminder duration: %1$d minutes<span class="tag">&lt;/string></span>
-<span class="lineno"> 56 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_availability"</span>>Reminders appear while this app is open. Background notifications are not enabled in this development build.<span class="tag">&lt;/string></span>
-<span class="caretline"><span class="lineno"> 57 </span>    <span class="tag">&lt;string</span><span class="attribute"> </span><span class="warning"><span class="attribute">name</span>=<span class="value">"issue_planned_settings_changed"</span></span>>The saved temperature or cycle no longer meets the current care instructions. Cancel this load and plan a new one.<span class="tag">&lt;/string></span></span>
-<span class="lineno"> 58 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"issue_archived_garment"</span>>This load contains an archived garment. Cancel it and plan a new load.<span class="tag">&lt;/string></span>
-<span class="lineno"> 59 </span>    <span class="tag">&lt;plurals</span><span class="attribute"> name</span>=<span class="value">"reminder_minutes"</span>><span class="tag">&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"one"</span>>Reminder in %1$d minute<span class="tag">&lt;/item>&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"other"</span>>Reminder in %1$d minutes<span class="tag">&lt;/item>&lt;/plurals></span>
-<span class="lineno"> 60 </span><span class="tag">&lt;/resources></span></pre>
+<span class="lineno"> 54 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_completed"</span>>Marked completed by you<span class="tag">&lt;/string></span>
+<span class="lineno"> 55 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_duration"</span>>Reminder duration: %1$d minutes<span class="tag">&lt;/string></span>
+<span class="lineno"> 56 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_availability"</span>>Reminders appear while this app is open. Background notifications are not enabled in this development build.<span class="tag">&lt;/string></span>
+<span class="caretline"><span class="lineno"> 57 </span>  <span class="tag">&lt;string</span><span class="attribute"> </span><span class="warning"><span class="attribute">name</span>=<span class="value">"issue_planned_settings_changed"</span></span>>The saved temperature or cycle no longer meets the current care instructions. Cancel this load and plan a new one.<span class="tag">&lt;/string></span></span>
+<span class="lineno"> 58 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"issue_archived_garment"</span>>This load contains an archived garment. Cancel it and plan a new load.<span class="tag">&lt;/string></span>
+<span class="lineno"> 59 </span>  <span class="tag">&lt;plurals</span><span class="attribute"> name</span>=<span class="value">"reminder_minutes"</span>><span class="tag">&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"one"</span>>Reminder in %1$d minute<span class="tag">&lt;/item>&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"other"</span>>Reminder in %1$d minutes<span class="tag">&lt;/item>&lt;/plurals></span>
+<span class="lineno"> 60 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"garment_details"</span>>Details, wears &amp;amp; costs<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"edit_details"</span>>Edit garment details<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"save_details"</span>>Save details<span class="tag">&lt;/string></span></pre>
 
 <span class="location"><a href="../../src/main/res/values/strings.xml">../../src/main/res/values/strings.xml</a>:58</span>: <span class="message">The resource <code>R.string.issue_archived_garment</code> appears to be unused</span><br /><pre class="errorlines">
-<span class="lineno"> 55 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_duration"</span>>Reminder duration: %1$d minutes<span class="tag">&lt;/string></span>
-<span class="lineno"> 56 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_availability"</span>>Reminders appear while this app is open. Background notifications are not enabled in this development build.<span class="tag">&lt;/string></span>
-<span class="lineno"> 57 </span>    <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"issue_planned_settings_changed"</span>>The saved temperature or cycle no longer meets the current care instructions. Cancel this load and plan a new one.<span class="tag">&lt;/string></span>
-<span class="caretline"><span class="lineno"> 58 </span>    <span class="tag">&lt;string</span><span class="attribute"> </span><span class="warning"><span class="attribute">name</span>=<span class="value">"issue_archived_garment"</span></span>>This load contains an archived garment. Cancel it and plan a new load.<span class="tag">&lt;/string></span></span>
-<span class="lineno"> 59 </span>    <span class="tag">&lt;plurals</span><span class="attribute"> name</span>=<span class="value">"reminder_minutes"</span>><span class="tag">&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"one"</span>>Reminder in %1$d minute<span class="tag">&lt;/item>&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"other"</span>>Reminder in %1$d minutes<span class="tag">&lt;/item>&lt;/plurals></span>
-<span class="lineno"> 60 </span><span class="tag">&lt;/resources></span>
-</pre>
+<span class="lineno"> 55 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_duration"</span>>Reminder duration: %1$d minutes<span class="tag">&lt;/string></span>
+<span class="lineno"> 56 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"timer_availability"</span>>Reminders appear while this app is open. Background notifications are not enabled in this development build.<span class="tag">&lt;/string></span>
+<span class="lineno"> 57 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"issue_planned_settings_changed"</span>>The saved temperature or cycle no longer meets the current care instructions. Cancel this load and plan a new one.<span class="tag">&lt;/string></span>
+<span class="caretline"><span class="lineno"> 58 </span>  <span class="tag">&lt;string</span><span class="attribute"> </span><span class="warning"><span class="attribute">name</span>=<span class="value">"issue_archived_garment"</span></span>>This load contains an archived garment. Cancel it and plan a new load.<span class="tag">&lt;/string></span></span>
+<span class="lineno"> 59 </span>  <span class="tag">&lt;plurals</span><span class="attribute"> name</span>=<span class="value">"reminder_minutes"</span>><span class="tag">&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"one"</span>>Reminder in %1$d minute<span class="tag">&lt;/item>&lt;item</span><span class="attribute"> quantity</span>=<span class="value">"other"</span>>Reminder in %1$d minutes<span class="tag">&lt;/item>&lt;/plurals></span>
+<span class="lineno"> 60 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"garment_details"</span>>Details, wears &amp;amp; costs<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"edit_details"</span>>Edit garment details<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"save_details"</span>>Save details<span class="tag">&lt;/string></span>
+<span class="lineno"> 61 </span>  <span class="tag">&lt;string</span><span class="attribute"> name</span>=<span class="value">"brand"</span>>Brand (optional)<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"garment_size"</span>>Size (optional)<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"category"</span>>Garment category<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"purchase_price"</span>>Purchase price (optional)<span class="tag">&lt;/string>&lt;string</span><span class="attribute"> name</span>=<span class="value">"purchase_date"</span>>Purchase date (optional)<span class="tag">&lt;/string></span></pre>
 
-</div>
+<br/><b>NOTE: 43 results omitted.</b><br/><br/></div>
 </div>
 <div class="metadata"><div class="explanation" id="explanationUnusedResources" style="display: none;">
 Unused resources make applications larger and slow down builds.<br/>
@@ -1198,23 +1208,23 @@ Dismiss</button>            </div>
 <span class="lineno"> 40 </span>      <span class="keyword">val</span> mean = total.toDouble()/count.coerceAtLeast(<span class="number">1</span>)
 <span class="lineno"> 41 </span>      <span class="keyword">return</span> mean &lt; <span class="number">45</span> || mean > <span class="number">235</span></pre>
 
-<span class="location"><a href="../../src/main/java/com/garmentiva/app/MainActivity.kt">../../src/main/java/com/garmentiva/app/MainActivity.kt</a>:162</span>: <span class="message">Use the KTX extension function <code>SharedPreferences.edit</code> instead?</span><br /><pre class="errorlines">
-<span class="lineno"> 159 </span>  }
-<span class="lineno"> 160 </span>  editing?.let { garment -> GarmentEditor(garment, onClose = { editing = <span class="keyword">null</span> }, onSave = { record, done -> vm.save(record, done) }) }
-<span class="lineno"> 161 </span>  historyGarment?.let { garment -> CareHistoryDialog(garment, vm) { historyGarment = <span class="keyword">null</span> } }
-<span class="caretline"><span class="lineno"> 162 </span>  <span class="keyword">if</span> (onboarding) AlertDialog(onDismissRequest = {}, title = { Text(s(R.string.onboarding_title)) }, text = { Text(s(R.string.onboarding_detail)) }, confirmButton = { TextButton(onClick = { <span class="warning">prefs.edit()</span>.putBoolean(<span class="string">"onboarded"</span>, <span class="keyword">true</span>).apply(); onboarding = <span class="keyword">false</span> }) { Text(s(R.string.begin)) } })</span>
-<span class="lineno"> 163 </span>  <span class="keyword">if</span> (error) AlertDialog(onDismissRequest = { vm.error.value = <span class="keyword">false</span> }, text = { Text(s(R.string.operation_error)) }, confirmButton = { TextButton(onClick = { vm.error.value = <span class="keyword">false</span> }) { Text(s(R.string.close)) } })
-<span class="lineno"> 164 </span>  <span class="keyword">if</span> (voiceNotice) AlertDialog(onDismissRequest = { voiceNotice = <span class="keyword">false</span> }, title = { Text(s(R.string.voice_notice)) }, text = { Text(s(R.string.voice_detail)) }, dismissButton = { TextButton(onClick = { voiceNotice = <span class="keyword">false</span> }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = {
-<span class="lineno"> 165 </span>      voiceNotice = <span class="keyword">false</span></pre>
+<span class="location"><a href="../../src/main/java/com/garmentiva/app/MainActivity.kt">../../src/main/java/com/garmentiva/app/MainActivity.kt</a>:167</span>: <span class="message">Use the KTX extension function <code>SharedPreferences.edit</code> instead?</span><br /><pre class="errorlines">
+<span class="lineno"> 164 </span>  historyGarment?.let { garment -> CareHistoryDialog(garment, vm) { historyGarment = <span class="keyword">null</span> } }
+<span class="lineno"> 165 </span>  detailsGarment?.let { garment -> GarmentDetailsDialog(garment, vm) { detailsGarment = <span class="keyword">null</span> } }
+<span class="lineno"> 166 </span>  editingRepair?.let { repair -> RepairEditorDialog(garments, vm, repair) { editingRepair = <span class="keyword">null</span> } }
+<span class="caretline"><span class="lineno"> 167 </span>  <span class="keyword">if</span> (onboarding) AlertDialog(onDismissRequest = {}, title = { Text(s(R.string.onboarding_title)) }, text = { Text(s(R.string.onboarding_detail)) }, confirmButton = { TextButton(onClick = { <span class="warning">prefs.edit()</span>.putBoolean(<span class="string">"onboarded"</span>, <span class="keyword">true</span>).apply(); onboarding = <span class="keyword">false</span> }) { Text(s(R.string.begin)) } })</span>
+<span class="lineno"> 168 </span>  <span class="keyword">if</span> (error) AlertDialog(onDismissRequest = { vm.error.value = <span class="keyword">false</span> }, text = { Text(s(R.string.operation_error)) }, confirmButton = { TextButton(onClick = { vm.error.value = <span class="keyword">false</span> }) { Text(s(R.string.close)) } })
+<span class="lineno"> 169 </span>  <span class="keyword">if</span> (voiceNotice) AlertDialog(onDismissRequest = { voiceNotice = <span class="keyword">false</span> }, title = { Text(s(R.string.voice_notice)) }, text = { Text(s(R.string.voice_detail)) }, dismissButton = { TextButton(onClick = { voiceNotice = <span class="keyword">false</span> }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = {
+<span class="lineno"> 170 </span>      voiceNotice = <span class="keyword">false</span></pre>
 
-<span class="location"><a href="../../src/main/java/com/garmentiva/app/MainActivity.kt">../../src/main/java/com/garmentiva/app/MainActivity.kt</a>:314</span>: <span class="message">Use the KTX extension function <code>SharedPreferences.edit</code> instead?</span><br /><pre class="errorlines">
-<span class="lineno"> 311 </span>  DisposableEffect(Unit) { <span class="keyword">val</span> engine = TextToSpeech(context) { status -> speechReady = status == TextToSpeech.SUCCESS }; tts = engine; onDispose { engine.stop(); engine.shutdown() } }
-<span class="lineno"> 312 </span>  Column(verticalArrangement = Arrangement.spacedBy(<span class="number">16.d</span>p)) {
-<span class="lineno"> 313 </span>      Heading(s(R.string.more))
-<span class="caretline"><span class="lineno"> 314 </span>      Choice(s(R.string.language), listOf(<span class="string">""</span>, <span class="string">"en"</span>, <span class="string">"fr"</span>), prefs.getString(<span class="string">"language"</span>, <span class="string">""</span>) ?: <span class="string">""</span>, { <span class="keyword">when</span>(it) { <span class="string">"en"</span> -> <span class="string">"English"</span>; <span class="string">"fr"</span> -> <span class="string">"Français"</span>; <span class="keyword">else</span> -> s(R.string.system_language) } }) { <span class="warning">prefs.edit()</span>.putString(<span class="string">"language"</span>, it).apply(); (context <span class="keyword">as</span>? Activity)?.recreate() }</span>
-<span class="lineno"> 315 </span>      Text(s(R.string.language_note))
-<span class="lineno"> 316 </span>      Heading(s(R.string.privacy)); Text(s(R.string.privacy_detail))
-<span class="lineno"> 317 </span>      OutlinedButton(onClick = { <span class="keyword">val</span> engine = tts; <span class="keyword">if</span> (speechReady &amp;&amp; engine != <span class="keyword">null</span> &amp;&amp; engine.setLanguage(locale) >= <span class="number">0</span>) engine.speak(speechText, TextToSpeech.QUEUE_FLUSH, <span class="keyword">null</span>, <span class="string">"safety"</span>) <span class="keyword">else</span> Toast.makeText(context, ttsUnavailable, Toast.LENGTH_LONG).show() }) { Text(s(R.string.speak)) }
+<span class="location"><a href="../../src/main/java/com/garmentiva/app/MainActivity.kt">../../src/main/java/com/garmentiva/app/MainActivity.kt</a>:334</span>: <span class="message">Use the KTX extension function <code>SharedPreferences.edit</code> instead?</span><br /><pre class="errorlines">
+<span class="lineno"> 331 </span>  DisposableEffect(Unit) { <span class="keyword">val</span> engine = TextToSpeech(context) { status -> speechReady = status == TextToSpeech.SUCCESS }; tts = engine; onDispose { engine.stop(); engine.shutdown() } }
+<span class="lineno"> 332 </span>  Column(verticalArrangement = Arrangement.spacedBy(<span class="number">16.d</span>p)) {
+<span class="lineno"> 333 </span>      Heading(s(R.string.more))
+<span class="caretline"><span class="lineno"> 334 </span>      Choice(s(R.string.language), listOf(<span class="string">""</span>, <span class="string">"en"</span>, <span class="string">"fr"</span>), prefs.getString(<span class="string">"language"</span>, <span class="string">""</span>) ?: <span class="string">""</span>, { <span class="keyword">when</span>(it) { <span class="string">"en"</span> -> <span class="string">"English"</span>; <span class="string">"fr"</span> -> <span class="string">"Français"</span>; <span class="keyword">else</span> -> s(R.string.system_language) } }) { <span class="warning">prefs.edit()</span>.putString(<span class="string">"language"</span>, it).apply(); (context <span class="keyword">as</span>? Activity)?.recreate() }</span>
+<span class="lineno"> 335 </span>      Text(s(R.string.language_note))
+<span class="lineno"> 336 </span>      Heading(s(R.string.privacy)); Text(s(R.string.privacy_detail))
+<span class="lineno"> 337 </span>      OutlinedButton(onClick = { <span class="keyword">val</span> engine = tts; <span class="keyword">if</span> (speechReady &amp;&amp; engine != <span class="keyword">null</span> &amp;&amp; engine.setLanguage(locale) >= <span class="number">0</span>) engine.speak(speechText, TextToSpeech.QUEUE_FLUSH, <span class="keyword">null</span>, <span class="string">"safety"</span>) <span class="keyword">else</span> Toast.makeText(context, ttsUnavailable, Toast.LENGTH_LONG).show() }) { Text(s(R.string.speak)) }
 </pre>
 
 </div>

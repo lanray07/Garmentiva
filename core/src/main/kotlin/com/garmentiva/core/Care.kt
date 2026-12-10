@@ -31,7 +31,7 @@ data class Care(
         if (specialInstructions.isNotBlank()) add("SPECIAL_INSTRUCTIONS_REVIEW")
     }
 }
-data class Candidate(val id: String, val care: Care, val colour: String, val fabric: String, val separate: Boolean)
+data class Candidate(val id: String, val care: Care, val colour: String, val fabric: String, val separate: Boolean, val compositionKey: String? = null)
 data class LoadDecision(val maxCelsius: Int?, val cycle: Cycle?, val issues: Set<String>) { val allowed get() = issues.isEmpty() }
 object LaundrySafety {
     /** Conservative candidate, not a machine programme or a guarantee of compatibility. */
@@ -47,6 +47,7 @@ object LaundrySafety {
             }
             if (items.map { it.colour }.distinct().size > 1) add("COLOUR_SEPARATION")
             if (items.map { it.fabric }.distinct().size > 1) add("FABRIC_REVIEW")
+            if (items.map { it.compositionKey }.distinct().size > 1) add("FABRIC_REVIEW")
         }
         return LoadDecision(if (issues.isEmpty()) items.minOf { it.care.maxCelsius!! } else null,
             if (issues.isEmpty()) items.maxBy { it.care.cycle!!.ordinal }.care.cycle else null, issues)

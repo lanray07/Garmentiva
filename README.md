@@ -7,15 +7,15 @@ Native Kotlin / Jetpack Compose Android application for Fire tablets and compati
 Use JDK 17, Android SDK platform 35 / build tools 35, and the checked-in Gradle wrapper. Create `local.properties` with `sdk.dir=...` for your SDK.
 
 ```powershell
-.\gradlew.bat :core:test :app:assembleDebug :app:assembleRelease :app:lintDebug
-.\gradlew.bat :app:connectedDebugAndroidTest
+.\gradlew.bat :core:test :app:assembleDebug :app:assembleRelease :app:assembleQa :app:assembleQaAndroidTest :app:lintDebug :app:lintQa
+.\gradlew.bat :app:connectedQaAndroidTest
 ```
 
-No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.2.0 uses database schema 2 and includes an explicit migration from schema 1. `assembleRelease` produces an **unsigned** artifact; release signing is intentionally not configured. No existing user keystore is used.
+No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.3.0 uses database schema 3 with tested migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; release signing is intentionally not configured. No existing user keystore is used.
 
 ## Architecture
 
-`core` contains platform-independent, deterministic care and compatibility rules, recognition review contracts, conservative chemical-safety triage, decimal-safe money and a reminder state machine. `app` contains Compose phone/tablet navigation, a lifecycle ViewModel, Room entities and transactional operations. Room is the source of truth. Persisted strings are stable identifiers, independent of display language. Both database schemas are exported; destructive migrations are not enabled. Introduce tested migrations with every future schema change.
+`core` contains deterministic care/compatibility rules, composition validation, recognition review contracts, conservative chemical-safety triage, decimal-safe financial calculations and a reminder state machine. `app` contains Compose phone/tablet navigation, a lifecycle ViewModel, Room entities and transactional operations. Room is the source of truth. Persisted identifiers are independent of display language. All three database schemas are exported; destructive migrations are not enabled. Introduce tested migrations with every future schema change.
 
 The scanner capture workflow stores bounded JPEGs in private storage, removes original metadata, permits rotation and fixed centre cropping, and requires manual entry and explicit label confirmation. The recognition adapter always returns unsupported: **no model, OCR or symbol detector is bundled**. The lighting heuristic is not a confidence score. No protected care-symbol artwork is reproduced.
 
@@ -23,7 +23,13 @@ Each confirmed manual label save appends a read-only revision in the same transa
 
 Machine-load creation, start and resume validate current records. Load cards also recheck their saved settings and suppress outdated recommendations. Unknown, conflicting, non-machine, special-instruction, colour/fabric separation and colour-bleeding cases fail closed. The candidate uses the lowest confirmed maximum temperature and strictest cycle. It does not select appliance programmes. Bleach is not recommended. Drying and ironing require separate review. Named loads support 1–1440-minute in-app reminders, pause/resume, 15-minute extension, cancellation and explicit completion. Paused remaining time and deadlines persist. Expiry never completes a load automatically. Background notifications are not implemented and this limitation is displayed in the app.
 
-The stain assistant is limited to safety triage; it contains no chemical recipes or validated stain-specific treatments. All mixtures are rejected. Prior treatments and unknown information require review. Repair costs are stored as decimal strings; potential replacement costs avoided are explicitly estimates and currencies remain separate.
+Garment details include optional brand, size, category, purchase price/date and composition provenance. Known percentages may total less than 100%; the remainder is never invented. Duplicate materials, invalid shares and known totals over 100% reject. Different recorded compositions trigger additional load review; composition never grants wash permission or overrides the current label.
+
+Explicit wear-day records are unique per garment/date. Only days recorded by the user count, and they never imply a washing requirement. Cost-per-wear views use saved purchase price and actual recorded repair costs. Unknown purchase prices and zero wears remain unavailable; currencies are never combined or converted. Wear entries can be removed with confirmation.
+
+Repairs support planned, in-progress, completed and cancelled states. Unknown actual costs are separate from free repairs. Completed repairs require an explicit actual cost, and hypothetical replacement costs avoided are displayed only for completed records as estimates. All monetary values use decimal strings/BigDecimal; editing a repair does not duplicate its expense.
+
+The stain assistant remains limited to safety triage; it contains no chemical recipes or validated stain-specific treatments. All mixtures reject. Prior treatments and unknown information require review.
 
 Speech uses an optional device speech activity only after an audio-provider disclosure. Exact English/French navigation commands are supported by routing logic; microphone hardware and recognition availability vary. TTS is optional with an explicit stop control. No voice action edits care records or bypasses safety rules.
 
@@ -31,6 +37,6 @@ Speech uses an optional device speech activity only after an audio-provider disc
 
 English and French resource files are present. Other required locales, independent safety-translation review, region-specific care standards and Fire hardware tests remain outstanding. No release claims should be based on resource coverage alone.
 
-Recognition licensing, model procurement and accuracy evaluation; reviewed stain treatments; Amazon IAP; full onboarding preferences; household profiles; fabric percentages; schedules; background notifications; load membership editing; expense management; backup/restore; secure documents; PDF reports; all localized store assets and metadata remain release requirements. See `deliverables/reports/RELEASE_READINESS.md` for evidence and blockers.
+Recognition licensing, model procurement and accuracy evaluation; reviewed stain treatments; Amazon IAP; full onboarding preferences; household profiles; schedules; background notifications; load membership editing; laundry expense management; backup/restore; secure documents; PDF reports; all localized store assets and metadata remain release requirements. See `deliverables/reports/RELEASE_READINESS.md` for evidence and blockers.
 
-No release artifact is signed, submitted or published. No purchasing price/SKU or permanent application ID is considered commercially approved. `com.garmentiva.app` is the development ID. For connected tests, explicitly select the intended device, for example `$env:ANDROID_SERIAL = 'emulator-5554'` in the current PowerShell process before running Gradle; connected test installation may remove the app and its records on that selected device.
+No release artifact is signed, submitted or published. No purchasing price/SKU or permanent application ID is commercially approved. `com.garmentiva.app` is the development product ID. Tests now target the separate `com.garmentiva.app.qa` application, labelled **Garmentiva QA**, with its own database/photos/preferences and Android UID. `testBuildType` is `qa`; do not change it to test against personal product records. For connected tests, select the intended device explicitly with `$env:ANDROID_SERIAL = 'emulator-5554'` in the current PowerShell process. Connected test installation may remove **QA** records, while the personal application remains separate.

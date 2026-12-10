@@ -19,7 +19,7 @@ import java.util.UUID
 class LaundryWorkflowTest {
     @get:Rule val compose = createEmptyComposeRule()
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
-    private fun database() = Room.databaseBuilder(context, GarmentDatabase::class.java, "garmentiva.db").addMigrations(GarmentDatabase.MIGRATION_1_2).build()
+    private fun database() = Room.databaseBuilder(context, GarmentDatabase::class.java, "garmentiva.db").addMigrations(*GarmentDatabase.ALL_MIGRATIONS).build()
     private fun preferences() { context.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putString("language", "en").putBoolean("onboarded", true).commit() }
 
     @Test fun timerControlsPersistTheirActions() {

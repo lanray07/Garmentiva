@@ -15,7 +15,7 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - run: chmod +x gradlew
       - run: python3 scripts/validate_localization.py
-      - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:lintDebug --console=plain
+      - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:assembleQa :app:assembleQaAndroidTest :app:lintDebug :app:lintQa --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
         with:

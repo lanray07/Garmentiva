@@ -29,7 +29,8 @@ import java.util.Locale
     var duration by rememberSaveable { mutableStateOf("60") }
     var saving by remember { mutableStateOf(false) }
     val current = garments.filter { it.id in selected }
-    val decision = LaundrySafety.machineLoad(current.map { it.candidate() })
+    val parts by vm.fabricParts.collectAsStateWithLifecycle()
+    val decision = LaundrySafety.machineLoad(current.map { it.candidate(parts) })
     val minutes = duration.toIntOrNull()
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Heading(s(R.string.planner_title))
@@ -50,7 +51,8 @@ import java.util.Locale
 
 @Composable fun LoadCard(load: LaundryLoad, vm: GarmentViewModel) {
     val members by remember(load.id) { vm.loadGarments(load.id) }.collectAsStateWithLifecycle(initialValue = emptyList())
-    val decision = load.review(members)
+    val parts by vm.fabricParts.collectAsStateWithLifecycle()
+    val decision = load.review(members, parts)
     val reminder = load.reminder()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     var cancelConfirmation by remember { mutableStateOf(false) }

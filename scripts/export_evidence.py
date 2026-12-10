@@ -12,16 +12,18 @@ out = root / 'deliverables'
 for src, dest in [
     ('app/build/outputs/apk/debug/app-debug.apk', 'android/debug/Garmentiva-debug.apk'),
     ('app/build/outputs/apk/release/app-release-unsigned.apk', 'android/release/Garmentiva-release-unsigned.apk'),
+    ('app/build/outputs/apk/qa/app-qa.apk', 'android/qa/Garmentiva-QA.apk'),
     ('build-validation.log', 'android/build-logs/build-validation.txt'),
     ('instrumentation.log', 'android/build-logs/instrumentation.txt'),
     ('instrumentation-fire.log', 'android/build-logs/instrumentation-fire.txt'),
     ('instrumentation-emulator.log', 'android/build-logs/instrumentation-emulator.txt'),
     ('app/build/reports/lint-results-debug.html', 'validation/lint-results-debug.html'),
+    ('app/build/reports/lint-results-qa.html', 'validation/lint-results-qa.html'),
 ]:
     source = root / src
     if source.exists():
         target = out / dest; target.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(source, target)
-for folder in [root / 'core/build/test-results/test', root / 'app/build/outputs/androidTest-results/connected']:
+for folder in [root / 'core/build/test-results/test', root / 'app/build/outputs/androidTest-results/connected/qa']:
     for path in folder.rglob('TEST-*.xml') if folder.exists() else []:
         target = out / 'validation/test-results' / path.name; target.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(path, target)
 tests = []
@@ -36,7 +38,7 @@ for path in sorted((out / 'validation/test-results').glob('TEST-*.xml')):
         tests.append(entry)
         unique_tests.update((case.attrib.get('classname', ''), case.attrib['name']) for case in suite.findall('testcase'))
 version = re.search(r'versionName = "([^"]+)"', (root / 'app/build.gradle.kts').read_text(encoding='utf-8')).group(1)
-summary = {'date': '2026-12-10', 'app_version': version, 'suites': tests, 'unique_tests': len(unique_tests), 'total': sum(int(t['tests']) for t in tests), 'failures': sum(int(t['failures']) + int(t['errors']) for t in tests)}
+summary = {'date': '2026-12-10', 'app_version': version, 'instrumentation_package': 'com.garmentiva.app.qa', 'test_build_type': 'qa', 'suites': tests, 'unique_tests': len(unique_tests), 'total': sum(int(t['tests']) for t in tests), 'failures': sum(int(t['failures']) + int(t['errors']) for t in tests)}
 target = out / 'validation/test-summary.json'; target.parent.mkdir(parents=True, exist_ok=True); target.write_text(json.dumps(summary, indent=2), encoding='utf-8')
 manifest = out / 'DELIVERABLES_MANIFEST.csv'
 # Normalize text evidence before hashing so Git and Windows checkouts agree.

@@ -1,4 +1,14 @@
-# Database version 2
+# Database migrations
+
+## Version 3
+
+`MIGRATION_2_3` is registered alongside `MIGRATION_1_2`. It adds separate garment profiles, composition rows and dated wear entries, without changing the current care record. There is no backfill of purchase prices, fibre percentages or wear counts: missing information remains missing. Existing repair records retain their previous completed/actual-cost semantics; this is not independent verification of the original repair.
+
+Composition updates and profile versions commit together. Unknown percentages are nullable decimal strings. Known totals cannot exceed 100%, and different recorded composition signatures restrict shared laundry candidates. A profile edit cannot relax manufacturer-care restrictions. Wear dates are unique per garment/day and cannot be future dates; retries do not inflate the denominator. All new rows cascade with garment deletion. Repair edits use a version guard and preserve record identity/creation time, so totals count the current expense once.
+
+The version 2 fixture preserves care history and actual repair amounts and verifies that no purchase/composition/wear data is fabricated. The version 1 fixture runs the full migration chain. Isolated QA instrumentation validates these paths without accessing the personal app database.
+
+## Version 2
 
 `GarmentDatabase.MIGRATION_1_2` is registered in the application. There is no destructive migration fallback. Exported schemas 1 and 2 are versioned in `app/schemas` and used by the Android migration fixture.
 

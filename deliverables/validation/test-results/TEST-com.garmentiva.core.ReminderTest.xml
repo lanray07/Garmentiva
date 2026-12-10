@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.garmentiva.core.ReminderTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-10T12:22:18.693Z" hostname="DESKTOP-MAKK9CA" time="0.108">
+<testsuite name="com.garmentiva.core.ReminderTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-10T14:26:59.164Z" hostname="DESKTOP-MAKK9CA" time="0.019">
   <properties/>
-  <testcase name="pausedExtensionDoesNotStartClock" classname="com.garmentiva.core.ReminderTest" time="0.049"/>
+  <testcase name="pausedExtensionDoesNotStartClock" classname="com.garmentiva.core.ReminderTest" time="0.006"/>
   <testcase name="completedReminderCannotResume" classname="com.garmentiva.core.ReminderTest" time="0.001"/>
   <testcase name="doubleStartAndDoublePauseAreRejected" classname="com.garmentiva.core.ReminderTest" time="0.001"/>
-  <testcase name="stricterLabelsInvalidateSavedPlan" classname="com.garmentiva.core.ReminderTest" time="0.046"/>
+  <testcase name="stricterLabelsInvalidateSavedPlan" classname="com.garmentiva.core.ReminderTest" time="0.0"/>
   <testcase name="configuredDurationIsUsed" classname="com.garmentiva.core.ReminderTest" time="0.0"/>
-  <testcase name="dueReminderCanBeExtendedButNotPaused" classname="com.garmentiva.core.ReminderTest" time="0.001"/>
-  <testcase name="plannedLoadCannotBeMarkedCompleted" classname="com.garmentiva.core.ReminderTest" time="0.001"/>
-  <testcase name="timestampOverflowIsRejected" classname="com.garmentiva.core.ReminderTest" time="0.001"/>
+  <testcase name="dueReminderCanBeExtendedButNotPaused" classname="com.garmentiva.core.ReminderTest" time="0.0"/>
+  <testcase name="plannedLoadCannotBeMarkedCompleted" classname="com.garmentiva.core.ReminderTest" time="0.002"/>
+  <testcase name="timestampOverflowIsRejected" classname="com.garmentiva.core.ReminderTest" time="0.002"/>
   <testcase name="durationAndExtensionBoundsAreEnforced" classname="com.garmentiva.core.ReminderTest" time="0.002"/>
   <testcase name="cancellationClearsTimerAndRejectsRestart" classname="com.garmentiva.core.ReminderTest" time="0.0"/>
-  <testcase name="expiryDoesNotCompleteLoad" classname="com.garmentiva.core.ReminderTest" time="0.0"/>
+  <testcase name="expiryDoesNotCompleteLoad" classname="com.garmentiva.core.ReminderTest" time="0.001"/>
   <testcase name="runningExtensionUsesRemainingTime" classname="com.garmentiva.core.ReminderTest" time="0.0"/>
   <testcase name="pausedReminderSurvivesTimePassing" classname="com.garmentiva.core.ReminderTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
