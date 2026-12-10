@@ -44,7 +44,10 @@ manifest = out / 'DELIVERABLES_MANIFEST.csv'
 # Normalize text evidence before hashing so Git and Windows checkouts agree.
 for path in out.rglob('*'):
     if path.is_file() and path != manifest and path.suffix.lower() in {'.txt', '.md', '.csv', '.json', '.xml', '.html'}:
-        path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n').rstrip(b'\n') + b'\n')
+        content = path.read_bytes().replace(b'\r\n', b'\n').rstrip(b'\n')
+        if path.suffix.lower() == '.txt':
+            content = b'\n'.join(line.rstrip(b' \t') for line in content.split(b'\n'))
+        path.write_bytes(content + b'\n')
 with manifest.open('w', newline='', encoding='utf-8') as f:
     writer = csv.writer(f, lineterminator='\n'); writer.writerow(['path', 'bytes', 'sha256'])
     for path in sorted(out.rglob('*')):
