@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource as s
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -86,6 +87,7 @@ class MainActivity : ComponentActivity() {
         var onboarding by rememberSaveable { mutableStateOf(!prefs.getBoolean("onboarded", false)) }
         var page by rememberSaveable { mutableIntStateOf(0) }
         var editing by remember { mutableStateOf<Garment?>(null) }
+        var historyGarment by remember { mutableStateOf<Garment?>(null) }
         val garments by vm.garments.collectAsStateWithLifecycle()
         val repairs by vm.repairs.collectAsStateWithLifecycle()
         val loads by vm.loads.collectAsStateWithLifecycle()
@@ -119,22 +121,23 @@ class MainActivity : ComponentActivity() {
                                     item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { Button(onClick = { editing = Garment(name = "") }, Modifier.weight(1f)) { Icon(Icons.Outlined.DocumentScanner, null); Spacer(Modifier.width(8.dp)); Text(s(R.string.scan)) } } }
                                     item { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Text(s(R.string.garment_count, garments.count { !it.archived }))
-                                        Text(s(R.string.load_count, loads.count { !it.completed }))
+                                        Text(s(R.string.load_count, loads.count { !it.completed && !it.cancelled }))
                                         Text(s(R.string.repair_count, repairs.size))
                                     } }
                                     item { Section(s(R.string.timer_note)) }
                                     if (garments.isEmpty()) item { EmptyCollection { editing = Garment(name = "") } }
-                                    items(loads.filter { !it.completed }, key = { it.id }) { LoadCard(it, vm) }
+                                    items(loads.filter { !it.completed && !it.cancelled }, key = { it.id }) { LoadCard(it, vm) }
                                 }
                                 1 -> {
                                     item { Heading(s(R.string.garments)); Button(onClick = { editing = Garment(name = "") }) { Text(s(R.string.add)) } }
                                     if (garments.isEmpty()) item { EmptyCollection { editing = Garment(name = "") } }
                                     items(garments, key = { it.id }) { garment ->
-                                        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Card(Modifier.fillMaxWidth().testTag("garment-${garment.id}")) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                             Text(garment.name, style = MaterialTheme.typography.titleLarge)
                                             Text(s(if (garment.archived) R.string.archived else if (garment.confirmed) R.string.confirmed else R.string.unconfirmed))
                                             Text(enumLabel("wash", garment.wash))
-                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { TextButton(onClick = { editing = garment }) { Text(s(R.string.edit)) }; TextButton(onClick = { vm.save(garment.copy(archived = !garment.archived)) }) { Text(s(if (garment.archived) R.string.restore else R.string.archive)) } }
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { TextButton(onClick = { editing = garment }) { Text(s(R.string.edit)) }; TextButton(onClick = { vm.archive(garment.id, !garment.archived) }) { Text(s(if (garment.archived) R.string.restore else R.string.archive)) } }
+                                            TextButton(onClick = { historyGarment = garment }) { Text(s(R.string.care_history)) }
                                         } }
                                     }
                                 }
@@ -154,7 +157,8 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        editing?.let { garment -> GarmentEditor(garment, onClose = { editing = null }, onSave = { vm.save(it); editing = null }) }
+        editing?.let { garment -> GarmentEditor(garment, onClose = { editing = null }, onSave = { record, done -> vm.save(record, done) }) }
+        historyGarment?.let { garment -> CareHistoryDialog(garment, vm) { historyGarment = null } }
         if (onboarding) AlertDialog(onDismissRequest = {}, title = { Text(s(R.string.onboarding_title)) }, text = { Text(s(R.string.onboarding_detail)) }, confirmButton = { TextButton(onClick = { prefs.edit().putBoolean("onboarded", true).apply(); onboarding = false }) { Text(s(R.string.begin)) } })
         if (error) AlertDialog(onDismissRequest = { vm.error.value = false }, text = { Text(s(R.string.operation_error)) }, confirmButton = { TextButton(onClick = { vm.error.value = false }) { Text(s(R.string.close)) } })
         if (voiceNotice) AlertDialog(onDismissRequest = { voiceNotice = false }, title = { Text(s(R.string.voice_notice)) }, text = { Text(s(R.string.voice_detail)) }, dismissButton = { TextButton(onClick = { voiceNotice = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = {
@@ -185,7 +189,7 @@ class MainActivity : ComponentActivity() {
     Column { Text(label, style = MaterialTheme.typography.labelLarge); Box { OutlinedButton(onClick = { expanded = true }, Modifier.fillMaxWidth()) { Text(text(selected)); Spacer(Modifier.weight(1f)); Icon(Icons.Outlined.ExpandMore, null) }; DropdownMenu(expanded, { expanded = false }) { values.forEach { value -> DropdownMenuItem(text = { Text(text(value)) }, onClick = { onSelect(value); expanded = false }) } } } }
 }
 @Composable fun Tick(label: String, checked: Boolean, change: (Boolean) -> Unit) { Row(Modifier.fillMaxWidth().clickable { change(!checked) }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) { Checkbox(checked, { change(it) }); Text(label, Modifier.weight(1f)) } }
-@Composable fun GarmentEditor(initial: Garment, onClose: () -> Unit, onSave: (Garment) -> Unit) {
+@Composable fun GarmentEditor(initial: Garment, onClose: () -> Unit, onSave: (Garment, (Boolean) -> Unit) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf(initial.name) }; var fabric by remember { mutableStateOf(initial.fabric) }; var colour by remember { mutableStateOf(initial.colour) }
@@ -231,7 +235,11 @@ class MainActivity : ComponentActivity() {
                     Button(enabled = !busy && checked && name.isNotBlank() && (temperature.isBlank() || temperature.toIntOrNull() in 1..95), onClick = {
                         val selected = Care(Wash.valueOf(wash), temperature.toIntOrNull(), cycle.takeUnless { it == "UNKNOWN" }?.let(Cycle::valueOf), Restriction.valueOf(bleach), Restriction.valueOf(tumble), Restriction.valueOf(iron), specialInstructions = notes)
                         val confirmed = RecognitionReview.confirm(RecognitionResult(Review.UNSUPPORTED), selected, checked)
-                        onSave(initial.copy(name = name.trim(), fabric = fabric, colour = colour, separate = separate, wash = wash, maxCelsius = confirmed.maxCelsius, cycle = confirmed.cycle?.name, bleach = bleach, tumble = tumble, iron = iron, notes = notes.trim(), confirmed = true, confirmedAt = System.currentTimeMillis(), careVersion = initial.careVersion + 1, image = image?.path))
+                        busy = true
+                        onSave(initial.copy(name = name.trim(), fabric = fabric, colour = colour, separate = separate, wash = wash, maxCelsius = confirmed.maxCelsius, cycle = confirmed.cycle?.name, bleach = bleach, tumble = tumble, iron = iron, notes = notes.trim(), confirmed = true, confirmedAt = System.currentTimeMillis(), image = image?.path)) { success ->
+                            busy = false
+                            if (success) onClose()
+                        }
                     }) { Text(s(R.string.save)) }
                 }
             }
@@ -240,31 +248,6 @@ class MainActivity : ComponentActivity() {
 }
 @Composable fun resourceLabel(key: String): String { val context = LocalContext.current; val id = context.resources.getIdentifier(key, "string", context.packageName); return if (id != 0) s(id) else s(R.string.unknown) }
 
-@Composable fun Planner(garments: List<Garment>, vm: GarmentViewModel) {
-    var selected by remember { mutableStateOf(setOf<String>()) }
-    val current = garments.filter { it.id in selected }
-    val decision = LaundrySafety.machineLoad(current.map { it.candidate() })
-    val loadName = s(R.string.load_name)
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Heading(s(R.string.planner_title)); Text(s(R.string.planner_intro))
-        garments.forEach { garment -> Tick(garment.name, garment.id in selected) { on -> selected = if (on) selected + garment.id else selected - garment.id } }
-        if (decision.allowed) Section(s(R.string.candidate, decision.maxCelsius!!, enumLabel("cycle", decision.cycle!!.name)))
-        else { Text(s(R.string.blocked), style = MaterialTheme.typography.titleMedium); decision.issues.forEach { Text("• " + resourceLabel("issue_${it.lowercase(Locale.ROOT)}")) } }
-        Button(onClick = { vm.createLoad(current.map { it.id }, loadName); selected = emptySet() }, enabled = decision.allowed) { Text(s(R.string.create_load)) }
-    }
-}
-@Composable fun LoadCard(load: LaundryLoad, vm: GarmentViewModel) {
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(load.endsAt) { while (true) { now = System.currentTimeMillis(); delay(15000) } }
-    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(load.name, style = MaterialTheme.typography.titleLarge)
-        Text(s(R.string.candidate, load.maxCelsius, enumLabel("cycle", load.cycle)))
-        if (!load.completed) {
-            if (load.endsAt == null) OutlinedButton(onClick = { vm.start(load.id) }) { Text(s(R.string.start_timer)) }
-            else { val remaining = LaundryTimer(load.endsAt).remaining(now); Text(if (remaining == 0L) s(R.string.timer_due) else s(R.string.remaining, (remaining + 59999)/60000)); Text(s(R.string.timer_note)); TextButton(onClick = { vm.complete(load.id) }) { Text(s(R.string.complete)) } }
-        } else Icon(Icons.Outlined.CheckCircle, s(R.string.complete))
-    } }
-}
 @Composable fun Stains(garments: List<Garment>) {
     var id by remember { mutableStateOf("") }; var previous by remember { mutableStateOf(false) }; var products by remember { mutableStateOf(setOf<Product>()) }; var result by remember { mutableStateOf<StainDecision?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

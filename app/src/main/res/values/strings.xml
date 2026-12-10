@@ -31,4 +31,30 @@
     <string name="premium">Premium — coming after validation</string><string name="premium_detail">Purchases are unavailable in this development build. No entitlement or price is simulated. Essential safety information remains free.</string>
     <string name="delete_data">Delete all local data</string><string name="delete_confirm">Delete garments, photos, repairs and laundry records permanently from this device?</string><string name="delete">Delete permanently</string><string name="operation_error">The change could not be saved. Review the records and try again.</string>
     <string name="onboarding_title">Welcome to a little more care</string><string name="onboarding_detail">Start with the original label. Confirm every restriction. Keep uncertain instructions unknown. You can use all manual workflows without camera or microphone access.</string><string name="begin">Start caring</string>
+    <string name="care_history">Confirmed label history</string>
+    <string name="history_notice">Past records are for reference. Laundry planning always uses the current confirmed record. This history does not validate automatic recognition.</string>
+    <string name="history_empty">No confirmed label revisions have been recorded yet.</string>
+    <string name="history_version">Care record %1$d</string>
+    <string name="history_confirmed_at">User confirmation: %1$s</string>
+    <string name="history_date_unknown">Original confirmation date unavailable</string>
+    <string name="history_legacy">Imported from an existing user-confirmed record</string>
+    <string name="history_manual">Manually entered and confirmed by the user</string>
+    <string name="history_temperature">Maximum label temperature: %1$d°C</string>
+    <string name="load_title">Load name</string>
+    <string name="duration_minutes">Reminder duration in minutes (1–1440)</string>
+    <string name="timer_start">Start reminder</string>
+    <string name="timer_pause">Pause reminder</string>
+    <string name="timer_resume">Resume reminder</string>
+    <string name="timer_extend">Add 15 minutes</string>
+    <string name="timer_cancel">Cancel load</string>
+    <string name="timer_cancel_title">Cancel this laundry load?</string>
+    <string name="timer_cancel_detail">The reminder will stop. This does not stop or control your washing machine.</string>
+    <string name="timer_paused">Reminder paused</string>
+    <string name="timer_cancelled">Load cancelled</string>
+    <string name="timer_completed">Marked completed by you</string>
+    <string name="timer_duration">Reminder duration: %1$d minutes</string>
+    <string name="timer_availability">Reminders appear while this app is open. Background notifications are not enabled in this development build.</string>
+    <string name="issue_planned_settings_changed">The saved temperature or cycle no longer meets the current care instructions. Cancel this load and plan a new one.</string>
+    <string name="issue_archived_garment">This load contains an archived garment. Cancel it and plan a new load.</string>
+    <plurals name="reminder_minutes"><item quantity="one">Reminder in %1$d minute</item><item quantity="other">Reminder in %1$d minutes</item></plurals>
 </resources>

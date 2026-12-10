@@ -14,6 +14,8 @@ import java.io.File
 
 fun captureQa(name: String) {
     val instrumentation = InstrumentationRegistry.getInstrumentation()
+    instrumentation.waitForIdleSync()
+    instrumentation.uiAutomation.waitForIdle(500, 5000)
     val folder = File(instrumentation.targetContext.getExternalFilesDir(null), "qa").apply { mkdirs() }
     val bitmap = instrumentation.uiAutomation.takeScreenshot() ?: error("Screenshot unavailable")
     File(folder, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }

@@ -1,6 +1,6 @@
 # Release instructions
 
-Do not submit version 0.1.0. It is an unsigned development foundation with documented incomplete features and release gates.
+Do not submit version 0.2.0. It is an unsigned development foundation with documented incomplete features and release gates.
 
 1. Resolve every item in `deliverables/reports/RELEASE_READINESS.md`, with actual verification evidence.
 2. Clear the proposed Garmentiva name, relevant symbol use, datasets, models and content rights. Approve the final application ID, markets and language set.

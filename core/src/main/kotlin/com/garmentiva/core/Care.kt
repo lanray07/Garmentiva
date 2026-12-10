@@ -52,6 +52,13 @@ object LaundrySafety {
             if (issues.isEmpty()) items.maxBy { it.care.cycle!!.ordinal }.care.cycle else null, issues)
     }
     fun canTumble(care: Care) = care.confirmed && !care.conflict && care.tumble == Restriction.ALLOWED && care.specialInstructions.isBlank()
+    fun reviewPlan(items: List<Candidate>, temperature: Int, cycle: Cycle): LoadDecision {
+        val current = machineLoad(items)
+        val issues = current.issues.toMutableSet()
+        if (temperature !in 1..95 || (current.maxCelsius != null && temperature > current.maxCelsius) ||
+            (current.cycle != null && cycle.ordinal < current.cycle.ordinal)) issues.add("PLANNED_SETTINGS_CHANGED")
+        return LoadDecision(if (issues.isEmpty()) temperature else null, if (issues.isEmpty()) cycle else null, issues)
+    }
 }
 data class RecognitionResult(val state: Review, val suggestions: List<Care> = emptyList(), val modelId: String? = null)
 interface LabelRecognizer { fun recognize(image: ByteArray): RecognitionResult }

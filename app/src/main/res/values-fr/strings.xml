@@ -30,4 +30,30 @@
     <string name="premium">Premium — après validation</string><string name="premium_detail">Les achats sont indisponibles dans cette version de développement. Aucun droit d’accès ni prix n’est simulé. Les informations essentielles de sécurité restent gratuites.</string>
     <string name="delete_data">Supprimer toutes les données locales</string><string name="delete_confirm">Supprimer définitivement les vêtements, photos, réparations et lessives de cet appareil ?</string><string name="delete">Supprimer définitivement</string><string name="operation_error">Impossible d’enregistrer la modification. Vérifiez les données et réessayez.</string>
     <string name="onboarding_title">Bienvenue dans un quotidien plus soigneux</string><string name="onboarding_detail">Commencez par l’étiquette d’origine. Confirmez chaque restriction. Laissez les consignes incertaines inconnues. Tous les parcours manuels fonctionnent sans accès à la caméra ni au microphone.</string><string name="begin">Commencer</string>
+    <string name="care_history">Historique des étiquettes confirmées</string>
+    <string name="history_notice">Les anciennes fiches servent de référence. La planification utilise toujours la fiche confirmée actuelle. Cet historique ne valide pas la reconnaissance automatique.</string>
+    <string name="history_empty">Aucune version confirmée de l’étiquette n’a encore été enregistrée.</string>
+    <string name="history_version">Fiche d’entretien %1$d</string>
+    <string name="history_confirmed_at">Confirmation par l’utilisateur : %1$s</string>
+    <string name="history_date_unknown">Date de confirmation d’origine indisponible</string>
+    <string name="history_legacy">Importée depuis une fiche existante confirmée par l’utilisateur</string>
+    <string name="history_manual">Saisie et confirmée manuellement par l’utilisateur</string>
+    <string name="history_temperature">Température maximale de l’étiquette : %1$d °C</string>
+    <string name="load_title">Nom de la lessive</string>
+    <string name="duration_minutes">Durée du rappel en minutes (1–1440)</string>
+    <string name="timer_start">Lancer le rappel</string>
+    <string name="timer_pause">Mettre le rappel en pause</string>
+    <string name="timer_resume">Reprendre le rappel</string>
+    <string name="timer_extend">Ajouter 15 minutes</string>
+    <string name="timer_cancel">Annuler la lessive</string>
+    <string name="timer_cancel_title">Annuler cette lessive ?</string>
+    <string name="timer_cancel_detail">Le rappel s’arrêtera. Cela n’arrête ni ne contrôle votre machine à laver.</string>
+    <string name="timer_paused">Rappel en pause</string>
+    <string name="timer_cancelled">Lessive annulée</string>
+    <string name="timer_completed">Marquée comme terminée par vous</string>
+    <string name="timer_duration">Durée du rappel : %1$d minutes</string>
+    <string name="timer_availability">Les rappels s’affichent lorsque cette application est ouverte. Les notifications en arrière-plan ne sont pas activées dans cette version de développement.</string>
+    <string name="issue_planned_settings_changed">La température ou le cycle enregistré ne respecte plus les consignes actuelles. Annulez cette lessive et préparez-en une nouvelle.</string>
+    <string name="issue_archived_garment">Cette lessive contient un vêtement archivé. Annulez-la et préparez-en une nouvelle.</string>
+    <plurals name="reminder_minutes"><item quantity="one">Rappel dans %1$d minute</item><item quantity="other">Rappel dans %1$d minutes</item></plurals>
 </resources>

@@ -1,48 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.garmentiva.core.SafetyTest" tests="42" skipped="0" failures="0" errors="0" timestamp="2026-12-10T06:29:20.824Z" hostname="DESKTOP-MAKK9CA" time="0.181">
+<testsuite name="com.garmentiva.core.SafetyTest" tests="42" skipped="0" failures="0" errors="0" timestamp="2026-12-10T12:22:18.818Z" hostname="DESKTOP-MAKK9CA" time="0.051">
   <properties/>
-  <testcase name="confirmedCareRetainsUnknownRestrictions" classname="com.garmentiva.core.SafetyTest" time="0.021"/>
-  <testcase name="noTumbleRestrictionStaysEnforced" classname="com.garmentiva.core.SafetyTest" time="0.003"/>
-  <testcase name="purchasePerWear" classname="com.garmentiva.core.SafetyTest" time="0.006"/>
+  <testcase name="confirmedCareRetainsUnknownRestrictions" classname="com.garmentiva.core.SafetyTest" time="0.006"/>
+  <testcase name="noTumbleRestrictionStaysEnforced" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="purchasePerWear" classname="com.garmentiva.core.SafetyTest" time="0.007"/>
   <testcase name="noNegativeSavings" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="timerPauseResume" classname="com.garmentiva.core.SafetyTest" time="0.006"/>
-  <testcase name="unknownTemperatureBlocks" classname="com.garmentiva.core.SafetyTest" time="0.079"/>
-  <testcase name="conflictingLabelsBlock" classname="com.garmentiva.core.SafetyTest" time="0.005"/>
-  <testcase name="differentFabricsNeedReview" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
-  <testcase name="userMustConfirm" classname="com.garmentiva.core.SafetyTest" time="0.002"/>
-  <testcase name="duplicateGarmentsBlock" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="timerPauseResume" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="unknownTemperatureBlocks" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="conflictingLabelsBlock" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="differentFabricsNeedReview" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="userMustConfirm" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="duplicateGarmentsBlock" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
   <testcase name="unknownTumbleStaysUnknown" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
-  <testcase name="unknownDoesNotInventSettings" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="zeroWearIsUnavailable" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
-  <testcase name="repairSavingsAreEstimate" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="unknownDoesNotInventSettings" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="zeroWearIsUnavailable" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="repairSavingsAreEstimate" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
   <testcase name="totalPerWear" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
   <testcase name="currenciesStaySeparate" classname="com.garmentiva.core.SafetyTest" time="0.004"/>
-  <testcase name="oversizedExponentMoneyRejected" classname="com.garmentiva.core.SafetyTest" time="0.004"/>
+  <testcase name="oversizedExponentMoneyRejected" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
   <testcase name="negativeMoneyRejected" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
-  <testcase name="differentColoursSeparate" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="conflictingDuplicateExpensesRejected" classname="com.garmentiva.core.SafetyTest" time="0.002"/>
-  <testcase name="linkedExpenseNotDoubleCounted" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="bleachAcidRejected" classname="com.garmentiva.core.SafetyTest" time="0.008"/>
-  <testcase name="bleachAmmoniaRejected" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
-  <testcase name="handWashIsSeparate" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="differentColoursSeparate" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="conflictingDuplicateExpensesRejected" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="linkedExpenseNotDoubleCounted" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="bleachAcidRejected" classname="com.garmentiva.core.SafetyTest" time="0.003"/>
+  <testcase name="bleachAmmoniaRejected" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="handWashIsSeparate" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
   <testcase name="specialManufacturerNotesBlockGenericPlan" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
-  <testcase name="unknownFabricDefersTreatment" classname="com.garmentiva.core.SafetyTest" time="0.003"/>
+  <testcase name="unknownFabricDefersTreatment" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
   <testcase name="timerReconstructsFromTimestamp" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="allMixturesRejected" classname="com.garmentiva.core.SafetyTest" time="0.002"/>
-  <testcase name="previousTreatmentBlocksAnotherProduct" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="professionalOnlyNeverEntersMachineLoad" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="allMixturesRejected" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="previousTreatmentBlocksAnotherProduct" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
+  <testcase name="professionalOnlyNeverEntersMachineLoad" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
   <testcase name="colourBleedingSeparates" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
   <testcase name="strictestCycleWins" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
   <testcase name="energyCost" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="unsupportedImagesProduceNoInstructions" classname="com.garmentiva.core.SafetyTest" time="0.004"/>
-  <testcase name="emptySelectionBlocks" classname="com.garmentiva.core.SafetyTest" time="0.002"/>
+  <testcase name="unsupportedImagesProduceNoInstructions" classname="com.garmentiva.core.SafetyTest" time="0.002"/>
+  <testcase name="emptySelectionBlocks" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
   <testcase name="forbiddenWashDefersToProfessional" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="doNotWashNeverEntersMachineLoad" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
-  <testcase name="invalidTemperatureBlocks" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="doNotWashNeverEntersMachineLoad" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="invalidTemperatureBlocks" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
   <testcase name="lowerMaximumWins" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
-  <testcase name="currencyPrecisionValidated" classname="com.garmentiva.core.SafetyTest" time="0.005"/>
-  <testcase name="unknownCycleBlocks" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
-  <testcase name="mixedCurrencyComparisonRejected" classname="com.garmentiva.core.SafetyTest" time="0.002"/>
+  <testcase name="currencyPrecisionValidated" classname="com.garmentiva.core.SafetyTest" time="0.002"/>
+  <testcase name="unknownCycleBlocks" classname="com.garmentiva.core.SafetyTest" time="0.0"/>
+  <testcase name="mixedCurrencyComparisonRejected" classname="com.garmentiva.core.SafetyTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

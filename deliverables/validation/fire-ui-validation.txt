@@ -1,0 +1,8 @@
+
+com.garmentiva.app.LaundryWorkflowTest:..
+com.garmentiva.app.LocaleWorkflowTest:.
+com.garmentiva.app.WorkflowTest:..
+
+Time: 19.827
+
+OK (5 tests)

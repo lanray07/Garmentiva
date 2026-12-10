@@ -10,6 +10,11 @@ def read(path):
     tree = ET.parse(path)
     values = {e.attrib['name']: ''.join(e.itertext()) for e in tree.findall('string')}
     assert len(values) == len(tree.findall('string')), f'Duplicate keys: {path}'
+    for plural in tree.findall('plurals'):
+        quantities = [item.attrib['quantity'] for item in plural.findall('item')]
+        assert 'other' in quantities and len(quantities) == len(set(quantities)), f'Invalid plural: {path}'
+        for item in plural.findall('item'):
+            values[f"{plural.attrib['name']}.{item.attrib['quantity']}"] = ''.join(item.itertext())
     return values
 base = read(res / 'values/strings.xml')
 placeholder = re.compile(r'%\d+\$[dsf]')

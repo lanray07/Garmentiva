@@ -1,0 +1,21 @@
+
+com.garmentiva.app.LaundryWorkflowTest:..
+com.garmentiva.app.LocaleWorkflowTest:.
+com.garmentiva.app.WorkflowTest:
+Error in manualCareEntryRequiresConfirmationAndPersists(com.garmentiva.app.WorkflowTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at com.garmentiva.app.WorkflowTest.manualCareEntryRequiresConfirmationAndPersists(WorkflowTest.kt:28)
+.
+
+Time: 28.875
+There was 1 failure:
+1) manualCareEntryRequiresConfirmationAndPersists(com.garmentiva.app.WorkflowTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at com.garmentiva.app.WorkflowTest.manualCareEntryRequiresConfirmationAndPersists(WorkflowTest.kt:28)
+
+FAILURES!!!
+Tests run: 5,  Failures: 1

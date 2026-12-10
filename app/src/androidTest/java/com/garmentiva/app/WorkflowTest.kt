@@ -25,7 +25,12 @@ class WorkflowTest {
         compose.onNodeWithText("I checked the original label and entered its restrictions. Missing information remains unknown.").performScrollTo().performClick()
         compose.onNodeWithText("Save confirmed record").assertIsEnabled().performClick()
         compose.onNodeWithText("Garments").performClick()
-        compose.waitUntil(10000) { compose.onAllNodesWithText(garmentName).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10000) {
+            try {
+                compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(garmentName))
+                true
+            } catch (_: AssertionError) { false }
+        }
         compose.onNodeWithText(garmentName).assertExists()
         compose.onNodeWithText("Laundry").performClick()
         compose.onNodeWithText(garmentName).performScrollTo().performClick()

@@ -1,21 +1,67 @@
 {
   "date": "2026-12-10",
+  "app_version": "0.2.0",
   "suites": [
+    {
+      "name": "com.garmentiva.app.CareAndTimerTest",
+      "tests": "20",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "file": "TEST-Carmaintro_API36(AVD) - 16-_app-.xml",
+      "classes": [
+        "com.garmentiva.app.CareAndTimerTest",
+        "com.garmentiva.app.ImageTest",
+        "com.garmentiva.app.LaundryWorkflowTest",
+        "com.garmentiva.app.LocaleMoneyTest",
+        "com.garmentiva.app.LocaleWorkflowTest",
+        "com.garmentiva.app.MigrationTest",
+        "com.garmentiva.app.PersistenceTest",
+        "com.garmentiva.app.WorkflowTest"
+      ]
+    },
+    {
+      "name": "com.garmentiva.core.ReminderTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "file": "TEST-com.garmentiva.core.ReminderTest.xml",
+      "classes": [
+        "com.garmentiva.core.ReminderTest"
+      ]
+    },
     {
       "name": "com.garmentiva.core.SafetyTest",
       "tests": "42",
       "failures": "0",
       "errors": "0",
-      "skipped": "0"
+      "skipped": "0",
+      "file": "TEST-com.garmentiva.core.SafetyTest.xml",
+      "classes": [
+        "com.garmentiva.core.SafetyTest"
+      ]
     },
     {
-      "name": "com.garmentiva.app.ImageTest",
-      "tests": "14",
+      "name": "com.garmentiva.app.CareAndTimerTest",
+      "tests": "20",
       "failures": "0",
       "errors": "0",
-      "skipped": "0"
+      "skipped": "0",
+      "file": "TEST-KFTRWI - 9-_app-.xml",
+      "classes": [
+        "com.garmentiva.app.CareAndTimerTest",
+        "com.garmentiva.app.ImageTest",
+        "com.garmentiva.app.LaundryWorkflowTest",
+        "com.garmentiva.app.LocaleMoneyTest",
+        "com.garmentiva.app.LocaleWorkflowTest",
+        "com.garmentiva.app.MigrationTest",
+        "com.garmentiva.app.PersistenceTest",
+        "com.garmentiva.app.WorkflowTest"
+      ]
     }
   ],
-  "total": 56,
+  "unique_tests": 75,
+  "total": 95,
   "failures": 0
 }
