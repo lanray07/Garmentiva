@@ -1,0 +1,3 @@
+id,organisation,source_url,checked,content_version,coverage,review
+CDC_BLEACH,CDC,https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html,2026-12-10,1,Never mix household bleach or disinfectants with other cleaners,Source checked; original app wording; independent textile and translation review outstanding
+UKHSA_BLEACH,UKHSA,https://www.gov.uk/chemical-risks-to-human-health/bleach,2026-12-10,1,Bleach with ammonia or acids including vinegar poses toxic gas risk,Source checked; no treatment recipes

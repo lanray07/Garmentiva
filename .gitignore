@@ -1,0 +1,13 @@
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+.idea/
+.kotlin/
+*.log
+deliverables/android/**/*.apk
+.env
+.env.*
+!.env.example
+.qa-avd/

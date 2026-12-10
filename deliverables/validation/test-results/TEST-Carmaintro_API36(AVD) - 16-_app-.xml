@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.garmentiva.app.ImageTest" tests="14" failures="0" errors="0" skipped="0" time="24.429" timestamp="2026-12-10T06:42:09" hostname="localhost">
+  <properties>
+    <property name="device" value="Carmaintro_API36(AVD) - 16" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="darkImageReceivesLightingWarning" classname="com.garmentiva.app.ImageTest" time="0.017" />
+  <testcase name="unreadableImageDoesNotBecomeCareInstructions" classname="com.garmentiva.app.ImageTest" time="0.009" />
+  <testcase name="importedPhotosAreBoundedAndTransformsPersist" classname="com.garmentiva.app.ImageTest" time="0.515" />
+  <testcase name="frenchDecimalInputUsesComma" classname="com.garmentiva.app.LocaleMoneyTest" time="0.082" />
+  <testcase name="englishDecimalInputUsesPoint" classname="com.garmentiva.app.LocaleMoneyTest" time="0.059" />
+  <testcase name="ambiguousGroupingIsRejected" classname="com.garmentiva.app.LocaleMoneyTest" time="0.037" />
+  <testcase name="yenDisplayHasNoFractionalPart" classname="com.garmentiva.app.LocaleMoneyTest" time="0.045" />
+  <testcase name="frenchHomeAndManualReviewRender" classname="com.garmentiva.app.LocaleWorkflowTest" time="7.372" />
+  <testcase name="changedRestrictionBlocksPreviouslySavedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.242" />
+  <testcase name="unknownCareCannotBePersistedAsPlannedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.067" />
+  <testcase name="garmentRepairAndTimerSurviveDatabaseReopen" classname="com.garmentiva.app.PersistenceTest" time="0.16" />
+  <testcase name="archivedGarmentCannotStartPlannedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.084" />
+  <testcase name="manualCareEntryRequiresConfirmationAndPersists" classname="com.garmentiva.app.WorkflowTest" time="9.233" />
+  <testcase name="touchNavigationWorksWithoutVoiceOrCamera" classname="com.garmentiva.app.WorkflowTest" time="3.822" />
+</testsuite>

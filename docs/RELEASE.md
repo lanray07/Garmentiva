@@ -1,0 +1,14 @@
+# Release instructions
+
+Do not submit version 0.1.0. It is an unsigned development foundation with documented incomplete features and release gates.
+
+1. Resolve every item in `deliverables/reports/RELEASE_READINESS.md`, with actual verification evidence.
+2. Clear the proposed Garmentiva name, relevant symbol use, datasets, models and content rights. Approve the final application ID, markets and language set.
+3. Validate the current Amazon Fire device/API and submission matrix using authoritative documentation and real hardware. Amazon discontinued its general third-party Android Appstore distribution in August 2025; non-Amazon distribution needs a separate supported channel and compliant billing variant.
+4. Configure an Amazon developer account and approved one-time Premium product. Implement Amazon IAP product retrieval, restore, callbacks, server-side verification where needed, duplicate handling and revocation. Test through the appropriate Amazon sandbox. Never treat a local settings flag as purchased entitlement.
+5. Finish translations, voice tests, accessibility, offline tests, recognition validation, stain content review, backup integrity and all store assets. No unreviewed safety locale can be advertised as supported.
+6. Create a signing configuration using an explicitly approved keystore and secure CI secrets. Do not reuse unrelated existing keystores. Keep key material outside version control.
+7. Build release, verify signature/certificate, check manifest and artifact contents, retain hashes and test the exact signed artifact. Produce actual screenshots in each approved locale and device size.
+8. Obtain explicit user approval for final production submission. Push authorization does not authorize store submission, signing-account changes or paid services.
+
+Current build requires no external environment secrets. Debug APKs are installable development artifacts; unsigned release APKs are not store-ready deliverables.

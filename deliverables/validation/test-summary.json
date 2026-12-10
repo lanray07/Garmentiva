@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "suites": [
+    {
+      "name": "com.garmentiva.core.SafetyTest",
+      "tests": "42",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.garmentiva.app.ImageTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "total": 56,
+  "failures": 0
+}

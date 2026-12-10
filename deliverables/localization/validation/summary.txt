@@ -1,0 +1,87 @@
+{
+  "en": {
+    "translated": 140,
+    "total": 140,
+    "status": "PASS"
+  },
+  "fr": {
+    "translated": 140,
+    "total": 140,
+    "status": "PASS"
+  },
+  "es": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "de": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "it": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "pt-BR": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "nl": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "pl": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "ar": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "hi": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "ja": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "ko": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "zh-Hans": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "zh-Hant": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "tr": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "id": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  },
+  "sv": {
+    "translated": 0,
+    "total": 140,
+    "status": "BLOCKED"
+  }
+}

@@ -1,0 +1,340 @@
+package com.garmentiva.app
+
+import android.app.Activity
+import android.content.Intent
+import android.content.res.Configuration
+import android.graphics.BitmapFactory
+import android.os.Bundle
+import android.speech.RecognizerIntent
+import android.speech.tts.TextToSpeech
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource as s
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.core.content.FileProvider
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.garmentiva.core.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.math.BigDecimal
+import java.text.NumberFormat
+import java.util.Currency
+import java.util.Locale
+
+class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(base: android.content.Context) {
+        val language = base.getSharedPreferences("settings", MODE_PRIVATE).getString("language", "") ?: ""
+        val config = Configuration(base.resources.configuration)
+        if (language.isNotEmpty()) { val locale = Locale.forLanguageTag(language); config.setLocale(locale); config.setLayoutDirection(locale) }
+        super.attachBaseContext(base.createConfigurationContext(config))
+    }
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState); setContent { Garmentiva() } }
+}
+
+@Composable fun Garmentiva(vm: GarmentViewModel = viewModel()) {
+    val dark = isSystemInDarkTheme()
+    val scheme = if (dark) darkColorScheme(
+        primary = Color(0xFFA8C5B5), primaryContainer = Color(0xFF244A43), onPrimaryContainer = Color(0xFFF5EBDD),
+        secondary = Color(0xFFD4B18D), secondaryContainer = Color(0xFF493D30), onSecondaryContainer = Color(0xFFF5EBDD),
+        background = Color(0xFF142723), surface = Color(0xFF20342F), surfaceVariant = Color(0xFF334A43),
+        surfaceContainer = Color(0xFF20342F), surfaceContainerHigh = Color(0xFF2B4039), surfaceContainerHighest = Color(0xFF334A43)
+    ) else lightColorScheme(
+        primary = Color(0xFF244A43), primaryContainer = Color(0xFFDDE9DF), onPrimaryContainer = Color(0xFF244A43),
+        secondary = Color(0xFF79512D), secondaryContainer = Color(0xFFEADBC8), onSecondaryContainer = Color(0xFF303840),
+        background = Color(0xFFFAF8F3), surface = Color(0xFFFAF8F3), surfaceVariant = Color(0xFFECEFE7),
+        surfaceContainer = Color(0xFFF3F0E8), surfaceContainerHigh = Color(0xFFECEFE7), surfaceContainerHighest = Color(0xFFE5EADF)
+    )
+    MaterialTheme(colorScheme = scheme) {
+        val context = LocalContext.current
+        val locale = LocalConfiguration.current.locales[0]
+        SideEffect {
+            (context as? Activity)?.let { activity ->
+                WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
+        }
+        val prefs = remember { context.getSharedPreferences("settings", Activity.MODE_PRIVATE) }
+        var onboarding by rememberSaveable { mutableStateOf(!prefs.getBoolean("onboarded", false)) }
+        var page by rememberSaveable { mutableIntStateOf(0) }
+        var editing by remember { mutableStateOf<Garment?>(null) }
+        val garments by vm.garments.collectAsStateWithLifecycle()
+        val repairs by vm.repairs.collectAsStateWithLifecycle()
+        val loads by vm.loads.collectAsStateWithLifecycle()
+        val error by vm.error.collectAsStateWithLifecycle()
+        var voiceNotice by remember { mutableStateOf(false) }
+        val unavailable = s(R.string.voice_unavailable)
+        val voice = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.lowercase(Locale.ROOT)
+            val command = when (spoken) { "home", "accueil" -> 0; "garments", "vêtements" -> 1; "laundry", "lessive" -> 2; "care", "entretien" -> 3; "more", "plus" -> 4; else -> null }
+            if (result.resultCode == Activity.RESULT_OK && command != null) page = command else Toast.makeText(context, unavailable, Toast.LENGTH_LONG).show()
+        }
+        Surface(Modifier.fillMaxSize()) {
+            BoxWithConstraints {
+                val tablet = maxWidth >= 700.dp
+                val labels = listOf(R.string.home, R.string.garments, R.string.laundry, R.string.care, R.string.more)
+                val icons = listOf(Icons.Outlined.Home, Icons.Outlined.Checkroom, Icons.Outlined.LocalLaundryService, Icons.Outlined.FavoriteBorder, Icons.Outlined.Tune)
+                Row {
+                    if (tablet) NavigationRail(Modifier.fillMaxHeight().width(100.dp), header = { Spacer(Modifier.height(20.dp)); Text("G", fontFamily = FontFamily.Serif, fontSize = 32.sp); Spacer(Modifier.height(20.dp)) }) {
+                        labels.forEachIndexed { index, label ->
+                            NavigationRailItem(selected = page == index, onClick = { page = index }, icon = { Icon(icons[index], null) }, label = { Text(s(label)) })
+                        }
+                    }
+                    Scaffold(
+                        topBar = { Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text("Garmentiva", fontFamily = FontFamily.Serif, fontSize = 29.sp, color = MaterialTheme.colorScheme.primary); Text(s(R.string.tagline), style = MaterialTheme.typography.labelMedium) }; IconButton(onClick = { voiceNotice = true }) { Icon(Icons.Outlined.MicNone, s(R.string.voice)) } } },
+                        bottomBar = { if (!tablet) NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected = page == index, onClick = { page = index }, icon = { Icon(icons[index], null) }, label = { Text(s(label), maxLines = 1) }) } } }
+                    ) { padding ->
+                        LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            when (page) {
+                                0 -> {
+                                    item { Hero() }
+                                    item { Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { Button(onClick = { editing = Garment(name = "") }, Modifier.weight(1f)) { Icon(Icons.Outlined.DocumentScanner, null); Spacer(Modifier.width(8.dp)); Text(s(R.string.scan)) } } }
+                                    item { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(s(R.string.garment_count, garments.count { !it.archived }))
+                                        Text(s(R.string.load_count, loads.count { !it.completed }))
+                                        Text(s(R.string.repair_count, repairs.size))
+                                    } }
+                                    item { Section(s(R.string.timer_note)) }
+                                    if (garments.isEmpty()) item { EmptyCollection { editing = Garment(name = "") } }
+                                    items(loads.filter { !it.completed }, key = { it.id }) { LoadCard(it, vm) }
+                                }
+                                1 -> {
+                                    item { Heading(s(R.string.garments)); Button(onClick = { editing = Garment(name = "") }) { Text(s(R.string.add)) } }
+                                    if (garments.isEmpty()) item { EmptyCollection { editing = Garment(name = "") } }
+                                    items(garments, key = { it.id }) { garment ->
+                                        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            Text(garment.name, style = MaterialTheme.typography.titleLarge)
+                                            Text(s(if (garment.archived) R.string.archived else if (garment.confirmed) R.string.confirmed else R.string.unconfirmed))
+                                            Text(enumLabel("wash", garment.wash))
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { TextButton(onClick = { editing = garment }) { Text(s(R.string.edit)) }; TextButton(onClick = { vm.save(garment.copy(archived = !garment.archived)) }) { Text(s(if (garment.archived) R.string.restore else R.string.archive)) } }
+                                        } }
+                                    }
+                                }
+                                2 -> { item { Planner(garments.filter { !it.archived }, vm) }; items(loads, key = { it.id }) { LoadCard(it, vm) } }
+                                3 -> {
+                                    item { Heading(s(R.string.care)); Button(onClick = { editing = Garment(name = "") }) { Text(s(R.string.scan)) } }
+                                    item { Section(s(R.string.recognition_blocked)) }
+                                    item { Stains(garments.filter { !it.archived }) }
+                                    item { RepairForm(garments, vm) }
+                                    items(repairs, key = { it.id }) { repair -> RepairCard(repair, garments.find { it.id == repair.garmentId }?.name.orEmpty()) }
+                                }
+                                4 -> item { Settings(vm) }
+                            }
+                            item { Spacer(Modifier.height(16.dp)) }
+                        }
+                    }
+                }
+            }
+        }
+        editing?.let { garment -> GarmentEditor(garment, onClose = { editing = null }, onSave = { vm.save(it); editing = null }) }
+        if (onboarding) AlertDialog(onDismissRequest = {}, title = { Text(s(R.string.onboarding_title)) }, text = { Text(s(R.string.onboarding_detail)) }, confirmButton = { TextButton(onClick = { prefs.edit().putBoolean("onboarded", true).apply(); onboarding = false }) { Text(s(R.string.begin)) } })
+        if (error) AlertDialog(onDismissRequest = { vm.error.value = false }, text = { Text(s(R.string.operation_error)) }, confirmButton = { TextButton(onClick = { vm.error.value = false }) { Text(s(R.string.close)) } })
+        if (voiceNotice) AlertDialog(onDismissRequest = { voiceNotice = false }, title = { Text(s(R.string.voice_notice)) }, text = { Text(s(R.string.voice_detail)) }, dismissButton = { TextButton(onClick = { voiceNotice = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = {
+            voiceNotice = false
+            try { voice.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM).putExtra(RecognizerIntent.EXTRA_LANGUAGE, locale.toLanguageTag())) } catch (_: Exception) { Toast.makeText(context, unavailable, Toast.LENGTH_LONG).show() }
+        }) { Text(s(R.string.continue_action)) } })
+    }
+}
+@Composable fun Heading(text: String) { Text(text, fontFamily = FontFamily.Serif, fontSize = 28.sp, color = MaterialTheme.colorScheme.primary) }
+@Composable fun Section(text: String) { Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) { Text(text, Modifier.padding(20.dp), style = MaterialTheme.typography.bodyLarge) } }
+@Composable fun Hero() {
+    Card(colors = CardDefaults.cardColors(containerColor = Color(0xFF244A43)), shape = RoundedCornerShape(28.dp)) {
+        Column(Modifier.fillMaxWidth().padding(28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Icon(Icons.Outlined.Checkroom, null, Modifier.size(60.dp), tint = Color(0xFFA8C5B5))
+            Text(s(R.string.welcome), fontFamily = FontFamily.Serif, fontSize = 36.sp, lineHeight = 40.sp, color = Color(0xFFFAF8F3))
+            Text(s(R.string.intro), color = Color(0xFFF5EBDD), style = MaterialTheme.typography.bodyLarge)
+        }
+    }
+}
+@Composable fun EmptyCollection(add: () -> Unit) { Section(s(R.string.empty_detail)); TextButton(onClick = add) { Text(s(R.string.add)) } }
+@Composable fun enumLabel(prefix: String, name: String): String {
+    val context = LocalContext.current
+    val id = context.resources.getIdentifier("${prefix}_${name.lowercase(Locale.ROOT)}", "string", context.packageName)
+    return if (id == 0) s(R.string.unknown) else s(id)
+}
+@Composable fun Choice(label: String, values: List<String>, selected: String, text: @Composable (String) -> String = { it }, onSelect: (String) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Column { Text(label, style = MaterialTheme.typography.labelLarge); Box { OutlinedButton(onClick = { expanded = true }, Modifier.fillMaxWidth()) { Text(text(selected)); Spacer(Modifier.weight(1f)); Icon(Icons.Outlined.ExpandMore, null) }; DropdownMenu(expanded, { expanded = false }) { values.forEach { value -> DropdownMenuItem(text = { Text(text(value)) }, onClick = { onSelect(value); expanded = false }) } } } }
+}
+@Composable fun Tick(label: String, checked: Boolean, change: (Boolean) -> Unit) { Row(Modifier.fillMaxWidth().clickable { change(!checked) }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) { Checkbox(checked, { change(it) }); Text(label, Modifier.weight(1f)) } }
+@Composable fun GarmentEditor(initial: Garment, onClose: () -> Unit, onSave: (Garment) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var name by remember { mutableStateOf(initial.name) }; var fabric by remember { mutableStateOf(initial.fabric) }; var colour by remember { mutableStateOf(initial.colour) }
+    var wash by remember { mutableStateOf(initial.wash) }; var temperature by remember { mutableStateOf(initial.maxCelsius?.toString().orEmpty()) }; var cycle by remember { mutableStateOf(initial.cycle ?: "UNKNOWN") }
+    var bleach by remember { mutableStateOf(initial.bleach) }; var tumble by remember { mutableStateOf(initial.tumble) }; var iron by remember { mutableStateOf(initial.iron) }
+    var notes by remember { mutableStateOf(initial.notes) }; var separate by remember { mutableStateOf(initial.separate) }; var checked by remember { mutableStateOf(false) }
+    var image by remember { mutableStateOf(initial.image?.let(::File)) }; var busy by remember { mutableStateOf(false) }; var failed by remember { mutableStateOf(false) }; var poorLight by remember { mutableStateOf(false) }
+    var cameraFile by remember { mutableStateOf<File?>(null) }
+    fun import(uri: android.net.Uri) { scope.launch { busy = true; failed = false; try { val result = withContext(Dispatchers.IO) { LabelImage.import(context, uri) }; image = result; poorLight = withContext(Dispatchers.IO) { LabelImage.poorLighting(result) } } catch (_: Exception) { failed = true }; busy = false } }
+    val gallery = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { import(it) } }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success -> if (success) cameraFile?.let { file -> import(FileProvider.getUriForFile(context, "${context.packageName}.files", file)) } }
+    Dialog(onDismissRequest = onClose, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.widthIn(max = 720.dp).fillMaxWidth(.94f).fillMaxHeight(.95f), shape = RoundedCornerShape(24.dp)) {
+            Column(Modifier.padding(20.dp)) {
+                Heading(s(R.string.edit))
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Section(s(R.string.recognition_blocked))
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { gallery.launch(arrayOf("image/jpeg", "image/png", "image/webp")) }, modifier = Modifier.fillMaxWidth(), enabled = !busy) { Text(s(R.string.import_image)) }
+                        OutlinedButton(onClick = { try { val file = File(context.cacheDir.resolve("captures").apply { mkdirs() }, "${java.util.UUID.randomUUID()}.jpg"); cameraFile = file; camera.launch(FileProvider.getUriForFile(context, "${context.packageName}.files", file)) } catch (_: Exception) { failed = true } }, modifier = Modifier.fillMaxWidth(), enabled = !busy) { Text(s(R.string.capture)) }
+                    }
+                    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    if (failed) Text(s(R.string.image_error), color = MaterialTheme.colorScheme.error)
+                    image?.let { file ->
+                        val bitmap = remember(file.path) { BitmapFactory.decodeFile(file.path)?.asImageBitmap() }
+                        bitmap?.let { Image(it, s(R.string.photo), Modifier.fillMaxWidth().height(180.dp)) }
+                        Column { listOf(true to R.string.rotate, false to R.string.crop).forEach { (rotate, label) -> TextButton(enabled = !busy, onClick = { scope.launch { busy = true; try { image = withContext(Dispatchers.IO) { LabelImage.transform(context, file, rotate) } } catch (_: Exception) { failed = true }; busy = false } }) { Text(s(label)) } } }
+                    }
+                    if (poorLight) Text(s(R.string.quality))
+                    OutlinedTextField(name, { name = it.take(120) }, label = { Text(s(R.string.name)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                    Choice(s(R.string.fabric), listOf("", "cotton", "wool", "silk", "synthetic", "mixed"), fabric, { key -> resourceLabel(key) }) { fabric = it }
+                    Choice(s(R.string.colour), listOf("", "white", "light", "dark"), colour, { key -> resourceLabel(key) }) { colour = it }
+                    Tick(s(R.string.separate), separate) { separate = it }
+                    Choice(s(R.string.wash), Wash.entries.map { it.name }, wash, { enumLabel("wash", it) }) { wash = it }
+                    OutlinedTextField(temperature, { temperature = it.filter(Char::isDigit).take(2) }, label = { Text(s(R.string.temperature)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                    Choice(s(R.string.cycle), listOf("UNKNOWN") + Cycle.entries.map { it.name }, cycle, { enumLabel("cycle", it) }) { cycle = it }
+                    listOf(Triple(R.string.bleach, bleach, { value: String -> bleach = value }), Triple(R.string.tumble, tumble, { value: String -> tumble = value }), Triple(R.string.iron, iron, { value: String -> iron = value })).forEach { (label, selected, change) -> Choice(s(label), Restriction.entries.map { it.name }, selected, { enumLabel("restriction", it) }, change) }
+                    OutlinedTextField(notes, { notes = it.take(2000) }, label = { Text(s(R.string.notes)) }, modifier = Modifier.fillMaxWidth())
+                    Tick(s(R.string.confirmation), checked) { checked = it }
+                }
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+                    TextButton(onClick = onClose) { Text(s(R.string.cancel)) }
+                    Button(enabled = !busy && checked && name.isNotBlank() && (temperature.isBlank() || temperature.toIntOrNull() in 1..95), onClick = {
+                        val selected = Care(Wash.valueOf(wash), temperature.toIntOrNull(), cycle.takeUnless { it == "UNKNOWN" }?.let(Cycle::valueOf), Restriction.valueOf(bleach), Restriction.valueOf(tumble), Restriction.valueOf(iron), specialInstructions = notes)
+                        val confirmed = RecognitionReview.confirm(RecognitionResult(Review.UNSUPPORTED), selected, checked)
+                        onSave(initial.copy(name = name.trim(), fabric = fabric, colour = colour, separate = separate, wash = wash, maxCelsius = confirmed.maxCelsius, cycle = confirmed.cycle?.name, bleach = bleach, tumble = tumble, iron = iron, notes = notes.trim(), confirmed = true, confirmedAt = System.currentTimeMillis(), careVersion = initial.careVersion + 1, image = image?.path))
+                    }) { Text(s(R.string.save)) }
+                }
+            }
+        }
+    }
+}
+@Composable fun resourceLabel(key: String): String { val context = LocalContext.current; val id = context.resources.getIdentifier(key, "string", context.packageName); return if (id != 0) s(id) else s(R.string.unknown) }
+
+@Composable fun Planner(garments: List<Garment>, vm: GarmentViewModel) {
+    var selected by remember { mutableStateOf(setOf<String>()) }
+    val current = garments.filter { it.id in selected }
+    val decision = LaundrySafety.machineLoad(current.map { it.candidate() })
+    val loadName = s(R.string.load_name)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Heading(s(R.string.planner_title)); Text(s(R.string.planner_intro))
+        garments.forEach { garment -> Tick(garment.name, garment.id in selected) { on -> selected = if (on) selected + garment.id else selected - garment.id } }
+        if (decision.allowed) Section(s(R.string.candidate, decision.maxCelsius!!, enumLabel("cycle", decision.cycle!!.name)))
+        else { Text(s(R.string.blocked), style = MaterialTheme.typography.titleMedium); decision.issues.forEach { Text("• " + resourceLabel("issue_${it.lowercase(Locale.ROOT)}")) } }
+        Button(onClick = { vm.createLoad(current.map { it.id }, loadName); selected = emptySet() }, enabled = decision.allowed) { Text(s(R.string.create_load)) }
+    }
+}
+@Composable fun LoadCard(load: LaundryLoad, vm: GarmentViewModel) {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(load.endsAt) { while (true) { now = System.currentTimeMillis(); delay(15000) } }
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(load.name, style = MaterialTheme.typography.titleLarge)
+        Text(s(R.string.candidate, load.maxCelsius, enumLabel("cycle", load.cycle)))
+        if (!load.completed) {
+            if (load.endsAt == null) OutlinedButton(onClick = { vm.start(load.id) }) { Text(s(R.string.start_timer)) }
+            else { val remaining = LaundryTimer(load.endsAt).remaining(now); Text(if (remaining == 0L) s(R.string.timer_due) else s(R.string.remaining, (remaining + 59999)/60000)); Text(s(R.string.timer_note)); TextButton(onClick = { vm.complete(load.id) }) { Text(s(R.string.complete)) } }
+        } else Icon(Icons.Outlined.CheckCircle, s(R.string.complete))
+    } }
+}
+@Composable fun Stains(garments: List<Garment>) {
+    var id by remember { mutableStateOf("") }; var previous by remember { mutableStateOf(false) }; var products by remember { mutableStateOf(setOf<Product>()) }; var result by remember { mutableStateOf<StainDecision?>(null) }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Heading(s(R.string.stains)); Text(s(R.string.stain_intro))
+        Choice(s(R.string.select_garment), listOf("") + garments.map { it.id }, id, { value -> garments.find { it.id == value }?.name ?: s(R.string.unknown) }) { id = it; result = null }
+        Tick(s(R.string.previous), previous) { previous = it; result = null }
+        Text(s(R.string.products))
+        Product.entries.filter { it != Product.NONE }.forEach { product -> Tick(enumLabel("product", product.name), product in products) { on -> products = if (on) products + product else products - product; result = null } }
+        Button(onClick = { val garment = garments.find { it.id == id }; result = StainSafety.assess(garment?.care() ?: Care(), garment?.fabric?.isNotBlank() == true, products, previous) }) { Text(s(R.string.assess)) }
+        result?.let { Section(enumLabel("stain", it.name)) }
+        Text(s(R.string.safety_source), style = MaterialTheme.typography.bodySmall)
+    }
+}
+fun money(amount: String, code: String, locale: Locale): String {
+    val selectedCurrency = requireNotNull(Currency.getInstance(code))
+    return NumberFormat.getCurrencyInstance(locale).apply {
+        currency = selectedCurrency
+        minimumFractionDigits = selectedCurrency.defaultFractionDigits
+        maximumFractionDigits = selectedCurrency.defaultFractionDigits
+    }.format(BigDecimal(amount))
+}
+fun parseAmount(text: String, locale: Locale): BigDecimal {
+    val separator = java.text.DecimalFormatSymbols.getInstance(locale).decimalSeparator
+    val normalized = text.trim().replace(separator, '.')
+    require(normalized.matches(Regex("[0-9]+(?:\\.[0-9]+)?")))
+    return BigDecimal(normalized)
+}
+@Composable fun RepairForm(garments: List<Garment>, vm: GarmentViewModel) {
+    val locale = LocalConfiguration.current.locales[0]
+    var id by remember { mutableStateOf("") }; var description by remember { mutableStateOf("") }; var cost by remember { mutableStateOf("") }; var replacement by remember { mutableStateOf("") }; var currency by remember { mutableStateOf("GBP") }; var error by remember { mutableStateOf(false) }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Heading(s(R.string.repairs))
+        Choice(s(R.string.select_garment), listOf("") + garments.map { it.id }, id, { value -> garments.find { it.id == value }?.name ?: s(R.string.unknown) }) { id = it }
+        OutlinedTextField(description, { description = it.take(1000) }, label = { Text(s(R.string.repair_description)) }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(cost, { cost = it.take(18) }, label = { Text(s(R.string.cost)) }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(replacement, { replacement = it.take(18) }, label = { Text(s(R.string.replacement)) }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(currency, { currency = it.uppercase(Locale.ROOT).take(3) }, label = { Text(s(R.string.currency)) }, modifier = Modifier.fillMaxWidth())
+        if (error) Text(s(R.string.money_error), color = MaterialTheme.colorScheme.error)
+        Button(enabled = garments.any { it.id == id } && description.isNotBlank(), onClick = {
+            try { val paid = parseAmount(cost, locale); val estimate = replacement.takeIf { it.isNotBlank() }?.let { parseAmount(it, locale) }; Money(paid, currency); estimate?.let { Money(it, currency) }; vm.repair(Repair(garmentId = id, description = description.trim(), cost = paid.toPlainString(), replacement = estimate?.toPlainString(), currency = currency)); description = ""; cost = ""; replacement = ""; error = false } catch (_: Exception) { error = true }
+        }) { Text(s(R.string.record_repair)) }
+    }
+}
+@Composable fun RepairCard(repair: Repair, garment: String) {
+    val locale = LocalConfiguration.current.locales[0]
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(garment, style = MaterialTheme.typography.titleLarge); Text(repair.description)
+        Text(s(R.string.recorded_cost, money(repair.cost, repair.currency, locale)))
+        repair.replacement?.let { val avoided = Finances.potentialAvoided(Money(BigDecimal(it), repair.currency), Money(BigDecimal(repair.cost), repair.currency)); Text(s(R.string.avoided, money(avoided.amount.toPlainString(), avoided.currency, locale))) }
+    } }
+}
+@Composable fun Settings(vm: GarmentViewModel) {
+    val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales[0]
+    val prefs = remember { context.getSharedPreferences("settings", Activity.MODE_PRIVATE) }
+    var delete by remember { mutableStateOf(false) }
+    val speechText = s(R.string.stain_do_not_mix)
+    val ttsUnavailable = s(R.string.tts_unavailable)
+    var tts by remember { mutableStateOf<TextToSpeech?>(null) }
+    var speechReady by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) { val engine = TextToSpeech(context) { status -> speechReady = status == TextToSpeech.SUCCESS }; tts = engine; onDispose { engine.stop(); engine.shutdown() } }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Heading(s(R.string.more))
+        Choice(s(R.string.language), listOf("", "en", "fr"), prefs.getString("language", "") ?: "", { when(it) { "en" -> "English"; "fr" -> "Français"; else -> s(R.string.system_language) } }) { prefs.edit().putString("language", it).apply(); (context as? Activity)?.recreate() }
+        Text(s(R.string.language_note))
+        Heading(s(R.string.privacy)); Text(s(R.string.privacy_detail))
+        OutlinedButton(onClick = { val engine = tts; if (speechReady && engine != null && engine.setLanguage(locale) >= 0) engine.speak(speechText, TextToSpeech.QUEUE_FLUSH, null, "safety") else Toast.makeText(context, ttsUnavailable, Toast.LENGTH_LONG).show() }) { Text(s(R.string.speak)) }
+        TextButton(onClick = { tts?.stop() }) { Text(s(R.string.stop_speaking)) }
+        Heading(s(R.string.premium)); Text(s(R.string.premium_detail))
+        TextButton(onClick = { delete = true }) { Text(s(R.string.delete_data)) }
+    }
+    if (delete) AlertDialog(onDismissRequest = { delete = false }, text = { Text(s(R.string.delete_confirm)) }, dismissButton = { TextButton(onClick = { delete = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = { vm.deleteAll(); delete = false }) { Text(s(R.string.delete)) } })
+}

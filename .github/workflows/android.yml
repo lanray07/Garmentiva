@@ -1,0 +1,24 @@
+name: Android validation
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: chmod +x gradlew
+      - run: python3 scripts/validate_localization.py
+      - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:lintDebug --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-validation
+          path: |
+            app/build/outputs/apk/
+            app/build/reports/
+            core/build/reports/tests/
+            deliverables/localization/validation/
