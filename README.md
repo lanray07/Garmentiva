@@ -11,7 +11,7 @@ Use JDK 17, Android SDK platform 35 / build tools 35, and the checked-in Gradle 
 .\gradlew.bat :app:connectedQaAndroidTest
 ```
 
-No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.3.0 uses database schema 3 with tested migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; release signing is intentionally not configured. No existing user keystore is used.
+No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.4.0 retains database schema 3 with migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; release signing is intentionally not configured. No existing user keystore is used.
 
 ## Architecture
 
@@ -22,6 +22,8 @@ The scanner capture workflow stores bounded JPEGs in private storage, removes or
 Each confirmed manual label save appends a read-only revision in the same transaction as the current record. Stale edits are rejected rather than overwriting newer restrictions. Historical records never feed planning. The migration preserves existing confirmation dates, including unknown dates, without inventing historical versions. Archived status changes separately from care revisions.
 
 Machine-load creation, start and resume validate current records. Load cards also recheck their saved settings and suppress outdated recommendations. Unknown, conflicting, non-machine, special-instruction, colour/fabric separation and colour-bleeding cases fail closed. The candidate uses the lowest confirmed maximum temperature and strictest cycle. It does not select appliance programmes. Bleach is not recommended. Drying and ironing require separate review. Named loads support 1–1440-minute in-app reminders, pause/resume, 15-minute extension, cancellation and explicit completion. Paused remaining time and deadlines persist. Expiry never completes a load automatically. Background notifications are not implemented and this limitation is displayed in the app.
+
+Planned loads can change membership, name and reminder duration before starting. Saving re-reads current garment care/composition, recalculates restrictive settings and replaces all members in the same transaction. It checks both the original load fields and membership against the editor snapshot, rejecting stale editors and all started/paused/completed/cancelled loads. Removing an archived garment from a planned load does not change its archive or care record. Failed saves retain editor input; close and reopen to inspect the latest saved version.
 
 Garment details include optional brand, size, category, purchase price/date and composition provenance. Known percentages may total less than 100%; the remainder is never invented. Duplicate materials, invalid shares and known totals over 100% reject. Different recorded compositions trigger additional load review; composition never grants wash permission or overrides the current label.
 
@@ -37,6 +39,6 @@ Speech uses an optional device speech activity only after an audio-provider disc
 
 English and French resource files are present. Other required locales, independent safety-translation review, region-specific care standards and Fire hardware tests remain outstanding. No release claims should be based on resource coverage alone.
 
-Recognition licensing, model procurement and accuracy evaluation; reviewed stain treatments; Amazon IAP; full onboarding preferences; household profiles; schedules; background notifications; load membership editing; laundry expense management; backup/restore; secure documents; PDF reports; all localized store assets and metadata remain release requirements. See `deliverables/reports/RELEASE_READINESS.md` for evidence and blockers.
+Recognition licensing, model procurement and accuracy evaluation; reviewed stain treatments; Amazon IAP; full onboarding preferences; household profiles; schedules; background notifications; laundry expense management; backup/restore; secure documents; PDF reports; all localized store assets and metadata remain release requirements. See `deliverables/reports/RELEASE_READINESS.md` for evidence and blockers.
 
 No release artifact is signed, submitted or published. No purchasing price/SKU or permanent application ID is commercially approved. `com.garmentiva.app` is the development product ID. Tests now target the separate `com.garmentiva.app.qa` application, labelled **Garmentiva QA**, with its own database/photos/preferences and Android UID. `testBuildType` is `qa`; do not change it to test against personal product records. For connected tests, select the intended device explicitly with `$env:ANDROID_SERIAL = 'emulator-5554'` in the current PowerShell process. Connected test installation may remove **QA** records, while the personal application remains separate.

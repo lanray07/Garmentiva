@@ -54,7 +54,7 @@
     <string name="timer_duration">Durée du rappel : %1$d minutes</string>
     <string name="timer_availability">Les rappels s’affichent lorsque cette application est ouverte. Les notifications en arrière-plan ne sont pas activées dans cette version de développement.</string>
     <string name="issue_planned_settings_changed">La température ou le cycle enregistré ne respecte plus les consignes actuelles. Annulez cette lessive et préparez-en une nouvelle.</string>
-    <string name="issue_archived_garment">Cette lessive contient un vêtement archivé. Annulez-la et préparez-en une nouvelle.</string>
+    <string name="issue_archived_garment">Cette lessive contient un vêtement archivé. Retirez les vêtements archivés de la lessive prévue, ou annulez la lessive.</string>
     <plurals name="reminder_minutes"><item quantity="one">Rappel dans %1$d minute</item><item quantity="other">Rappel dans %1$d minutes</item></plurals>
     <string name="garment_details">Détails, ports et coûts</string><string name="edit_details">Modifier les détails du vêtement</string><string name="save_details">Enregistrer les détails</string>
     <string name="brand">Marque (facultatif)</string><string name="garment_size">Taille (facultatif)</string><string name="category">Catégorie du vêtement</string><string name="purchase_price">Prix d’achat (facultatif)</string><string name="purchase_date">Date d’achat (facultatif)</string>
@@ -73,4 +73,10 @@
     <string name="repair_status">État de la réparation</string><string name="repair_status_planned">Prévue</string><string name="repair_status_in_progress">En cours</string><string name="repair_status_completed">Terminée</string><string name="repair_status_cancelled">Annulée</string><string name="edit_repair">Modifier la réparation</string><string name="cost_not_recorded">Coût réel de réparation non enregistré</string><string name="repair_cost_notice">Indiquez uniquement les dépenses réelles, y compris les montants déjà payés. Une réparation terminée nécessite un coût explicite, même si elle était gratuite. Les coûts de remplacement potentiellement évités s’affichent uniquement pour les réparations terminées.</string>
     <plurals name="recorded_wear_days"><item quantity="one">%1$d jour de port enregistré</item><item quantity="other">%1$d jours de port enregistrés</item></plurals>
     <string name="retry_load">Réessayer le chargement</string><string name="remove_wear_on">Retirer le jour de port du %1$s</string>
+    <string name="edit_load">Modifier la lessive prévue</string>
+    <string name="edit_load_detail">Modifiez les vêtements et le rappel avant de démarrer. L’enregistrement vérifie les consignes actuelles et recalcule les réglages les plus restrictifs. Il ne modifie jamais les consignes des vêtements.</string>
+    <string name="archived_load_member">%1$s (archivé — à retirer de cette lessive)</string>
+    <string name="edit_load_failed">Impossible d’enregistrer cette lessive. Ses détails ou les consignes ont peut-être changé. Vos modifications sont conservées ici. Fermez et rouvrez cet écran pour consulter la dernière lessive enregistrée.</string>
+    <string name="save_load">Enregistrer la lessive prévue</string>
+    <string name="edit_load_unavailable">Impossible d’ouvrir cette lessive pour la modifier. Elle a peut-être été démarrée, terminée ou supprimée.</string>
 </resources>

@@ -77,8 +77,8 @@
 > Task :app:dexBuilderRelease
 > Task :app:desugarReleaseFileDependencies UP-TO-DATE
 > Task :app:mergeReleaseStartupProfile UP-TO-DATE
-> Task :app:mergeExtDexRelease UP-TO-DATE
 > Task :app:mergeProjectDexDebug
+> Task :app:mergeExtDexRelease UP-TO-DATE
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleDebug
@@ -116,14 +116,10 @@
 > Task :app:processQaManifest UP-TO-DATE
 > Task :app:processQaManifestForPackage UP-TO-DATE
 > Task :app:processQaResources UP-TO-DATE
-> Task :app:kspQaKotlin
-> Task :app:lintVitalAnalyzeRelease
-> Task :app:lintVitalReportRelease UP-TO-DATE
-> Task :app:lintVitalRelease
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleRelease
+> Task :app:kspQaKotlin UP-TO-DATE
+> Task :app:compileQaKotlin UP-TO-DATE
 > Task :app:javaPreCompileQa UP-TO-DATE
+> Task :app:compileQaJavaWithJavac UP-TO-DATE
 > Task :app:mergeQaShaders UP-TO-DATE
 > Task :app:compileQaShaders NO-SOURCE
 > Task :app:generateQaAssets UP-TO-DATE
@@ -133,55 +129,33 @@
 > Task :app:desugarQaFileDependencies UP-TO-DATE
 > Task :app:mergeExtDexQa UP-TO-DATE
 > Task :app:mergeLibDexQa UP-TO-DATE
+> Task :app:dexBuilderQa UP-TO-DATE
+> Task :app:mergeProjectDexQa UP-TO-DATE
+> Task :app:mergeQaGlobalSynthetics UP-TO-DATE
+> Task :app:processQaJavaRes UP-TO-DATE
+> Task :app:mergeQaJavaResource UP-TO-DATE
 > Task :app:mergeQaJniLibFolders UP-TO-DATE
 > Task :app:mergeQaNativeLibs UP-TO-DATE
 > Task :app:stripQaDebugSymbols UP-TO-DATE
 > Task :app:validateSigningQa UP-TO-DATE
 > Task :app:writeQaAppMetadata UP-TO-DATE
 > Task :app:writeQaSigningConfigVersions UP-TO-DATE
-> Task :app:generateDebugLintReportModel
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:generateDebugUnitTestLintModel
-> Task :app:compileQaKotlin
-> Task :app:compileQaJavaWithJavac UP-TO-DATE
-> Task :app:dexBuilderQa
-> Task :app:mergeProjectDexQa
-> Task :app:mergeQaGlobalSynthetics UP-TO-DATE
-> Task :app:processQaJavaRes UP-TO-DATE
-> Task :app:mergeQaJavaResource UP-TO-DATE
-> Task :app:packageQa
+> Task :app:packageQa UP-TO-DATE
 > Task :app:createQaApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleQa
-> Task :app:lintAnalyzeDebug
-> Task :app:bundleQaClassesToCompileJar
+> Task :app:assembleQa UP-TO-DATE
+> Task :app:bundleQaClassesToCompileJar UP-TO-DATE
 > Task :app:preQaAndroidTestBuild SKIPPED
-> Task :app:generateQaAndroidTestResValues UP-TO-DATE
-> Task :app:generateQaAndroidTestLintModel
-> Task :app:generateQaLintReportModel
-> Task :app:preQaUnitTestBuild UP-TO-DATE
-> Task :app:generateQaUnitTestLintModel
-> Task :app:lintAnalyzeQa
-> Task :app:lintAnalyzeDebugUnitTest
-
-> Task :app:lintReportDebug
-Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-debug.html
-
-> Task :app:lintDebug
-> Task :app:lintAnalyzeQaUnitTest
 > Task :app:checkQaAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateQaAndroidTestResValues UP-TO-DATE
 > Task :app:mapQaAndroidTestSourceSetPaths UP-TO-DATE
 > Task :app:generateQaAndroidTestResources UP-TO-DATE
 > Task :app:mergeQaAndroidTestResources UP-TO-DATE
 > Task :app:processQaAndroidTestManifest UP-TO-DATE
 > Task :app:processQaAndroidTestResources UP-TO-DATE
-> Task :app:lintAnalyzeQaAndroidTest
-
-> Task :app:lintReportQa
-Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-qa.html
-
-> Task :app:lintQa
+> Task :app:kspQaAndroidTestKotlin UP-TO-DATE
+> Task :app:compileQaAndroidTestKotlin UP-TO-DATE
 > Task :app:javaPreCompileQaAndroidTest UP-TO-DATE
+> Task :app:compileQaAndroidTestJavaWithJavac NO-SOURCE
 > Task :app:mergeQaAndroidTestShaders UP-TO-DATE
 > Task :app:compileQaAndroidTestShaders NO-SOURCE
 > Task :app:generateQaAndroidTestAssets UP-TO-DATE
@@ -189,30 +163,70 @@ Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint
 > Task :app:compressQaAndroidTestAssets UP-TO-DATE
 > Task :app:checkQaAndroidTestDuplicateClasses UP-TO-DATE
 > Task :app:desugarQaAndroidTestFileDependencies UP-TO-DATE
-> Task :app:kspQaAndroidTestKotlin
 > Task :app:mergeExtDexQaAndroidTest UP-TO-DATE
 > Task :app:mergeLibDexQaAndroidTest UP-TO-DATE
+> Task :app:dexBuilderQaAndroidTest UP-TO-DATE
+> Task :app:mergeProjectDexQaAndroidTest UP-TO-DATE
+> Task :app:mergeQaAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:processQaAndroidTestJavaRes UP-TO-DATE
+> Task :app:mergeQaAndroidTestJavaResource UP-TO-DATE
 > Task :app:mergeQaAndroidTestJniLibFolders UP-TO-DATE
 > Task :app:mergeQaAndroidTestNativeLibs NO-SOURCE
 > Task :app:stripQaAndroidTestDebugSymbols NO-SOURCE
 > Task :app:validateSigningQaAndroidTest UP-TO-DATE
 > Task :app:writeQaAndroidTestSigningConfigVersions UP-TO-DATE
-> Task :app:compileQaAndroidTestKotlin
-> Task :app:compileQaAndroidTestJavaWithJavac NO-SOURCE
-> Task :app:dexBuilderQaAndroidTest
-> Task :app:mergeQaAndroidTestGlobalSynthetics UP-TO-DATE
-> Task :app:processQaAndroidTestJavaRes UP-TO-DATE
-> Task :app:mergeQaAndroidTestJavaResource UP-TO-DATE
-> Task :app:mergeProjectDexQaAndroidTest
-> Task :app:packageQaAndroidTest
+> Task :app:packageQaAndroidTest UP-TO-DATE
 > Task :app:createQaAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleQaAndroidTest UP-TO-DATE
+> Task :app:generateDebugLintReportModel
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease UP-TO-DATE
+> Task :app:lintVitalRelease
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleRelease
+> Task :app:lintAnalyzeDebug
+> Task :app:generateQaAndroidTestLintModel
+> Task :app:generateQaLintReportModel
+> Task :app:preQaUnitTestBuild UP-TO-DATE
+> Task :app:generateQaUnitTestLintModel
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeQa
+> Task :app:lintReportDebug UP-TO-DATE
+> Task :app:lintDebug
+> Task :app:lintAnalyzeQaAndroidTest
+> Task :app:lintAnalyzeQaUnitTest
+
 > Task :app:connectedQaAndroidTest
-Starting 30 tests on KFTRWI - 9
+Starting 42 tests on Carmaintro_API36(AVD) - 16
+Starting 42 tests on KFTRWI - 9
 
-KFTRWI - 9 Tests 7/30 completed. (0 skipped) (0 failed)
-KFTRWI - 9 Tests 25/30 completed. (0 skipped) (0 failed)
-KFTRWI - 9 Tests 27/30 completed. (0 skipped) (0 failed)
-Finished 30 tests on KFTRWI - 9
+Carmaintro_API36(AVD) - 16 Tests 6/42 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 7/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 7/42 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 17/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 16/42 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 19/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 17/42 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 37/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 18/42 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 40/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 19/42 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 42/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 24/42 completed. (0 skipped) (0 failed)
+Finished 42 tests on KFTRWI - 9
+Carmaintro_API36(AVD) - 16 Tests 37/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 38/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 39/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 40/42 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 41/42 completed. (0 skipped) (0 failed)
+Finished 42 tests on Carmaintro_API36(AVD) - 16
 
-BUILD SUCCESSFUL in 3m 6s
-171 actionable tasks: 41 executed, 130 up-to-date
+> Task :app:lintReportQa UP-TO-DATE
+> Task :app:lintQa
+
+BUILD SUCCESSFUL in 4m 40s
+171 actionable tasks: 28 executed, 143 up-to-date

@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.garmentiva.app.CareAndTimerTest" tests="42" failures="2" errors="0" skipped="0" time="54.307" timestamp="2026-12-10T16:38:39" hostname="localhost">
+  <properties>
+    <property name="device" value="KFTRWI - 9" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="changedCareBlocksResumeAndRetainsPausedState" classname="com.garmentiva.app.CareAndTimerTest" time="0.445" />
+  <testcase name="configurableTimerTransitionsPersistAcrossReopen" classname="com.garmentiva.app.CareAndTimerTest" time="0.104" />
+  <testcase name="historyAndCurrentRecordAreWrittenTogetherAndStaleEditsReject" classname="com.garmentiva.app.CareAndTimerTest" time="0.14" />
+  <testcase name="darkImageReceivesLightingWarning" classname="com.garmentiva.app.ImageTest" time="0.083" />
+  <testcase name="unreadableImageDoesNotBecomeCareInstructions" classname="com.garmentiva.app.ImageTest" time="0.066" />
+  <testcase name="importedPhotosAreBoundedAndTransformsPersist" classname="com.garmentiva.app.ImageTest" time="0.62" />
+  <testcase name="confirmedHistoryIsVisibleAndReadOnly" classname="com.garmentiva.app.LaundryWorkflowTest" time="6.241" />
+  <testcase name="timerControlsPersistTheirActions" classname="com.garmentiva.app.LaundryWorkflowTest" time="4.684" />
+  <testcase name="savingUsesCurrentRestrictionsAndComposition" classname="com.garmentiva.app.LoadEditingTest" time="0.289" />
+  <testcase name="invalidNameAndDurationRetainSavedDetails" classname="com.garmentiva.app.LoadEditingTest" time="0.118" />
+  <testcase name="staleMembershipRejectsEvenWhenAllLoadSettingsAreIdentical" classname="com.garmentiva.app.LoadEditingTest" time="0.105" />
+  <testcase name="replacementPersistsAndRecalculatesWithoutChangingCare" classname="com.garmentiva.app.LoadEditingTest" time="0.125" />
+  <testcase name="invalidMembershipNeverChangesTheSavedLoad" classname="com.garmentiva.app.LoadEditingTest" time="0.184" />
+  <testcase name="startedPausedCompletedAndCancelledLoadsCannotBeEdited" classname="com.garmentiva.app.LoadEditingTest" time="0.073" />
+  <testcase name="staleMetadataCannotOverwriteAnotherEdit" classname="com.garmentiva.app.LoadEditingTest" time="0.079" />
+  <testcase name="databaseWriteFailureRollsBackSettingsAndMembershipTogether" classname="com.garmentiva.app.LoadEditingTest" time="0.066" />
+  <testcase name="archivedMemberCanBeRemovedWithoutRelaxingItsCare" classname="com.garmentiva.app.LoadEditingWorkflowTest" time="2.299" />
+  <testcase name="staleEditorPreservesInputAndCannotOverwriteNewerDetails" classname="com.garmentiva.app.LoadEditingWorkflowTest" time="3.836">
+    <failure>java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains 'QA newer saved load' (ignoreCase: false))
+Semantics of the node:
+Node #1066 at (l=482.0, t=224.0, r=1437.0, b=320.0)px, Tag: 'edit-load-name'
+ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+EditableText = 'QA edit bb96d540'
+Focused = 'false'
+ImeAction = 'Default'
+InputText = 'QA edit bb96d540'
+IsEditable = 'true'
+Text = '[Load name]'
+TextSelectionRange = 'TextRange(0, 0)'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 14 siblings
+Selector used: (TestTag = 'edit-load-name')
+
+at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:260)
+at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:250)
+at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertions.kt:204)
+at androidx.compose.ui.test.AssertionsKt.assertTextContains$default(Assertions.kt:200)
+at com.garmentiva.app.LoadEditingWorkflowTest.staleEditorPreservesInputAndCannotOverwriteNewerDetails(LoadEditingWorkflowTest.kt:92)
+</failure>
+  </testcase>
+  <testcase name="editChangesMembershipAndDurationAndCancelLeavesRecordsUntouched" classname="com.garmentiva.app.LoadEditingWorkflowTest" time="4.816" />
+  <testcase name="frenchEditorRendersAndSavesLocalizedWorkflow" classname="com.garmentiva.app.LoadEditingWorkflowTest" time="3.606" />
+  <testcase name="frenchDecimalInputUsesComma" classname="com.garmentiva.app.LocaleMoneyTest" time="0.056" />
+  <testcase name="englishDecimalInputUsesPoint" classname="com.garmentiva.app.LocaleMoneyTest" time="0.033" />
+  <testcase name="ambiguousGroupingIsRejected" classname="com.garmentiva.app.LocaleMoneyTest" time="0.034" />
+  <testcase name="yenDisplayHasNoFractionalPart" classname="com.garmentiva.app.LocaleMoneyTest" time="0.053" />
+  <testcase name="frenchHomeAndManualReviewRender" classname="com.garmentiva.app.LocaleWorkflowTest" time="2.802" />
+  <testcase name="versionOneRecordsAndUncertainDatesSurviveMigration" classname="com.garmentiva.app.MigrationTest" time="0.276" />
+  <testcase name="versionTwoUpgradePreservesCareHistoryAndDoesNotInventPurchaseOrWearData" classname="com.garmentiva.app.MigrationTest" time="0.095" />
+  <testcase name="changedRestrictionBlocksPreviouslySavedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.167" />
+  <testcase name="unknownCareCannotBePersistedAsPlannedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.082" />
+  <testcase name="garmentRepairAndTimerSurviveDatabaseReopen" classname="com.garmentiva.app.PersistenceTest" time="0.113" />
+  <testcase name="archivedGarmentCannotStartPlannedLoad" classname="com.garmentiva.app.PersistenceTest" time="0.092" />
+  <testcase name="instrumentationUsesAnIsolatedQaPackage" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.05" />
+  <testcase name="profilesCompositionWearsAndRepairsPersistWithoutChangingCare" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.029" />
+  <testcase name="futureAndArchivedWearDaysAreRejected" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.053" />
+  <testcase name="compositionChangeInvalidatesAnExistingMixedLoad" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.141" />
+  <testcase name="unknownCostsStayUnknownAndCompletedRepairsRequireAnAmount" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.059" />
+  <testcase name="invalidCompositionAndStaleEditsRollbackAtomically" classname="com.garmentiva.app.ProfilePersistenceTest" time="0.055" />
+  <testcase name="compositionAboveOneHundredDisablesSaveAndValidCorrectionPersists" classname="com.garmentiva.app.ProfileWorkflowTest" time="3.324" />
+  <testcase name="plannedRepairCanBeCompletedWithAnExplicitActualCost" classname="com.garmentiva.app.ProfileWorkflowTest" time="3.472" />
+  <testcase name="purchaseAndDuplicateWearEntryDriveRecordedCostPerWear" classname="com.garmentiva.app.ProfileWorkflowTest" time="3.345" />
+  <testcase name="manualCareEntryRequiresConfirmationAndPersists" classname="com.garmentiva.app.WorkflowTest" time="3.195">
+    <failure>java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'QA manual 447979938502922' (ignoreCase: false))
+
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:82)
+at com.garmentiva.app.WorkflowTest.manualCareEntryRequiresConfirmationAndPersists(WorkflowTest.kt:36)
+</failure>
+  </testcase>
+  <testcase name="touchNavigationWorksWithoutVoiceOrCamera" classname="com.garmentiva.app.WorkflowTest" time="2.027" />
+</testsuite>

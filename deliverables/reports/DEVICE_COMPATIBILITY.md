@@ -1,6 +1,12 @@
 # Device and voice report
 
-## PASS — isolated QA, version 0.3.0
+## PASS — isolated QA, version 0.4.0
+
+All 42 Android cases passed on the same physical Fire HD 10/API 28 and AOSP API 36 tablet configurations described below. Eight new persistence/safety cases exercise planned-load replacement, current care/composition checks, stale metadata/member snapshots, locked reminder states, input limits and forced write-failure rollback. Four new UI journeys exercise save/cancel, archived-member removal, stale-editor recovery and French editing. The fresh 64-case JVM suite passed: 106 distinct cases and 148 primary successful executions, zero failures/skips. Screenshot reruns are reported separately in `validation/SCREENSHOTS.md`.
+
+Version 0.4 retains schema 3. The Fire product package remains version 0.2.0 with its original UID; only the separate QA package was installed for these tests. The 0.4 product debug APK is delivered separately. New editor phone layouts, large fonts, assistive technology and other Fire models have not been certified. Background notification, microphone, camera, model accuracy and purchasing limitations remain unchanged.
+
+## PASS — historical isolated QA, version 0.3.0
 
 All 30 Android cases passed in `com.garmentiva.app.qa` on both the physical KFTRWI Fire HD 10 (Android 9/API 28, arm64-v8a, build PS7331.4463N) and the AOSP API 36 x86_64 emulator. They include schema 1→3 and 2→3 upgrades, composition validation, purchase/wear persistence, duplicate wear-day handling, repair-state/cost editing, cost-per-wear UI and the earlier safety/timer journeys. The 64-case JVM suite also passed: 94 unique cases, 124 successful suite executions. Eight UI cases were repeated for the current QA screenshots.
 

@@ -16,6 +16,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -86,6 +87,7 @@ class MainActivity : ComponentActivity() {
         val prefs = remember { context.getSharedPreferences("settings", Activity.MODE_PRIVATE) }
         var onboarding by rememberSaveable { mutableStateOf(!prefs.getBoolean("onboarded", false)) }
         var page by rememberSaveable { mutableIntStateOf(0) }
+        val pageScroll = List(5) { rememberLazyListState() }
         var editing by remember { mutableStateOf<Garment?>(null) }
         var historyGarment by remember { mutableStateOf<Garment?>(null) }
         var detailsGarment by remember { mutableStateOf<Garment?>(null) }
@@ -116,7 +118,7 @@ class MainActivity : ComponentActivity() {
                         topBar = { Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(s(R.string.launcher_name), fontFamily = FontFamily.Serif, fontSize = 29.sp, color = MaterialTheme.colorScheme.primary); Text(s(R.string.tagline), style = MaterialTheme.typography.labelMedium) }; IconButton(onClick = { voiceNotice = true }) { Icon(Icons.Outlined.MicNone, s(R.string.voice)) } } },
                         bottomBar = { if (!tablet) NavigationBar { labels.forEachIndexed { index, label -> NavigationBarItem(selected = page == index, onClick = { page = index }, icon = { Icon(icons[index], null) }, label = { Text(s(label), maxLines = 1) }) } } }
                     ) { padding ->
-                        LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        LazyColumn(Modifier.padding(padding).fillMaxSize(), state = pageScroll[page], contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             when (page) {
                                 0 -> {
                                     item { Hero() }

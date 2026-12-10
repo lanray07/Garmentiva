@@ -1,0 +1,27 @@
+
+com.garmentiva.app.LoadEditingWorkflowTest:
+Error in frenchEditorRendersAndSavesLocalizedWorkflow(com.garmentiva.app.LoadEditingWorkflowTest):
+java.lang.AssertionError: Editor did not expand: initial=1065.0 current=620.0 display=1128
+	at com.garmentiva.app.LoadEditingWorkflowTest.frenchEditorRendersAndSavesLocalizedWorkflow(LoadEditingWorkflowTest.kt:117)
+	... 52 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at com.garmentiva.app.LoadEditingWorkflowTest.frenchEditorRendersAndSavesLocalizedWorkflow(LoadEditingWorkflowTest.kt:113)
+	... 53 more
+
+
+Time: 18.574
+There was 1 failure:
+1) frenchEditorRendersAndSavesLocalizedWorkflow(com.garmentiva.app.LoadEditingWorkflowTest)
+java.lang.AssertionError: Editor did not expand: initial=1065.0 current=620.0 display=1128
+	at com.garmentiva.app.LoadEditingWorkflowTest.frenchEditorRendersAndSavesLocalizedWorkflow(LoadEditingWorkflowTest.kt:117)
+	... 52 trimmed
+Caused by: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at com.garmentiva.app.LoadEditingWorkflowTest.frenchEditorRendersAndSavesLocalizedWorkflow(LoadEditingWorkflowTest.kt:113)
+	... 53 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1

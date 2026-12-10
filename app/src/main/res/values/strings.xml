@@ -55,7 +55,7 @@
     <string name="timer_duration">Reminder duration: %1$d minutes</string>
     <string name="timer_availability">Reminders appear while this app is open. Background notifications are not enabled in this development build.</string>
     <string name="issue_planned_settings_changed">The saved temperature or cycle no longer meets the current care instructions. Cancel this load and plan a new one.</string>
-    <string name="issue_archived_garment">This load contains an archived garment. Cancel it and plan a new load.</string>
+    <string name="issue_archived_garment">This load contains an archived garment. Remove archived garments from a planned load, or cancel the load.</string>
     <plurals name="reminder_minutes"><item quantity="one">Reminder in %1$d minute</item><item quantity="other">Reminder in %1$d minutes</item></plurals>
     <string name="garment_details">Details, wears &amp; costs</string><string name="edit_details">Edit garment details</string><string name="save_details">Save details</string>
     <string name="brand">Brand (optional)</string><string name="garment_size">Size (optional)</string><string name="category">Garment category</string><string name="purchase_price">Purchase price (optional)</string><string name="purchase_date">Purchase date (optional)</string>
@@ -74,4 +74,10 @@
     <string name="repair_status">Repair status</string><string name="repair_status_planned">Planned</string><string name="repair_status_in_progress">In progress</string><string name="repair_status_completed">Completed</string><string name="repair_status_cancelled">Cancelled</string><string name="edit_repair">Edit repair</string><string name="cost_not_recorded">Actual repair cost not recorded</string><string name="repair_cost_notice">Enter actual spending only, including any amount already paid. A completed repair requires an explicit cost, even when it was free. Potential replacement costs avoided are shown only for completed repairs.</string>
     <plurals name="recorded_wear_days"><item quantity="one">%1$d recorded wear day</item><item quantity="other">%1$d recorded wear days</item></plurals>
     <string name="retry_load">Try loading again</string><string name="remove_wear_on">Remove recorded wear day %1$s</string>
+    <string name="edit_load">Edit planned load</string>
+    <string name="edit_load_detail">Change garments and reminder details before starting. Saving checks the current care records and recalculates the most restrictive settings. It never changes garment care instructions.</string>
+    <string name="archived_load_member">%1$s (archived — remove from this load)</string>
+    <string name="edit_load_failed">This load could not be saved. Its details or care records may have changed. Your edits are still here. Close and reopen the editor to review the latest saved load.</string>
+    <string name="save_load">Save planned load</string>
+    <string name="edit_load_unavailable">This load could not be opened for editing. It may have been started, completed or removed.</string>
 </resources>

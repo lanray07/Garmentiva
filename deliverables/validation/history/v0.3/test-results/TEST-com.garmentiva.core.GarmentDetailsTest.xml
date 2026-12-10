@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.garmentiva.core.GarmentDetailsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T14:26:58.918Z" hostname="DESKTOP-MAKK9CA" time="0.238">
+  <properties/>
+  <testcase name="duplicateRepairDoesNotInflateTotals" classname="com.garmentiva.core.GarmentDetailsTest" time="0.084"/>
+  <testcase name="percentagesCannotExceedOneHundred" classname="com.garmentiva.core.GarmentDetailsTest" time="0.006"/>
+  <testcase name="invalidAndDuplicateSharesReject" classname="com.garmentiva.core.GarmentDetailsTest" time="0.002"/>
+  <testcase name="costsUseOnlyRecordedWearDays" classname="com.garmentiva.core.GarmentDetailsTest" time="0.001"/>
+  <testcase name="differentKnownCompositionRequiresLoadReview" classname="com.garmentiva.core.GarmentDetailsTest" time="0.1"/>
+  <testcase name="signatureIsOrderAndScaleIndependent" classname="com.garmentiva.core.GarmentDetailsTest" time="0.029"/>
+  <testcase name="mixedCurrenciesAreNeverCombined" classname="com.garmentiva.core.GarmentDetailsTest" time="0.001"/>
+  <testcase name="zeroWearsAndUnknownPurchaseStayUnavailable" classname="com.garmentiva.core.GarmentDetailsTest" time="0.01"/>
+  <testcase name="incompleteCompositionDoesNotInventRemainder" classname="com.garmentiva.core.GarmentDetailsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

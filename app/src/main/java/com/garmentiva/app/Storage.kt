@@ -79,6 +79,7 @@ data class CareRevision(
 }
 @Entity(tableName = "load_garments", primaryKeys = ["loadId", "garmentId"], foreignKeys = [ForeignKey(entity = LaundryLoad::class, parentColumns = ["id"], childColumns = ["loadId"], onDelete = ForeignKey.CASCADE), ForeignKey(entity = Garment::class, parentColumns = ["id"], childColumns = ["garmentId"], onDelete = ForeignKey.CASCADE)], indices = [Index("garmentId")])
 data class LoadGarment(val loadId: String, val garmentId: String)
+data class LoadSnapshot(val load: LaundryLoad, val members: Set<String>)
 @Dao
 interface GarmentDao {
     @Query("SELECT * FROM garments ORDER BY name COLLATE NOCASE") fun garments(): Flow<List<Garment>>
@@ -110,6 +111,7 @@ interface GarmentDao {
     @Query("SELECT * FROM garments WHERE id IN (:ids)") suspend fun getGarments(ids: List<String>): List<Garment>
     @Query("SELECT * FROM loads WHERE id = :id") suspend fun getLoad(id: String): LaundryLoad?
     @Query("SELECT garmentId FROM load_garments WHERE loadId = :id") suspend fun members(id: String): List<String>
+    @Query("DELETE FROM load_garments WHERE loadId = :id") suspend fun clearMembers(id: String)
     @Query("UPDATE garments SET archived = :archived WHERE id = :id") suspend fun archive(id: String, archived: Boolean)
     @Query("DELETE FROM garments") suspend fun clearGarments()
     @Query("DELETE FROM loads") suspend fun clearLoads()
@@ -171,6 +173,26 @@ interface GarmentDao {
         require(decision.allowed)
         val load = LaundryLoad(name = name.trim(), maxCelsius = decision.maxCelsius!!, cycle = decision.cycle!!.name, endsAt = null, durationMinutes = durationMinutes)
         save(load); save(ids.map { LoadGarment(load.id, it) })
+    }
+    @Transaction suspend fun plannedLoadSnapshot(id: String): LoadSnapshot {
+        val load = requireNotNull(getLoad(id))
+        require(load.reminder().status == ReminderStatus.PLANNED)
+        return LoadSnapshot(load, members(id).toSet())
+    }
+    @Transaction suspend fun editPlannedLoad(expected: LaundryLoad, expectedMembers: Set<String>, ids: List<String>, name: String, durationMinutes: Int) {
+        val currentLoad = requireNotNull(getLoad(expected.id))
+        require(currentLoad == expected && members(expected.id).toSet() == expectedMembers) { "STALE_LOAD" }
+        require(currentLoad.reminder().status == ReminderStatus.PLANNED)
+        require(name.isNotBlank() && name.length <= 120)
+        Reminder(durationMinutes)
+        val current = getGarments(ids)
+        require(current.size == ids.size && current.none { it.archived })
+        val parts = getParts(ids)
+        val decision = LaundrySafety.machineLoad(current.map { it.candidate(parts) })
+        require(decision.allowed)
+        update(currentLoad.copy(name = name.trim(), durationMinutes = durationMinutes, maxCelsius = decision.maxCelsius!!, cycle = decision.cycle!!.name))
+        clearMembers(expected.id)
+        save(ids.map { LoadGarment(expected.id, it) })
     }
     @Transaction suspend fun start(id: String, now: Long) {
         val load = requireNotNull(getLoad(id))
@@ -242,11 +264,11 @@ class GarmentViewModel(application: Application) : AndroidViewModel(application)
     val fabricParts = dao.fabricParts().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val wears = dao.wears().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val error = MutableStateFlow(false)
-    private fun action(onResult: (Boolean) -> Unit = {}, block: suspend () -> Unit) {
+    private fun action(onResult: (Boolean) -> Unit = {}, reportError: Boolean = true, block: suspend () -> Unit) {
         viewModelScope.launch {
             try { block(); onResult(true) }
             catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { error.value = true; onResult(false) }
+            catch (_: Exception) { if (reportError) error.value = true; onResult(false) }
         }
     }
     fun save(garment: Garment, onResult: (Boolean) -> Unit = {}) = action(onResult) { dao.saveConfirmed(garment) }
@@ -254,11 +276,13 @@ class GarmentViewModel(application: Application) : AndroidViewModel(application)
     fun history(id: String) = dao.history(id)
     suspend fun profileDetails(id: String) = dao.profileDetails(id)
     fun loadGarments(id: String) = dao.loadGarments(id)
+    suspend fun plannedLoadSnapshot(id: String) = dao.plannedLoadSnapshot(id)
     fun repair(repair: Repair, onResult: (Boolean) -> Unit = {}) = action(onResult) { dao.recordRepair(repair) }
     fun saveProfile(profile: GarmentProfile, parts: List<FabricPart>, onResult: (Boolean) -> Unit) = action(onResult) { dao.saveProfile(profile, parts) }
     fun recordWear(wear: WearDay, onResult: (Boolean) -> Unit) = action(onResult) { dao.recordWear(wear) }
     fun removeWear(id: String, onResult: (Boolean) -> Unit = {}) = action(onResult) { dao.removeWear(id) }
     fun createLoad(ids: List<String>, name: String, minutes: Int = 60, onResult: (Boolean) -> Unit = {}) = action(onResult) { dao.createLoad(ids, name, minutes) }
+    fun editLoad(expected: LaundryLoad, expectedMembers: Set<String>, ids: List<String>, name: String, minutes: Int, onResult: (Boolean) -> Unit) = action(onResult, reportError = false) { dao.editPlannedLoad(expected, expectedMembers, ids, name, minutes) }
     fun start(id: String) = action { dao.start(id, System.currentTimeMillis()) }
     fun pause(id: String) = action { dao.pause(id, System.currentTimeMillis()) }
     fun resume(id: String) = action { dao.resume(id, System.currentTimeMillis()) }

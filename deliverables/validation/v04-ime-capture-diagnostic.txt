@@ -1,0 +1,19 @@
+
+com.garmentiva.app.LoadEditingWorkflowTest:
+Error in frenchEditorRendersAndSavesLocalizedWorkflow(com.garmentiva.app.LoadEditingWorkflowTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at com.garmentiva.app.LoadEditingWorkflowTest.frenchEditorRendersAndSavesLocalizedWorkflow(LoadEditingWorkflowTest.kt:111)
+
+
+Time: 18.464
+There was 1 failure:
+1) frenchEditorRendersAndSavesLocalizedWorkflow(com.garmentiva.app.LoadEditingWorkflowTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+	at com.garmentiva.app.LoadEditingWorkflowTest.frenchEditorRendersAndSavesLocalizedWorkflow(LoadEditingWorkflowTest.kt:111)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
