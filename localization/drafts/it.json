@@ -47,7 +47,7 @@
   "bleach": "Autorizzazione allo sbiancamento",
   "tumble": "Autorizzazione all'asciugatura in asciugatrice",
   "iron": "Permesso di stiratura",
-  "restriction_unknown": "Istruzioni sconosciute/qualificate",
+  "restriction_unknown": "Sconosciuto / istruzioni con condizioni aggiuntive",
   "restriction_allowed": "Esplicitamente consentito senza restrizioni aggiuntive",
   "restriction_forbidden": "Proibito",
   "confirmation": "Ho controllato l'etichetta originale e inserito le relative restrizioni. Le informazioni mancanti rimangono sconosciute.",

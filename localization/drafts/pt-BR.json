@@ -47,7 +47,7 @@
   "bleach": "Permissão de branqueamento",
   "tumble": "Permissão para secagem em tambor",
   "iron": "Permissão para passar a ferro",
-  "restriction_unknown": "Instrução desconhecida/qualificada",
+  "restriction_unknown": "Desconhecido / instruções com condições adicionais",
   "restriction_allowed": "Permitido explicitamente sem restrições adicionais",
   "restriction_forbidden": "Proibido",
   "confirmation": "Verifiquei o rótulo original e inseri suas restrições. As informações faltantes permanecem desconhecidas.",

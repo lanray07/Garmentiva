@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "status": "BLOCKED",
+  "distributed": false,
+  "testers_invited": false,
+  "app_id": "amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1",
+  "sku": "garmentiva_premium_lifetime",
+  "registered_product_id": "amzn1.dex.title.452b7de12ac443edbb1c5c886f9046eb",
+  "rvs_environment_for_lat": "lat",
+  "rvs_endpoint_family": "production",
+  "lat_receipts_isolated_from_production": true,
+  "prepared": [
+    "Local authenticated WSGI verification reference and tests",
+    "Atomic durable grant and fulfilment outbox",
+    "Verified delivery coordinator with no installed production adapters",
+    "Version-pinned safety wording review packets for 17 languages",
+    "LAT preflight checklist and required scenario matrix"
+  ],
+  "blocking": [
+    "Dedicated backend and identity provider not provisioned",
+    "RVS server secret and live receipt verification not configured or tested",
+    "Independent Amazon customer ownership binding and recovery protocol required",
+    "Authenticated Android transport and durable retry not installed",
+    "Advertised Premium benefits and idempotent actual delivery not validated",
+    "IAP description/icons and required test publication state incomplete",
+    "SDK/backend privacy, retention and deletion review incomplete",
+    "LAT signing identity and exact billing-enabled candidate not approved",
+    "Independent language safety review and device/accessibility/voice checks incomplete",
+    "LAT scenario execution and distribution authorization pending"
+  ],
+  "production_purchase_ui_enabled": false,
+  "scanner_runtime_enabled": false,
+  "independent_translation_safety_review": "BLOCKED",
+  "test_plan": "docs/LIVE_APP_TESTING.md"
+}

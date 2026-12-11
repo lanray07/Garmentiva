@@ -48,7 +48,7 @@
     <string name="bleach">Ağartma izni</string>
     <string name="tumble">Kurutma makinesinde kurutma izni</string>
     <string name="iron">Ütüleme izni</string>
-    <string name="restriction_unknown">Bilinmeyen / nitelikli talimat</string>
+    <string name="restriction_unknown">Bilinmiyor / ek koşullar içeren talimat</string>
     <string name="restriction_allowed">Ek kısıtlama olmaksızın açıkça izin verilmiştir</string>
     <string name="restriction_forbidden">Yasak</string>
     <string name="confirmation">Orijinal etiketi kontrol ettim ve kısıtlamalarını girdim. Eksik bilgi bilinmiyor.</string>
@@ -106,7 +106,7 @@
     <string name="stain_check_manufacturer">Bakım veya kumaş bilgileri eksik. İşlemden önce üretici talimatlarını kontrol edin.</string>
     <string name="stain_do_not_mix">Temizlik ürünlerini karıştırmayın. Çamaşır suyu, amonyak, asitler veya diğer temizleyicilerle karıştırıldığında tehlikeli gazlar açığa çıkarabilir.</string>
     <string name="stain_previous_treatment_review">Önceki ürünler kalıntı bırakabilir. Başka bir ürün eklemeyin; ürün üreticisine veya profesyonel bir temizleyiciye danışın.</string>
-    <string name="stain_professional_help">Bu tedavi profesyonel tavsiye gerektirir. Bu uygulamadan kimyasal tedavi uygulamayın.</string>
+    <string name="stain_professional_help">Bu lekenin giderilmesi için giysi temizleme uzmanına danışın. Bu uygulamaya dayanarak kimyasal işlem uygulamayın.</string>
     <string name="stain_check_label_and_product">Hem giysi etiketini hem de ürün talimatlarını kontrol edin. Bu uygulama bu leke için bir çözüm doğrulamamıştır.</string>
     <string name="safety_source">Güvenlik kaynağı: CDC — Çamaşır Suyu ile Temizlik ve Dezenfeksiyon. 10 Aralık 2026 tarihinde kontrol edildi. Temizlik ürünlerini asla karıştırmayın.</string>
     <string name="repairs">Tamir ve tasarruf günlüğü</string>

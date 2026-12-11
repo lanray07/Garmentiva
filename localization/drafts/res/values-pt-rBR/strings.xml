@@ -48,7 +48,7 @@
     <string name="bleach">Permissão de branqueamento</string>
     <string name="tumble">Permissão para secagem em tambor</string>
     <string name="iron">Permissão para passar a ferro</string>
-    <string name="restriction_unknown">Instrução desconhecida/qualificada</string>
+    <string name="restriction_unknown">Desconhecido / instruções com condições adicionais</string>
     <string name="restriction_allowed">Permitido explicitamente sem restrições adicionais</string>
     <string name="restriction_forbidden">Proibido</string>
     <string name="confirmation">Verifiquei o rótulo original e inseri suas restrições. As informações faltantes permanecem desconhecidas.</string>

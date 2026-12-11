@@ -38,7 +38,7 @@
     <string name="wash_unknown">Nieznany</string>
     <string name="wash_machine">Prać w pralce</string>
     <string name="wash_hand">Tylko pranie ręczne</string>
-    <string name="wash_do_not_wash">Nie myć</string>
+    <string name="wash_do_not_wash">Nie prać</string>
     <string name="wash_professional_only">Tylko czyszczenie profesjonalne</string>
     <string name="temperature">Maksymalna temperatura etykiety (°C)</string>
     <string name="cycle">Wymagany cykl</string>
@@ -48,7 +48,7 @@
     <string name="bleach">Zezwolenie na wybielanie</string>
     <string name="tumble">Zezwolenie na suszenie w suszarce bębnowej</string>
     <string name="iron">Zezwolenie na prasowanie</string>
-    <string name="restriction_unknown">Instrukcja nieznana/kwalifikowana</string>
+    <string name="restriction_unknown">Nieznane / instrukcje z dodatkowymi warunkami</string>
     <string name="restriction_allowed">Wyraźnie dozwolone bez dodatkowych ograniczeń</string>
     <string name="restriction_forbidden">Zabronione</string>
     <string name="confirmation">Sprawdziłem oryginalną etykietę i wprowadziłem jej ograniczenia. Brakujące informacje pozostają nieznane.</string>
@@ -105,8 +105,8 @@
     <string name="product_unknown">Nieznany produkt</string>
     <string name="stain_check_manufacturer">Informacje dotyczące pielęgnacji i materiału są niekompletne. Przed zastosowaniem zapoznaj się z instrukcją producenta.</string>
     <string name="stain_do_not_mix">Nie należy mieszać środków czyszczących. Wybielacz z amoniakiem, kwasami lub innymi środkami czyszczącymi może uwalniać niebezpieczne gazy.</string>
-    <string name="stain_previous_treatment_review">Poprzednie produkty mogą pozostawiać resztki. Nie dodawaj kolejnego produktu; skonsultuj się z producentem produktu lub profesjonalnym środkiem czyszczącym.</string>
-    <string name="stain_professional_help">Ta kuracja wymaga konsultacji z lekarzem. Nie stosuj leczenia chemicznego z tej aplikacji.</string>
+    <string name="stain_previous_treatment_review">Wcześniej użyte produkty mogą pozostawiać resztki. Nie dodawaj kolejnego produktu; skonsultuj się z producentem produktu lub specjalistą od czyszczenia odzieży.</string>
+    <string name="stain_professional_help">Usuwanie tej plamy wymaga porady specjalisty od czyszczenia odzieży. Nie stosuj środków chemicznych na podstawie tej aplikacji.</string>
     <string name="stain_check_label_and_product">Sprawdź zarówno metkę odzieży, jak i instrukcję produktu. Ta aplikacja nie potwierdziła skuteczności usuwania tej plamy.</string>
     <string name="safety_source">Źródło bezpieczeństwa: CDC — Czyszczenie i dezynfekcja wybielaczem. Sprawdzono 10 grudnia 2026 r. Nigdy nie mieszaj środków czyszczących.</string>
     <string name="repairs">Dziennik napraw i oszczędności</string>

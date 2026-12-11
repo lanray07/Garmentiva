@@ -48,7 +48,7 @@
     <string name="bleach">Autorizzazione allo sbiancamento</string>
     <string name="tumble">Autorizzazione all\'asciugatura in asciugatrice</string>
     <string name="iron">Permesso di stiratura</string>
-    <string name="restriction_unknown">Istruzioni sconosciute/qualificate</string>
+    <string name="restriction_unknown">Sconosciuto / istruzioni con condizioni aggiuntive</string>
     <string name="restriction_allowed">Esplicitamente consentito senza restrizioni aggiuntive</string>
     <string name="restriction_forbidden">Proibito</string>
     <string name="confirmation">Ho controllato l\'etichetta originale e inserito le relative restrizioni. Le informazioni mancanti rimangono sconosciute.</string>

@@ -11,3 +11,12 @@ Missing future locales are recorded as release blockers. A format defect in any 
 All 15 additional locales now have complete QA-only 283-entry drafts and validated generated XML. Their separate report is `localization/drafts/coverage-report.json`; the release-resource report deliberately still marks these locales missing. The document importer rejects largely unchanged English exports and formatter damage. Five additional synthetic import tests protect the document workflow.
 
 Remaining in order: independently review care/safety/voice wording, finish language selection and speech aliases for each approved locale, verify device fallback and formatting, test RTL and long text/large fonts/screen readers, then render each store locale from its actual translated UI. Current screenshots remain EN/FR only. Do not mark an untranslated or unreviewed language release-ready because English fallback renders.
+
+The next safety pass corrected 30 draft entries in 13 locales, including
+medical-advice mistranslations and garment-specific restriction terminology.
+These are model-authored editorial changes, not independent semantic approval.
+The overrides are recorded in `localization/safety-editorial-corrections.json`
+and included in the document importer corrections for reproducibility.
+`python scripts/prepare_safety_review.py --check` validates 17 version-pinned
+review packets (21 critical strings each). Their 357 review decisions remain
+PENDING; CI cannot approve a translation by inspecting a hash or placeholder.

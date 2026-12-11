@@ -47,7 +47,7 @@
   "bleach": "Bleekvergunning",
   "tumble": "Toestemming voor het drogen in de wasdroger",
   "iron": "Strijkvergunning",
-  "restriction_unknown": "Onbekende / gekwalificeerde instructie",
+  "restriction_unknown": "Onbekend / instructie met aanvullende voorwaarden",
   "restriction_allowed": "Uitdrukkelijk toegestaan zonder extra beperkingen",
   "restriction_forbidden": "Verboden",
   "confirmation": "Ik heb het originele label gecontroleerd en de beperkingen ingevoerd. Ontbrekende informatie blijft onbekend.",

@@ -47,7 +47,7 @@
   "bleach": "Izin pemutihan",
   "tumble": "Izin pengeringan putar",
   "iron": "Izin menyetrika",
-  "restriction_unknown": "Instruksi tidak diketahui / berkualifikasi",
+  "restriction_unknown": "Tidak diketahui / petunjuk dengan syarat tambahan",
   "restriction_allowed": "Diizinkan secara eksplisit tanpa batasan tambahan",
   "restriction_forbidden": "Terlarang",
   "confirmation": "Saya memeriksa label asli dan memasukkan batasannya. Informasi yang hilang masih belum diketahui.",

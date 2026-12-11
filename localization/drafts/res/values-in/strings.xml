@@ -48,7 +48,7 @@
     <string name="bleach">Izin pemutihan</string>
     <string name="tumble">Izin pengeringan putar</string>
     <string name="iron">Izin menyetrika</string>
-    <string name="restriction_unknown">Instruksi tidak diketahui / berkualifikasi</string>
+    <string name="restriction_unknown">Tidak diketahui / petunjuk dengan syarat tambahan</string>
     <string name="restriction_allowed">Diizinkan secara eksplisit tanpa batasan tambahan</string>
     <string name="restriction_forbidden">Terlarang</string>
     <string name="confirmation">Saya memeriksa label asli dan memasukkan batasannya. Informasi yang hilang masih belum diketahui.</string>

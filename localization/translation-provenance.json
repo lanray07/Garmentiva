@@ -10,70 +10,145 @@
   "locales": {
     "it": {
       "document_sha256": "92a20476c67f92a15a8b15308760b79f87d7e246b7f1b76bbe8283aed500c8bc",
-      "draft_sha256": "6a7d06558df4726b098d4b55b02e960b00578936d8d883f94b2b914a3d3a4a3e",
-      "entries": 283
+      "draft_sha256": "1abf764548ba0899e2a96e65fbcfeaf562066a1f515dadcef22dd8f9d082e8ba",
+      "entries": 283,
+      "imported_draft_sha256": "6a7d06558df4726b098d4b55b02e960b00578936d8d883f94b2b914a3d3a4a3e",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown"
+      ]
     },
     "pt-BR": {
       "document_sha256": "2c3d5968c315d5d2879a3d10057caa626d6a180791eaa96090b25d76cc94d65b",
-      "draft_sha256": "06ddc1fa24ae0bedb8b214fbde0576da5b6af6f0f109143973c2431dede445e1",
-      "entries": 283
+      "draft_sha256": "e141316f883728bafb45ab8d3020b47763445bfc8416585a61a3f3fb3636fa14",
+      "entries": 283,
+      "imported_draft_sha256": "06ddc1fa24ae0bedb8b214fbde0576da5b6af6f0f109143973c2431dede445e1",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown"
+      ]
     },
     "nl": {
       "document_sha256": "ea9d97e219f160751a000a741cc6c9010df5eead4997f47836e242b549cbf4c3",
-      "draft_sha256": "417c18f758a82af96e004713105f09283c35d21cf0174b61ee301a781cc6724d",
-      "entries": 283
+      "draft_sha256": "4e04e7fef95a1497de2bf099133c760c800d3c23baeaf5e5f3826ab0be9113f6",
+      "entries": 283,
+      "imported_draft_sha256": "417c18f758a82af96e004713105f09283c35d21cf0174b61ee301a781cc6724d",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown"
+      ]
     },
     "pl": {
       "document_sha256": "0784f7051f61d5e0235714cf4d3be7b5fc5a2080de9f78621a95e34f0eb2cea3",
-      "draft_sha256": "4733bfe87d08017b92b106a8a76bee2cc8093a95b786fbe2368d03851aa5c098",
-      "entries": 283
+      "draft_sha256": "fe8dc072ce2cb550fef20139a1b2f4650eea0efb9c820fa000e0cd6fcfd0e0e8",
+      "entries": 283,
+      "imported_draft_sha256": "4733bfe87d08017b92b106a8a76bee2cc8093a95b786fbe2368d03851aa5c098",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown",
+        "stain_previous_treatment_review",
+        "wash_do_not_wash",
+        "stain_professional_help"
+      ]
     },
     "ar": {
       "document_sha256": "655a8c0195fa78bcb569f0877d8915f49afc8b0cf049dce2540b6c35ab403dac",
-      "draft_sha256": "52dfda8f1c0ae300771334f5934f9c4aa532f7125e72cdce398822d1b21fb8d7",
-      "entries": 283
+      "draft_sha256": "d20224ab2027ae8235fdcb88dff5a2c5411cddfaeff67ef1ebaa14ef60b334d2",
+      "entries": 283,
+      "imported_draft_sha256": "52dfda8f1c0ae300771334f5934f9c4aa532f7125e72cdce398822d1b21fb8d7",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown",
+        "recognition_blocked",
+        "stain_professional_help"
+      ]
     },
     "hi": {
       "document_sha256": "36c189296fed3485b173dd484ea405e9739f4768c3859cd6c9235f3f4910cd30",
-      "draft_sha256": "7453de7eda3510cf74bb0eff73a27428ce86f40068ce3dc07e57c1921ae688e3",
-      "entries": 283
+      "draft_sha256": "6706a48e8646065f3a71bc018e25717e949607a6d332c1da402d861d7f484210",
+      "entries": 283,
+      "imported_draft_sha256": "7453de7eda3510cf74bb0eff73a27428ce86f40068ce3dc07e57c1921ae688e3",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown"
+      ]
     },
     "ja": {
       "document_sha256": "aaa7108e1768f1166559011a479ac9d6f2de022f9642716e730d22f8dd4c1368",
-      "draft_sha256": "5990c8739500bf149d927f00ca725168be6b0ef3616f69216bdcf1b4800cf4f0",
-      "entries": 283
+      "draft_sha256": "1ba06c501eeb989f0c19cc5aea7cb6b95e891ba24de9c4879b6d5e6aedd37929",
+      "entries": 283,
+      "imported_draft_sha256": "5990c8739500bf149d927f00ca725168be6b0ef3616f69216bdcf1b4800cf4f0",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown",
+        "wash_do_not_wash",
+        "wash_professional_only",
+        "restriction_forbidden",
+        "stain_professional_help"
+      ]
     },
     "ko": {
       "document_sha256": "cf2d208853f0ab9f5498b2ccd9c24c1263e498c8b1932947b17fd7f8b8b40ad7",
-      "draft_sha256": "1f4606a3a68d880ea8422afcb869a7053209defba574da3026772e4a82fac7cb",
-      "entries": 283
+      "draft_sha256": "b62a934446c07607f310c1a61f40a18c504c5d690c2850f56571ba38c9bdcc41",
+      "entries": 283,
+      "imported_draft_sha256": "1f4606a3a68d880ea8422afcb869a7053209defba574da3026772e4a82fac7cb",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown",
+        "wash_do_not_wash",
+        "wash_professional_only",
+        "stain_professional_help"
+      ]
     },
     "zh-Hans": {
       "document_sha256": "8b222bfee2f09acade0caee31772624dcb8ee411e4dc0ffde15a515105fb815b",
-      "draft_sha256": "b923a65d5ae1e5cf6ae60199e94abd1d42cc51755975849e090f890d66637791",
-      "entries": 283
+      "draft_sha256": "738f90efb71595780e9e48097c9ad38017cca37cbd793863fe6771954b2e4c4f",
+      "entries": 283,
+      "imported_draft_sha256": "b923a65d5ae1e5cf6ae60199e94abd1d42cc51755975849e090f890d66637791",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown",
+        "recognition_blocked",
+        "stain_professional_help"
+      ]
     },
     "zh-Hant": {
       "document_sha256": "da7bb8b0942cb577539d3ad09638cdc37ca33a11d6edec08ab607d7787e9b217",
-      "draft_sha256": "38b96f23f669b7255bc1c9e2b3270ec2a3fd8870d25efda2203c802ba6be935c",
-      "entries": 283
+      "draft_sha256": "99d4ccdb152c8efbada62aff990361ceda9515b460b7564e2843497a786dd3be",
+      "entries": 283,
+      "imported_draft_sha256": "38b96f23f669b7255bc1c9e2b3270ec2a3fd8870d25efda2203c802ba6be935c",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown",
+        "recognition_blocked",
+        "stain_professional_help"
+      ]
     },
     "tr": {
       "document_sha256": "3586c4fb890e28556048120f2d0be39cb22516b3f9fe85684e82df21d9236816",
-      "draft_sha256": "b4ee3ad7f6727e3657ed8750d6898cad0565d3661afa25d8263781a3c8826945",
-      "entries": 283
+      "draft_sha256": "8820be40c4e03f5471cf4d2d49f209fa4940103d2ed2eb27077473fb04b31920",
+      "entries": 283,
+      "imported_draft_sha256": "b4ee3ad7f6727e3657ed8750d6898cad0565d3661afa25d8263781a3c8826945",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown",
+        "stain_professional_help"
+      ]
     },
     "id": {
       "document_sha256": "dba49555c961b7dbb286c6b21cd3d8e4826509f3395e353807171b5d57e600e1",
-      "draft_sha256": "35aba7026d0c55d744d9b199cd6aa916a5d8da479da3289aaeadbb5a4ba1e80e",
-      "entries": 283
+      "draft_sha256": "fa8e20030dc802a69f631f58a601683fadbd5770f236e91118b533843b3b99c1",
+      "entries": 283,
+      "imported_draft_sha256": "35aba7026d0c55d744d9b199cd6aa916a5d8da479da3289aaeadbb5a4ba1e80e",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown"
+      ]
     },
     "sv": {
       "document_sha256": "72f6246f613d3d880239025052857ec246a09515368efe27f21b74f066a81da3",
-      "draft_sha256": "76a68a5cea9f3cefa21a82127616e7fe5e89f84cf8d7f16bf1eb2256bfcff96f",
-      "entries": 283
+      "draft_sha256": "b91262e7a54ab4467f50b6a775a3eb4a8aa35795080cdd491c24f026b11dc522",
+      "entries": 283,
+      "imported_draft_sha256": "76a68a5cea9f3cefa21a82127616e7fe5e89f84cf8d7f16bf1eb2256bfcff96f",
+      "safety_editorial_correction_keys": [
+        "restriction_unknown"
+      ]
     }
   },
   "post_generation_adjustments": "Explicit model-authored formatter/terminology edits in document-import-corrections.json; Android quoting and locale plurals in generator. No independent semantic approval.",
-  "rejected_exports": "Initial reused document sessions returned source English. They were rejected by native checks and a new largely-untranslated import guard; replacement sessions reload and upload fresh per locale."
+  "rejected_exports": "Initial reused document sessions returned source English. They were rejected by native checks and a new largely-untranslated import guard; replacement sessions reload and upload fresh per locale.",
+  "safety_editorial_corrections": {
+    "path": "localization/safety-editorial-corrections.json",
+    "author": "Codex model editorial pass",
+    "independent_approval": false,
+    "entries": 30
+  }
 }

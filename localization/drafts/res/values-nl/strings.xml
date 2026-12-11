@@ -48,7 +48,7 @@
     <string name="bleach">Bleekvergunning</string>
     <string name="tumble">Toestemming voor het drogen in de wasdroger</string>
     <string name="iron">Strijkvergunning</string>
-    <string name="restriction_unknown">Onbekende / gekwalificeerde instructie</string>
+    <string name="restriction_unknown">Onbekend / instructie met aanvullende voorwaarden</string>
     <string name="restriction_allowed">Uitdrukkelijk toegestaan zonder extra beperkingen</string>
     <string name="restriction_forbidden">Verboden</string>
     <string name="confirmation">Ik heb het originele label gecontroleerd en de beperkingen ingevoerd. Ontbrekende informatie blijft onbekend.</string>

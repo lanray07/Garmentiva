@@ -100,3 +100,22 @@ All 15 additional locales now have 283-entry machine drafts and deterministic QA
 Premium product discovery and restore UI now use the real Amazon SDK only in `.qa`. Production variants exclude the SDK. Purchases stay disabled in the UI; no unverified store callback grants an entitlement. Authenticated RVS deployment, durable retries/entitlements, fulfilment, final Premium benefits, real purchase/refund/pending/account-switch tests and LAT remain release gates. Scanner recognition remains unavailable. Native follow-up results are retained separately from the historical 0.5.0 signing and primary regression evidence.
 
 The focused Fire follow-up now passes: all 15 draft locales render through manual care review/More, four Premium UI cases pass, and three real SDK App Tester cases include SUCCESSFUL purchase plus restore. These are QA/sandbox results, not verified production entitlements or LAT. Receipt verification, authenticated identity, durable delivery/fulfilment and independent language/safety approval remain open.
+
+## Authenticated billing and safety-review preparation
+
+The local server reference now authenticates against a pinned HTTPS userinfo
+endpoint, requires an immutable operator-reviewed Amazon customer binding, and
+verifies receipts before atomically recording a durable grant and fulfilment
+outbox. LAT uses the live RVS endpoint but its own record namespace and requires
+a beta receipt. Production still rejects test/beta receipts. The separate Android
+coordination component requires actual durable benefit delivery before the SDK
+notifier; its production adapters are not installed. Neither component has been
+deployed or validated with real authenticated RVS receipts.
+
+The next editorial pass corrected 30 draft strings in 13 locales and generated
+357 pending safety wording review pairs across 17 languages. Independent review
+remains BLOCKED, and all additional locales remain QA-only. Earlier locale
+screenshots are historical and predate these corrections; they are not current
+store assets. `docs/LIVE_APP_TESTING.md` and
+`store/live-app-testing-readiness.json` record the concrete LAT handoff and blockers.
+No LAT distribution, production billing enablement or scanner activation occurred.

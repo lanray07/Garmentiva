@@ -48,7 +48,7 @@
     <string name="bleach">ब्लीचिंग अनुमति</string>
     <string name="tumble">टम्बल ड्राइंग की अनुमति</string>
     <string name="iron">इस्त्री करने की अनुमति</string>
-    <string name="restriction_unknown">अज्ञात / योग्य अनुदेश</string>
+    <string name="restriction_unknown">अज्ञात / अतिरिक्त शर्तों वाले निर्देश</string>
     <string name="restriction_allowed">अतिरिक्त प्रतिबंधों के बिना स्पष्ट रूप से अनुमति दी गई</string>
     <string name="restriction_forbidden">निषिद्ध</string>
     <string name="confirmation">मैंने मूल लेबल की जाँच की और उसके प्रतिबंध दर्ज किए। गुम जानकारी अज्ञात बनी हुई है।</string>

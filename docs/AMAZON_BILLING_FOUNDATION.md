@@ -20,6 +20,13 @@ The helper has **14 synthetic transport/ledger tests**, run with `python billing
 
 ## Integration gates
 
+Latest local implementation: `billing/verified_service.py` now supplies an
+authenticated WSGI reference with operator-reviewed customer bindings, durable
+grants, a fulfilment outbox, freshness and revocation checks. It is not deployed
+or connected to the Android UI. `VerifiedFulfilment` is a tested coordination
+component with no installed production adapters. See `billing/README.md` and
+`docs/LIVE_APP_TESTING.md` for exact implemented boundaries and remaining gates.
+
 1. Confirm the one-time Premium scope and exact approved Amazon SKU. Retrieve the actual app public key and verify the chosen pinned SDK version/dependencies. Do not invent product IDs or prices from design proposals.
 2. Choose and configure a server/authentication design that binds the app user to the correct Amazon user ID. The helper is **not an HTTP service** and does not establish this identity. Do not expose `decide()` or accept client-posted RVS bodies as verified evidence.
 3. Store the RVS developer shared secret only in server secret storage. It appears in the official RVS path: redact outbound proxy/access/APM logs, including URLs. Never place it in Android resources, command history, Git, exception messages or analytics. Keep receipt/customer IDs and the ledger private with appropriate retention/deletion and access controls.

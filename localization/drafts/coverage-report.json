@@ -19,7 +19,7 @@
         "many",
         "other"
       ],
-      "resource_sha256": "b4a21102c1ebb19e1505b2ec7f161014ac9700e70d201ebe25a8e98aa8ff5a6c"
+      "resource_sha256": "24c471d3c0531e600322f4b3f8015b2899a3ac1de10ccbcc87fb7333f4c4dbc8"
     },
     "de": {
       "translated": 283,
@@ -62,7 +62,7 @@
         "one",
         "other"
       ],
-      "resource_sha256": "584fb75f47ace61fbafea5144c096b3177956add3ec5042435f0be9477814708"
+      "resource_sha256": "5f5273bc6b309da4c2f508ccf5ded711abc5bade8cfee0c53f03adc3eeec4546"
     },
     "id": {
       "translated": 283,
@@ -75,7 +75,7 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "d56a500407f85222152430fbea2d4dc7593606b4dfa33db65a3aa1e2a232cd82"
+      "resource_sha256": "ca235985086b4b60f521aa3c6d5753e3462287cbdc6ef5d8c3123ccdcce49196"
     },
     "it": {
       "translated": 283,
@@ -90,7 +90,7 @@
         "many",
         "other"
       ],
-      "resource_sha256": "a007bbf88d131413483aa2c2665bf6c75d14090762da504d5f774fbd8490106e"
+      "resource_sha256": "019a655b1e2f4058c0d75fbe7b914e02478555baa73d99b3ba3ab23ca5372c65"
     },
     "ja": {
       "translated": 283,
@@ -103,7 +103,7 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "9be143415839745f9d8d56411a736fd8cc2ddb90e01fb92438722f9eedc4254d"
+      "resource_sha256": "bec53aa597b09c65ca44f72c3575633d832a7e5a0413451da63c5ec76cc4c446"
     },
     "ko": {
       "translated": 283,
@@ -116,7 +116,7 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "ad1e6fe6a4c6ad7d16512dbdff5983b7bc7efd46c876b548bde05c097877a431"
+      "resource_sha256": "77a29b76c731c976d02b30b077a1dfdfee45bac1e8858d3f720c73ed4201d14d"
     },
     "nl": {
       "translated": 283,
@@ -130,7 +130,7 @@
         "one",
         "other"
       ],
-      "resource_sha256": "d2837efa9b82fe2c65b6b294d4e1d1f5f81fe2335a7924d09a5d46beb7cc8b0c"
+      "resource_sha256": "bc7d76dfe11bc4a5c9aa254a5d2699cb1c2ce94123117ca91f0b70469ba47a3c"
     },
     "pl": {
       "translated": 283,
@@ -146,7 +146,7 @@
         "many",
         "other"
       ],
-      "resource_sha256": "3cef3768d7c657cb11e6a8e8ccdd9405b134d01e40a4985610265bf2f1671822"
+      "resource_sha256": "e0ed703fd3bf0c2119e323cde2ccbec67bef47261a3c9560b0dc4efef86d591f"
     },
     "pt-BR": {
       "translated": 283,
@@ -161,7 +161,7 @@
         "many",
         "other"
       ],
-      "resource_sha256": "d5343d0e3a5bd3e638a3f707a9b0114f92dda71a662e8bd2c17fc5a09f55868c"
+      "resource_sha256": "b52310ba39980167adb9bf4b0395b12495f5bfacdf3d860d8504e64af3b78b8d"
     },
     "sv": {
       "translated": 283,
@@ -175,7 +175,7 @@
         "one",
         "other"
       ],
-      "resource_sha256": "c0efe0b0e5c6918cdbb3567f2def45d411b9a3763294dc9c0c1359832bcf9989"
+      "resource_sha256": "653906e4fd39e3c9c2198c3a45b6a1a9474cffe8fb35d74647639cc934b9ff90"
     },
     "tr": {
       "translated": 283,
@@ -189,7 +189,7 @@
         "one",
         "other"
       ],
-      "resource_sha256": "043256c8a4a9ae0402a4740c587d9a041defa72b46d137cf42a2a22b48fe83fd"
+      "resource_sha256": "66ac85df039fbc3369f241c5b25a89933483a9aaa222b78d577879f5e72be9ba"
     },
     "zh-Hans": {
       "translated": 283,
@@ -202,7 +202,7 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "30c85af81a24ef06260aad4ec688043d3173c374b43c5f620e197a7cdc54c5fc"
+      "resource_sha256": "d0ba3e46d53fb729a5b5e326025cb8829a056e6eac89e75e2e71f946c0cc3d6b"
     },
     "zh-Hant": {
       "translated": 283,
@@ -215,7 +215,7 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "86f31269dd06ba5b947a36fa26876d6ca13fb31ea12d4aac9c125ba9452069b6"
+      "resource_sha256": "8459bcd89013bb6e956f669583891febd886886c525b5c0bf5f9c33526247b63"
     }
   }
 }

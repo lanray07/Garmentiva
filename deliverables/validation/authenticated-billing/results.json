@@ -1,0 +1,54 @@
+{
+  "scope": "Synthetic local checks; no live authenticated RVS or SDK FULFILLED evidence",
+  "production_ready": false,
+  "python_results": [
+    {
+      "file": "scripts/test_recognition_evidence.py",
+      "exit_code": 0,
+      "reported_tests": 8,
+      "source_sha256": "c52eb6c0cc744d31b9c76edc0cd74588b5423fe2cd6169d0504de623706234ea"
+    },
+    {
+      "file": "scripts/test_recognition_evaluation.py",
+      "exit_code": 0,
+      "reported_tests": 17,
+      "source_sha256": "aa63081b93af66b929818c44c06ed83949309cc12f3479deec0ff5cf340c9110"
+    },
+    {
+      "file": "scripts/test_localization_validation.py",
+      "exit_code": 0,
+      "reported_tests": 10,
+      "source_sha256": "7c264dbd710e018c9886efcdd7442ad95585863ebdad21ea5200d50532e0b185"
+    },
+    {
+      "file": "scripts/test_translation_document.py",
+      "exit_code": 0,
+      "reported_tests": 5,
+      "source_sha256": "58b5cfe19776ae874d9c4797390ef73cd0e49f2b1f5136713ef7150b05448533"
+    },
+    {
+      "file": "scripts/test_safety_review.py",
+      "exit_code": 0,
+      "reported_tests": 3,
+      "source_sha256": "da9d22f45082c42b97a0cc53f8c657aa992282e78151b6707fc599a54e7902f1"
+    },
+    {
+      "file": "billing/test_amazon_receipts.py",
+      "exit_code": 0,
+      "reported_tests": 14,
+      "source_sha256": "cde63e4a920ab40e67075f462b4920603b315207aae21d90450668daecd2077b"
+    },
+    {
+      "file": "billing/test_verified_service.py",
+      "exit_code": 0,
+      "reported_tests": 19,
+      "source_sha256": "c7f638b20cc7f7ac3460adeb3d9d014227d5b4b4bd6239157051ba6c645f55df"
+    }
+  ],
+  "python_tests": 76,
+  "implementation_sha256": {
+    "billing/amazon_receipts.py": "dd3a89e2e2268adc1e07852a8db724131ac937ae96dc2cc89ca82156223a047e",
+    "billing/verified_service.py": "a592010650c4404dad5e84255a7a153fe9334a4daa30bad62f55b3d3a572057d",
+    "amazon-iap/src/main/java/com/garmentiva/billing/amazon/VerifiedFulfilment.kt": "c6187c6db073a2ff1c53093fdf5af84168336ca82dec18e048fceb8739d8e9f5"
+  }
+}

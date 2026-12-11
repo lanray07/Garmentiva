@@ -48,7 +48,7 @@
     <string name="bleach">Blekningstillstånd</string>
     <string name="tumble">Tillstånd för torktumling</string>
     <string name="iron">Stryktillstånd</string>
-    <string name="restriction_unknown">Okänd / kvalificerad instruktion</string>
+    <string name="restriction_unknown">Okänt / instruktion med ytterligare villkor</string>
     <string name="restriction_allowed">Uttryckligen tillåtet utan ytterligare begränsningar</string>
     <string name="restriction_forbidden">Förbjudet</string>
     <string name="confirmation">Jag kontrollerade den ursprungliga etiketten och angav dess begränsningar. Saknad information är fortfarande okänd.</string>

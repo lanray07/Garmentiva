@@ -1,6 +1,7 @@
 """Server-only Amazon ENTITLED receipt verification foundation.
 
-No HTTP application, client integration, subscription support or deployed service.
+This module is the RVS transport/legacy ledger. verified_service.py supplies the
+separate authenticated WSGI pilot boundary; neither is deployed or app-connected.
 Only call after authenticating the app user and binding their Amazon user identity.
 Never package the shared secret, ledger or this service in the Android app.
 """
@@ -53,11 +54,17 @@ def decide(status, body, receipt_id, sku, production, now_ms):
 
 
 class RvsClient:
-    def __init__(self, secret, sku, *, production=False, transport=None):
+    def __init__(self, secret, sku, *, production=False, transport=None, environment=None):
         if type(production) is not bool: raise ValueError('Select a boolean RVS environment')
         if not all(isinstance(x, str) and x.strip() and len(x) <= 4096 for x in (secret, sku)):
             raise ValueError('Configure server secret and exact approved SKU')
-        self._secret, self.sku, self.production = secret, sku, production
+        self.environment = ('production' if production else 'sandbox') if environment is None else environment
+        if self.environment not in {'sandbox', 'lat', 'production'}:
+            raise ValueError('Unknown RVS environment')
+        if production and self.environment != 'production':
+            raise ValueError('Conflicting RVS configuration')
+        self._secret, self.sku = secret, sku
+        self.production = self.environment == 'production'
         self._transport = transport or self._request
 
     @staticmethod
@@ -78,12 +85,15 @@ class RvsClient:
     def verify(self, amazon_user_id, receipt_id, *, now_ms=None):
         if not all(isinstance(x, str) and x.strip() and len(x) <= 4096 for x in (amazon_user_id, receipt_id)):
             raise ValueError('Missing bound customer or receipt identity')
-        base = 'https://appstore-sdk.amazon.com/' + ('' if self.production else 'sandbox/')
+        base = 'https://appstore-sdk.amazon.com/' + ('sandbox/' if self.environment == 'sandbox' else '')
         url = base + 'version/1.0/verifyReceiptId/developer/' + quote(self._secret, safe='')
         url += '/user/' + quote(amazon_user_id, safe='') + '/receiptId/' + quote(receipt_id, safe='')
         status, body = self._transport(url)
-        return decide(status, body, receipt_id, self.sku, self.production,
-                      int(time.time() * 1000) if now_ms is None else now_ms)
+        decision = decide(status, body, receipt_id, self.sku, self.production,
+                          int(time.time() * 1000) if now_ms is None else now_ms)
+        if self.environment == 'lat' and decision.state == 'ACTIVE' and body.get('betaProduct') is not True:
+            return ReceiptDecision('REJECTED', 'LAT_RECEIPT_REQUIRED')
+        return decision
 
 
 class EntitlementLedger:
@@ -99,7 +109,7 @@ class EntitlementLedger:
             connection.execute('CREATE TABLE IF NOT EXISTS receipts (environment TEXT NOT NULL, receipt TEXT NOT NULL, customer TEXT NOT NULL, sku TEXT NOT NULL, state TEXT NOT NULL CHECK(state IN (\'ACTIVE\',\'REVOKED\')), verified_at INTEGER NOT NULL, PRIMARY KEY(environment,receipt))')
 
     def verify_and_record(self, client, amazon_user_id, receipt_id, *, now_ms=None):
-        if client.production is not self.production:
+        if client.production is not self.production or client.environment == 'lat':
             raise ValueError('Sandbox and production ledgers cannot be mixed')
         now_ms = int(time.time() * 1000) if now_ms is None else now_ms
         if type(now_ms) is not int or now_ms <= 0: raise ValueError('Invalid verification time')

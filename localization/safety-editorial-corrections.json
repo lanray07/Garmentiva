@@ -1,0 +1,58 @@
+{
+  "ar": {
+    "restriction_unknown": "غير معروف / تعليمات مشروطة",
+    "recognition_blocked": "التعرف التلقائي غير متاح. اقرأ الملصق الأصلي وأدخل تعليماته أدناه. لا يستخدم هذا التطبيق الذكاء الاصطناعي لتفسير الصور.",
+    "stain_professional_help": "تتطلب معالجة هذه البقعة نصيحة من متخصص في تنظيف الملابس. لا تستخدم أي معالجة كيميائية بناءً على هذا التطبيق."
+  },
+  "pl": {
+    "restriction_unknown": "Nieznane / instrukcje z dodatkowymi warunkami",
+    "stain_previous_treatment_review": "Wcześniej użyte produkty mogą pozostawiać resztki. Nie dodawaj kolejnego produktu; skonsultuj się z producentem produktu lub specjalistą od czyszczenia odzieży.",
+    "wash_do_not_wash": "Nie prać",
+    "stain_professional_help": "Usuwanie tej plamy wymaga porady specjalisty od czyszczenia odzieży. Nie stosuj środków chemicznych na podstawie tej aplikacji."
+  },
+  "ja": {
+    "restriction_unknown": "不明／条件付きの指示",
+    "wash_do_not_wash": "洗濯不可",
+    "wash_professional_only": "専門業者によるクリーニングのみ",
+    "restriction_forbidden": "禁止",
+    "stain_professional_help": "このシミの処理には衣類のクリーニング専門家の助言が必要です。このアプリに基づいて薬剤による処理を行わないでください。"
+  },
+  "ko": {
+    "restriction_unknown": "알 수 없음 / 조건이 있는 지침",
+    "wash_do_not_wash": "물세탁 금지",
+    "wash_professional_only": "전문 세탁만 가능",
+    "stain_professional_help": "이 얼룩 처리는 의류 세탁 전문가의 조언이 필요합니다. 이 앱을 근거로 화학 약품을 사용해 처리하지 마세요."
+  },
+  "zh-Hans": {
+    "restriction_unknown": "未知／附加条件的指示",
+    "recognition_blocked": "自动识别功能不可用。请阅读原始标签，并在下方输入标签说明。本应用不会使用人工智能解读照片。",
+    "stain_professional_help": "处理此污渍需要咨询衣物清洁专业人员。请勿根据此应用的内容使用化学品处理衣物。"
+  },
+  "zh-Hant": {
+    "restriction_unknown": "未知／附加條件的指示",
+    "recognition_blocked": "自動辨識功能無法使用。請閱讀原始標籤，並在下方輸入標籤說明。本應用程式不會使用人工智慧解讀照片。",
+    "stain_professional_help": "處理此污漬需要諮詢衣物清潔專業人員。請勿根據此應用程式的內容使用化學品處理衣物。"
+  },
+  "tr": {
+    "restriction_unknown": "Bilinmiyor / ek koşullar içeren talimat",
+    "stain_professional_help": "Bu lekenin giderilmesi için giysi temizleme uzmanına danışın. Bu uygulamaya dayanarak kimyasal işlem uygulamayın."
+  },
+  "hi": {
+    "restriction_unknown": "अज्ञात / अतिरिक्त शर्तों वाले निर्देश"
+  },
+  "id": {
+    "restriction_unknown": "Tidak diketahui / petunjuk dengan syarat tambahan"
+  },
+  "it": {
+    "restriction_unknown": "Sconosciuto / istruzioni con condizioni aggiuntive"
+  },
+  "nl": {
+    "restriction_unknown": "Onbekend / instructie met aanvullende voorwaarden"
+  },
+  "pt-BR": {
+    "restriction_unknown": "Desconhecido / instruções com condições adicionais"
+  },
+  "sv": {
+    "restriction_unknown": "Okänt / instruktion med ytterligare villkor"
+  }
+}

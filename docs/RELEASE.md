@@ -13,6 +13,11 @@ Do not submit version 0.5.0. Normal builds produce an unsigned development artif
 
 Current build requires no external environment secrets. Debug APKs are installable development artifacts; unsigned release APKs are not store-ready deliverables.
 
+The optional server-only authenticated billing reference and LAT preparation
+packet are documented in `billing/README.md` and `LIVE_APP_TESTING.md`. They do
+not enable production billing or constitute live RVS/LAT evidence. Automatic
+scanner recognition stays disabled and the additional 15 locales remain QA-only.
+
 ## Signing-candidate handoff
 
 See `SIGNING.md` for the implemented optional signing workflow. The local candidate key is provisional and has not been adopted for an Amazon release. Owner review of the public fingerprint and secure recoverable backup are required before using that identity commercially. A signed APK and successful emulator smoke check do not bypass any product, content, translation, provider or export requirement above. No production keystore was uploaded to CI; its signing tests use a separate disposable identity.
