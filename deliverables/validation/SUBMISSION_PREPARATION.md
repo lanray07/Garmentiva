@@ -24,3 +24,7 @@ Requirements were checked on 10 December 2026. Console/account-specific fields a
 ## Final local verification
 
 The default 0.4.1 regression suite passed all 43 cases on both devices, with 64 fresh JVM cases (150 primary executions, 107 distinct). The two capture cases remain separate. The regenerated HTML was rendered in fresh-profile headless Chrome and visually inspected. Its scripts were executed in a Node VM with local DOM stubs to verify initialization, locale visibility and edited-JSON preservation of both five-line feature lists, supplied contact and reviewer instructions. A newline-escaping issue found during this check was corrected before packaging. This does not test the inaccessible live Amazon console.
+
+## Current 0.5.0 regeneration
+
+The retained Compose 1.8.3 APK generated two passing native capture cases and sixteen actual EN/FR frames. Current local copy, provenance, field budgets, edited-JSON behaviour and image dimensions/hashes pass checks. The existing Amazon app/release IDs and standing adults18+/Yes choices are retained without marking current copy/assets as remotely verified. Historical0.4.1 assets and actual console observations are preserved. The current signed local candidate is deliberately excluded from the review ZIP and has not been uploaded.

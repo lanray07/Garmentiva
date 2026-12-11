@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.garmentiva.app/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.garmentiva.app/.MainActivity
+TotalTime: 2567
+WaitTime: 2569
+Complete

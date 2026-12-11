@@ -1,0 +1,109 @@
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preQaBuild UP-TO-DATE
+> Task :app:checkQaAarMetadata UP-TO-DATE
+> Task :app:generateQaResValues UP-TO-DATE
+> Task :app:mapQaSourceSetPaths UP-TO-DATE
+> Task :app:generateQaResources UP-TO-DATE
+> Task :app:mergeQaResources UP-TO-DATE
+> Task :app:packageQaResources UP-TO-DATE
+> Task :app:parseQaLocalResources UP-TO-DATE
+> Task :app:createQaCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksQa UP-TO-DATE
+> Task :app:processQaMainManifest UP-TO-DATE
+> Task :app:processQaManifest UP-TO-DATE
+> Task :app:processQaManifestForPackage UP-TO-DATE
+> Task :app:processQaResources UP-TO-DATE
+> Task :app:kspQaKotlin UP-TO-DATE
+> Task :app:compileQaKotlin UP-TO-DATE
+> Task :app:javaPreCompileQa UP-TO-DATE
+> Task :app:compileQaJavaWithJavac UP-TO-DATE
+> Task :app:bundleQaClassesToCompileJar UP-TO-DATE
+> Task :app:preQaAndroidTestBuild SKIPPED
+> Task :app:checkQaAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateQaAndroidTestResValues UP-TO-DATE
+> Task :app:mapQaAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateQaAndroidTestResources UP-TO-DATE
+> Task :app:mergeQaAndroidTestResources UP-TO-DATE
+> Task :app:processQaAndroidTestManifest UP-TO-DATE
+> Task :app:processQaAndroidTestResources UP-TO-DATE
+> Task :app:kspQaAndroidTestKotlin UP-TO-DATE
+> Task :app:compileQaAndroidTestKotlin UP-TO-DATE
+> Task :app:javaPreCompileQaAndroidTest UP-TO-DATE
+> Task :app:compileQaAndroidTestJavaWithJavac NO-SOURCE
+> Task :app:mergeQaShaders UP-TO-DATE
+> Task :app:compileQaShaders NO-SOURCE
+> Task :app:generateQaAssets UP-TO-DATE
+> Task :app:mergeQaAssets UP-TO-DATE
+> Task :app:compressQaAssets UP-TO-DATE
+> Task :app:checkQaDuplicateClasses UP-TO-DATE
+> Task :app:desugarQaFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexQa UP-TO-DATE
+> Task :app:mergeLibDexQa UP-TO-DATE
+> Task :app:dexBuilderQa UP-TO-DATE
+> Task :app:mergeProjectDexQa UP-TO-DATE
+> Task :app:mergeQaGlobalSynthetics UP-TO-DATE
+> Task :app:processQaJavaRes UP-TO-DATE
+> Task :app:mergeQaJavaResource UP-TO-DATE
+> Task :app:mergeQaJniLibFolders UP-TO-DATE
+> Task :app:mergeQaNativeLibs UP-TO-DATE
+> Task :app:stripQaDebugSymbols UP-TO-DATE
+> Task :app:validateSigningQa UP-TO-DATE
+> Task :app:writeQaAppMetadata UP-TO-DATE
+> Task :app:writeQaSigningConfigVersions UP-TO-DATE
+> Task :app:packageQa UP-TO-DATE
+> Task :app:createQaApkListingFileRedirect UP-TO-DATE
+> Task :app:mergeQaAndroidTestShaders UP-TO-DATE
+> Task :app:compileQaAndroidTestShaders NO-SOURCE
+> Task :app:generateQaAndroidTestAssets UP-TO-DATE
+> Task :app:mergeQaAndroidTestAssets UP-TO-DATE
+> Task :app:compressQaAndroidTestAssets UP-TO-DATE
+> Task :app:checkQaAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:desugarQaAndroidTestFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexQaAndroidTest UP-TO-DATE
+> Task :app:mergeLibDexQaAndroidTest UP-TO-DATE
+> Task :app:dexBuilderQaAndroidTest UP-TO-DATE
+> Task :app:mergeProjectDexQaAndroidTest UP-TO-DATE
+> Task :app:mergeQaAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:processQaAndroidTestJavaRes UP-TO-DATE
+> Task :app:mergeQaAndroidTestJavaResource UP-TO-DATE
+> Task :app:mergeQaAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeQaAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripQaAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningQaAndroidTest UP-TO-DATE
+> Task :app:writeQaAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:packageQaAndroidTest UP-TO-DATE
+> Task :app:createQaAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:connectedQaAndroidTest
+Starting 43 tests on KFTRWI - 9
+Starting 43 tests on Carmaintro_API36(AVD) - 16
+
+KFTRWI - 9 Tests 7/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 6/43 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 17/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 7/43 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 19/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 16/43 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 37/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 17/43 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 40/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 18/43 completed. (0 skipped) (0 failed)
+KFTRWI - 9 Tests 43/43 completed. (0 skipped) (0 failed)
+Finished 43 tests on KFTRWI - 9
+Carmaintro_API36(AVD) - 16 Tests 19/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 27/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 38/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 39/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 40/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 41/43 completed. (0 skipped) (0 failed)
+Carmaintro_API36(AVD) - 16 Tests 42/43 completed. (0 skipped) (0 failed)
+Finished 43 tests on Carmaintro_API36(AVD) - 16
+
+BUILD SUCCESSFUL in 3m 5s
+68 actionable tasks: 1 executed, 67 up-to-date

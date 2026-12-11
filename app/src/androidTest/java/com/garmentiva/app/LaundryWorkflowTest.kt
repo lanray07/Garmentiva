@@ -34,12 +34,16 @@ class LaundryWorkflowTest {
         }
         db.close()
         fun button(text: String): SemanticsNodeInteraction {
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("load-$loadId"))
+            compose.awaitListItem(hasTestTag("load-$loadId"))
             return compose.onNode(hasText(text) and hasAnyAncestor(hasTestTag("load-$loadId")))
         }
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.onNodeWithText("Laundry").performClick()
-            button("Start reminder").performScrollTo().performClick()
+            val start = button("Start reminder").performScrollTo()
+            compose.waitUntil(10000) {
+                compose.onAllNodes(hasText("Start reminder") and hasAnyAncestor(hasTestTag("load-$loadId")) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+            }
+            start.assertIsEnabled().performClick()
             compose.waitUntil(10000) { compose.onAllNodes(hasText("Pause reminder") and hasAnyAncestor(hasTestTag("load-$loadId"))).fetchSemanticsNodes().isNotEmpty() }
             button("Pause reminder").performScrollTo().performClick()
             compose.waitUntil(10000) { compose.onAllNodes(hasText("Resume reminder") and hasAnyAncestor(hasTestTag("load-$loadId"))).fetchSemanticsNodes().isNotEmpty() }
@@ -67,7 +71,7 @@ class LaundryWorkflowTest {
         db.close()
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.onNodeWithText("Garments").performClick()
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("garment-${garment.id}"))
+            compose.awaitListItem(hasTestTag("garment-${garment.id}"))
             compose.onNode(hasText("Confirmed label history") and hasAnyAncestor(hasTestTag("garment-${garment.id}"))).performScrollTo().performClick()
             compose.onNode(hasText("Care record 2") and hasAnyAncestor(isDialog())).assertExists()
             compose.onNode(hasText("Do not wash") and hasAnyAncestor(isDialog())).assertExists()

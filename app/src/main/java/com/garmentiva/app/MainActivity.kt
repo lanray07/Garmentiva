@@ -41,6 +41,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.lifecycleScope
 import com.garmentiva.core.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -53,6 +54,7 @@ import java.util.Currency
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
+    private var openLaundry by mutableIntStateOf(0)
     override fun attachBaseContext(base: android.content.Context) {
         val language = base.getSharedPreferences("settings", MODE_PRIVATE).getString("language", "") ?: ""
         val config = Configuration(base.resources.configuration)
@@ -67,7 +69,21 @@ class MainActivity : ComponentActivity() {
                 hide(WindowInsetsCompat.Type.systemBars())
             }
         }
-        setContent { Garmentiva() }
+        if (intent.getBooleanExtra(LaundryNotifications.OPEN_LAUNDRY, false)) {
+            openLaundry++; intent.removeExtra(LaundryNotifications.OPEN_LAUNDRY)
+        }
+        setContent { Garmentiva(openLaundry = openLaundry) }
+    }
+    override fun onResume() {
+        super.onResume()
+        lifecycleScope.launch(Dispatchers.IO) { LaundryNotifications.reconcile(applicationContext) }
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(LaundryNotifications.OPEN_LAUNDRY, false)) {
+            openLaundry++; intent.removeExtra(LaundryNotifications.OPEN_LAUNDRY)
+        }
     }
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
@@ -77,7 +93,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable fun Garmentiva(vm: GarmentViewModel = viewModel()) {
+@Composable fun Garmentiva(vm: GarmentViewModel = viewModel(), openLaundry: Int = 0) {
     val dark = isSystemInDarkTheme()
     val scheme = if (dark) darkColorScheme(
         primary = Color(0xFFA8C5B5), primaryContainer = Color(0xFF244A43), onPrimaryContainer = Color(0xFFF5EBDD),
@@ -104,6 +120,7 @@ class MainActivity : ComponentActivity() {
         val prefs = remember { context.getSharedPreferences("settings", Activity.MODE_PRIVATE) }
         var onboarding by rememberSaveable { mutableStateOf(!prefs.getBoolean("onboarded", false)) }
         var page by rememberSaveable { mutableIntStateOf(0) }
+        LaunchedEffect(openLaundry) { if (openLaundry > 0) page = 2 }
         val pageScroll = List(5) { rememberLazyListState() }
         var editing by remember { mutableStateOf<Garment?>(null) }
         var historyGarment by remember { mutableStateOf<Garment?>(null) }
@@ -351,6 +368,7 @@ fun parseAmount(text: String, locale: Locale): BigDecimal {
     DisposableEffect(Unit) { val engine = TextToSpeech(context) { status -> speechReady = status == TextToSpeech.SUCCESS }; tts = engine; onDispose { engine.stop(); engine.shutdown() } }
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Heading(s(R.string.more))
+        LaundryNotificationSettings()
         Choice(s(R.string.language), listOf("", "en", "fr"), prefs.getString("language", "") ?: "", { when(it) { "en" -> "English"; "fr" -> "Français"; else -> s(R.string.system_language) } }) { prefs.edit().putString("language", it).apply(); (context as? Activity)?.recreate() }
         Text(s(R.string.language_note))
         Heading(s(R.string.privacy)); Text(s(R.string.privacy_detail))

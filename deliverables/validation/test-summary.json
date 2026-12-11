@@ -1,33 +1,9 @@
 {
   "date": "2026-12-11",
-  "app_version": "0.4.1",
+  "app_version": "0.5.0",
   "instrumentation_package": "com.garmentiva.app.qa",
   "test_build_type": "qa",
   "suites": [
-    {
-      "name": "com.garmentiva.app.CareAndTimerTest",
-      "tests": "43",
-      "failures": "0",
-      "errors": "0",
-      "skipped": "0",
-      "file": "TEST-Carmaintro_API36(AVD) - 16-_app-.xml",
-      "timestamp": "2026-12-10T18:15:06",
-      "classes": [
-        "com.garmentiva.app.CareAndTimerTest",
-        "com.garmentiva.app.ImageTest",
-        "com.garmentiva.app.LaundryWorkflowTest",
-        "com.garmentiva.app.LoadEditingTest",
-        "com.garmentiva.app.LoadEditingWorkflowTest",
-        "com.garmentiva.app.LocaleMoneyTest",
-        "com.garmentiva.app.LocaleWorkflowTest",
-        "com.garmentiva.app.MigrationTest",
-        "com.garmentiva.app.PersistenceTest",
-        "com.garmentiva.app.ProfilePersistenceTest",
-        "com.garmentiva.app.ProfileWorkflowTest",
-        "com.garmentiva.app.SupportWorkflowTest",
-        "com.garmentiva.app.WorkflowTest"
-      ]
-    },
     {
       "name": "com.garmentiva.core.GarmentDetailsTest",
       "tests": "9",
@@ -35,7 +11,7 @@
       "errors": "0",
       "skipped": "0",
       "file": "TEST-com.garmentiva.core.GarmentDetailsTest.xml",
-      "timestamp": "2026-12-11T11:37:35.363Z",
+      "timestamp": "2026-12-11T13:12:49.197Z",
       "classes": [
         "com.garmentiva.core.GarmentDetailsTest"
       ]
@@ -47,7 +23,7 @@
       "errors": "0",
       "skipped": "0",
       "file": "TEST-com.garmentiva.core.ReminderTest.xml",
-      "timestamp": "2026-12-11T11:37:35.498Z",
+      "timestamp": "2026-12-11T13:12:49.491Z",
       "classes": [
         "com.garmentiva.core.ReminderTest"
       ]
@@ -59,28 +35,56 @@
       "errors": "0",
       "skipped": "0",
       "file": "TEST-com.garmentiva.core.SafetyTest.xml",
-      "timestamp": "2026-12-11T11:37:35.528Z",
+      "timestamp": "2026-12-11T13:12:49.523Z",
       "classes": [
         "com.garmentiva.core.SafetyTest"
       ]
     },
     {
-      "name": "com.garmentiva.app.CareAndTimerTest",
-      "tests": "43",
+      "name": "emulator-5562",
+      "tests": "53",
       "failures": "0",
       "errors": "0",
       "skipped": "0",
-      "file": "TEST-KFTRWI - 9-_app-.xml",
-      "timestamp": "2026-12-10T18:13:59",
+      "file": "TEST-device-emulator-5562.xml",
+      "timestamp": null,
       "classes": [
         "com.garmentiva.app.CareAndTimerTest",
         "com.garmentiva.app.ImageTest",
+        "com.garmentiva.app.LaundryNotificationTest",
         "com.garmentiva.app.LaundryWorkflowTest",
         "com.garmentiva.app.LoadEditingTest",
         "com.garmentiva.app.LoadEditingWorkflowTest",
         "com.garmentiva.app.LocaleMoneyTest",
         "com.garmentiva.app.LocaleWorkflowTest",
         "com.garmentiva.app.MigrationTest",
+        "com.garmentiva.app.NotificationSettingsWorkflowTest",
+        "com.garmentiva.app.PersistenceTest",
+        "com.garmentiva.app.ProfilePersistenceTest",
+        "com.garmentiva.app.ProfileWorkflowTest",
+        "com.garmentiva.app.SupportWorkflowTest",
+        "com.garmentiva.app.WorkflowTest"
+      ]
+    },
+    {
+      "name": "G001KT0620330AWU",
+      "tests": "53",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "file": "TEST-device-G001KT0620330AWU.xml",
+      "timestamp": null,
+      "classes": [
+        "com.garmentiva.app.CareAndTimerTest",
+        "com.garmentiva.app.ImageTest",
+        "com.garmentiva.app.LaundryNotificationTest",
+        "com.garmentiva.app.LaundryWorkflowTest",
+        "com.garmentiva.app.LoadEditingTest",
+        "com.garmentiva.app.LoadEditingWorkflowTest",
+        "com.garmentiva.app.LocaleMoneyTest",
+        "com.garmentiva.app.LocaleWorkflowTest",
+        "com.garmentiva.app.MigrationTest",
+        "com.garmentiva.app.NotificationSettingsWorkflowTest",
         "com.garmentiva.app.PersistenceTest",
         "com.garmentiva.app.ProfilePersistenceTest",
         "com.garmentiva.app.ProfileWorkflowTest",
@@ -89,7 +93,7 @@
       ]
     }
   ],
-  "unique_tests": 107,
-  "total": 150,
+  "unique_tests": 117,
+  "total": 170,
   "failures": 0
 }

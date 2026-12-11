@@ -49,3 +49,7 @@ Minimum API is 26. Fire OS 6/API 25 devices are therefore excluded. Fire OS 7/AP
 ## NOT TESTED — voice certification
 
 Device speech integration opens only after the provider-processing disclosure. Exact routed commands: English `home`, `garments`, `laundry`, `care`, `more`; French `accueil`, `vêtements`, `lessive`, `entretien`, `plus`. These mappings are implemented; speech/accent recognition is not certified. The selected device language is requested from the provider. Unsupported, cancelled or unrecognised results return to touch interaction. TTS checks initialization/language availability and supports stopping speech. No edits, purchases, chemical instructions or care restrictions can be changed by voice.
+
+## Version 0.5.0 current checks
+
+The retained Compose 1.8.3 build passed 53 QA cases on the physical Fire HD 10/API 28 and 53 on the owned AOSP Android 36 AVD. Real local alarm delivery and optional notification controls are included. Android 36 system animations were disabled for instrumentation and restored afterward; Fire retained normal animations. Eleven modal cases and a real permission-denial check passed separately. Other physical Fire configurations, long Doze/reboot notification behaviour, actual voice/camera and billing remain unverified. Exact-device evidence is in validation/LAUNDRY_NOTIFICATIONS.md.

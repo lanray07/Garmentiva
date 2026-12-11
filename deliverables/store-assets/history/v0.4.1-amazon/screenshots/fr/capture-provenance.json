@@ -1,0 +1,23 @@
+{
+  "package": "com.garmentiva.app.preview",
+  "app_version": "0.4.1-preview",
+  "apk_sha256": "38f0eee96aeb1f016cf114c81e8d3990f0daefde1d71a3311976a9e35a1d4355",
+  "product_version": "0.4.1",
+  "locale": "fr",
+  "device_model": "KFTRWI",
+  "api": 28,
+  "width": 1920,
+  "height": 1200,
+  "captured_at_utc": "2026-12-10T18:00:58.992Z",
+  "fixture": "Fictional demonstration records; no personal household data",
+  "images": [
+    "01-home.png",
+    "02-garments.png",
+    "03-manual-label-review.png",
+    "04-laundry-planner.png",
+    "05-planned-load.png",
+    "06-cost-per-wear.png",
+    "07-repair-journal.png",
+    "08-care-history.png"
+  ]
+}

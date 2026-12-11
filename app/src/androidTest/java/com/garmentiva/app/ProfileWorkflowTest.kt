@@ -27,7 +27,7 @@ class ProfileWorkflowTest {
     }
     private fun openDetails(g: Garment) {
         compose.onNodeWithText("Garments").performClick()
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("garment-${g.id}"))
+        compose.awaitListItem(hasTestTag("garment-${g.id}"))
         compose.onNode(hasText("Details, wears & costs") and hasAnyAncestor(hasTestTag("garment-${g.id}"))).performScrollTo().performClick()
         compose.waitUntil(10000) { compose.onAllNodesWithText("Edit garment details").fetchSemanticsNodes().isNotEmpty() }
     }
@@ -37,7 +37,7 @@ class ProfileWorkflowTest {
         runBlocking { db.dao().recordRepair(repair) }; db.close()
         ActivityScenario.launch(MainActivity::class.java).use {
             compose.onNodeWithText("Care").performClick()
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("repair-${repair.id}"))
+            compose.awaitListItem(hasTestTag("repair-${repair.id}"))
             compose.onNode(hasText("Actual repair cost not recorded") and hasAnyAncestor(hasTestTag("repair-${repair.id}"))).assertExists()
             compose.onNode(hasText("Edit repair") and hasAnyAncestor(hasTestTag("repair-${repair.id}"))).performScrollTo().performClick()
             compose.onNode(hasText("Planned") and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
@@ -45,8 +45,8 @@ class ProfileWorkflowTest {
             compose.onNode(hasSetTextAction() and hasText("Actual repair cost") and hasAnyAncestor(isDialog())).performScrollTo().performTextReplacement("15")
             compose.onNode(hasText("Record repair") and hasAnyAncestor(isDialog())).performScrollTo().performClick()
             compose.waitUntil(10000) { compose.onAllNodes(hasText("Record repair") and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isEmpty() }
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("repair-${repair.id}"))
-            compose.waitUntil(10000) { compose.onAllNodes(hasText("Completed") and hasAnyAncestor(hasTestTag("repair-${repair.id}"))).fetchSemanticsNodes().isNotEmpty() }
+            compose.awaitListItem(hasTestTag("repair-${repair.id}"))
+            compose.awaitListItem(hasText("Completed") and hasAnyAncestor(hasTestTag("repair-${repair.id}")))
             compose.onNode(hasText("Completed") and hasAnyAncestor(hasTestTag("repair-${repair.id}"))).assertExists()
             compose.onNode(hasText("Recorded repair cost: £15.00") and hasAnyAncestor(hasTestTag("repair-${repair.id}"))).assertExists()
             compose.onNode(hasText("Estimated replacement cost avoided: £65.00") and hasAnyAncestor(hasTestTag("repair-${repair.id}"))).assertExists()

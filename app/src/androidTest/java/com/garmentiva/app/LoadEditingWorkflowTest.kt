@@ -31,7 +31,7 @@ class LoadEditingWorkflowTest {
     }
     private fun open(load: LaundryLoad, french: Boolean = false) {
         compose.onNodeWithText(if (french) "Lessive" else "Laundry").performClick()
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("load-${load.id}"))
+        compose.awaitListItem(hasTestTag("load-${load.id}"))
         compose.onNode(hasText(if (french) "Modifier la lessive prévue" else "Edit planned load") and hasAnyAncestor(hasTestTag("load-${load.id}"))).performScrollTo().performClick()
         compose.waitUntil(10000) { compose.onAllNodesWithTag("edit-load-name").fetchSemanticsNodes().isNotEmpty() }
     }
@@ -55,7 +55,8 @@ class LoadEditingWorkflowTest {
             dialogText("Save planned load").assertIsNotEnabled()
             replace("edit-load-duration", "45")
             dialogText("Save planned load").assertIsEnabled().performClick(); waitClosed()
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasTestTag("load-${load.id}"))
+            compose.awaitListItem(hasText("QA edited gentle load") and hasAnyAncestor(hasTestTag("load-${load.id}")))
+            compose.awaitListItem(hasText(b.name) and hasAnyAncestor(hasTestTag("load-${load.id}")))
             compose.onNode(hasText("QA edited gentle load") and hasAnyAncestor(hasTestTag("load-${load.id}"))).assertExists()
             compose.waitForIdle(); captureQa("en-tablet-edited-load.png")
         }

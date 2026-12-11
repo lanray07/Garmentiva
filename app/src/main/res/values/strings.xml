@@ -53,7 +53,7 @@
     <string name="timer_cancelled">Load cancelled</string>
     <string name="timer_completed">Marked completed by you</string>
     <string name="timer_duration">Reminder duration: %1$d minutes</string>
-    <string name="timer_availability">Reminders appear while this app is open. Background notifications are not enabled in this development build.</string>
+    <string name="timer_availability">Optional background reminders can be enabled in More. Delivery may be delayed by battery restrictions or device settings. Force-stopping the app prevents reminders until you reopen it.</string>
     <string name="issue_planned_settings_changed">The saved temperature or cycle no longer meets the current care instructions. Cancel this load and plan a new one.</string>
     <string name="issue_archived_garment">This load contains an archived garment. Remove archived garments from a planned load, or cancel the load.</string>
     <plurals name="reminder_minutes"><item quantity="one">Reminder in %1$d minute</item><item quantity="other">Reminder in %1$d minutes</item></plurals>
@@ -85,4 +85,12 @@
     <string name="support_email_link">Email support</string>
     <string name="support_contact">Support: %1$s</string>
     <string name="external_unavailable">No suitable browser or email app is available. Support: banksmi@mail.com</string>
+    <string name="notifications_title">Laundry notifications</string>
+    <string name="notification_channel_detail">Optional reminders to check your laundry. They never confirm that a cycle has finished.</string>
+    <string name="notifications_enable">Notify me when a laundry reminder is due</string>
+    <string name="notification_due_title">Time to check your laundry</string>
+    <string name="notification_due_body">Your saved reminder is due. Open Garmentiva to check your laundry and mark it completed yourself.</string>
+    <string name="notifications_blocked">Notifications are blocked. Allow them in device settings, or keep using reminders inside the app.</string>
+    <string name="notifications_failed">Background reminders could not be updated. Reopen the app to retry; check the in-app reminder in the meantime.</string>
+    <string name="notifications_settings">Open notification settings</string>
 </resources>

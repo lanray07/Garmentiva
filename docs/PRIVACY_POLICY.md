@@ -1,6 +1,6 @@
 # Garmentiva privacy policy
 
-Last updated: 10 December 2026. Applies to the current Garmentiva 0.4.1 development build. The project is maintained at [lanray07/Garmentiva](https://github.com/lanray07/Garmentiva). Contact: [banksmi@mail.com](mailto:banksmi@mail.com).
+Last updated: 11 December 2026. Applies to the current Garmentiva 0.5.0 development build. The project is maintained at [lanray07/Garmentiva](https://github.com/lanray07/Garmentiva). Contact: [banksmi@mail.com](mailto:banksmi@mail.com).
 
 ## Your clothing records
 
@@ -17,6 +17,12 @@ Importing a photo uses your chosen document provider. Taking a photo opens an av
 Voice navigation is optional. After an explanation in Garmentiva, it opens the device’s speech-recognition service. That provider may process audio online under its own terms and settings. Garmentiva receives recognized text to match a small set of navigation commands; it does not store an audio recording. You can use touch controls instead.
 
 Optional spoken safety information uses an available device text-to-speech engine. Language and offline availability depend on that engine. You can stop spoken output. Garmentiva does not operate its own speech service. Review your device/provider settings before choosing these features.
+
+## Optional laundry notifications
+
+Background reminders are off by default. You can enable them in More and allow notifications in device settings. Garmentiva schedules reminders locally, using saved laundry deadlines and a private record of deadlines already notified. Notification text is generic and does not include garment names, photos or financial details. It sends no notification data to a server.
+
+You can disable this feature in More or device settings. Pausing, cancelling or completing a reminder removes its notification; deleting all local records cancels their notifications and clears their notification receipts. Device settings and battery restrictions can delay delivery. Force-stopping the app prevents reminders until you reopen it. Reboot, app update and clock-change handling rebuild schedules from saved records when the operating system permits it. A notification does not monitor the appliance or confirm a completed cycle.
 
 ## Support and external links
 

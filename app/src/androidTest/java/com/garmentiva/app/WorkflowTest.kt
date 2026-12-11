@@ -23,14 +23,14 @@ class WorkflowTest {
         compose.onNode(hasSetTextAction() and hasText("Garment name")).performScrollTo().performTextInput(garmentName)
         compose.onNodeWithText("Save confirmed record").assertIsNotEnabled()
         compose.onNodeWithText("I checked the original label and entered its restrictions. Missing information remains unknown.").performScrollTo().performClick()
+        compose.waitForIdle(); captureQa("en-tablet-manual-confirmation-before-save.png")
         compose.onNodeWithText("Save confirmed record").assertIsEnabled().performClick()
-        compose.onNodeWithText("Garments").performClick()
+        // Do not send a navigation tap through a still-open modal while Room saves.
         compose.waitUntil(10000) {
-            try {
-                compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(garmentName))
-                true
-            } catch (_: AssertionError) { false }
+            compose.onAllNodes(hasText("Save confirmed record") and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isEmpty()
         }
+        compose.onNodeWithText("Garments").performClick()
+        compose.awaitListItem(hasText(garmentName))
         compose.onNodeWithText(garmentName).assertExists()
         compose.onNodeWithText("Laundry").performClick()
         compose.onNodeWithText(garmentName).performScrollTo().performClick()

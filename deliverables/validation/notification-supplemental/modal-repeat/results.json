@@ -1,0 +1,86 @@
+{
+  "serial": "emulator-5562",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 11,
+  "emulator_health_ok": true,
+  "tests": 11,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "d417c834cd116fc367a18bcd8140e7e517a877e4481ab1103dac3b1bd7deba9b",
+  "test_apk_sha256": "5be9969c129d0ef8beb9791f411abc00aa456bb074d8f1996393ba84d3bc39c2",
+  "animation_scales": {
+    "window_animation_scale": "0",
+    "transition_animation_scale": "0",
+    "animator_duration_scale": "0"
+  },
+  "elapsed_seconds": 61.656,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.LoadEditingWorkflowTest",
+      "test": "archivedMemberCanBeRemovedWithoutRelaxingItsCare",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingWorkflowTest",
+      "test": "staleEditorPreservesInputAndCannotOverwriteNewerDetails",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingWorkflowTest",
+      "test": "editChangesMembershipAndDurationAndCancelLeavesRecordsUntouched",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingWorkflowTest",
+      "test": "frenchEditorRendersAndSavesLocalizedWorkflow",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfileWorkflowTest",
+      "test": "compositionAboveOneHundredDisablesSaveAndValidCorrectionPersists",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfileWorkflowTest",
+      "test": "plannedRepairCanBeCompletedWithAnExplicitActualCost",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfileWorkflowTest",
+      "test": "purchaseAndDuplicateWearEntryDriveRecordedCostPerWear",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.WorkflowTest",
+      "test": "manualCareEntryRequiresConfirmationAndPersists",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.WorkflowTest",
+      "test": "touchNavigationWorksWithoutVoiceOrCamera",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryWorkflowTest",
+      "test": "confirmedHistoryIsVisibleAndReadOnly",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryWorkflowTest",
+      "test": "timerControlsPersistTheirActions",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

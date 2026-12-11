@@ -4,6 +4,7 @@ No authentication, upload, network request or live store modification is perform
 """
 from pathlib import Path
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import html
 import json
@@ -20,6 +21,7 @@ VERSION_CODE = int(re.search(r'versionCode = (\d+)', BUILD).group(1))
 LISTINGS = json.loads((ROOT / 'store/listings.json').read_text(encoding='utf-8'))
 CONSOLE_RECORD_PATH = ROOT / 'store/amazon-console-state.json'
 CONSOLE_RECORD = json.loads(CONSOLE_RECORD_PATH.read_text(encoding='utf-8')) if CONSOLE_RECORD_PATH.exists() else None
+HISTORICAL_CONSOLE_RECORD = CONSOLE_RECORD
 if CONSOLE_RECORD:
     listing_hash = hashlib.sha256(json.dumps(LISTINGS, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()
     assets_match = all((OUT / name).is_file() and hashlib.sha256((OUT / name).read_bytes()).hexdigest() == digest
@@ -102,7 +104,7 @@ def validate(require_assets=True):
 
 def draft():
     data = {
-        'status': 'LOCAL_DRAFT_NOT_VERIFIED_IN_AMAZON', 'verified_on': '2026-12-10', 'app_version': VERSION,
+        'status': 'LOCAL_DRAFT_NOT_VERIFIED_IN_AMAZON', 'verified_on': None, 'generated_on': datetime.now(timezone.utc).date().isoformat(), 'app_version': VERSION,
         'console_access': {'status': 'NOT_VERIFIED_FROM_LOCAL_FILES', 'forms_saved': False, 'files_uploaded': False, 'submitted': False},
         'general': {'app_title': 'Garmentiva', 'app_sku': 'garmentiva-fire', 'suggested_app_sku': 'garmentiva-fire',
                     'sku_status': 'Proposed only; owner must approve before registering an identifier',
@@ -127,11 +129,26 @@ def draft():
                     'min_api': 26, 'target_api': 35, 'binary_to_upload': None, 'release_id': None,
                     'prohibited_binaries': ['com.garmentiva.app.qa', 'com.garmentiva.app.preview', 'unsigned release artifact'],
                     'device_selection': 'Exact signed-product verification required; do not select Fire TV or Vega OS for this tablet build',
-                    'testing_instructions': 'No login is required. Add a garment, read its original label and enter/confirm its restrictions manually. Laundry candidates use confirmed current care records; unknown or restrictive records can block a shared load. Planned loads can be edited before starting a reminder. Reminders run in-app only and do not control appliances. Record a purchase price, wear days and actual repair spending to view cost-per-recorded-wear figures; replacement costs avoided are estimates. Automatic recognition, validated stain recipes, purchases and background notifications are unavailable. Review RELEASE_READINESS.md before using this draft; do not submit the current development build.'},
-        'search_strategy': 'Intent-based hypotheses, not measured search volumes or a ranking promise. Do not target AI scanner, stain-removal recipes, background alerts, household profiles or purchases as enabled features.',
+                    'testing_instructions': 'No login is required. Add a garment, read its original label and enter/confirm its restrictions manually. Laundry candidates use confirmed current care records; unknown or restrictive records can block a shared load. Planned loads can be edited before starting a reminder. Optional local background reminders can be enabled in More; device settings may delay delivery. They do not control appliances. Record a purchase price, wear days and actual repair spending to view cost-per-recorded-wear figures; replacement costs avoided are estimates. Automatic recognition, validated stain recipes and purchases are unavailable. Review RELEASE_READINESS.md before using this draft; do not submit the current development build.'},
+        'search_strategy': 'Intent-based hypotheses, not measured search volumes or a ranking promise. Do not target AI scanner, stain-removal recipes, precise alarm timing, household profiles or purchases as enabled features.',
         'blocking_items': ['Current local copy has not been verified in console', 'Final publisher legal identity/attestations', 'SKU, territories and pricing approval', 'Independent safety/translation review', 'Unimplemented master-brief requirements', 'Production signing and exact-artifact validation'],
         'sources': SOURCES,
     }
+    if HISTORICAL_CONSOLE_RECORD and not CONSOLE_RECORD:
+        # Preserve the existing app and explicit owner choices without certifying new copy/assets.
+        historical = HISTORICAL_CONSOLE_RECORD
+        data['historical_console_reference'] = {key: historical[key] for key in ['app_id', 'release_id', 'app_version', 'verified_on', 'console_url']}
+        if historical.get('pending_update'): data['partial_console_update'] = historical['pending_update']
+        data['general']['amazon_app_id'] = historical['app_id']
+        data['general']['app_sku'] = historical.get('app_sku')
+        data['release']['release_id'] = historical['release_id']
+        audience = historical.get('target_audience', {})
+        if audience.get('owner_approved'):
+            data['policy_and_compliance']['target_audience'] = {'ages': audience['ages'], 'owner_approved': True, 'current_console_verified': False}
+        privacy = historical.get('privacy', {})
+        if privacy.get('owner_approved'):
+            data['policy_and_compliance']['privacy_questionnaire_answer'] = privacy['collect_or_transfer_answer']
+            data['policy_and_compliance']['privacy_answer_basis'] = 'Standing owner instruction; current-version console answers/provider review remain unverified'
     if CONSOLE_RECORD:
         data['status'] = 'LOCAL_REVIEW_COPY_OF_SAVED_AMAZON_DRAFT'
         data['verified_on'] = CONSOLE_RECORD['verified_on']
@@ -178,7 +195,7 @@ def render(data, assets, budgets):
         ('countries', 'Countries and territories', True, 'Owner selection and content/rights review required'),
         ('premium_product_sku', 'Premium product SKU', False, 'No purchasing product is configured in this build'),
         ('release_date', 'Release date', False, 'No release scheduled')])
-    privacy = field('policy_and_compliance.privacy_questionnaire_answer', 'Privacy questionnaire', data['policy_and_compliance']['privacy_questionnaire_answer'], note='Saved draft declaration; final provider/legal review remains required' if CONSOLE_RECORD and 'privacy' in CONSOLE_RECORD else 'Owner decision required')
+    privacy = field('policy_and_compliance.privacy_questionnaire_answer', 'Privacy questionnaire', data['policy_and_compliance']['privacy_questionnaire_answer'], note='Standing owner choice where recorded; current-version provider/legal and console review remain required')
     privacy += field('policy_and_compliance.privacy_notes', 'Data-practice notes for review', data['policy_and_compliance']['privacy_notes'], True)
     observations = ''.join(f'<li><b>{html.escape(key.replace("_", " "))}:</b> {html.escape(str(value))}</li>' for key, value in data['policy_and_compliance']['rating_questionnaire_suggestions'].items())
     release = field('release.testing_instructions', 'Reviewer testing instructions', data['release']['testing_instructions'], True, 'Draft instructions only; the current development binary must not be submitted')
@@ -187,14 +204,20 @@ def render(data, assets, budgets):
               + html.escape(CONSOLE_RECORD['verified_on']) + '. <a href="' + html.escape(CONSOLE_RECORD['console_url']) + '">Open the Amazon draft</a>. '
               'This local review copy does not update the live console. Audience/privacy selections are recorded below. Production signing, provider review and final legal/export requirements remain open.'
               if CONSOLE_RECORD else '<b>This current local copy has not been verified as saved to Amazon.</b><br>This editable local form contains supported-feature copy and owner-supplied contacts. Release, legal and translation gates remain open.')
+    if not CONSOLE_RECORD and HISTORICAL_CONSOLE_RECORD:
+        notice += ' <a href="' + html.escape(HISTORICAL_CONSOLE_RECORD['console_url']) + '">Open the existing Amazon draft</a> (historically verified for version ' + html.escape(HISTORICAL_CONSOLE_RECORD['app_version']) + '). Do not create a duplicate app.'
     console_summary = ('<p><b>Audience:</b> Adults 18+. <b>Content questionnaire:</b> Complete. <b>Privacy questionnaire:</b> Saved for review. Voice audio collection/transfer is declared for app functionality. No accounts; local-data deletion instructions are linked. No production binary is attached; reviewer instructions remain a local copy because they did not survive reload in the release form.</p>' if CONSOLE_RECORD and 'privacy' in CONSOLE_RECORD else '')
+    if not CONSOLE_RECORD and data['policy_and_compliance'].get('target_audience', {}).get('owner_approved'):
+        console_summary = '<p><b>Standing owner choices:</b> Adults 18+ and Yes for privacy disclosure. These are retained from the existing draft; the current-version form, assets and detailed provider answers have not been verified in Amazon.</p>'
     payload = json.dumps(data, ensure_ascii=False).replace('<', chr(92) + 'u003c')
+    if data.get('partial_console_update'):
+        notice += ' Both current long descriptions were verified saved after reload. Existing screenshot deletion/replacement awaits action-time approval; no images or binary were removed/uploaded during this update.'
     return f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garmentiva — Amazon submission draft</title>
 <style>:root{{color-scheme:light;--forest:#244a43;--ink:#25342e;--line:#d5ded4}}*{{box-sizing:border-box}}body{{margin:0;background:#faf8f3;color:var(--ink);font:16px/1.6 system-ui,sans-serif}}main{{max-width:1240px;margin:auto;padding:32px}}header{{border-bottom:1px solid var(--line);padding:20px 0 32px}}h1{{font:44px/1.15 Georgia,serif;margin:14px 0}}h2{{font:30px Georgia,serif}}h3{{margin-top:36px}}.tag{{color:var(--forest);letter-spacing:.13em;font-size:12px;font-weight:750}}.notice{{background:#eadbc8;border-left:5px solid #79512d;padding:18px 22px;border-radius:0 12px 12px 0}}.actions{{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}}button{{font:inherit;border:1px solid var(--forest);border-radius:8px;padding:9px 16px;background:white;color:var(--forest);cursor:pointer}}button:hover,button:focus-visible{{background:#dde9df;outline:2px solid var(--forest);outline-offset:2px}}.primary{{background:var(--forest);color:white}}a{{color:var(--forest)}}section{{margin:28px 0 44px}}.field{{margin:16px 0}}label{{display:block;font-weight:650;margin-bottom:6px}}input,textarea{{width:100%;font:inherit;padding:12px;border:1px solid #84998a;border-radius:8px;background:white;color:var(--ink)}}textarea{{min-height:220px;resize:vertical}}textarea[data-path$="long_description"]{{min-height:370px}}.field-tools{{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:5px}}small{{color:#53685a;font-size:13px}}.shots{{display:grid;grid-template-columns:1fr 1fr;gap:24px}}figure{{margin:0;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}}figure img{{display:block;width:100%;height:auto}}figcaption{{padding:14px 18px}}figcaption b{{margin-right:8px}}figcaption small{{display:block;margin-top:4px}}.gates{{background:#edf1e9;padding:22px;border-radius:12px}}footer{{padding:24px 0;border-top:1px solid var(--line)}}[hidden]{{display:none!important}}@media(max-width:740px){{main{{padding:18px}}h1{{font-size:34px}}.shots{{grid-template-columns:1fr}}}}@media print{{button{{display:none}}.locale-panel[hidden]{{display:block!important}}}}</style>
 <main><header><span class="tag">LOCAL REVIEW · VERSION {VERSION}</span><h1>Garmentiva<br>Amazon submission draft</h1><p>Care. Repair. Rewear.</p><div class="notice">{notice}</div><div class="actions"><button class="primary" id="download">Download edited draft JSON</button><button data-locale="en">English</button><button data-locale="fr">Français</button><a href="amazon-draft.json">Original JSON</a><a href="../screenshots-manifest.json">Screenshot provenance</a></div><div id="feedback" role="status" aria-live="polite"></div></header>
 <section><h2>1 · General information</h2>{general}</section>{''.join(sections)}
 <section><h2>3 · Pricing and availability</h2>{pricing}</section><section><h2>4 · Policy and compliance</h2>{console_summary}{privacy}<h3>Observed content — not an assigned rating</h3><ul>{observations}</ul><p>The saved console record below carries the observed questionnaire status and audience/privacy selections. It is not a production-compliance certification.</p></section><section><h2>5 · Release details</h2><p>Fire OS Android package <b>com.garmentiva.app</b> · version {VERSION} · version code {VERSION_CODE} · minimum API 26. No production binary has been chosen for upload.</p>{release}</section>
-<section class="gates"><h2>Fields that require the owner or console</h2><p>Final publisher/legal review; optional app SKU decision; pricing and countries; provider privacy review; IP/export certifications; production signing; release/device selection. No account IDs, legal approvals or purchase entitlements have been fabricated.</p><p><b>Do not upload QA, preview or unsigned APKs.</b> Current development limitations include unavailable automatic recognition, billing and background notifications. See the project release-readiness report.</p></section>
+<section class="gates"><h2>Fields that require the owner or console</h2><p>Final publisher/legal review; optional app SKU decision; pricing and countries; provider privacy review; IP/export certifications; production signing; release/device selection. No account IDs, legal approvals or purchase entitlements have been fabricated.</p><p><b>Do not upload QA, preview or unsigned APKs.</b> Current development limitations include unavailable automatic recognition and billing. Background reminders are optional and delivery can be delayed. See the project release-readiness report.</p></section>
 <footer><p>Contact: {EMAIL} · <a href="{REPO}/issues">GitHub support</a></p><p>Original native app captures; fictional records; no promotional overlays, image retouching, resizing or replacement UI. Metadata demand/ranking is unvalidated. English/French safety translation review remains outstanding.</p><a href="{SOURCES['assets_and_copy']}">Amazon listing requirements</a> · <a href="{SOURCES['privacy_and_rating']}">Privacy/rating requirements</a></footer></main>
 <script type="application/json" id="draft-data">{payload}</script><script>
 const base=JSON.parse(document.getElementById('draft-data').textContent);const feedback=document.getElementById('feedback');
@@ -219,7 +242,7 @@ def main():
     FORM.mkdir(parents=True, exist_ok=True)
     (FORM / 'amazon-draft.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (FORM / 'index.html').write_text(render(data, assets, budgets).rstrip('\n') + '\n', encoding='utf-8')
-    manifest = {'app_version': VERSION, 'status': 'DRAFT_ASSETS_SAVED_TO_AMAZON' if CONSOLE_RECORD else 'DRAFT_ASSETS_NOT_VERIFIED_IN_CONSOLE', 'verified_on': CONSOLE_RECORD['verified_on'] if CONSOLE_RECORD else '2026-12-10', 'field_budgets': budgets, 'screenshots': assets, 'sources': SOURCES}
+    manifest = {'app_version': VERSION, 'status': 'DRAFT_ASSETS_SAVED_TO_AMAZON' if CONSOLE_RECORD else 'DRAFT_ASSETS_NOT_VERIFIED_IN_CONSOLE', 'verified_on': CONSOLE_RECORD['verified_on'] if CONSOLE_RECORD else None, 'generated_on': datetime.now(timezone.utc).date().isoformat(), 'field_budgets': budgets, 'screenshots': assets, 'sources': SOURCES}
     (OUT / 'screenshots-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     for path in OUT.rglob('*'):
         if path.is_file() and path.suffix in {'.md', '.json', '.html'}:

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "D:\App Projects\Garmentiva\scripts\smoke_candidate_upgrade.py", line 106, in <module>
+    main()
+  File "D:\App Projects\Garmentiva\scripts\smoke_candidate_upgrade.py", line 47, in main
+    raise RuntimeError('Installed APK differs from the explicitly pinned fixture; no update performed')
+RuntimeError: Installed APK differs from the explicitly pinned fixture; no update performed

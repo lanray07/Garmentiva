@@ -1,0 +1,10 @@
+{
+  "qa": {
+    "Error": 0,
+    "Warning": 124
+  },
+  "release": {
+    "Error": 0,
+    "Warning": 124
+  }
+}

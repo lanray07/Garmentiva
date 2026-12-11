@@ -52,7 +52,7 @@
     <string name="timer_cancelled">Lessive annulée</string>
     <string name="timer_completed">Marquée comme terminée par vous</string>
     <string name="timer_duration">Durée du rappel : %1$d minutes</string>
-    <string name="timer_availability">Les rappels s’affichent lorsque cette application est ouverte. Les notifications en arrière-plan ne sont pas activées dans cette version de développement.</string>
+    <string name="timer_availability">Les rappels en arrière-plan sont facultatifs et peuvent être activés dans Plus. Les restrictions de batterie ou les réglages de l’appareil peuvent retarder leur réception. Un arrêt forcé de l’application les empêche jusqu’à sa réouverture.</string>
     <string name="issue_planned_settings_changed">La température ou le cycle enregistré ne respecte plus les consignes actuelles. Annulez cette lessive et préparez-en une nouvelle.</string>
     <string name="issue_archived_garment">Cette lessive contient un vêtement archivé. Retirez les vêtements archivés de la lessive prévue, ou annulez la lessive.</string>
     <plurals name="reminder_minutes"><item quantity="one">Rappel dans %1$d minute</item><item quantity="other">Rappel dans %1$d minutes</item></plurals>
@@ -84,4 +84,12 @@
     <string name="support_email_link">Contacter l’assistance par e-mail</string>
     <string name="support_contact">Assistance : %1$s</string>
     <string name="external_unavailable">Aucun navigateur ou client e-mail adapté n’est disponible. Assistance : banksmi@mail.com</string>
+    <string name="notifications_title">Notifications de lessive</string>
+    <string name="notification_channel_detail">Rappels facultatifs pour vérifier votre lessive. Ils ne confirment jamais la fin d’un cycle.</string>
+    <string name="notifications_enable">Me prévenir lorsqu’un rappel de lessive arrive à échéance</string>
+    <string name="notification_due_title">Pensez à vérifier votre lessive</string>
+    <string name="notification_due_body">Votre rappel enregistré est arrivé à échéance. Ouvrez Garmentiva pour vérifier votre lessive et la marquer vous-même comme terminée.</string>
+    <string name="notifications_blocked">Les notifications sont bloquées. Autorisez-les dans les réglages de l’appareil ou utilisez les rappels dans l’application.</string>
+    <string name="notifications_failed">Les rappels en arrière-plan n’ont pas pu être actualisés. Rouvrez l’application pour réessayer ; en attendant, consultez le rappel dans l’application.</string>
+    <string name="notifications_settings">Ouvrir les réglages des notifications</string>
 </resources>

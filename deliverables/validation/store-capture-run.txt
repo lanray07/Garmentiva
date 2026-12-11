@@ -1,6 +1,6 @@
 
 com.garmentiva.app.StoreScreenshotTest:..
 
-Time: 40.049
+Time: 40.168
 
 OK (2 tests)

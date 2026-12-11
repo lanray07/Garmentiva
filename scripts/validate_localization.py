@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import json
+from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
@@ -18,7 +19,7 @@ def read(path):
     return values
 base = read(res / 'values/strings.xml')
 placeholder = re.compile(r'%\d+\$[dsf]')
-report = {'date': '2026-12-10', 'safety_semantic_review': 'BLOCKED', 'locales': {}}
+report = {'date': datetime.now(timezone.utc).date().isoformat(), 'safety_semantic_review': 'BLOCKED', 'locales': {}}
 for locale in ['en', 'fr', 'es', 'de', 'it', 'pt-BR', 'nl', 'pl', 'ar', 'hi', 'ja', 'ko', 'zh-Hans', 'zh-Hant', 'tr', 'id', 'sv']:
     path = res / ('values' if locale == 'en' else f'values-{locale}') / 'strings.xml'
     values = read(path) if path.exists() else {}

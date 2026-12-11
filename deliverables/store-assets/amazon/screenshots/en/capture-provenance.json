@@ -1,14 +1,14 @@
 {
   "package": "com.garmentiva.app.preview",
-  "app_version": "0.4.1-preview",
-  "apk_sha256": "38f0eee96aeb1f016cf114c81e8d3990f0daefde1d71a3311976a9e35a1d4355",
-  "product_version": "0.4.1",
+  "app_version": "0.5.0-preview",
+  "apk_sha256": "bd1e96c0511120601bf04b7b1a8544256356d70a2266db035e7acf29206f7739",
+  "product_version": "0.5.0",
   "locale": "en",
   "device_model": "KFTRWI",
   "api": 28,
   "width": 1920,
   "height": 1200,
-  "captured_at_utc": "2026-12-10T18:01:16.315Z",
+  "captured_at_utc": "2026-12-11T13:16:02.840Z",
   "fixture": "Fictional demonstration records; no personal household data",
   "images": [
     "01-home.png",

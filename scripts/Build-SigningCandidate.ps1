@@ -33,7 +33,7 @@ try {
     [Environment]::SetEnvironmentVariable('GARMENTIVA_KEYSTORE_PASSWORD', $password, 'Process')
     [Environment]::SetEnvironmentVariable('GARMENTIVA_KEY_PASSWORD', $password, 'Process')
     # A single-use Gradle process exits after this build, instead of retaining credentials in a shared daemon.
-    & ./gradlew.bat -PgarmentivaSigning=true -Pkotlin.compiler.execution.strategy=in-process :app:assembleRelease --no-daemon --max-workers=2 --console=plain *> (Join-Path $logDir 'build.log')
+    & ./gradlew.bat '-PgarmentivaSigning=true' '-Pkotlin.compiler.execution.strategy=in-process' :app:assembleRelease --no-daemon --max-workers=2 --console=plain *> (Join-Path $logDir 'build.log')
     if ($LASTEXITCODE -ne 0) { throw 'Signed candidate build failed. Inspect app/build/release-candidate/build.log.' }
     $apk = Join-Path $repo 'app/build/outputs/apk/release/app-release.apk'
     $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { Join-Path $env:LOCALAPPDATA 'Android/Sdk' }

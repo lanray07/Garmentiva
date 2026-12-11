@@ -1,109 +1,765 @@
-> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:compileKotlin UP-TO-DATE
-> Task :core:compileJava NO-SOURCE
-> Task :core:processResources NO-SOURCE
-> Task :core:classes UP-TO-DATE
-> Task :core:jar UP-TO-DATE
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preQaBuild UP-TO-DATE
-> Task :app:checkQaAarMetadata UP-TO-DATE
-> Task :app:generateQaResValues UP-TO-DATE
-> Task :app:mapQaSourceSetPaths UP-TO-DATE
-> Task :app:generateQaResources UP-TO-DATE
-> Task :app:mergeQaResources UP-TO-DATE
-> Task :app:packageQaResources UP-TO-DATE
-> Task :app:parseQaLocalResources UP-TO-DATE
-> Task :app:createQaCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksQa UP-TO-DATE
-> Task :app:processQaMainManifest UP-TO-DATE
-> Task :app:processQaManifest UP-TO-DATE
-> Task :app:processQaManifestForPackage UP-TO-DATE
-> Task :app:processQaResources UP-TO-DATE
-> Task :app:kspQaKotlin UP-TO-DATE
-> Task :app:compileQaKotlin UP-TO-DATE
-> Task :app:javaPreCompileQa UP-TO-DATE
-> Task :app:compileQaJavaWithJavac UP-TO-DATE
-> Task :app:bundleQaClassesToCompileJar UP-TO-DATE
-> Task :app:preQaAndroidTestBuild SKIPPED
-> Task :app:checkQaAndroidTestAarMetadata UP-TO-DATE
-> Task :app:generateQaAndroidTestResValues UP-TO-DATE
-> Task :app:mapQaAndroidTestSourceSetPaths UP-TO-DATE
-> Task :app:generateQaAndroidTestResources UP-TO-DATE
-> Task :app:mergeQaAndroidTestResources UP-TO-DATE
-> Task :app:processQaAndroidTestManifest UP-TO-DATE
-> Task :app:processQaAndroidTestResources UP-TO-DATE
-> Task :app:kspQaAndroidTestKotlin UP-TO-DATE
-> Task :app:compileQaAndroidTestKotlin UP-TO-DATE
-> Task :app:javaPreCompileQaAndroidTest UP-TO-DATE
-> Task :app:compileQaAndroidTestJavaWithJavac NO-SOURCE
-> Task :app:mergeQaShaders UP-TO-DATE
-> Task :app:compileQaShaders NO-SOURCE
-> Task :app:generateQaAssets UP-TO-DATE
-> Task :app:mergeQaAssets UP-TO-DATE
-> Task :app:compressQaAssets UP-TO-DATE
-> Task :app:checkQaDuplicateClasses UP-TO-DATE
-> Task :app:desugarQaFileDependencies UP-TO-DATE
-> Task :app:mergeExtDexQa UP-TO-DATE
-> Task :app:mergeLibDexQa UP-TO-DATE
-> Task :app:dexBuilderQa UP-TO-DATE
-> Task :app:mergeProjectDexQa UP-TO-DATE
-> Task :app:mergeQaGlobalSynthetics UP-TO-DATE
-> Task :app:processQaJavaRes UP-TO-DATE
-> Task :app:mergeQaJavaResource UP-TO-DATE
-> Task :app:mergeQaJniLibFolders UP-TO-DATE
-> Task :app:mergeQaNativeLibs UP-TO-DATE
-> Task :app:stripQaDebugSymbols UP-TO-DATE
-> Task :app:validateSigningQa UP-TO-DATE
-> Task :app:writeQaAppMetadata UP-TO-DATE
-> Task :app:writeQaSigningConfigVersions UP-TO-DATE
-> Task :app:packageQa UP-TO-DATE
-> Task :app:createQaApkListingFileRedirect UP-TO-DATE
-> Task :app:mergeQaAndroidTestShaders UP-TO-DATE
-> Task :app:compileQaAndroidTestShaders NO-SOURCE
-> Task :app:generateQaAndroidTestAssets UP-TO-DATE
-> Task :app:mergeQaAndroidTestAssets UP-TO-DATE
-> Task :app:compressQaAndroidTestAssets UP-TO-DATE
-> Task :app:checkQaAndroidTestDuplicateClasses UP-TO-DATE
-> Task :app:desugarQaAndroidTestFileDependencies UP-TO-DATE
-> Task :app:mergeExtDexQaAndroidTest UP-TO-DATE
-> Task :app:mergeLibDexQaAndroidTest UP-TO-DATE
-> Task :app:dexBuilderQaAndroidTest UP-TO-DATE
-> Task :app:mergeProjectDexQaAndroidTest UP-TO-DATE
-> Task :app:mergeQaAndroidTestGlobalSynthetics UP-TO-DATE
-> Task :app:processQaAndroidTestJavaRes UP-TO-DATE
-> Task :app:mergeQaAndroidTestJavaResource UP-TO-DATE
-> Task :app:mergeQaAndroidTestJniLibFolders UP-TO-DATE
-> Task :app:mergeQaAndroidTestNativeLibs NO-SOURCE
-> Task :app:stripQaAndroidTestDebugSymbols NO-SOURCE
-> Task :app:validateSigningQaAndroidTest UP-TO-DATE
-> Task :app:writeQaAndroidTestSigningConfigVersions UP-TO-DATE
-> Task :app:packageQaAndroidTest UP-TO-DATE
-> Task :app:createQaAndroidTestApkListingFileRedirect UP-TO-DATE
-> Task :app:connectedQaAndroidTest
-Starting 43 tests on KFTRWI - 9
-Starting 43 tests on Carmaintro_API36(AVD) - 16
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.CareAndTimerTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.CareAndTimerTest:
+INSTRUMENTATION_STATUS: test=changedCareBlocksResumeAndRetainsPausedState
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.CareAndTimerTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=changedCareBlocksResumeAndRetainsPausedState
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.CareAndTimerTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=configurableTimerTransitionsPersistAcrossReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.CareAndTimerTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=configurableTimerTransitionsPersistAcrossReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.CareAndTimerTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=historyAndCurrentRecordAreWrittenTogetherAndStaleEditsReject
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.CareAndTimerTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=historyAndCurrentRecordAreWrittenTogetherAndStaleEditsReject
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ImageTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.ImageTest:
+INSTRUMENTATION_STATUS: test=darkImageReceivesLightingWarning
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ImageTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=darkImageReceivesLightingWarning
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ImageTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unreadableImageDoesNotBecomeCareInstructions
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ImageTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unreadableImageDoesNotBecomeCareInstructions
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ImageTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=importedPhotosAreBoundedAndTransformsPersist
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ImageTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=importedPhotosAreBoundedAndTransformsPersist
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.LaundryNotificationTest:
+INSTRUMENTATION_STATUS: test=receiverReconcilesPersistedDueLoad
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=receiverReconcilesPersistedDueLoad
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualInexactAlarmDeliversWithoutAnOpenActivity
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=actualInexactAlarmDeliversWithoutAnOpenActivity
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=dueReceiptSurvivesDatabaseReopenAndDoesNotCompleteOrExposeNames
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=dueReceiptSurvivesDatabaseReopenAndDoesNotCompleteOrExposeNames
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=extensionCancelsOldNotificationAndNewDeadlineCanNotify
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=extensionCancelsOldNotificationAndNewDeadlineCanNotify
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=independentLoadsNotifyInSelectedFrenchAndDisableClearsAll
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=independentLoadsNotifyInSelectedFrenchAndDisableClearsAll
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=notificationsAreOptInAndDeletingRecordsCancelsPostedReminders
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=notificationsAreOptInAndDeletingRecordsCancelsPostedReminders
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleDeliveryRespectsPauseCancellationCompletionAndDeletion
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staleDeliveryRespectsPauseCancellationCompletionAndDeletion
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=devicePermissionDecisionNeverChangesSavedReminder
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryNotificationTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=devicePermissionDecisionNeverChangesSavedReminder
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryWorkflowTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.LaundryWorkflowTest:
+INSTRUMENTATION_STATUS: test=confirmedHistoryIsVisibleAndReadOnly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryWorkflowTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=confirmedHistoryIsVisibleAndReadOnly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryWorkflowTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=timerControlsPersistTheirActions
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LaundryWorkflowTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=timerControlsPersistTheirActions
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.LoadEditingTest:
+INSTRUMENTATION_STATUS: test=savingUsesCurrentRestrictionsAndComposition
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=savingUsesCurrentRestrictionsAndComposition
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=invalidNameAndDurationRetainSavedDetails
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=invalidNameAndDurationRetainSavedDetails
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleMembershipRejectsEvenWhenAllLoadSettingsAreIdentical
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staleMembershipRejectsEvenWhenAllLoadSettingsAreIdentical
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=replacementPersistsAndRecalculatesWithoutChangingCare
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=replacementPersistsAndRecalculatesWithoutChangingCare
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=invalidMembershipNeverChangesTheSavedLoad
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=invalidMembershipNeverChangesTheSavedLoad
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=startedPausedCompletedAndCancelledLoadsCannotBeEdited
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=startedPausedCompletedAndCancelledLoadsCannotBeEdited
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleMetadataCannotOverwriteAnotherEdit
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staleMetadataCannotOverwriteAnotherEdit
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=databaseWriteFailureRollsBackSettingsAndMembershipTogether
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=databaseWriteFailureRollsBackSettingsAndMembershipTogether
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingWorkflowTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.LoadEditingWorkflowTest:
+INSTRUMENTATION_STATUS: test=archivedMemberCanBeRemovedWithoutRelaxingItsCare
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingWorkflowTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=archivedMemberCanBeRemovedWithoutRelaxingItsCare
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingWorkflowTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleEditorPreservesInputAndCannotOverwriteNewerDetails
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingWorkflowTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staleEditorPreservesInputAndCannotOverwriteNewerDetails
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingWorkflowTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=editChangesMembershipAndDurationAndCancelLeavesRecordsUntouched
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingWorkflowTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=editChangesMembershipAndDurationAndCancelLeavesRecordsUntouched
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingWorkflowTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=frenchEditorRendersAndSavesLocalizedWorkflow
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LoadEditingWorkflowTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=frenchEditorRendersAndSavesLocalizedWorkflow
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleMoneyTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.LocaleMoneyTest:
+INSTRUMENTATION_STATUS: test=frenchDecimalInputUsesComma
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleMoneyTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=frenchDecimalInputUsesComma
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleMoneyTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=englishDecimalInputUsesPoint
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleMoneyTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=englishDecimalInputUsesPoint
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleMoneyTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=ambiguousGroupingIsRejected
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleMoneyTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=ambiguousGroupingIsRejected
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleMoneyTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=yenDisplayHasNoFractionalPart
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleMoneyTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=yenDisplayHasNoFractionalPart
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleWorkflowTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.LocaleWorkflowTest:
+INSTRUMENTATION_STATUS: test=frenchHomeAndManualReviewRender
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LocaleWorkflowTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=frenchHomeAndManualReviewRender
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.MigrationTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.MigrationTest:
+INSTRUMENTATION_STATUS: test=versionOneRecordsAndUncertainDatesSurviveMigration
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.MigrationTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=versionOneRecordsAndUncertainDatesSurviveMigration
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.MigrationTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=versionTwoUpgradePreservesCareHistoryAndDoesNotInventPurchaseOrWearData
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.MigrationTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=versionTwoUpgradePreservesCareHistoryAndDoesNotInventPurchaseOrWearData
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.NotificationSettingsWorkflowTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.NotificationSettingsWorkflowTest:
+INSTRUMENTATION_STATUS: test=notificationDestinationIsConsumedAndRecreationPreservesLaterNavigation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.NotificationSettingsWorkflowTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=notificationDestinationIsConsumedAndRecreationPreservesLaterNavigation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.NotificationSettingsWorkflowTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=localizedAccessibleOptInPersistsAndCanBeDisabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.NotificationSettingsWorkflowTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=localizedAccessibleOptInPersistsAndCanBeDisabled
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PersistenceTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.PersistenceTest:
+INSTRUMENTATION_STATUS: test=changedRestrictionBlocksPreviouslySavedLoad
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PersistenceTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=changedRestrictionBlocksPreviouslySavedLoad
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PersistenceTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownCareCannotBePersistedAsPlannedLoad
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PersistenceTest
+INSTRUMENTATION_STATUS: current=39
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownCareCannotBePersistedAsPlannedLoad
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PersistenceTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=garmentRepairAndTimerSurviveDatabaseReopen
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PersistenceTest
+INSTRUMENTATION_STATUS: current=40
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=garmentRepairAndTimerSurviveDatabaseReopen
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PersistenceTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=archivedGarmentCannotStartPlannedLoad
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PersistenceTest
+INSTRUMENTATION_STATUS: current=41
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=archivedGarmentCannotStartPlannedLoad
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.ProfilePersistenceTest:
+INSTRUMENTATION_STATUS: test=instrumentationUsesAnIsolatedQaPackage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=42
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=instrumentationUsesAnIsolatedQaPackage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=profilesCompositionWearsAndRepairsPersistWithoutChangingCare
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=43
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=profilesCompositionWearsAndRepairsPersistWithoutChangingCare
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=futureAndArchivedWearDaysAreRejected
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=44
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=futureAndArchivedWearDaysAreRejected
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=compositionChangeInvalidatesAnExistingMixedLoad
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=45
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=compositionChangeInvalidatesAnExistingMixedLoad
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownCostsStayUnknownAndCompletedRepairsRequireAnAmount
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=46
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownCostsStayUnknownAndCompletedRepairsRequireAnAmount
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=invalidCompositionAndStaleEditsRollbackAtomically
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfilePersistenceTest
+INSTRUMENTATION_STATUS: current=47
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=invalidCompositionAndStaleEditsRollbackAtomically
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfileWorkflowTest
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.ProfileWorkflowTest:
+INSTRUMENTATION_STATUS: test=compositionAboveOneHundredDisablesSaveAndValidCorrectionPersists
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfileWorkflowTest
+INSTRUMENTATION_STATUS: current=48
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=compositionAboveOneHundredDisablesSaveAndValidCorrectionPersists
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfileWorkflowTest
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=plannedRepairCanBeCompletedWithAnExplicitActualCost
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfileWorkflowTest
+INSTRUMENTATION_STATUS: current=49
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=plannedRepairCanBeCompletedWithAnExplicitActualCost
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfileWorkflowTest
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=purchaseAndDuplicateWearEntryDriveRecordedCostPerWear
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.ProfileWorkflowTest
+INSTRUMENTATION_STATUS: current=50
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=purchaseAndDuplicateWearEntryDriveRecordedCostPerWear
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.SupportWorkflowTest
+INSTRUMENTATION_STATUS: current=51
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.SupportWorkflowTest:
+INSTRUMENTATION_STATUS: test=publicSupportControlsRenderInBothLanguagesAndRetainQaIdentity
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.SupportWorkflowTest
+INSTRUMENTATION_STATUS: current=51
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=publicSupportControlsRenderInBothLanguagesAndRetainQaIdentity
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.WorkflowTest
+INSTRUMENTATION_STATUS: current=52
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.WorkflowTest:
+INSTRUMENTATION_STATUS: test=manualCareEntryRequiresConfirmationAndPersists
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.WorkflowTest
+INSTRUMENTATION_STATUS: current=52
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=manualCareEntryRequiresConfirmationAndPersists
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.WorkflowTest
+INSTRUMENTATION_STATUS: current=53
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=touchNavigationWorksWithoutVoiceOrCamera
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.WorkflowTest
+INSTRUMENTATION_STATUS: current=53
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=53
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=touchNavigationWorksWithoutVoiceOrCamera
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
 
-KFTRWI - 9 Tests 7/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 6/43 completed. (0 skipped) (0 failed)
-KFTRWI - 9 Tests 17/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 7/43 completed. (0 skipped) (0 failed)
-KFTRWI - 9 Tests 19/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 16/43 completed. (0 skipped) (0 failed)
-KFTRWI - 9 Tests 37/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 17/43 completed. (0 skipped) (0 failed)
-KFTRWI - 9 Tests 40/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 18/43 completed. (0 skipped) (0 failed)
-KFTRWI - 9 Tests 43/43 completed. (0 skipped) (0 failed)
-Finished 43 tests on KFTRWI - 9
-Carmaintro_API36(AVD) - 16 Tests 19/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 27/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 38/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 39/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 40/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 41/43 completed. (0 skipped) (0 failed)
-Carmaintro_API36(AVD) - 16 Tests 42/43 completed. (0 skipped) (0 failed)
-Finished 43 tests on Carmaintro_API36(AVD) - 16
+Time: 78.169
 
-BUILD SUCCESSFUL in 3m 5s
-68 actionable tasks: 1 executed, 67 up-to-date
+OK (53 tests)
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,6 +1,6 @@
 # Garmentiva — Amazon submission draft
 
-Current app version: 0.4.1. On 11 December 2026, browser access recovered and the English/French listing copy, sixteen native screenshots, original icons, supplied support contact and GitHub policy URL were saved to an **unpublished Amazon draft**. Both locale descriptions and eight-image lists were verified after a full reload. No binary has been uploaded and no release submitted. See `store/amazon-console-state.json` and `deliverables/validation/AMAZON_DRAFT_SAVED.md` for the recorded result and remaining fields.
+Current app version: 0.5.0. The current local copy/captures have not been verified as saved in Amazon. The existing unpublished remote draft was last verified for 0.4.1; its contact, adults 18+ and Yes privacy choices are retained. Do not create a duplicate app. Historical assets remain in ../history/v0.4.1-amazon. No production binary is selected or included in this package.
 
 Open [the filled local form](submission/index.html) to review/copy the English/French listing fields, public support contact and GitHub URLs. You can edit the fields and download the edited JSON; that action stays local and does not update Amazon. [The original draft JSON](submission/amazon-draft.json) records which values are factual and which need owner or console decisions.
 
@@ -20,7 +20,7 @@ The owner-approved audience/privacy fields are complete. The next page requires 
 
 1. Open the correct app in the [Amazon Developer Console](https://developer.amazon.com/apps-and-games/console/apps/list.html). An app draft now exists; use its recorded ID and do not create a duplicate.
 2. Review the proposed title/category/SKU and owner information. The app SKU is only a suggestion in the draft; the optional app SKU was left blank. The actual app/release IDs are recorded in the console state file.
-3. The two locale descriptions, five feature lines, keywords and screenshot sets are already saved. Preserve their ordering and verify any subsequent edits in the live console.
+3. The historical 0.4.1 descriptions and screenshots are saved; verify the current 0.5.0 replacements in the existing draft. Preserve their ordering and verify any subsequent edits in the live console.
 4. Resolve the rating/privacy questionnaire using the factual implementation notes. Optional device speech and external GitHub/email services require careful review; the content questionnaire now shows Complete, adults 18+ is saved, and the detailed speech-audio privacy questionnaire shows Saved for review. No-account and local-data deletion information is saved. No IP/export certification or legal agreement was accepted.
 5. Obtain owner decisions on countries, base pricing, future Premium configuration and publisher legal identity.
 6. Resolve every production gate in `deliverables/reports/RELEASE_READINESS.md`. Configure and test the exact production-signed product artifact before choosing a binary or supported devices.

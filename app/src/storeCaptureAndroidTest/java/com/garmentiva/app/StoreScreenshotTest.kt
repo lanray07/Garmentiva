@@ -38,6 +38,7 @@ class StoreScreenshotTest {
 
     private fun seed(locale: String): String {
         check(context.packageName == "com.garmentiva.app.preview") { "Only the isolated preview package may contain demonstration data" }
+        LaundryNotifications.setEnabled(context, false)
         language = locale
         context.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putString("language", locale).putBoolean("onboarded", true).commit()
         val db = database()

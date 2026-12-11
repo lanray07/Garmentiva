@@ -28,3 +28,9 @@ Sixteen actual native Fire screenshots (eight each in English and French) and tw
 ## Local signed-candidate smoke evidence — 11 December 2026
 
 `release-candidate-smoke/01-onboarding.png` and `02-home.png` are untouched native screenshots from the actual signed non-debuggable APK on the dedicated AOSP API 36 emulator. The script verified the expected AVD and absence of any installed or retained product package before installation. It completed onboarding and checked the empty home state. The XML, launch output and matching APK/certificate hashes accompany the images. Both images were visually inspected. They are limited launch-validation evidence, not new Amazon store assets or physical Fire certification. The exact older preview APK used for the existing store captures is retained locally under `deliverables/android/store-preview/capture-source`, matching the native capture provenance hash.
+
+## Current 0.5.0 native package
+
+The retained Compose 1.8.3 preview produced two passing capture cases (40.168 seconds), sixteen untouched 1920x1200 English/French PNGs and two original icon sizes. Both provenance files pin the actual current preview APK; its exact local binary is retained under android/store-preview/capture-source. Current captures were reviewed in contact sheets with selected full-size screens, including English/French notification settings. The older 0.4.1 package remains archived and is the last remotely verified Amazon set. Current local assets do not establish a new console save.
+
+The current signed non-debuggable 0.5.0 candidate also passed bounded same-certificate update/launch/navigation checks on the owned AVD. Its native home/settings images are in release-candidate-upgrade/0.5.0; they are smoke evidence rather than marketing assets. The older System UI ANR image is explicitly diagnostic. No QA/preview or unsigned APK is suitable for submission.

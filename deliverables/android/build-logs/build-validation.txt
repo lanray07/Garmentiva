@@ -1,23 +1,17 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:compileKotlin UP-TO-DATE
 > Task :core:compileJava NO-SOURCE
 > Task :core:processResources NO-SOURCE
 > Task :core:classes UP-TO-DATE
 > Task :core:jar UP-TO-DATE
-> Task :core:compileTestKotlin UP-TO-DATE
-> Task :core:compileTestJava NO-SOURCE
-> Task :core:processTestResources NO-SOURCE
-> Task :core:testClasses UP-TO-DATE
-> Task :core:test UP-TO-DATE
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:checkDebugAarMetadata UP-TO-DATE
 > Task :app:generateDebugResValues UP-TO-DATE
-> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources UP-TO-DATE
-> Task :app:mergeDebugResources UP-TO-DATE
 > Task :app:packageDebugResources UP-TO-DATE
 > Task :app:parseDebugLocalResources UP-TO-DATE
 > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
@@ -25,7 +19,6 @@
 > Task :app:processDebugMainManifest UP-TO-DATE
 > Task :app:processDebugManifest UP-TO-DATE
 > Task :app:processDebugManifestForPackage UP-TO-DATE
-> Task :app:processDebugResources UP-TO-DATE
 > Task :app:javaPreCompileDebug UP-TO-DATE
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
@@ -33,8 +26,9 @@
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:compressDebugAssets UP-TO-DATE
 > Task :app:desugarDebugFileDependencies UP-TO-DATE
-> Task :app:checkDebugDuplicateClasses UP-TO-DATE
-> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugResources
+> Task :app:mergeExtDexDebug
 > Task :app:mergeLibDexDebug UP-TO-DATE
 > Task :app:mergeDebugJniLibFolders UP-TO-DATE
 > Task :app:mergeDebugNativeLibs UP-TO-DATE
@@ -48,13 +42,14 @@
 > Task :app:stripReleaseDebugSymbols UP-TO-DATE
 > Task :app:extractReleaseNativeSymbolTables UP-TO-DATE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:buildKotlinToolingMetadata UP-TO-DATE
 > Task :app:checkReleaseAarMetadata UP-TO-DATE
 > Task :app:generateReleaseResValues UP-TO-DATE
-> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths
 > Task :app:generateReleaseResources UP-TO-DATE
-> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:processDebugResources
+> Task :app:mergeReleaseResources
 > Task :app:packageReleaseResources UP-TO-DATE
 > Task :app:parseReleaseLocalResources UP-TO-DATE
 > Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
@@ -62,29 +57,28 @@
 > Task :app:processReleaseMainManifest UP-TO-DATE
 > Task :app:processReleaseManifest UP-TO-DATE
 > Task :app:processReleaseManifestForPackage UP-TO-DATE
-> Task :app:processReleaseResources UP-TO-DATE
-> Task :app:kspDebugKotlin
+> Task :app:processReleaseResources
 > Task :app:kspReleaseKotlin
+> Task :app:kspDebugKotlin
 > Task :app:compileDebugKotlin
 > Task :app:compileReleaseKotlin
-> Task :app:javaPreCompileRelease UP-TO-DATE
-> Task :app:compileReleaseJavaWithJavac UP-TO-DATE
-> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
 > Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
-> Task :app:processDebugJavaRes
+> Task :app:processDebugJavaRes UP-TO-DATE
 > Task :app:mergeProjectDexDebug
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac
 > Task :app:dexBuilderRelease
 > Task :app:desugarReleaseFileDependencies UP-TO-DATE
 > Task :app:mergeReleaseStartupProfile UP-TO-DATE
-> Task :app:mergeExtDexRelease UP-TO-DATE
 > Task :app:mergeDebugJavaResource
-> Task :app:mergeDexRelease
-> Task :app:mergeReleaseArtProfile UP-TO-DATE
-> Task :app:mergeReleaseGlobalSynthetics UP-TO-DATE
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleDebug
+> Task :app:mergeExtDexRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseGlobalSynthetics UP-TO-DATE
 > Task :app:mergeReleaseShaders UP-TO-DATE
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -92,17 +86,28 @@
 > Task :app:compressReleaseAssets UP-TO-DATE
 > Task :app:extractReleaseVersionControlInfo UP-TO-DATE
 > Task :app:extractProguardFiles UP-TO-DATE
-> Task :app:compileReleaseArtProfile
 > Task :app:generateReleaseLintVitalReportModel
-> Task :app:processReleaseJavaRes
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:processReleaseJavaRes UP-TO-DATE
 > Task :app:mergeReleaseJavaResource
 > Task :app:optimizeReleaseResources UP-TO-DATE
-> Task :app:collectReleaseDependencies UP-TO-DATE
-> Task :app:sdkReleaseDependencyData UP-TO-DATE
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
 > Task :app:writeReleaseAppMetadata UP-TO-DATE
 > Task :app:writeReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:generateReleaseLintReportModel
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:generateReleaseUnitTestLintModel
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintAnalyzeRelease
+> Task :app:lintVitalReportRelease SKIPPED
+> Task :app:lintVitalRelease SKIPPED
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleRelease
 > Task :app:preQaBuild UP-TO-DATE
-> Task :app:mergeQaNativeDebugMetadata NO-SOURCE
 > Task :app:checkQaAarMetadata UP-TO-DATE
 > Task :app:generateQaResValues UP-TO-DATE
 > Task :app:mapQaSourceSetPaths UP-TO-DATE
@@ -116,150 +121,36 @@
 > Task :app:processQaManifest UP-TO-DATE
 > Task :app:processQaManifestForPackage UP-TO-DATE
 > Task :app:processQaResources UP-TO-DATE
-> Task :app:kspQaKotlin
-> Task :app:lintVitalAnalyzeRelease
-> Task :app:lintVitalReportRelease
-> Task :app:lintVitalRelease
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
+> Task :app:kspQaKotlin UP-TO-DATE
+> Task :app:compileQaKotlin UP-TO-DATE
 > Task :app:javaPreCompileQa UP-TO-DATE
-> Task :app:mergeQaShaders UP-TO-DATE
-> Task :app:compileQaShaders NO-SOURCE
-> Task :app:generateQaAssets UP-TO-DATE
-> Task :app:mergeQaAssets UP-TO-DATE
-> Task :app:compressQaAssets UP-TO-DATE
-> Task :app:checkQaDuplicateClasses UP-TO-DATE
-> Task :app:desugarQaFileDependencies UP-TO-DATE
-> Task :app:mergeExtDexQa UP-TO-DATE
-> Task :app:mergeLibDexQa UP-TO-DATE
-> Task :app:mergeQaJniLibFolders UP-TO-DATE
-> Task :app:mergeQaNativeLibs UP-TO-DATE
-> Task :app:stripQaDebugSymbols UP-TO-DATE
-> Task :app:validateSigningQa UP-TO-DATE
-> Task :app:writeQaAppMetadata UP-TO-DATE
-> Task :app:writeQaSigningConfigVersions UP-TO-DATE
-> Task :app:preQaAndroidTestBuild SKIPPED
-> Task :app:checkQaAndroidTestAarMetadata UP-TO-DATE
-> Task :app:generateQaAndroidTestResValues
-> Task :app:mapQaAndroidTestSourceSetPaths UP-TO-DATE
-> Task :app:generateQaAndroidTestResources UP-TO-DATE
-> Task :app:compileQaKotlin
-> Task :app:mergeQaAndroidTestResources
 > Task :app:compileQaJavaWithJavac UP-TO-DATE
-> Task :app:dexBuilderQa
-> Task :app:mergeQaGlobalSynthetics UP-TO-DATE
-> Task :app:processQaJavaRes
-> Task :app:mergeProjectDexQa
-> Task :app:bundleQaClassesToCompileJar
-> Task :app:processQaAndroidTestManifest UP-TO-DATE
-> Task :app:processQaAndroidTestResources
-> Task :app:mergeQaJavaResource
-> Task :app:packageQa
-> Task :app:createQaApkListingFileRedirect
-> Task :app:assembleQa
-> Task :app:javaPreCompileQaAndroidTest UP-TO-DATE
-> Task :app:mergeQaAndroidTestShaders UP-TO-DATE
-> Task :app:compileQaAndroidTestShaders NO-SOURCE
-> Task :app:generateQaAndroidTestAssets UP-TO-DATE
-> Task :app:mergeQaAndroidTestAssets UP-TO-DATE
-> Task :app:compressQaAndroidTestAssets UP-TO-DATE
-> Task :app:checkQaAndroidTestDuplicateClasses UP-TO-DATE
-> Task :app:desugarQaAndroidTestFileDependencies UP-TO-DATE
-> Task :app:mergeExtDexQaAndroidTest UP-TO-DATE
-> Task :app:mergeLibDexQaAndroidTest UP-TO-DATE
-> Task :app:mergeQaAndroidTestJniLibFolders UP-TO-DATE
-> Task :app:mergeQaAndroidTestNativeLibs NO-SOURCE
-> Task :app:stripQaAndroidTestDebugSymbols NO-SOURCE
-> Task :app:validateSigningQaAndroidTest UP-TO-DATE
-> Task :app:writeQaAndroidTestSigningConfigVersions UP-TO-DATE
-> Task :app:preStorePreviewBuild UP-TO-DATE
-> Task :app:mergeStorePreviewNativeDebugMetadata NO-SOURCE
-> Task :app:checkStorePreviewAarMetadata UP-TO-DATE
-> Task :app:generateStorePreviewResValues UP-TO-DATE
-> Task :app:mapStorePreviewSourceSetPaths UP-TO-DATE
-> Task :app:generateStorePreviewResources UP-TO-DATE
-> Task :app:mergeStorePreviewResources UP-TO-DATE
-> Task :app:packageStorePreviewResources UP-TO-DATE
-> Task :app:parseStorePreviewLocalResources UP-TO-DATE
-> Task :app:createStorePreviewCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksStorePreview UP-TO-DATE
-> Task :app:processStorePreviewMainManifest UP-TO-DATE
-> Task :app:processStorePreviewManifest UP-TO-DATE
-> Task :app:processStorePreviewManifestForPackage UP-TO-DATE
-> Task :app:processStorePreviewResources UP-TO-DATE
-> Task :app:kspQaAndroidTestKotlin
-> Task :app:kspStorePreviewKotlin UP-TO-DATE
-> Task :app:compileStorePreviewKotlin UP-TO-DATE
-> Task :app:javaPreCompileStorePreview UP-TO-DATE
-> Task :app:compileStorePreviewJavaWithJavac UP-TO-DATE
-> Task :app:mergeStorePreviewShaders UP-TO-DATE
-> Task :app:compileStorePreviewShaders NO-SOURCE
-> Task :app:generateStorePreviewAssets UP-TO-DATE
-> Task :app:mergeStorePreviewAssets UP-TO-DATE
-> Task :app:compressStorePreviewAssets UP-TO-DATE
-> Task :app:checkStorePreviewDuplicateClasses UP-TO-DATE
-> Task :app:desugarStorePreviewFileDependencies UP-TO-DATE
-> Task :app:mergeExtDexStorePreview UP-TO-DATE
-> Task :app:mergeLibDexStorePreview UP-TO-DATE
-> Task :app:dexBuilderStorePreview UP-TO-DATE
-> Task :app:mergeProjectDexStorePreview UP-TO-DATE
-> Task :app:mergeStorePreviewGlobalSynthetics UP-TO-DATE
-> Task :app:processStorePreviewJavaRes UP-TO-DATE
-> Task :app:mergeStorePreviewJavaResource UP-TO-DATE
-> Task :app:mergeStorePreviewJniLibFolders UP-TO-DATE
-> Task :app:mergeStorePreviewNativeLibs UP-TO-DATE
-> Task :app:stripStorePreviewDebugSymbols UP-TO-DATE
-> Task :app:validateSigningStorePreview UP-TO-DATE
-> Task :app:writeStorePreviewAppMetadata UP-TO-DATE
-> Task :app:writeStorePreviewSigningConfigVersions UP-TO-DATE
-> Task :app:packageStorePreview UP-TO-DATE
-> Task :app:createStorePreviewApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleStorePreview UP-TO-DATE
-> Task :app:generateDebugLintReportModel
-> Task :app:bundleDebugClassesToCompileJar
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:generateDebugUnitTestLintModel
-> Task :app:compileQaAndroidTestKotlin
-> Task :app:compileQaAndroidTestJavaWithJavac NO-SOURCE
-> Task :app:dexBuilderQaAndroidTest
-> Task :app:mergeProjectDexQaAndroidTest
-> Task :app:mergeQaAndroidTestGlobalSynthetics UP-TO-DATE
-> Task :app:processQaAndroidTestJavaRes UP-TO-DATE
-> Task :app:mergeQaAndroidTestJavaResource UP-TO-DATE
-> Task :app:packageQaAndroidTest
-> Task :app:createQaAndroidTestApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleQaAndroidTest
-> Task :app:lintAnalyzeDebug
-> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:bundleQaClassesToCompileJar UP-TO-DATE
+> Task :app:preQaAndroidTestBuild SKIPPED
+> Task :app:generateQaAndroidTestResValues UP-TO-DATE
 > Task :app:generateQaAndroidTestLintModel
 > Task :app:generateQaLintReportModel
 > Task :app:preQaUnitTestBuild UP-TO-DATE
 > Task :app:generateQaUnitTestLintModel
+> Task :app:lintAnalyzeReleaseUnitTest
 > Task :app:lintAnalyzeQa
 > Task :app:lintAnalyzeQaAndroidTest
 
-> Task :app:lintReportDebug
-Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-debug.html
+> Task :app:lintReportRelease
+Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-release.html
 
-> Task :app:lintDebug
+> Task :app:lintRelease
 > Task :app:lintAnalyzeQaUnitTest
-> Task :app:generateStorePreviewLintReportModel
-> Task :app:bundleStorePreviewClassesToCompileJar UP-TO-DATE
-> Task :app:preStorePreviewUnitTestBuild UP-TO-DATE
-> Task :app:generateStorePreviewUnitTestLintModel
+> Task :core:compileTestKotlin UP-TO-DATE
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test
 
 > Task :app:lintReportQa
 Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-qa.html
 
 > Task :app:lintQa
-> Task :app:lintAnalyzeStorePreviewUnitTest
-> Task :app:lintAnalyzeStorePreview
 
-> Task :app:lintReportStorePreview
-Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-storePreview.html
-
-> Task :app:lintStorePreview
-
-BUILD SUCCESSFUL in 7m 50s
-214 actionable tasks: 58 executed, 156 up-to-date
+BUILD SUCCESSFUL in 5m 20s
+122 actionable tasks: 46 executed, 76 up-to-date

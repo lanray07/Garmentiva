@@ -1,0 +1,4 @@
+usage: smoke_candidate_upgrade.py [-h] --sdk SDK --apk APK --certificate
+                                  CERTIFICATE --expected-installed-sha256
+                                  EXPECTED_INSTALLED_SHA256 [--serial SERIAL]
+smoke_candidate_upgrade.py: error: Only an explicitly identified emulator may be used

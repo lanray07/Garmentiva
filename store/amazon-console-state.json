@@ -218,5 +218,28 @@
     "first_launch_smoke": "Passed on dedicated API 36 emulator",
     "registered_with_store": false,
     "submission_ready": false
+  },
+  "pending_update": {
+    "app_version": "0.5.0",
+    "verified_on": "2026-12-11",
+    "status": "DESCRIPTIONS_SAVED_IMAGES_AWAIT_ACTION_TIME_APPROVAL",
+    "descriptions": {
+      "en-US": {
+        "characters": 1876,
+        "persisted_after_reload": true
+      },
+      "fr-FR": {
+        "characters": 2086,
+        "persisted_after_reload": true
+      }
+    },
+    "target_audience_18_plus_reconfirmed": true,
+    "privacy_yes_reconfirmed": true,
+    "screenshots_deleted": false,
+    "screenshot_replacement_approval": "PENDING",
+    "delete_confirmation_dialog_cancelled": true,
+    "current_binary_uploaded": false,
+    "submitted": false,
+    "viewport_override_reset": true
   }
 }

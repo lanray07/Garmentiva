@@ -266,7 +266,7 @@ class GarmentViewModel(application: Application) : AndroidViewModel(application)
     val error = MutableStateFlow(false)
     private fun action(onResult: (Boolean) -> Unit = {}, reportError: Boolean = true, block: suspend () -> Unit) {
         viewModelScope.launch {
-            try { block(); onResult(true) }
+            try { block(); LaundryNotifications.reconcile(getApplication(), database); onResult(true) }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (reportError) error.value = true; onResult(false) }
         }
