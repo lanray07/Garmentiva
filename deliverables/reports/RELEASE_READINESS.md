@@ -2,6 +2,8 @@
 
 Assessment date: 10 December 2026. Version 0.4.1 adds public privacy/support controls, an isolated native screenshot preview variant, English/French Amazon metadata and a prefilled local submission draft. It retains schema 3 and all 0.4 planned-load safeguards. The master brief remains incomplete. No live store forms were saved, assets uploaded, production deployment performed or purchases taken.
 
+Update — 11 December 2026: Browser access recovered. English/French descriptions, sixteen screenshots, original icons and support/privacy links were saved to an unpublished Amazon draft and verified after reload. No binary was uploaded or release submitted. Audience/privacy decisions and one content-rating answer remain pending; the master-brief production gates below remain open. See `validation/AMAZON_DRAFT_SAVED.md` and `store/amazon-console-state.json` for the actual app/release IDs.
+
 | Required report item | Status | Evidence / limit |
 |---|---|---|
 | 1. Implemented features | PASS | Native Compose source; manual label review and confirmation; private image processing; conservative planner; stain safety triage; repair journal; local records; optional speech integration. Only the tested portions described below are verified. |

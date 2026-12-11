@@ -45,7 +45,7 @@ No release artifact is signed, submitted or published. No purchasing price/SKU o
 
 ## Amazon submission draft (0.4.1)
 
-The editable local form is `deliverables/store-assets/amazon/submission/index.html`. Its English/French copy describes implemented features and explicitly discloses unavailable automatic recognition, billing and background notifications. The adjacent JSON and `Garmentiva-Amazon-Draft-0.4.1.zip` contain sixteen untouched native Fire screenshots, two icon sizes and provenance. These files have not been saved to an Amazon account or submitted. Open release gates still apply.
+The editable local form is `deliverables/store-assets/amazon/submission/index.html`. Its English/French copy describes implemented features and explicitly discloses unavailable automatic recognition, billing and background notifications. The adjacent JSON and `Garmentiva-Amazon-Draft-0.4.1.zip` contain sixteen untouched native Fire screenshots, two icon sizes and provenance. On 11 December, the prepared English/French listing and sixteen screenshots were saved and verified in an unpublished Amazon draft. No binary was uploaded and no release submitted. See `store/amazon-console-state.json` and `deliverables/validation/AMAZON_DRAFT_SAVED.md`; open release gates still apply.
 
 Settings provide the owner-supplied support email, GitHub Issues support and public GitHub privacy-policy links. External browser/mail apps handle those links; no app network permission was added. See `docs/PRIVACY_POLICY.md` and `docs/SUPPORT.md`.
 

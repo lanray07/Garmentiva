@@ -1,10 +1,10 @@
 # Garmentiva — Amazon submission draft
 
-Current app version: 0.4.1. **Local preparation only: no Amazon forms have been saved, no files uploaded and no release submitted.** Browser and Windows automation failed to initialize with `failed to write kernel assets: The system cannot find the path specified. (os error 3)`.
+Current app version: 0.4.1. On 11 December 2026, browser access recovered and the English/French listing copy, sixteen native screenshots, original icons, supplied support contact and GitHub policy URL were saved to an **unpublished Amazon draft**. Both locale descriptions and eight-image lists were verified after a full reload. No binary has been uploaded and no release submitted. See `store/amazon-console-state.json` and `deliverables/validation/AMAZON_DRAFT_SAVED.md` for the recorded result and remaining fields.
 
 Open [the filled local form](submission/index.html) to review/copy the English/French listing fields, public support contact and GitHub URLs. You can edit the fields and download the edited JSON; that action stays local and does not update Amazon. [The original draft JSON](submission/amazon-draft.json) records which values are factual and which need owner or console decisions.
 
-Support: banksmi@mail.com. Website: https://github.com/lanray07/Garmentiva/issues. Privacy policy: https://github.com/lanray07/Garmentiva/blob/main/docs/PRIVACY_POLICY.md. The owner supplied these contact choices. No legal publisher name, app ID, ASIN, release ID or approved app SKU was supplied or inferred.
+Support: banksmi@mail.com. Website: https://github.com/lanray07/Garmentiva/issues. Privacy policy: https://github.com/lanray07/Garmentiva/blob/main/docs/PRIVACY_POLICY.md. The owner supplied these contact choices. No legal publisher name, ASIN or approved app SKU was inferred. App/release IDs were read directly from the saved Amazon draft and recorded separately.
 
 ## Screenshot set
 
@@ -14,12 +14,12 @@ Ordering follows the actual journey: home; garments; manual care-label review; l
 
 Icons are rendered directly from the original app vector at 114×114 and 512×512; they are not enlarged thumbnails. Check [the manifest](screenshots-manifest.json) for dimensions, hashes, device/API, version, locale and capture provenance.
 
-## Fill the live console when access is restored
+## Remaining console and release work
 
-1. Open the correct app in the [Amazon Developer Console](https://developer.amazon.com/apps-and-games/console/apps/list.html). No app/listing was observed in this session; do not assume a new app must be created.
-2. Review the proposed title/category/SKU and owner information. The app SKU is only a suggestion in the draft; no identifier has been registered.
-3. Copy the matching locale’s title, short/long descriptions, five product-feature lines and keywords. Check the live console limits. Use the matching locale’s eight images in manifest order and the two app icons.
-4. Resolve the rating/privacy questionnaire using the factual implementation notes. Optional device speech and external GitHub/email services require careful review; no privacy/legal/export certification has been checked on the owner’s behalf.
+1. Open the correct app in the [Amazon Developer Console](https://developer.amazon.com/apps-and-games/console/apps/list.html). An app draft now exists; use its recorded ID and do not create a duplicate.
+2. Review the proposed title/category/SKU and owner information. The app SKU is only a suggestion in the draft; the optional app SKU was left blank. The actual app/release IDs are recorded in the console state file.
+3. The two locale descriptions, five feature lines, keywords and screenshot sets are already saved. Preserve their ordering and verify any subsequent edits in the live console.
+4. Resolve the rating/privacy questionnaire using the factual implementation notes. Optional device speech and external GitHub/email services require careful review; twelve factual content-questionnaire answers have been entered, while the personal-data question and target audience/privacy choices remain pending owner decisions. No IP/export certification or legal agreement was accepted.
 5. Obtain owner decisions on countries, base pricing, future Premium configuration and publisher legal identity.
 6. Resolve every production gate in `deliverables/reports/RELEASE_READINESS.md`. Configure and test the exact production-signed product artifact before choosing a binary or supported devices.
 7. Keep the release unpublished until explicitly authorized. **Never upload QA, preview or unsigned APKs.**
