@@ -1,0 +1,7 @@
+{
+  "catalog_restored_byte_for_byte": true,
+  "sandbox_property_restored": true,
+  "instrumentation_exit_code": 0,
+  "real_money_purchases": 0,
+  "scope": "Actual App Tester discovery, purchase/restore callbacks and purchase-blocking gate; no real purchase, verified entitlement or FULFILLED acknowledgement. Test-only UNAVAILABLE rejects QA receipts."
+}

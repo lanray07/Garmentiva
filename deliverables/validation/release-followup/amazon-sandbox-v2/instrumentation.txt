@@ -1,0 +1,89 @@
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.AmazonSandboxTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.AmazonSandboxTest:
+INSTRUMENTATION_STATUS: test=actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.AmazonSandboxTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Expected sandbox SDK callback was not received
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.AmazonSandboxTest.waitUntil(AmazonSandboxTest.kt:16)
+	at com.garmentiva.app.AmazonSandboxTest.connect(AmazonSandboxTest.kt:25)
+	at com.garmentiva.app.AmazonSandboxTest.connect$default(AmazonSandboxTest.kt:18)
+	at com.garmentiva.app.AmazonSandboxTest.actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate(AmazonSandboxTest.kt:40)
+
+INSTRUMENTATION_STATUS: stream=
+Error in actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate(com.garmentiva.app.AmazonSandboxTest):
+java.lang.AssertionError: Expected sandbox SDK callback was not received
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.AmazonSandboxTest.waitUntil(AmazonSandboxTest.kt:16)
+	at com.garmentiva.app.AmazonSandboxTest.connect(AmazonSandboxTest.kt:25)
+	at com.garmentiva.app.AmazonSandboxTest.connect$default(AmazonSandboxTest.kt:18)
+	at com.garmentiva.app.AmazonSandboxTest.actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate(AmazonSandboxTest.kt:40)
+
+INSTRUMENTATION_STATUS: test=actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.AmazonSandboxTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=actualSandboxDiscoveryAndRestoreCallbacks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.AmazonSandboxTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Expected sandbox SDK callback was not received
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.AmazonSandboxTest.waitUntil(AmazonSandboxTest.kt:16)
+	at com.garmentiva.app.AmazonSandboxTest.connect(AmazonSandboxTest.kt:25)
+	at com.garmentiva.app.AmazonSandboxTest.connect$default(AmazonSandboxTest.kt:18)
+	at com.garmentiva.app.AmazonSandboxTest.actualSandboxDiscoveryAndRestoreCallbacks(AmazonSandboxTest.kt:31)
+
+INSTRUMENTATION_STATUS: stream=
+Error in actualSandboxDiscoveryAndRestoreCallbacks(com.garmentiva.app.AmazonSandboxTest):
+java.lang.AssertionError: Expected sandbox SDK callback was not received
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.AmazonSandboxTest.waitUntil(AmazonSandboxTest.kt:16)
+	at com.garmentiva.app.AmazonSandboxTest.connect(AmazonSandboxTest.kt:25)
+	at com.garmentiva.app.AmazonSandboxTest.connect$default(AmazonSandboxTest.kt:18)
+	at com.garmentiva.app.AmazonSandboxTest.actualSandboxDiscoveryAndRestoreCallbacks(AmazonSandboxTest.kt:31)
+
+INSTRUMENTATION_STATUS: test=actualSandboxDiscoveryAndRestoreCallbacks
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 60.3
+There were 2 failures:
+1) actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate(com.garmentiva.app.AmazonSandboxTest)
+java.lang.AssertionError: Expected sandbox SDK callback was not received
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.AmazonSandboxTest.waitUntil(AmazonSandboxTest.kt:16)
+	at com.garmentiva.app.AmazonSandboxTest.connect(AmazonSandboxTest.kt:25)
+	at com.garmentiva.app.AmazonSandboxTest.connect$default(AmazonSandboxTest.kt:18)
+	at com.garmentiva.app.AmazonSandboxTest.actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate(AmazonSandboxTest.kt:40)
+2) actualSandboxDiscoveryAndRestoreCallbacks(com.garmentiva.app.AmazonSandboxTest)
+java.lang.AssertionError: Expected sandbox SDK callback was not received
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.AmazonSandboxTest.waitUntil(AmazonSandboxTest.kt:16)
+	at com.garmentiva.app.AmazonSandboxTest.connect(AmazonSandboxTest.kt:25)
+	at com.garmentiva.app.AmazonSandboxTest.connect$default(AmazonSandboxTest.kt:18)
+	at com.garmentiva.app.AmazonSandboxTest.actualSandboxDiscoveryAndRestoreCallbacks(AmazonSandboxTest.kt:31)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

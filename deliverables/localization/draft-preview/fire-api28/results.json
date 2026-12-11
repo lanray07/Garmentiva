@@ -1,0 +1,142 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 19,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 19,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "4d4c8a42fb930c85096598284b8deada33f724ace5b7773ccf20c658988a6642",
+  "test_apk_sha256": "7214744c812fe6d3a69af7076e4ddde6cd5516285147a14e48b2ddade3075873",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 144.735,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "japaneseDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "brazilianPortugueseDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "polishDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "traditionalChineseDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "indonesianDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "spanishDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "koreanDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "swedishDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "arabicDraftRtl",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "simplifiedChineseDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "hindiDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "italianDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "germanDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "turkishDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "dutchDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "purchaseAndRestoreAreBlockedBeforeProductDiscovery",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "realQaStoreLookupTimesOutOrReportsUnavailableWithoutUnlocking",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "pendingUnverifiedRestoredAndFailureStatesCannotUnlockPremium",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "restoreStartsWithStorePriceButNeverEnablesPurchases",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

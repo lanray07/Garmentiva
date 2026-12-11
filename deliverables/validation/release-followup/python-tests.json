@@ -1,0 +1,32 @@
+{
+  "tests": 54,
+  "all_passed": true,
+  "scope": "Synthetic validators, document-import corruption checks and server RVS transport/ledger fixtures; no independent safety review or live RVS validation",
+  "suites": [
+    {
+      "script": "scripts/test_recognition_evidence.py",
+      "tests": 8,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/test_recognition_evaluation.py",
+      "tests": 17,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/test_localization_validation.py",
+      "tests": 10,
+      "exit_code": 0
+    },
+    {
+      "script": "scripts/test_translation_document.py",
+      "tests": 5,
+      "exit_code": 0
+    },
+    {
+      "script": "billing/test_amazon_receipts.py",
+      "tests": 14,
+      "exit_code": 0
+    }
+  ]
+}

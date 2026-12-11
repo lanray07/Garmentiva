@@ -46,16 +46,19 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
             PurchasingService.registerListener(context.applicationContext, this)
             connected = true
             return true
-        } catch (_: Exception) { connected = false; emit(StoreEvent.Unavailable("SDK_UNAVAILABLE")); return false }
+        } catch (error: Exception) { connected = false; emit(StoreEvent.Unavailable("SDK_REGISTRATION_FAILED:" + error.javaClass.simpleName)); return false }
     }
     fun connect(context: Context) {
         if (!connected && !prepare(context)) return
         try {
             LicensingService.verifyLicense(context.applicationContext) {
                 emit(StoreEvent.SandboxStatus(LicensingService.getAppstoreSDKMode() == "SANDBOX"))
-                refreshCustomer()
             }
-        } catch (_: Exception) { connected = false; emit(StoreEvent.Unavailable("SDK_UNAVAILABLE")) }
+            // Initializing DRM identifies SDK mode; its asynchronous license response
+            // is not an IAP entitlement and must not stall read-only store discovery.
+            emit(StoreEvent.SandboxStatus(LicensingService.getAppstoreSDKMode() == "SANDBOX"))
+            refreshCustomer()
+        } catch (error: Exception) { connected = false; emit(StoreEvent.Unavailable("SDK_LICENSE_INITIALIZATION_FAILED:" + error.javaClass.simpleName)) }
     }
 
     fun refreshCustomer() {

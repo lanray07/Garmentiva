@@ -12,8 +12,16 @@ Build and check:
 ./gradlew.bat :amazon-iap:testDebugUnitTest :amazon-iap:assembleDebug :amazon-iap:lintDebug
 ```
 
-Seven JVM unit cases passed and current module lint has zero errors/warnings. These cases test the unverified receipt inbox/configuration gate, not live SDK purchase callbacks. SDK mapping and manifest compile successfully, but actual Fire App Tester/LAT purchase/restore/pending/account-change behaviour is untested.
+Seven JVM unit cases passed and current module lint has zero errors/warnings. These cases test the unverified receipt inbox/configuration gate, not live SDK purchase callbacks. SDK mapping and manifest compile successfully, but Fire App Tester discovery, purchase/restore and the purchase safety gate now pass on API28. LAT, pending and account-change behaviour remain untested.
 
 Before enabling production billing, connect an authenticated verification service and durable verified entitlement store, implement verified fulfilment acknowledgement/retries, production purchase UI and product-lifecycle UX, review all SDK/network/privacy requirements, and test the full real Fire flow. Never treat `SUCCESSFUL`, a local Boolean, `AwaitingVerification` or `RestoreComplete` as an entitlement. A runtime-ready bridge is not claimed by compilation or fake receipts. See [server foundation](../docs/AMAZON_BILLING_FOUNDATION.md) and [review-only product proposal](../store/amazon-premium-proposal.json).
 
 The bridge initializes license checking before reading the SDK mode, and the manifest declares Amazon package visibility. An explicit test-only purchase gate additionally requires the SDK itself to report SANDBOX. The app controller leaves that gate false. Optional instrumentation is compiled with `-PamazonSandboxTesting=true`; it targets only `.qa` and asserts SANDBOX before discovery/restore checks. This is separate from any paid transaction, entitlement verification, fulfilment or LAT certification.
+
+## Verified Fire App Tester follow-up
+
+Three real SDK checks passed on Fire API28 with SDK3.0.9. The purchase response was **SUCCESSFUL**, restoration completed, and the receipt remained unverified in the inbox. No Premium access or FULFILLED acknowledgement was granted. Only opt-in instrumentation may enable the sandbox transaction gate, and both test and bridge require the actual SDK to report SANDBOX. The app purchase button remains disabled.
+
+Run `./gradlew.bat -PtranslationPreview=true -PamazonSandboxTesting=true :app:assembleQa :app:assembleQaAndroidTest`, then `python scripts/run_amazon_sandbox_checks.py --serial <physical-Fire-serial> --name amazon-sandbox`. The wrapper opens the installed tester normally before SDK calls, merges only the approved SKU and restores the prior catalog bytes and global sandbox property in finally. Do not run another App Tester session concurrently. Android background-service restrictions require the tester to be opened; no background whitelist is applied. Store discovery starts after license initialization without waiting for a DRM response. The harness acknowledges observed test purchase/outcome dialogs, and rejects only this QA SKU’s synthetic receipts with **UNAVAILABLE** to prepare/clean fixtures. It never notifies FULFILLED and never grants an entitlement. Existing other-app transactions are not deleted.
+
+Evidence: `deliverables/validation/release-followup/amazon-sandbox-purchase-restore`. These are App Tester tests, not real-money transactions, live RVS, verified server entitlements, full Fire certification or LAT.

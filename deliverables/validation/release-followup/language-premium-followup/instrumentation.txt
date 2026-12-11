@@ -1,0 +1,542 @@
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.TranslationDraftTest:
+INSTRUMENTATION_STATUS: test=japaneseDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.japaneseDraft(TranslationDraftTest.kt:60)
+
+INSTRUMENTATION_STATUS: stream=
+Error in japaneseDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.japaneseDraft(TranslationDraftTest.kt:60)
+
+INSTRUMENTATION_STATUS: test=japaneseDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=brazilianPortugueseDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.brazilianPortugueseDraft(TranslationDraftTest.kt:55)
+
+INSTRUMENTATION_STATUS: stream=
+Error in brazilianPortugueseDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.brazilianPortugueseDraft(TranslationDraftTest.kt:55)
+
+INSTRUMENTATION_STATUS: test=brazilianPortugueseDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=polishDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.polishDraft(TranslationDraftTest.kt:57)
+
+INSTRUMENTATION_STATUS: stream=
+Error in polishDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.polishDraft(TranslationDraftTest.kt:57)
+
+INSTRUMENTATION_STATUS: test=polishDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=traditionalChineseDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.traditionalChineseDraft(TranslationDraftTest.kt:63)
+
+INSTRUMENTATION_STATUS: stream=
+Error in traditionalChineseDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.traditionalChineseDraft(TranslationDraftTest.kt:63)
+
+INSTRUMENTATION_STATUS: test=traditionalChineseDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=indonesianDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.indonesianDraft(TranslationDraftTest.kt:65)
+
+INSTRUMENTATION_STATUS: stream=
+Error in indonesianDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.indonesianDraft(TranslationDraftTest.kt:65)
+
+INSTRUMENTATION_STATUS: test=indonesianDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=spanishDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=spanishDraft
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=koreanDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.koreanDraft(TranslationDraftTest.kt:61)
+
+INSTRUMENTATION_STATUS: stream=
+Error in koreanDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.koreanDraft(TranslationDraftTest.kt:61)
+
+INSTRUMENTATION_STATUS: test=koreanDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=swedishDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.swedishDraft(TranslationDraftTest.kt:66)
+
+INSTRUMENTATION_STATUS: stream=
+Error in swedishDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.swedishDraft(TranslationDraftTest.kt:66)
+
+INSTRUMENTATION_STATUS: test=swedishDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=arabicDraftRtl
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.arabicDraftRtl(TranslationDraftTest.kt:58)
+
+INSTRUMENTATION_STATUS: stream=
+Error in arabicDraftRtl(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.arabicDraftRtl(TranslationDraftTest.kt:58)
+
+INSTRUMENTATION_STATUS: test=arabicDraftRtl
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=simplifiedChineseDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.simplifiedChineseDraft(TranslationDraftTest.kt:62)
+
+INSTRUMENTATION_STATUS: stream=
+Error in simplifiedChineseDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.simplifiedChineseDraft(TranslationDraftTest.kt:62)
+
+INSTRUMENTATION_STATUS: test=simplifiedChineseDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=hindiDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.hindiDraft(TranslationDraftTest.kt:59)
+
+INSTRUMENTATION_STATUS: stream=
+Error in hindiDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.hindiDraft(TranslationDraftTest.kt:59)
+
+INSTRUMENTATION_STATUS: test=hindiDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=italianDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=italianDraft
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=germanDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=germanDraft
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=turkishDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.turkishDraft(TranslationDraftTest.kt:64)
+
+INSTRUMENTATION_STATUS: stream=
+Error in turkishDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.turkishDraft(TranslationDraftTest.kt:64)
+
+INSTRUMENTATION_STATUS: test=turkishDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=dutchDraft
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.TranslationDraftTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.dutchDraft(TranslationDraftTest.kt:56)
+
+INSTRUMENTATION_STATUS: stream=
+Error in dutchDraft(com.garmentiva.app.TranslationDraftTest):
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.dutchDraft(TranslationDraftTest.kt:56)
+
+INSTRUMENTATION_STATUS: test=dutchDraft
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PremiumPanelTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.PremiumPanelTest:
+INSTRUMENTATION_STATUS: test=purchaseAndRestoreAreBlockedBeforeProductDiscovery
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PremiumPanelTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=purchaseAndRestoreAreBlockedBeforeProductDiscovery
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PremiumPanelTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=realQaStoreLookupTimesOutOrReportsUnavailableWithoutUnlocking
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PremiumPanelTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=realQaStoreLookupTimesOutOrReportsUnavailableWithoutUnlocking
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PremiumPanelTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=pendingUnverifiedRestoredAndFailureStatesCannotUnlockPremium
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PremiumPanelTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=pendingUnverifiedRestoredAndFailureStatesCannotUnlockPremium
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PremiumPanelTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=restoreStartsWithStorePriceButNeverEnablesPurchases
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PremiumPanelTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=19
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=restoreStartsWithStorePriceButNeverEnablesPurchases
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 34.994
+There were 12 failures:
+1) japaneseDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.japaneseDraft(TranslationDraftTest.kt:60)
+2) brazilianPortugueseDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.brazilianPortugueseDraft(TranslationDraftTest.kt:55)
+3) polishDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.polishDraft(TranslationDraftTest.kt:57)
+4) traditionalChineseDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.traditionalChineseDraft(TranslationDraftTest.kt:63)
+5) indonesianDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.indonesianDraft(TranslationDraftTest.kt:65)
+6) koreanDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.koreanDraft(TranslationDraftTest.kt:61)
+7) swedishDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.swedishDraft(TranslationDraftTest.kt:66)
+8) arabicDraftRtl(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.arabicDraftRtl(TranslationDraftTest.kt:58)
+9) simplifiedChineseDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.simplifiedChineseDraft(TranslationDraftTest.kt:62)
+10) hindiDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.hindiDraft(TranslationDraftTest.kt:59)
+11) turkishDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.turkishDraft(TranslationDraftTest.kt:64)
+12) dutchDraft(com.garmentiva.app.TranslationDraftTest)
+java.lang.AssertionError: Draft resources fell back to English. Actual: Home
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failEquals(Assert.java:187)
+	at org.junit.Assert.assertNotEquals(Assert.java:163)
+	at com.garmentiva.app.TranslationDraftTest.preview(TranslationDraftTest.kt:34)
+	at com.garmentiva.app.TranslationDraftTest.dutchDraft(TranslationDraftTest.kt:56)
+
+FAILURES!!!
+Tests run: 19,  Failures: 12
+
+
+INSTRUMENTATION_CODE: -1

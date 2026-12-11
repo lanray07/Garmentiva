@@ -15,5 +15,9 @@
   },
   "zh-Hant": {
     "candidate": "候選方案上限：%1$d°C · %2$s。請勿使用漂白劑。烘乾和熨燙需另行確認。"
+  },
+  "it": {
+    "history_version": "Scheda di cura %1$d",
+    "crop": "Ritaglia i bordi (20%)"
   }
 }

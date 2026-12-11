@@ -45,9 +45,13 @@ def main():
     try:
         command('push', str(merged), '/sdcard/amazon.sdktester.json')
         command('shell', 'setprop', 'debug.amazon.sandboxmode', 'debug')
+        # Fire API28 refuses the SDK's startService call when App Tester is idle.
+        # Open the installed tester normally; do not whitelist background execution.
+        launch = command('shell', 'am', 'start', '-W', '-n', 'com.amazon.sdktestclient/.MainActivity')
+        if b'Status: ok' not in launch: raise RuntimeError('App Tester did not open; no checks run')
         status = subprocess.run([sys.executable, str(ROOT / 'scripts/run_device_validation.py'),
             '--serial', args.serial, '--name', args.name, '--class-filter',
-            'com.garmentiva.app.AmazonSandboxTest', '--expected-tests', '2'], cwd=ROOT).returncode
+            'com.garmentiva.app.AmazonSandboxTest', '--expected-tests', '3'], cwd=ROOT).returncode
     finally:
         command('push', str(before), '/sdcard/amazon.sdktester.json')
         command('shell', 'setprop debug.amazon.sandboxmode "' + property_before + '"')
@@ -59,7 +63,7 @@ def main():
             'catalog_before_sha256': hashlib.sha256(original).hexdigest(),
             'sandbox_property_restored': property_before == property_after,
             'instrumentation_exit_code': status, 'real_money_purchases': 0,
-            'scope': 'Actual App Tester discovery/restore callbacks and purchase-blocking gate; no purchase execution or verified entitlement'}
+            'scope': 'Actual App Tester discovery, purchase/restore callbacks and purchase-blocking gate; no real purchase, verified entitlement or FULFILLED acknowledgement. Test-only UNAVAILABLE rejects QA receipts.'}
         (folder / 'preservation.json').write_text(json.dumps(receipt, indent=2) + '\n')
         if not preserved: raise SystemExit('App Tester configuration restoration failed; preserve private backup')
     return status or 0

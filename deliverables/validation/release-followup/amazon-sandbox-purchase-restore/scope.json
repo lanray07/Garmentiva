@@ -1,0 +1,19 @@
+{
+  "sdk": "3.0.9",
+  "mode": "SANDBOX",
+  "purchase_status": "SUCCESSFUL",
+  "verified_entitlement_granted": false,
+  "fulfilled_acknowledgement_sent": false,
+  "test_only_unavailable_receipt_rejection": true,
+  "sku": "garmentiva_premium_lifetime",
+  "real_money_purchases": 0,
+  "catalog_restored_byte_for_byte": true,
+  "sandbox_property_restored": true,
+  "not_validated": [
+    "RVS/authentication service",
+    "production entitlement fulfilment",
+    "Live App Testing",
+    "pending purchases",
+    "refund/account-switch/multiple-device/offline flows"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 2,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 2,
+  "failures": 2,
+  "skipped": 0,
+  "complete": false,
+  "app_sha256": "5ca50e31b5cfd6c22ee63e152ba06825e54ffa198c5f6cf4a2ff8de14759a98c",
+  "test_apk_sha256": "a146c6623a6c7f6aeb9fe12facb90093cb9d106420d5155d37ebb759902abe31",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 68.0,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.AmazonSandboxTest",
+      "test": "actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate",
+      "status_code": -2,
+      "stack": "java.lang.AssertionError: Expected sandbox SDK callback was not received"
+    },
+    {
+      "class": "com.garmentiva.app.AmazonSandboxTest",
+      "test": "actualSandboxDiscoveryAndRestoreCallbacks",
+      "status_code": -2,
+      "stack": "java.lang.AssertionError: Expected sandbox SDK callback was not received"
+    }
+  ]
+}

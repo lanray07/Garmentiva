@@ -1,0 +1,40 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 2,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 2,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "92dd08d17f0f01060a2b3eb667442c9d8061326672d68faf2f54830a96b47ec2",
+  "test_apk_sha256": "7d7d6e957a6e759af029cd0ad2dbdb31879315573a1a1889ddc52ed9c93b92b3",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 14.047,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.AmazonSandboxTest",
+      "test": "actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.AmazonSandboxTest",
+      "test": "actualSandboxDiscoveryAndRestoreCallbacks",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}
