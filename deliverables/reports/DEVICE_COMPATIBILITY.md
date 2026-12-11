@@ -1,5 +1,10 @@
 # Device and voice report
 
+## PASS — local signed-candidate first launch, 11 December 2026
+
+The exact non-debuggable signed 0.4.1 candidate was installed only after the named disposable `GarmentivaRelease_API36` emulator was verified and no installed/retained product package was found. API 36 x86_64, landscape 1280×800 at 160 dpi: launch returned Status ok, onboarding completed and the empty product home showed zero active garments. The screenshots, XML, launch result and matching APK/certificate hashes are retained under `validation/release-candidate-smoke`. This is limited first-launch evidence, not full critical-journey, voice/camera/IAP/recognition or physical Fire acceptance. The test emulator was stopped afterward; the Fire's personal product remained version 0.2.0/code 2/UID 10826.
+
+
 ## PASS — isolated QA, version 0.4.1
 
 All 43 Android cases passed on the physical Fire HD 10 KFTRWI/API 28 and AOSP API 36 tablet emulator, including English/French public support controls and preserved QA identity. Fresh JVM execution passed 64 cases: 107 distinct cases and 150 successful primary executions with no failures/errors/skips. Debug, unsigned release, QA and preview builds passed; debug/QA/preview lint each has zero errors and 116 warnings.

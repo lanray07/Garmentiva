@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "normal_release_remains_unsigned": true,
+  "default_instrumentation_target": "com.garmentiva.app.qa",
+  "candidate_key_recreation_refused_and_existing_key_unchanged": true,
+  "release_lint": {
+    "errors": 0,
+    "warnings": 114
+  },
+  "core_jvm_tests": 64,
+  "core_jvm_failures": 0,
+  "android_primary_results": "Retained from 10 December; not rerun for this signing-only change",
+  "candidate_smoke": "Dedicated API 36 emulator first-launch/onboarding/empty home passed",
+  "physical_product_package": "Version 0.2.0/code 2/UID 10826 unchanged"
+}

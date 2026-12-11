@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "app_version": "0.4.1",
   "instrumentation_package": "com.garmentiva.app.qa",
   "test_build_type": "qa",
@@ -11,6 +11,7 @@
       "errors": "0",
       "skipped": "0",
       "file": "TEST-Carmaintro_API36(AVD) - 16-_app-.xml",
+      "timestamp": "2026-12-10T18:15:06",
       "classes": [
         "com.garmentiva.app.CareAndTimerTest",
         "com.garmentiva.app.ImageTest",
@@ -34,6 +35,7 @@
       "errors": "0",
       "skipped": "0",
       "file": "TEST-com.garmentiva.core.GarmentDetailsTest.xml",
+      "timestamp": "2026-12-11T11:37:35.363Z",
       "classes": [
         "com.garmentiva.core.GarmentDetailsTest"
       ]
@@ -45,6 +47,7 @@
       "errors": "0",
       "skipped": "0",
       "file": "TEST-com.garmentiva.core.ReminderTest.xml",
+      "timestamp": "2026-12-11T11:37:35.498Z",
       "classes": [
         "com.garmentiva.core.ReminderTest"
       ]
@@ -56,6 +59,7 @@
       "errors": "0",
       "skipped": "0",
       "file": "TEST-com.garmentiva.core.SafetyTest.xml",
+      "timestamp": "2026-12-11T11:37:35.528Z",
       "classes": [
         "com.garmentiva.core.SafetyTest"
       ]
@@ -67,6 +71,7 @@
       "errors": "0",
       "skipped": "0",
       "file": "TEST-KFTRWI - 9-_app-.xml",
+      "timestamp": "2026-12-10T18:13:59",
       "classes": [
         "com.garmentiva.app.CareAndTimerTest",
         "com.garmentiva.app.ImageTest",

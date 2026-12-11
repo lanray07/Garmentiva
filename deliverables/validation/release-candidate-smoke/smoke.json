@@ -1,0 +1,16 @@
+{
+  "app_version": "0.4.1",
+  "apk_sha256": "70ca241b5a3a39ba79bf567b6c883fec53d1f196618bf259f88666bfd436f5ad",
+  "certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
+  "emulator": "GarmentivaRelease_API36",
+  "serial": "emulator-5562",
+  "api": "36",
+  "product_absent_before_install": true,
+  "installed": true,
+  "first_launch_status": "ok",
+  "onboarding_completed": true,
+  "empty_home_visible": true,
+  "physical_device_modified": false,
+  "submission_ready": false,
+  "limitations": "First-launch/onboarding/empty-home smoke only; not full journeys, voice/camera/IAP/recognition or Fire certification."
+}

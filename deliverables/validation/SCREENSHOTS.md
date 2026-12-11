@@ -24,3 +24,7 @@ These are raw development screenshots, not approved Amazon store compositions. N
 ## Current 0.4.1 Amazon draft assets
 
 Sixteen actual native Fire screenshots (eight each in English and French) and two original icon PNGs are delivered in `../store-assets/amazon`. The local editable form and ZIP are ready for review; nothing has been uploaded. This supersedes the earlier absence of a draft screenshot package, while independent translation/owner approval and remaining product release gates still block final submission. See `SUBMISSION_PREPARATION.md` for exact capture evidence and limitations. Earlier QA images above remain historical validation evidence.
+
+## Local signed-candidate smoke evidence — 11 December 2026
+
+`release-candidate-smoke/01-onboarding.png` and `02-home.png` are untouched native screenshots from the actual signed non-debuggable APK on the dedicated AOSP API 36 emulator. The script verified the expected AVD and absence of any installed or retained product package before installation. It completed onboarding and checked the empty home state. The XML, launch output and matching APK/certificate hashes accompany the images. Both images were visually inspected. They are limited launch-validation evidence, not new Amazon store assets or physical Fire certification. The exact older preview APK used for the existing store captures is retained locally under `deliverables/android/store-preview/capture-source`, matching the native capture provenance hash.

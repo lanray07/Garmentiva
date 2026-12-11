@@ -18,12 +18,15 @@ jobs:
       - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:assembleQa :app:assembleQaAndroidTest :app:assembleStorePreview :app:lintDebug :app:lintQa :app:lintStorePreview --console=plain --max-workers=2
       - run: ./gradlew -PstoreCapture=true :app:assembleStorePreviewAndroidTest --console=plain --max-workers=2
       - run: python3 scripts/prepare_submission.py --check
+      - name: Verify signing with a disposable CI key
+        run: python3 scripts/test_signing_pipeline.py --sdk "$ANDROID_HOME" --ephemeral-ci
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-validation
           path: |
             app/build/outputs/apk/
+            !app/build/outputs/apk/release/app-release.apk
             app/build/reports/
             core/build/reports/tests/
             deliverables/localization/validation/

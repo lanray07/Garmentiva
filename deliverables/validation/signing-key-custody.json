@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "credential_scan_passed": true,
+  "plaintext_password_in_source_or_evidence": false,
+  "dpapi_ciphertext_in_source_or_evidence": false,
+  "private_key_files_in_deliverables": false,
+  "private_directory_acl_restricted": true,
+  "store_identity_registered": false,
+  "portable_secure_backup_confirmed": false
+}

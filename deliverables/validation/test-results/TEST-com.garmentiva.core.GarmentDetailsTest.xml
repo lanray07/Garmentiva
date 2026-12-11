@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.garmentiva.core.GarmentDetailsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T17:51:59.816Z" hostname="DESKTOP-MAKK9CA" time="0.133">
+<testsuite name="com.garmentiva.core.GarmentDetailsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-11T11:37:35.363Z" hostname="DESKTOP-MAKK9CA" time="0.128">
   <properties/>
-  <testcase name="duplicateRepairDoesNotInflateTotals" classname="com.garmentiva.core.GarmentDetailsTest" time="0.056"/>
-  <testcase name="percentagesCannotExceedOneHundred" classname="com.garmentiva.core.GarmentDetailsTest" time="0.005"/>
-  <testcase name="invalidAndDuplicateSharesReject" classname="com.garmentiva.core.GarmentDetailsTest" time="0.002"/>
+  <testcase name="duplicateRepairDoesNotInflateTotals" classname="com.garmentiva.core.GarmentDetailsTest" time="0.058"/>
+  <testcase name="percentagesCannotExceedOneHundred" classname="com.garmentiva.core.GarmentDetailsTest" time="0.006"/>
+  <testcase name="invalidAndDuplicateSharesReject" classname="com.garmentiva.core.GarmentDetailsTest" time="0.001"/>
   <testcase name="costsUseOnlyRecordedWearDays" classname="com.garmentiva.core.GarmentDetailsTest" time="0.0"/>
-  <testcase name="differentKnownCompositionRequiresLoadReview" classname="com.garmentiva.core.GarmentDetailsTest" time="0.047"/>
-  <testcase name="signatureIsOrderAndScaleIndependent" classname="com.garmentiva.core.GarmentDetailsTest" time="0.017"/>
+  <testcase name="differentKnownCompositionRequiresLoadReview" classname="com.garmentiva.core.GarmentDetailsTest" time="0.045"/>
+  <testcase name="signatureIsOrderAndScaleIndependent" classname="com.garmentiva.core.GarmentDetailsTest" time="0.012"/>
   <testcase name="mixedCurrenciesAreNeverCombined" classname="com.garmentiva.core.GarmentDetailsTest" time="0.001"/>
   <testcase name="zeroWearsAndUnknownPurchaseStayUnavailable" classname="com.garmentiva.core.GarmentDetailsTest" time="0.003"/>
   <testcase name="incompleteCompositionDoesNotInventRemainder" classname="com.garmentiva.core.GarmentDetailsTest" time="0.0"/>

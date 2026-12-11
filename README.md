@@ -11,7 +11,7 @@ Use JDK 17, Android SDK platform 35 / build tools 35, and the checked-in Gradle 
 .\gradlew.bat :app:connectedQaAndroidTest
 ```
 
-No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.4.1 retains database schema 3 with migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; release signing is intentionally not configured. No existing user keystore is used.
+No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.4.1 retains database schema 3 with migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; normal release signing remains unset. An explicit local signing-candidate workflow is documented below. No unrelated existing keystore is used.
 
 ## Architecture
 
@@ -41,7 +41,7 @@ English and French resource files are present. Other required locales, independe
 
 Recognition licensing, model procurement and accuracy evaluation; reviewed stain treatments; Amazon IAP; full onboarding preferences; household profiles; schedules; background notifications; laundry expense management; backup/restore; secure documents; PDF reports; all localized store assets and metadata remain release requirements. See `deliverables/reports/RELEASE_READINESS.md` for evidence and blockers.
 
-No release artifact is signed, submitted or published. No purchasing price/SKU or permanent application ID is commercially approved. `com.garmentiva.app` is the development product ID. Tests now target the separate `com.garmentiva.app.qa` application, labelled **Garmentiva QA**, with its own database/photos/preferences and Android UID. `testBuildType` is `qa`; do not change it to test against personal product records. For connected tests, select the intended device explicitly with `$env:ANDROID_SERIAL = 'emulator-5554'` in the current PowerShell process. Connected test installation may remove **QA** records, while the personal application remains separate.
+A separately delivered local signing candidate is signed and verified; no artifact is submitted or published. No purchasing price/SKU or permanent application ID is commercially approved. `com.garmentiva.app` is the development product ID. Tests now target the separate `com.garmentiva.app.qa` application, labelled **Garmentiva QA**, with its own database/photos/preferences and Android UID. `testBuildType` is `qa`; do not change it to test against personal product records. For connected tests, select the intended device explicitly with `$env:ANDROID_SERIAL = 'emulator-5554'` in the current PowerShell process. Connected test installation may remove **QA** records, while the personal application remains separate.
 
 ## Amazon submission draft (0.4.1)
 
@@ -50,3 +50,9 @@ The editable local form is `deliverables/store-assets/amazon/submission/index.ht
 Settings provide the owner-supplied support email, GitHub Issues support and public GitHub privacy-policy links. External browser/mail apps handle those links; no app network permission was added. See `docs/PRIVACY_POLICY.md` and `docs/SUPPORT.md`.
 
 Default instrumentation still targets the separate QA package. An explicitly opted-in `storePreview` variant provides a separately installed preview package with fictional records for screenshots. See `docs/STORE_CAPTURE.md`; never upload QA, preview or unsigned APKs. Run `python scripts/prepare_submission.py --check` to validate the current native screenshot inventory, icon dimensions and metadata budgets. Regenerate the local form/ZIP with `python scripts/prepare_submission.py` after editing `store/listings.json`.
+
+## Local signing candidate
+
+`scripts/New-SigningCandidate.ps1` and `scripts/Build-SigningCandidate.ps1` provide explicit optional signing using a new Garmentiva-only candidate key outside the checkout, protected by a restricted Windows folder and a DPAPI-encrypted password. Normal builds remain unsigned. See `docs/SIGNING.md` for commands, custody, recovery limits and the approval/backup requirements before adopting this identity for a store.
+
+The actual APK and public certificate/report are in `deliverables/android/release-candidate`. Real-APK checks reject debug, QA, preview, unsigned, wrong-certificate and tampered packages. Fresh-emulator first-launch evidence is in `deliverables/validation/release-candidate-smoke`. These checks do not make the app submission-ready: recognition/model rights, product/localization/billing completion, provider review, physical Fire verification and export/legal requirements remain outstanding. The current private signing key has not been registered with any store.

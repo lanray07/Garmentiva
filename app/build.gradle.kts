@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp")
 }
+val candidateSigning = providers.gradleProperty("garmentivaSigning").orNull == "true"
+fun signingEnvironment(name: String): String = providers.environmentVariable(name).orNull
+    ?.takeIf { it.isNotBlank() } ?: throw GradleException("Missing signing environment variable: $name")
+
 android {
     namespace = "com.garmentiva.app"
     compileSdk = 35
@@ -32,7 +36,19 @@ android {
             resValue("string", "launcher_name", "Garmentiva Preview")
             resValue("bool", "store_capture", "true")
         }
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            if (candidateSigning) {
+                signingConfig = signingConfigs.create("garmentivaCandidate") {
+                    storeFile = file(signingEnvironment("GARMENTIVA_KEYSTORE_PATH"))
+                    require(storeFile!!.isFile) { "Garmentiva signing keystore is unavailable" }
+                    storePassword = signingEnvironment("GARMENTIVA_KEYSTORE_PASSWORD")
+                    keyAlias = signingEnvironment("GARMENTIVA_KEY_ALIAS")
+                    keyPassword = signingEnvironment("GARMENTIVA_KEY_PASSWORD")
+                    storeType = "PKCS12"
+                }
+            }
+        }
     }
     val storeCapture = providers.gradleProperty("storeCapture").orNull == "true"
     testBuildType = if (storeCapture) "storePreview" else "qa"

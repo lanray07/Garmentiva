@@ -1,6 +1,6 @@
 # Release instructions
 
-Do not submit version 0.4.1. It is an unsigned development build with documented incomplete features and release gates. Never submit the separate `com.garmentiva.app.qa` test application or `com.garmentiva.app.preview` screenshot application.
+Do not submit version 0.4.1. Normal builds produce an unsigned development artifact; a separately verified local signing candidate now exists, with documented incomplete features and release gates. Never submit the separate `com.garmentiva.app.qa` test application or `com.garmentiva.app.preview` screenshot application.
 
 1. Resolve every item in `deliverables/reports/RELEASE_READINESS.md`, with actual verification evidence.
 2. Clear the proposed Garmentiva name, relevant symbol use, datasets, models and content rights. Approve the final application ID, markets and language set.
@@ -12,3 +12,7 @@ Do not submit version 0.4.1. It is an unsigned development build with documented
 8. Obtain explicit user approval for final production submission. Push authorization does not authorize store submission, signing-account changes or paid services.
 
 Current build requires no external environment secrets. Debug APKs are installable development artifacts; unsigned release APKs are not store-ready deliverables.
+
+## Signing-candidate handoff
+
+See `SIGNING.md` for the implemented optional signing workflow. The local candidate key is provisional and has not been adopted for an Amazon release. Owner review of the public fingerprint and secure recoverable backup are required before using that identity commercially. A signed APK and successful emulator smoke check do not bypass any product, content, translation, provider or export requirement above. No production keystore was uploaded to CI; its signing tests use a separate disposable identity.

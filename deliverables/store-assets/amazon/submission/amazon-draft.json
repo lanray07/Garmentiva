@@ -305,14 +305,15 @@
     },
     "pending_owner_decisions": [
       "Final pricing/territory approval before release",
-      "Export-compliance certification and other final legal/IP reviews"
+      "Export-compliance certification and other final legal/IP reviews",
+      "Candidate signing identity review and recoverable secure backup before store adoption"
     ],
     "observed_defaults_not_changed": {
       "price": "Free",
       "availability": "All countries and regions where Amazon sells apps"
     },
     "remaining_release_gates": [
-      "No production-signed binary",
+      "No approved production signing identity or fully release-tested binary",
       "Recognition model/data validation and rights",
       "Independent safety/translation review",
       "Other incomplete master-brief requirements",
@@ -380,6 +381,15 @@
       "publishing_date": null,
       "export_certification_checked": false,
       "submit_for_review_clicked": false
+    },
+    "local_signing_candidate": {
+      "artifact": "deliverables/android/release-candidate/Garmentiva-local-signing-candidate.apk",
+      "apk_sha256": "70ca241b5a3a39ba79bf567b6c883fec53d1f196618bf259f88666bfd436f5ad",
+      "certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
+      "signature_verified": true,
+      "first_launch_smoke": "Passed on dedicated API 36 emulator",
+      "registered_with_store": false,
+      "submission_ready": false
     }
   }
 }
