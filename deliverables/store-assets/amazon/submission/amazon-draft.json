@@ -26,7 +26,8 @@
     "support_phone": null,
     "publisher_legal_name": null,
     "amazon_app_id": "amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1",
-    "asin": null
+    "asin": null,
+    "subcategory": "Fashion & Style"
   },
   "listings": {
     "en": {
@@ -98,13 +99,43 @@
       "in_app_user_to_user_communication": false
     },
     "final_rating": null,
-    "privacy_questionnaire_answer": "OWNER_REVIEW_REQUIRED",
+    "privacy_questionnaire_answer": "Yes",
     "privacy_notes": "Records/photos remain on-device; no app network permission or app-owned server. Optional device speech may process audio with its provider. User-chosen GitHub/browser/email links use external services. Local user-created records are not a public sharing feature. Review Amazon definitions before attesting.",
     "intellectual_property_certification": null,
     "export_compliance_certification": null,
     "children_directed_declaration": null,
     "legal_review": "Not completed",
-    "external_user_generated_content_links": "Conservative disclosure: the support link opens public GitHub Issues, and Amazon policy includes links to user-generated content. There is no in-app public sharing/chat feature."
+    "external_user_generated_content_links": "Conservative disclosure: the support link opens public GitHub Issues, and Amazon policy includes links to user-generated content. There is no in-app public sharing/chat feature.",
+    "target_audience": {
+      "mode": "Restricted age groups",
+      "ages": [
+        "18+ years of age"
+      ],
+      "owner_approved": true,
+      "persisted_after_navigation": true
+    },
+    "detailed_privacy": {
+      "owner_approved": true,
+      "collect_or_transfer_answer": "Yes",
+      "questionnaire_status": "Saved for review",
+      "voice_or_sound_recordings": {
+        "collected": true,
+        "transferred_to_third_party": true,
+        "collection_purposes": [
+          "App functionality"
+        ],
+        "transfer_purposes": [
+          "App functionality"
+        ],
+        "reason": "Optional delegated device speech may process audio online with its provider; no Garmentiva server or app-owned audio recording."
+      },
+      "account_creation": "No",
+      "data_deletion_without_account_deletion": "Yes",
+      "data_deletion_url": "https://github.com/lanray07/Garmentiva/blob/main/docs/PRIVACY_POLICY.md#retention-and-deletion",
+      "persisted_after_navigation_and_reopening": true,
+      "provider_privacy_review": "Exact device speech providers and their wider data practices remain a production review requirement."
+    },
+    "rating_questionnaire_status": "Complete"
   },
   "release": {
     "track": "Fire OS / Android APK",
@@ -120,7 +151,8 @@
       "unsigned release artifact"
     ],
     "device_selection": "Exact signed-product verification required; do not select Fire TV or Vega OS for this tablet build",
-    "testing_instructions": "No login is required. Add a garment, read its original label and enter/confirm its restrictions manually. Laundry candidates use confirmed current care records; unknown or restrictive records can block a shared load. Planned loads can be edited before starting a reminder. Reminders run in-app only and do not control appliances. Record a purchase price, wear days and actual repair spending to view cost-per-recorded-wear figures; replacement costs avoided are estimates. Automatic recognition, validated stain recipes, purchases and background notifications are unavailable. Review RELEASE_READINESS.md before using this draft; do not submit the current development build."
+    "testing_instructions": "No login is required. Add a garment, read its original label and enter/confirm its restrictions manually. Laundry candidates use confirmed current care records; unknown or restrictive records can block a shared load. Planned loads can be edited before starting a reminder. Reminders run in-app only and do not control appliances. Record a purchase price, wear days and actual repair spending to view cost-per-recorded-wear figures; replacement costs avoided are estimates. Automatic recognition, validated stain recipes, purchases and background notifications are unavailable. Review RELEASE_READINESS.md before using this draft; do not submit the current development build.",
+    "testing_instructions_console_status": "Entered in release form but did not survive reload; canonical copy retained locally for the future release."
   },
   "search_strategy": "Intent-based hypotheses, not measured search volumes or a ranking promise. Do not target AI scanner, stain-removal recipes, background alerts, household profiles or purchases as enabled features.",
   "blocking_items": [
@@ -263,16 +295,17 @@
       "supplied_email_reentry_required_no_change": true
     },
     "content_rating": {
-      "verified_answers_entered": 12,
-      "remaining_question": "Account creation or other personal information collected?",
+      "verified_answers_entered": 13,
+      "remaining_question": null,
       "final_rating": null,
       "ugc_or_communication_answer": "Yes",
-      "ugc_reason": "Conservative disclosure: the support link opens public GitHub Issues, and Amazon policy includes links to user-generated content. There is no in-app public sharing/chat feature."
+      "ugc_reason": "Conservative disclosure: the support link opens public GitHub Issues, and Amazon policy includes links to user-generated content. There is no in-app public sharing/chat feature.",
+      "questionnaire_status": "Complete",
+      "account_or_personal_information_answer": "Yes"
     },
     "pending_owner_decisions": [
-      "Target audience age groups",
-      "Personal-data collection and third-party transfer answers",
-      "Final pricing/territory approval before release"
+      "Final pricing/territory approval before release",
+      "Export-compliance certification and other final legal/IP reviews"
     ],
     "observed_defaults_not_changed": {
       "price": "Free",
@@ -282,7 +315,8 @@
       "No production-signed binary",
       "Recognition model/data validation and rights",
       "Independent safety/translation review",
-      "Other incomplete master-brief requirements"
+      "Other incomplete master-brief requirements",
+      "Owner-reviewed export-compliance certification"
     ],
     "recovery_notes": "The full host restart eventually replaced the old December 8 browser engine; no process was stopped by the attempted guarded repair. In the narrow view overlapping upload controls did not open a chooser; a temporary desktop viewport resolved this and was reset. One batch screenshot attempt failed; sequential one-file uploads succeeded. French localization inherited English image references, which were replaced only in the French draft; the English set was verified intact after reload.",
     "listing_content_sha256": "e2fc91d5851a4f6c89ac3f2ce358883f128d1dc462863d220941c59473b0baf4",
@@ -305,6 +339,47 @@
       "screenshots/fr/06-cost-per-wear.png": "97e7dc58976b3358d5fff53b277841c04360cda5df2481396e245c35512a5665",
       "screenshots/fr/07-repair-journal.png": "b427d77e4eddc223ca1651e0d89d5ab267ef5c05b9675306af422ca23e1bb65d",
       "screenshots/fr/08-care-history.png": "738ed7967cbb9fc633c5f2c8e0852d158da401f3b38bb2219ef1494241b997f0"
+    },
+    "subcategory": "Fashion & Style",
+    "target_audience": {
+      "mode": "Restricted age groups",
+      "ages": [
+        "18+ years of age"
+      ],
+      "owner_approved": true,
+      "persisted_after_navigation": true
+    },
+    "privacy": {
+      "owner_approved": true,
+      "collect_or_transfer_answer": "Yes",
+      "questionnaire_status": "Saved for review",
+      "voice_or_sound_recordings": {
+        "collected": true,
+        "transferred_to_third_party": true,
+        "collection_purposes": [
+          "App functionality"
+        ],
+        "transfer_purposes": [
+          "App functionality"
+        ],
+        "reason": "Optional delegated device speech may process audio online with its provider; no Garmentiva server or app-owned audio recording."
+      },
+      "account_creation": "No",
+      "data_deletion_without_account_deletion": "Yes",
+      "data_deletion_url": "https://github.com/lanray07/Garmentiva/blob/main/docs/PRIVACY_POLICY.md#retention-and-deletion",
+      "persisted_after_navigation_and_reopening": true,
+      "provider_privacy_review": "Exact device speech providers and their wider data practices remain a production review requirement."
+    },
+    "setup_validation": "Continue reached Release Tracks without the incomplete-setup warning",
+    "release_form": {
+      "url": "https://developer.amazon.com/apps-and-games/console/app/amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1/release/amzn1.devportal.apprelease.83910973bef847439b63620616fe52e8/release-tracks/app-details",
+      "testing_instructions_entered": true,
+      "testing_instructions_persisted_after_reload": false,
+      "testing_instructions_status": "Entered in release form but did not survive reload; canonical copy retained locally for the future release.",
+      "supported_devices_status": "Console requires App Files to be completed before device selection.",
+      "publishing_date": null,
+      "export_certification_checked": false,
+      "submit_for_review_clicked": false
     }
   }
 }

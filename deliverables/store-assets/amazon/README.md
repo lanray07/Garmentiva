@@ -16,10 +16,12 @@ Icons are rendered directly from the original app vector at 114×114 and 512×51
 
 ## Remaining console and release work
 
+The owner-approved audience/privacy fields are complete. The next page requires a production binary to select devices. Reviewer instructions were entered but did not survive reload, so their canonical local copy remains ready for the future release. Export certification is unchecked and publishing is unscheduled.
+
 1. Open the correct app in the [Amazon Developer Console](https://developer.amazon.com/apps-and-games/console/apps/list.html). An app draft now exists; use its recorded ID and do not create a duplicate.
 2. Review the proposed title/category/SKU and owner information. The app SKU is only a suggestion in the draft; the optional app SKU was left blank. The actual app/release IDs are recorded in the console state file.
 3. The two locale descriptions, five feature lines, keywords and screenshot sets are already saved. Preserve their ordering and verify any subsequent edits in the live console.
-4. Resolve the rating/privacy questionnaire using the factual implementation notes. Optional device speech and external GitHub/email services require careful review; twelve factual content-questionnaire answers have been entered, while the personal-data question and target audience/privacy choices remain pending owner decisions. No IP/export certification or legal agreement was accepted.
+4. Resolve the rating/privacy questionnaire using the factual implementation notes. Optional device speech and external GitHub/email services require careful review; the content questionnaire now shows Complete, adults 18+ is saved, and the detailed speech-audio privacy questionnaire shows Saved for review. No-account and local-data deletion information is saved. No IP/export certification or legal agreement was accepted.
 5. Obtain owner decisions on countries, base pricing, future Premium configuration and publisher legal identity.
 6. Resolve every production gate in `deliverables/reports/RELEASE_READINESS.md`. Configure and test the exact production-signed product artifact before choosing a binary or supported devices.
 7. Keep the release unpublished until explicitly authorized. **Never upload QA, preview or unsigned APKs.**
