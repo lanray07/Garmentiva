@@ -12,12 +12,13 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / 'recognition/evidence.json'
 REQUIRED_FILES = ('weights', 'class_map', 'data_rights', 'model_rights',
-                  'independent_evaluation', 'safety_acceptance_policy', 'fire_device_results')
+                  'independent_evaluation', 'safety_acceptance_policy', 'fire_device_results',
+                  'dataset_manifest', 'predictions')
 
 
 def inspect(packet, directory):
     problems = []
-    if packet.get('schema_version') != 1:
+    if type(packet.get('schema_version')) is not int or packet['schema_version'] != 1:
         problems.append('Unsupported evidence schema')
     # There is deliberately no flag in this tool that authorizes runtime enablement.
     if packet.get('runtime_enabled') is not False or packet.get('enabled_classes') != []:

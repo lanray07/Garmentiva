@@ -9,3 +9,5 @@ Model provenance: none. Training/evaluation dataset: none. Model/data redistribu
 Before enabling any class: obtain authorised weights and independent representative evaluation images; keep train/evaluation splits separate; establish class-specific safety thresholds in advance with textile expertise; assess restrictive-instruction errors explicitly; test unreadable, cropped, rotated, low-light and unsupported regional labels; record latency and memory on every advertised Fire configuration. Classes missing or failing this evidence stay disabled. Model output always requires user confirmation and deterministic restrictions remain authoritative.
 
 Image handling currently offers camera delegation, gallery import, bounded decoding, JPEG metadata stripping, 90-degree rotation, fixed centre cropping and a mean-luminance warning. Blur detection, arbitrary interactive cropping and model inference are outstanding.
+
+The supplied-output evaluator is implemented in scripts/evaluate_recognition.py. Its 17 synthetic tests validate measurement and rejection rules only; no real model/corpus was evaluated. See docs/SCANNER_EVALUATION.md.

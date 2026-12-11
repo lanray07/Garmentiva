@@ -1,0 +1,30 @@
+# Amazon billing foundation — integration incomplete
+
+Checked 11 December 2026. The Android app still has no purchasing SDK, payment UI, receipt upload, server account or entitlement unlock. Its existing no-purchases copy/privacy and current 0.5.0 screenshots remain accurate. The module below is server-side preparation only; it has not been deployed or used for a real purchase.
+
+Amazon documents the Appstore SDK, app-specific public authentication key and a pinned Maven dependency as the integration path. Its Billing Compatibility SDK stopped receiving maintenance/support on 15 September 2026, so it is not the proposed new integration. [SDK integration](https://developer.amazon.com/docs/appstore-sdk/integrate-appstore-sdk), [Amazon discontinuation notice](https://community.amazondeveloper.com/t/appstore-billing-compatibility-sdk-support-discontinued/28183).
+
+Amazon's IAP guide calls for server receipt verification, idempotent receipt processing and paginated purchase updates/restoration. RVS exposes separate sandbox/production paths; its response identifies product/receipt, purchase/test state and cancellation. HTTP 410 denotes a cancelled receipt. [IAP flow](https://developer.amazon.com/docs/in-app-purchasing/iap-implement-iap.html), [RVS specification](https://developer.amazon.com/docs/in-app-purchasing/iap-rvs-for-android-apps).
+
+## Implemented helper
+
+`billing/amazon_receipts.py` provides an HTTPS RVS transport and a transactional SQLite ledger for the proposed **one-time ENTITLED** Premium purchase. It is not subscription or consumable support. It:
+
+- Pins the Amazon hostname, URL-encodes values, refuses redirects, bounds response bytes, sets a timeout and avoids propagating response errors/URLs that could contain the shared secret.
+- Checks the expected receipt/SKU/type, explicit test markers, purchase date and cancellation state. A client purchase-success JSON alone cannot grant access.
+- Rejects sandbox/LAT receipts in production, isolates ledger environments and binds each receipt to one Amazon user/SKU.
+- Makes duplicate delivery idempotent and keeps permanent revocation tombstones for cancelled one-time receipts. A later repurchase needs a new receipt ID.
+- Retains prior state on transient verification failure but requires callers to supply a verification-freshness cutoff for access checks. No unapproved offline grace duration is invented.
+
+The helper has **14 synthetic transport/ledger tests**, run with `python billing/test_amazon_receipts.py`. They do not contact Amazon or prove sandbox purchases, provider identity binding, restore UI or Fire SDK behaviour. The transport is not exercised against a live RVS service without authorised receipts/configuration.
+
+## Integration gates
+
+1. Confirm the one-time Premium scope and exact approved Amazon SKU. Retrieve the actual app public key and verify the chosen pinned SDK version/dependencies. Do not invent product IDs or prices from design proposals.
+2. Choose and configure a server/authentication design that binds the app user to the correct Amazon user ID. The helper is **not an HTTP service** and does not establish this identity. Do not expose `decide()` or accept client-posted RVS bodies as verified evidence.
+3. Store the RVS developer shared secret only in server secret storage. It appears in the official RVS path: redact outbound proxy/access/APM logs, including URLs. Never place it in Android resources, command history, Git, exception messages or analytics. Keep receipt/customer IDs and the ledger private with appropriate retention/deletion and access controls.
+4. Integrate actual SDK product discovery and localized store prices, purchase/pending/error/cancel states, restore pagination, user switching, durable fulfilment and verified entitlements. Add the approved freshness/reverification/revocation policy and notification processing. Preserve all free safety information.
+5. Test real App Tester/RVS sandbox and Live App Testing flows on intended Fire devices: success, pending, interrupted/offline, duplicate callbacks, reinstall/restore, pagination, account changes, refunds/revocation and unavailable products. Retain actual receipts privately; publish only redacted evidence. Current tests do not satisfy this gate.
+6. Review the newly introduced SDK/network/backend data handling, consent/disclosures and production security before enabling purchases or replacing the current APK. No service was provisioned, account/product created, secret obtained or paid action performed in this checkpoint.
+
+Read-only console check on 11 December 2026: Garmentiva’s In-App Items page displayed `(0)` and “You have no in-app items. Add one today!” No product, SKU, price, purchase, key or account setting was created or changed. The saved app draft was left available. An approved product must still be configured before real purchase testing.

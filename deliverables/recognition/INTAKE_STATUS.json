@@ -13,6 +13,8 @@
     "model_rights: missing artifact",
     "independent_evaluation: missing artifact",
     "safety_acceptance_policy: missing artifact",
-    "fire_device_results: missing artifact"
+    "fire_device_results: missing artifact",
+    "dataset_manifest: missing artifact",
+    "predictions: missing artifact"
   ]
 }
