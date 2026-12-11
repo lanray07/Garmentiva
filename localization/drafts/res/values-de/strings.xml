@@ -274,4 +274,17 @@
     <string name="notifications_blocked">Benachrichtigungen sind blockiert. Erlaube sie in den Geräteeinstellungen oder nutze weiterhin Erinnerungen in der App.</string>
     <string name="notifications_failed">Hintergrund-Erinnerungen konnten nicht aktualisiert werden. Öffne die App erneut, um es nochmals zu versuchen; prüfe bis dahin die Erinnerung in der App.</string>
     <string name="notifications_settings">Benachrichtigungseinstellungen öffnen</string>
+    <string name="premium_qa_notice">QA-Abrechnungsvorschau. Käufe und Premium-Freischaltung sind nicht möglich.</string>
+    <string name="premium_load_hint">Lade die Amazon-Produktdaten, um die Verfügbarkeit zu prüfen.</string>
+    <string name="premium_loading">Verbindung zum Amazon Appstore…</string>
+    <string name="premium_verification_required">Käufe bleiben deaktiviert, bis die Belegprüfung verbunden und getestet wurde.</string>
+    <string name="premium_store_unavailable">Der Amazon Appstore oder dieses unveröffentlichte Produkt ist nicht verfügbar. Versuche es auf einem unterstützten Testgerät.</string>
+    <string name="premium_pending">Der Kauf ist ausstehend. Premium wurde nicht freigeschaltet.</string>
+    <string name="premium_unverified">Belege müssen serverseitig geprüft werden. Premium wurde nicht freigeschaltet.</string>
+    <string name="premium_restore_complete">Die Wiederherstellungsprüfung ist abgeschlossen. Es ist kein verifizierter Premium-Zugang verfügbar.</string>
+    <string name="premium_failed">Der Kauf konnte nicht abgeschlossen werden. Premium wurde nicht freigeschaltet.</string>
+    <string name="premium_store_price">Preis im Store: %1$s</string>
+    <string name="premium_load">Premium-Optionen laden</string>
+    <string name="premium_restore">Käufe wiederherstellen</string>
+    <string name="premium_buy_blocked">Käufe nicht verfügbar</string>
 </resources>

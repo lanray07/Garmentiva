@@ -1,6 +1,6 @@
 # Localisation validation and remaining work
 
-English and French currently pass 270/270 English-entry equivalents. This count retains the previous report convention: each English plural quantity contributes an entry. Extra grammatical quantities in a locale are checked but do not inflate the count. Passing syntax/coverage is separate from independent safety-language review, which remains BLOCKED for every locale.
+English and French currently pass 283/283 English-entry equivalents. This count retains the previous report convention: each English plural quantity contributes an entry. Extra grammatical quantities in a locale are checked but do not inflate the count. Passing syntax/coverage is separate from independent safety-language review, which remains BLOCKED for every locale.
 
 `scripts/validate_localization.py` now uses explicit Android resource directories: Brazilian Portuguese `values-pt-rBR`, Simplified Chinese `values-b+zh+Hans`, Traditional Chinese `values-b+zh+Hant`, and Indonesian `values-in`. The other requested locales use their language qualifiers. The previous generic `values-<BCP47 tag>` construction was incorrect for these cases. Android documents the resource qualifier conventions in [App resources](https://developer.android.com/guide/topics/resources/providing-resources).
 
@@ -8,4 +8,6 @@ Checks reject duplicate resource names, empty translations, missing/duplicate/in
 
 Missing future locales are recorded as release blockers. A format defect in any present locale, or coverage regression in current EN/FR, fails CI. Ten synthetic validator tests cover these rules. No new language is advertised or activated by the validator.
 
-Remaining in order: translate the 15 missing priority languages using the stable keys, independently review care/safety/voice wording, finish language selection and speech aliases for each approved locale, verify device fallback and formatting, test RTL and long text/large fonts/screen readers, then render each store locale from its actual translated UI. Current screenshots remain EN/FR only. Do not mark an untranslated or unreviewed language release-ready because English fallback renders.
+All 15 additional locales now have complete QA-only 283-entry drafts and validated generated XML. Their separate report is `localization/drafts/coverage-report.json`; the release-resource report deliberately still marks these locales missing. The document importer rejects largely unchanged English exports and formatter damage. Five additional synthetic import tests protect the document workflow.
+
+Remaining in order: independently review care/safety/voice wording, finish language selection and speech aliases for each approved locale, verify device fallback and formatting, test RTL and long text/large fonts/screen readers, then render each store locale from its actual translated UI. Current screenshots remain EN/FR only. Do not mark an untranslated or unreviewed language release-ready because English fallback renders.

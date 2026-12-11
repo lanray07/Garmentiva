@@ -54,6 +54,7 @@ import java.util.Currency
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
+    internal lateinit var premiumController: PremiumController
     private var openLaundry by mutableIntStateOf(0)
     override fun attachBaseContext(base: android.content.Context) {
         val language = base.getSharedPreferences("settings", MODE_PRIVATE).getString("language", "") ?: ""
@@ -63,6 +64,7 @@ class MainActivity : ComponentActivity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        premiumController = createPremiumController(this)
         if (resources.getBoolean(R.bool.store_capture)) {
             WindowCompat.getInsetsController(window, window.decorView).apply {
                 systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -378,7 +380,7 @@ fun parseAmount(text: String, locale: Locale): BigDecimal {
         Text(s(R.string.support_contact, SupportLinks.EMAIL))
         OutlinedButton(onClick = { val engine = tts; if (speechReady && engine != null && engine.setLanguage(locale) >= 0) engine.speak(speechText, TextToSpeech.QUEUE_FLUSH, null, "safety") else Toast.makeText(context, ttsUnavailable, Toast.LENGTH_LONG).show() }) { Text(s(R.string.speak)) }
         TextButton(onClick = { tts?.stop() }) { Text(s(R.string.stop_speaking)) }
-        Heading(s(R.string.premium)); Text(s(R.string.premium_detail))
+        PremiumPanel()
         TextButton(onClick = { delete = true }) { Text(s(R.string.delete_data)) }
     }
     if (delete) AlertDialog(onDismissRequest = { delete = false }, text = { Text(s(R.string.delete_confirm)) }, dismissButton = { TextButton(onClick = { delete = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = { vm.deleteAll(); delete = false }) { Text(s(R.string.delete)) } })

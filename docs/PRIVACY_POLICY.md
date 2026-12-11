@@ -10,6 +10,8 @@ The app does not have Android network permission and does not upload these recor
 
 ## Photos and camera
 
+The separate developer-only **Garmentiva QA** application is not the store release described above. Its optional Premium check contacts Amazon's installed Appstore SDK/client to retrieve the current store customer, product details and purchase-update receipts. Customer/receipt identifiers stay in the QA process memory; they are not sent to a Garmentiva verification server, printed in public test results or used to unlock Premium. Amazon's services have their own privacy practices. App Tester checks use synthetic sandbox accounts and temporarily configured test catalogs. The ordinary debug, preview and release variants exclude this SDK. Production billing requires a further privacy review and updated disclosures before enabling purchases.
+
 Importing a photo uses your chosen document provider. Taking a photo opens an available camera application. Garmentiva makes a bounded, re-encoded copy in private app storage without preserving the original photo’s EXIF metadata. The original file in your gallery or document provider remains under your control. The camera/document provider has its own privacy practices. Cancelled or replaced private photo copies can remain until local-data deletion or uninstall.
 
 ## Optional speech and spoken output

@@ -93,4 +93,17 @@
     <string name="notifications_blocked">Notifications are blocked. Allow them in device settings, or keep using reminders inside the app.</string>
     <string name="notifications_failed">Background reminders could not be updated. Reopen the app to retry; check the in-app reminder in the meantime.</string>
     <string name="notifications_settings">Open notification settings</string>
+    <string name="premium_qa_notice">QA billing preview. No purchases can be made and no Premium access is granted.</string>
+    <string name="premium_load_hint">Load Amazon product details to check store availability.</string>
+    <string name="premium_loading">Contacting the Amazon Appstore…</string>
+    <string name="premium_verification_required">Purchases remain disabled until receipt verification is connected and tested.</string>
+    <string name="premium_store_unavailable">The Amazon Appstore or this unpublished product is unavailable. Try again on a supported test device.</string>
+    <string name="premium_pending">The purchase is pending. Premium access has not been granted.</string>
+    <string name="premium_unverified">Receipts require server verification. Premium access has not been granted.</string>
+    <string name="premium_restore_complete">Restore check finished. No verified Premium access is available.</string>
+    <string name="premium_failed">The purchase could not be completed. No Premium access has been granted.</string>
+    <string name="premium_store_price">Store price: %1$s</string>
+    <string name="premium_load">Load Premium options</string>
+    <string name="premium_restore">Restore purchases</string>
+    <string name="premium_buy_blocked">Purchases unavailable</string>
 </resources>

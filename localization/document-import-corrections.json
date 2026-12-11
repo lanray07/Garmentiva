@@ -1,0 +1,19 @@
+{
+  "nl": {
+    "candidate": "Maximale kandidaatinstelling: %1$d°C · %2$s. Gebruik geen bleekmiddel. Drogen en strijken moeten apart worden beoordeeld.",
+    "avoided": "Geschatte vermeden vervangingskosten: %1$s"
+  },
+  "ar": {
+    "reminder_minutes.one": "الدقائق المتبقية للتذكير: %1$d",
+    "premium_store_price": "سعر المتجر: %1$s"
+  },
+  "ja": {
+    "candidate": "候補の上限：%1$d°C・%2$s。漂白剤は使用しないでください。乾燥とアイロンがけは別途確認が必要です。"
+  },
+  "zh-Hans": {
+    "candidate": "候选方案上限：%1$d°C · %2$s。请勿使用漂白剂。烘干和熨烫需另行核查。"
+  },
+  "zh-Hant": {
+    "candidate": "候選方案上限：%1$d°C · %2$s。請勿使用漂白劑。烘乾和熨燙需另行確認。"
+  }
+}

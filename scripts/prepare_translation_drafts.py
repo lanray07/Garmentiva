@@ -3,6 +3,7 @@ import argparse
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 import tempfile
 import xml.etree.ElementTree as ET
@@ -11,9 +12,19 @@ from validate_localization import LOCALES, compare, read_resources, placeholders
 from evaluate_recognition import read_json
 
 ROOT = Path(__file__).resolve().parents[1]
+PLURAL_FORMS = {
+    'ar': ['zero', 'one', 'two', 'few', 'many', 'other'],
+    'pl': ['one', 'few', 'many', 'other'],
+    **{locale: ['one', 'many', 'other'] for locale in ['es', 'it', 'pt-BR']},
+    **{locale: ['other'] for locale in ['id', 'ja', 'ko', 'zh-Hans', 'zh-Hant']},
+}
+
+def android_text(text):
+    # XML escaping does not escape Android's resource quote syntax.
+    return re.sub(r'''(?<!\\)(['"])''', r'\\\1', text)
 
 
-def render(source, translations):
+def render(source, translations, locale):
     tree = copy.deepcopy(source)
     keys = set()
     for node in tree:
@@ -21,11 +32,22 @@ def render(source, translations):
             key = node.attrib['name']; keys.add(key)
             if '%' in translations[key] and not placeholders(node.text or '', node.get('formatted') != 'false'):
                 node.set('formatted', 'false')  # Literal percent text, never a formatter argument.
-            node.text = translations[key]
+            node.text = android_text(translations[key])
         elif node.tag == 'plurals':
             for item in node:
                 key = node.attrib['name'] + '.' + item.attrib['quantity']; keys.add(key)
-                item.text = translations[key]
+            forms = PLURAL_FORMS.get(locale, ['one', 'other'])
+            name = node.attrib['name']
+            node[:] = []
+            for quantity in forms:
+                text = translations[name + '.' + (quantity if quantity in {'one', 'other'} else 'other')]
+                if locale == 'ar':
+                    text = {'reminder_minutes': 'الدقائق المتبقية للتذكير: %1$d',
+                            'recorded_wear_days': 'أيام الارتداء المسجلة: %1$d'}[name]
+                elif locale == 'pl':
+                    text = {'reminder_minutes': {'one': 'Przypomnienie za %1$d minutę', 'few': 'Przypomnienie za %1$d minuty', 'many': 'Przypomnienie za %1$d minut', 'other': 'Przypomnienie za %1$d minuty'},
+                            'recorded_wear_days': {'one': '%1$d zarejestrowany dzień noszenia', 'few': '%1$d zarejestrowane dni noszenia', 'many': '%1$d zarejestrowanych dni noszenia', 'other': '%1$d zarejestrowanego dnia noszenia'}}[name][quantity]
+                ET.SubElement(node, 'item', quantity=quantity).text = android_text(text)
     if set(translations) != keys: raise ValueError('Draft must contain exactly the source translation keys')
     ET.indent(tree, space='    ')
     return ET.tostring(tree, encoding='utf-8', xml_declaration=True) + b'\n'
@@ -47,7 +69,11 @@ def main():
         translations = read_json(file)
         if not isinstance(translations, dict) or any(not isinstance(v, str) for v in translations.values()):
             raise ValueError('Translations must map keys to text')
-        content = render(source, translations)
+        source_entries = {name if quantity == 'value' else name + '.' + quantity: text
+                          for name, resource in base.items() for quantity, text in resource['entries'].items()}
+        changed = sum(translations.get(key, '').strip() != text.strip() for key, text in source_entries.items())
+        if changed < len(source_entries) * 0.6: raise ValueError('Draft is largely untranslated: ' + locale)
+        content = render(source, translations, locale)
         with tempfile.TemporaryDirectory() as folder:
             temp = Path(folder) / 'strings.xml'; temp.write_bytes(content)
             result = compare(base, read_resources(temp))
@@ -59,6 +85,7 @@ def main():
         else:
             target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(content)
         report['locales'][locale] = dict(result, machine_generated=True, independent_review=False,
+                                         plural_categories=PLURAL_FORMS.get(locale, ['one', 'other']),
                                          resource_sha256=hashlib.sha256(content).hexdigest())
     if not report['locales']: raise ValueError('No translation drafts')
     target = ROOT / 'localization/drafts/coverage-report.json'

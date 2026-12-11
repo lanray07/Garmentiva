@@ -50,6 +50,9 @@ android {
             }
         }
     }
+    listOf("debug", "release", "storePreview").forEach {
+        sourceSets.getByName(it).java.srcDir("src/billingDisabled/java")
+    }
     val storeCapture = providers.gradleProperty("storeCapture").orNull == "true"
     testBuildType = if (storeCapture) "storePreview" else "qa"
     if (storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/storeCaptureAndroidTest/java")
@@ -59,10 +62,15 @@ android {
         sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/drafts/res"))
         sourceSets.getByName("androidTest").java.srcDir("src/translationPreviewAndroidTest/java")
     }
+    if (providers.gradleProperty("amazonSandboxTesting").orNull == "true") {
+        require(!storeCapture) { "Sandbox checks require isolated QA" }
+        sourceSets.getByName("androidTest").java.srcDir("src/amazonSandboxAndroidTest/java")
+    }
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
     implementation(project(":core"))
+    "qaImplementation"(project(":amazon-iap"))
     implementation(platform("androidx.compose:compose-bom:2025.06.01"))
     androidTestImplementation(platform("androidx.compose:compose-bom:2025.06.01"))
     implementation("androidx.activity:activity-compose:1.10.1")

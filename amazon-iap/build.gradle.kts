@@ -10,6 +10,6 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 dependencies {
-    implementation("com.amazon.device:amazon-appstore-sdk:3.0.9")
+    api("com.amazon.device:amazon-appstore-sdk:3.0.9")
     testImplementation("junit:junit:4.13.2")
 }

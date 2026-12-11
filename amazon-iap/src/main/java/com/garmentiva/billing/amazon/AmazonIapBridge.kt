@@ -4,8 +4,10 @@ import android.content.Context
 import com.amazon.device.iap.PurchasingListener
 import com.amazon.device.iap.PurchasingService
 import com.amazon.device.iap.model.*
+import com.amazon.device.drm.LicensingService
 
-data class ApprovedAmazonProduct(val sku: String, val ownerApproved: Boolean = false, val verificationServiceReady: Boolean = false) {
+data class ApprovedAmazonProduct(val sku: String, val ownerApproved: Boolean = false, val verificationServiceReady: Boolean = false,
+    val sandboxPurchaseTesting: Boolean = false) {
     init { require(sku.matches(Regex("[A-Za-z0-9_.-]{1,150}"))) }
 }
 
@@ -16,10 +18,11 @@ sealed interface StoreEvent {
     data class PurchaseStatus(val status: String) : StoreEvent
     data class AwaitingVerification(val receipt: UnverifiedReceipt) : StoreEvent
     data object RestoreComplete : StoreEvent
+    data class SandboxStatus(val enabled: Boolean) : StoreEvent
 }
 
 /**
- * Isolated real SDK adapter. Not linked into :app and never grants/fulfils purchases.
+ * Real SDK adapter linked only into the isolated QA app; never grants/fulfils purchases.
  * Call on the main thread; marshal callback events to an authenticated verifier.
  * One process-wide SDK listener is supported. No credentials or prices are embedded.
  */
@@ -32,16 +35,26 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
     private var restoring = false
     private var purchasing = false
 
-    fun connect(context: Context) {
-        if (!product.ownerApproved) { emit(StoreEvent.Unavailable("PRODUCT_NOT_APPROVED")); return }
+    /** Register during Activity.onCreate, before the first onResume. No customer query. */
+    fun prepare(context: Context): Boolean {
+        if (!product.ownerApproved) { emit(StoreEvent.Unavailable("PRODUCT_NOT_APPROVED")); return false }
         val hasKey = try {
             context.assets.open("AppstoreAuthenticationKey.pem").use { it.readBytes().isNotEmpty() }
         } catch (_: Exception) { false }
-        if (!hasKey) { emit(StoreEvent.Unavailable("APP_PUBLIC_KEY_MISSING")); return }
+        if (!hasKey) { emit(StoreEvent.Unavailable("APP_PUBLIC_KEY_MISSING")); return false }
         try {
             PurchasingService.registerListener(context.applicationContext, this)
             connected = true
-            refreshCustomer()
+            return true
+        } catch (_: Exception) { connected = false; emit(StoreEvent.Unavailable("SDK_UNAVAILABLE")); return false }
+    }
+    fun connect(context: Context) {
+        if (!connected && !prepare(context)) return
+        try {
+            LicensingService.verifyLicense(context.applicationContext) {
+                emit(StoreEvent.SandboxStatus(LicensingService.getAppstoreSDKMode() == "SANDBOX"))
+                refreshCustomer()
+            }
         } catch (_: Exception) { connected = false; emit(StoreEvent.Unavailable("SDK_UNAVAILABLE")) }
     }
 
@@ -83,7 +96,12 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
 
     fun purchase() {
         val customer = inbox.customer
-        if (!connected || !readyProduct || customer == null || !product.verificationServiceReady || purchasing || restoring) {
+        if (!connected || !readyProduct || customer == null || purchasing || restoring) {
+            emit(StoreEvent.Unavailable("PURCHASE_NOT_READY")); return
+        }
+        val permitted = product.verificationServiceReady ||
+            (product.sandboxPurchaseTesting && LicensingService.getAppstoreSDKMode() == "SANDBOX")
+        if (!permitted) {
             emit(StoreEvent.Unavailable("PURCHASE_NOT_READY")); return
         }
         try {

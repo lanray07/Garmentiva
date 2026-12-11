@@ -25,6 +25,7 @@ class ReceiptInboxTest {
     @Test fun approvedConfigurationDefaultsDisabled() {
         val product = ApprovedAmazonProduct("garmentiva_premium_lifetime")
         assertFalse(product.ownerApproved); assertFalse(product.verificationServiceReady)
+        assertFalse(product.sandboxPurchaseTesting)
         assertThrows(IllegalArgumentException::class.java) { ApprovedAmazonProduct("bad sku") }
     }
     @Test fun disconnectedBridgeCannotStartPurchaseOrRestore() {

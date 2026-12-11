@@ -55,7 +55,7 @@
     <string name="timer_availability">Les rappels en arrière-plan sont facultatifs et peuvent être activés dans Plus. Les restrictions de batterie ou les réglages de l’appareil peuvent retarder leur réception. Un arrêt forcé de l’application les empêche jusqu’à sa réouverture.</string>
     <string name="issue_planned_settings_changed">La température ou le cycle enregistré ne respecte plus les consignes actuelles. Annulez cette lessive et préparez-en une nouvelle.</string>
     <string name="issue_archived_garment">Cette lessive contient un vêtement archivé. Retirez les vêtements archivés de la lessive prévue, ou annulez la lessive.</string>
-    <plurals name="reminder_minutes"><item quantity="one">Rappel dans %1$d minute</item><item quantity="other">Rappel dans %1$d minutes</item></plurals>
+    <plurals name="reminder_minutes"><item quantity="one">Rappel dans %1$d minute</item><item quantity="many">Rappel dans %1$d minutes</item><item quantity="other">Rappel dans %1$d minutes</item></plurals>
     <string name="garment_details">Détails, ports et coûts</string><string name="edit_details">Modifier les détails du vêtement</string><string name="save_details">Enregistrer les détails</string>
     <string name="brand">Marque (facultatif)</string><string name="garment_size">Taille (facultatif)</string><string name="category">Catégorie du vêtement</string><string name="purchase_price">Prix d’achat (facultatif)</string><string name="purchase_date">Date d’achat (facultatif)</string>
     <string name="choose_date">Choisir une date</string><string name="clear_date">Effacer la date</string><string name="date_not_recorded">Date non enregistrée</string>
@@ -71,7 +71,7 @@
     <string name="purchase_per_wear">Coût d’achat par jour de port enregistré : %1$s</string><string name="total_per_wear">Achat et réparations par jour de port enregistré : %1$s</string><string name="repair_total">Dépenses de réparation enregistrées : %1$s</string>
     <string name="per_wear_unavailable">Le coût par jour de port nécessite un prix d’achat et au moins un jour de port enregistré.</string><string name="mixed_currency_cost">Le coût total par jour de port est indisponible car les devises des réparations diffèrent de celle de l’achat. Aucun taux de change n’est appliqué.</string><string name="cost_scope">Ces chiffres utilisent uniquement le prix d’achat enregistré et les coûts réels des réparations. Les frais de lessive et coûts non enregistrés sont exclus. Aucune économie hypothétique n’est comptée.</string>
     <string name="repair_status">État de la réparation</string><string name="repair_status_planned">Prévue</string><string name="repair_status_in_progress">En cours</string><string name="repair_status_completed">Terminée</string><string name="repair_status_cancelled">Annulée</string><string name="edit_repair">Modifier la réparation</string><string name="cost_not_recorded">Coût réel de réparation non enregistré</string><string name="repair_cost_notice">Indiquez uniquement les dépenses réelles, y compris les montants déjà payés. Une réparation terminée nécessite un coût explicite, même si elle était gratuite. Les coûts de remplacement potentiellement évités s’affichent uniquement pour les réparations terminées.</string>
-    <plurals name="recorded_wear_days"><item quantity="one">%1$d jour de port enregistré</item><item quantity="other">%1$d jours de port enregistrés</item></plurals>
+    <plurals name="recorded_wear_days"><item quantity="one">%1$d jour de port enregistré</item><item quantity="many">%1$d jours de port enregistrés</item><item quantity="other">%1$d jours de port enregistrés</item></plurals>
     <string name="retry_load">Réessayer le chargement</string><string name="remove_wear_on">Retirer le jour de port du %1$s</string>
     <string name="edit_load">Modifier la lessive prévue</string>
     <string name="edit_load_detail">Modifiez les vêtements et le rappel avant de démarrer. L’enregistrement vérifie les consignes actuelles et recalcule les réglages les plus restrictifs. Il ne modifie jamais les consignes des vêtements.</string>
@@ -92,4 +92,17 @@
     <string name="notifications_blocked">Les notifications sont bloquées. Autorisez-les dans les réglages de l’appareil ou utilisez les rappels dans l’application.</string>
     <string name="notifications_failed">Les rappels en arrière-plan n’ont pas pu être actualisés. Rouvrez l’application pour réessayer ; en attendant, consultez le rappel dans l’application.</string>
     <string name="notifications_settings">Ouvrir les réglages des notifications</string>
+    <string name="premium_qa_notice">Aperçu de facturation QA. Aucun achat ni accès Premium ne peut être accordé.</string>
+    <string name="premium_load_hint">Chargez les informations du produit Amazon pour vérifier sa disponibilité.</string>
+    <string name="premium_loading">Connexion à Amazon Appstore…</string>
+    <string name="premium_verification_required">Les achats restent désactivés tant que la vérification des reçus n’est pas connectée et testée.</string>
+    <string name="premium_store_unavailable">Amazon Appstore ou ce produit non publié est indisponible. Réessayez sur un appareil de test compatible.</string>
+    <string name="premium_pending">L’achat est en attente. Aucun accès Premium n’a été accordé.</string>
+    <string name="premium_unverified">Les reçus nécessitent une vérification serveur. Aucun accès Premium n’a été accordé.</string>
+    <string name="premium_restore_complete">La recherche d’achats est terminée. Aucun accès Premium vérifié n’est disponible.</string>
+    <string name="premium_failed">L’achat n’a pas pu être effectué. Aucun accès Premium n’a été accordé.</string>
+    <string name="premium_store_price">Prix en boutique : %1$s</string>
+    <string name="premium_load">Charger les options Premium</string>
+    <string name="premium_restore">Restaurer les achats</string>
+    <string name="premium_buy_blocked">Achats indisponibles</string>
 </resources>

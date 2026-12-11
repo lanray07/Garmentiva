@@ -167,6 +167,7 @@
     <string name="issue_archived_garment">Esta colada contiene una prenda archivada. Elimina las prendas archivadas de una colada prevista o cancélala.</string>
     <plurals name="reminder_minutes">
         <item quantity="one">Recordatorio en %1$d minuto</item>
+        <item quantity="many">Recordatorio en %1$d minutos</item>
         <item quantity="other">Recordatorio en %1$d minutos</item>
     </plurals>
     <string name="garment_details">Detalles, usos y costes</string>
@@ -251,6 +252,7 @@
     <string name="repair_cost_notice">Introduce solo gastos reales, incluido cualquier importe ya pagado. Una reparación completada requiere un coste explícito, aunque haya sido gratuita. Los posibles costes de sustitución evitados solo se muestran para reparaciones completadas.</string>
     <plurals name="recorded_wear_days">
         <item quantity="one">%1$d día de uso registrado</item>
+        <item quantity="many">%1$d días de uso registrados</item>
         <item quantity="other">%1$d días de uso registrados</item>
     </plurals>
     <string name="retry_load">Intentar cargar de nuevo</string>
@@ -274,4 +276,17 @@
     <string name="notifications_blocked">Las notificaciones están bloqueadas. Permítelas en los ajustes del dispositivo o sigue usando los recordatorios dentro de la aplicación.</string>
     <string name="notifications_failed">No se han podido actualizar los recordatorios en segundo plano. Vuelve a abrir la aplicación para reintentarlo; mientras tanto, consulta el recordatorio dentro de la aplicación.</string>
     <string name="notifications_settings">Abrir ajustes de notificaciones</string>
+    <string name="premium_qa_notice">Vista previa de facturación QA. No se pueden realizar compras ni conceder acceso Premium.</string>
+    <string name="premium_load_hint">Carga los datos del producto de Amazon para comprobar su disponibilidad.</string>
+    <string name="premium_loading">Conectando con Amazon Appstore…</string>
+    <string name="premium_verification_required">Las compras siguen desactivadas hasta conectar y probar la verificación de recibos.</string>
+    <string name="premium_store_unavailable">Amazon Appstore o este producto sin publicar no está disponible. Inténtalo en un dispositivo de prueba compatible.</string>
+    <string name="premium_pending">La compra está pendiente. No se ha concedido acceso Premium.</string>
+    <string name="premium_unverified">Los recibos requieren verificación del servidor. No se ha concedido acceso Premium.</string>
+    <string name="premium_restore_complete">La búsqueda de compras ha terminado. No hay acceso Premium verificado disponible.</string>
+    <string name="premium_failed">No se pudo completar la compra. No se ha concedido acceso Premium.</string>
+    <string name="premium_store_price">Precio en la tienda: %1$s</string>
+    <string name="premium_load">Cargar opciones Premium</string>
+    <string name="premium_restore">Restaurar compras</string>
+    <string name="premium_buy_blocked">Compras no disponibles</string>
 </resources>
