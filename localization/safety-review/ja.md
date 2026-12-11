@@ -257,4 +257,3 @@ Target: 既知の素材と割合のみを記録します。不足している量
 Source/target SHA-256: `95b1e2813bb1eddb5a0c63228cd08760b68fad75d8eb822ab50b840d2e9af5f6`
 
 Decision: PENDING · Reviewer: PENDING · Context test: PENDING
-

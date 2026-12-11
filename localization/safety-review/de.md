@@ -257,4 +257,3 @@ Target: Trage nur bekannte Materialien und Anteile ein. Fehlende Mengen bleiben 
 Source/target SHA-256: `fcb8f45956c66672e8b714b300e60e97eb01d0bd53e18cc7479b649fbf1d589d`
 
 Decision: PENDING · Reviewer: PENDING · Context test: PENDING
-

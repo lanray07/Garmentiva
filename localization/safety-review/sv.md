@@ -257,4 +257,3 @@ Target: Registrera endast kända material och procentandelar. Saknade mängder f
 Source/target SHA-256: `f889ee5f8d4af8710275fa0475924d597ce18f79d481c56d13ee696c1fc3635b`
 
 Decision: PENDING · Reviewer: PENDING · Context test: PENDING
-

@@ -257,4 +257,3 @@ Target: Catat hanya bahan dan persentase yang diketahui. Jumlah yang hilang teta
 Source/target SHA-256: `f5e11f21180ad7ce6a5172040888ec577ace290f261961beddf4256aacd7e029`
 
 Decision: PENDING · Reviewer: PENDING · Context test: PENDING
-

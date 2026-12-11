@@ -68,7 +68,7 @@ def build(root):
                      'English: ' + source[key], '', 'Target: ' + target, '',
                      'Source/target SHA-256: `' + hashes[key] + '`', '',
                      'Decision: PENDING · Reviewer: PENDING · Context test: PENDING', '']
-        outputs[f'{locale}.md'] = '\n'.join(rows) + '\n'
+        outputs[f'{locale}.md'] = '\n'.join(rows).rstrip('\n') + '\n'
         report['locales'][locale] = {'review': 'BLOCKED', 'source_target_sha256': hashes}
     outputs['review-status.json'] = json.dumps(report, ensure_ascii=False, indent=2) + '\n'
     return outputs

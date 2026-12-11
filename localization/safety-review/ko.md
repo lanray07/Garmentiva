@@ -257,4 +257,3 @@ Target: 알려진 재료와 비율만 기록합니다. 누락된 양은 알 수 
 Source/target SHA-256: `ed45a55a67a6de890d240b861e231dc191399956ab048c48ed5aa91ea6892f3b`
 
 Decision: PENDING · Reviewer: PENDING · Context test: PENDING
-
