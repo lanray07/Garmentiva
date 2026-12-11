@@ -1,6 +1,6 @@
 {
   "verified_on": "2026-12-11",
-  "app_version": "0.4.1",
+  "app_version": "0.5.0",
   "status": "SAVED_UNPUBLISHED_DRAFT",
   "app_id": "amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1",
   "release_id": "amzn1.devportal.apprelease.83910973bef847439b63620616fe52e8",
@@ -32,84 +32,84 @@
       {
         "position": 1,
         "scene": "01-home",
-        "asset_id": "amzn1.dex.asset.0cd28deeb03c4bf1bd420b3995bdd2b8"
+        "asset_id": "amzn1.dex.asset.5eceb2b28f644fdb8e0d89c93fee0920"
       },
       {
         "position": 2,
         "scene": "02-garments",
-        "asset_id": "amzn1.dex.asset.a4ea775a7a014910b860e5ae9734dbff"
+        "asset_id": "amzn1.dex.asset.719dfc309c594634a2b50f7911f07721"
       },
       {
         "position": 3,
         "scene": "03-manual-label-review",
-        "asset_id": "amzn1.dex.asset.0609ba2e1cc34ed3bdceee3fa978ca39"
+        "asset_id": "amzn1.dex.asset.04016bd5d70142d385631afca4865930"
       },
       {
         "position": 4,
         "scene": "04-laundry-planner",
-        "asset_id": "amzn1.dex.asset.1e95d3153aca4902a78b24afe6ce6446"
+        "asset_id": "amzn1.dex.asset.59dacce7bfb94223bb5b438b48895e40"
       },
       {
         "position": 5,
         "scene": "05-planned-load",
-        "asset_id": "amzn1.dex.asset.58fbda57a38f4b999300ecb25695a7fc"
+        "asset_id": "amzn1.dex.asset.fb56e00a10a742b2a349a8e488b2d38d"
       },
       {
         "position": 6,
         "scene": "06-cost-per-wear",
-        "asset_id": "amzn1.dex.asset.309949ff3f824fd4b68562b8cdbea1c1"
+        "asset_id": "amzn1.dex.asset.d3c456e2e7b6409eb7f028342bd0f456"
       },
       {
         "position": 7,
         "scene": "07-repair-journal",
-        "asset_id": "amzn1.dex.asset.fb56c144a1924e0e8ab0fac3676d684a"
+        "asset_id": "amzn1.dex.asset.f5a1234ebd36440eb8ebd78fca6fa11b"
       },
       {
         "position": 8,
         "scene": "08-care-history",
-        "asset_id": "amzn1.dex.asset.e77d3b296db24ec0a446507859d8e02e"
+        "asset_id": "amzn1.dex.asset.46a601545ecc4ba587d15f053f0c1777"
       }
     ],
     "fr": [
       {
         "position": 1,
         "scene": "01-home",
-        "asset_id": "amzn1.dex.asset.2d05e67b475d4adcb04c79503717a2fd"
+        "asset_id": "amzn1.dex.asset.216a16f177064bac907b5b5d0a1d03e5"
       },
       {
         "position": 2,
         "scene": "02-garments",
-        "asset_id": "amzn1.dex.asset.61575ef8c4cf4a399eb8dd28cf9095fb"
+        "asset_id": "amzn1.dex.asset.73a2a54d90554da79bffa5ec3f5cd73c"
       },
       {
         "position": 3,
         "scene": "03-manual-label-review",
-        "asset_id": "amzn1.dex.asset.07f9624b227c41d38d3ba30c29366e0a"
+        "asset_id": "amzn1.dex.asset.657b746413ed49a4acc9554fc1032418"
       },
       {
         "position": 4,
         "scene": "04-laundry-planner",
-        "asset_id": "amzn1.dex.asset.8fa070c3002143e7941549e173154182"
+        "asset_id": "amzn1.dex.asset.959f81cbccc34327bc8c3bf7cef701e7"
       },
       {
         "position": 5,
         "scene": "05-planned-load",
-        "asset_id": "amzn1.dex.asset.4aea5719893743c3a586cbad808f33df"
+        "asset_id": "amzn1.dex.asset.39e96a1329414a7fb257458170488992"
       },
       {
         "position": 6,
         "scene": "06-cost-per-wear",
-        "asset_id": "amzn1.dex.asset.7d9437ca30754026abb994677d769a28"
+        "asset_id": "amzn1.dex.asset.e84220e490b84ec3aa248368f12418ae"
       },
       {
         "position": 7,
         "scene": "07-repair-journal",
-        "asset_id": "amzn1.dex.asset.932121faa6bb4da7a69d7ac8b43ce981"
+        "asset_id": "amzn1.dex.asset.d425344b95654cbcacc264f012357a23"
       },
       {
         "position": 8,
         "scene": "08-care-history",
-        "asset_id": "amzn1.dex.asset.6569dff7b0b246a1ad79e37cb2697bae"
+        "asset_id": "amzn1.dex.asset.446f5e787a4d431e91387211801b8af3"
       }
     ]
   },
@@ -148,23 +148,23 @@
     "Owner-reviewed export-compliance certification"
   ],
   "recovery_notes": "The full host restart eventually replaced the old December 8 browser engine; no process was stopped by the attempted guarded repair. In the narrow view overlapping upload controls did not open a chooser; a temporary desktop viewport resolved this and was reset. One batch screenshot attempt failed; sequential one-file uploads succeeded. French localization inherited English image references, which were replaced only in the French draft; the English set was verified intact after reload.",
-  "listing_content_sha256": "e2fc91d5851a4f6c89ac3f2ce358883f128d1dc462863d220941c59473b0baf4",
+  "listing_content_sha256": "0296b4aa84abcf722f09a7d5d3e3ee497da9fc13ac27a5c99903d768a3a80756",
   "asset_file_sha256": {
     "icons/icon-114.png": "eae6a41a27590ea8f8f85c0438920926aa5c3135f1e3d3fbfe42dabedddb6df6",
     "icons/icon-512.png": "9c26d2f4d8b7b83d28e6b6d1bbe0fea77bc0b1ef432bc498707a30f3341c0f1c",
-    "screenshots/en/01-home.png": "60400f42bba741779f6a033ccc25cf2a40280fd8bd8341205e6b02c2e2ad0e66",
+    "screenshots/en/01-home.png": "c66963ab4c94bb67cc7c4fbad8f2ded9a75f4788f68d64aa85b44e9be9771447",
     "screenshots/en/02-garments.png": "7e53b5964e909fac3eea85366246350d8bb7c47991765aa8b56df13f8e64167b",
     "screenshots/en/03-manual-label-review.png": "a05861bbef65a22c1ed1d173e92058dbc2ef31a12cfe8c6cfe36985fbd2bf2ec",
     "screenshots/en/04-laundry-planner.png": "9594bae69d7809923db6c786a69e6f792dae8cc8b0a823cd69061bc490b61a54",
-    "screenshots/en/05-planned-load.png": "499f090e61b57e5c24d39bc65bf3a162558db5b829a177dceb45b9d532d3d84c",
+    "screenshots/en/05-planned-load.png": "1961a29229c4602c63d2af31cd24a726b07a12c3f2f577a8b03efc58545b0fef",
     "screenshots/en/06-cost-per-wear.png": "3d48e476407ce9aca0a6c42d06501638c97b635a38f7c13232a3026e45139143",
     "screenshots/en/07-repair-journal.png": "edcd37e3135312046b87e29427426615f73d0b8bc173983412ed82a004310bca",
     "screenshots/en/08-care-history.png": "6cf59bcb0a047d4f03a186959654d103c8decf3bc6a7622c9b892739b492d635",
-    "screenshots/fr/01-home.png": "0911949c9e37bd0ee2d9ec2f033a3f33256915ccb32004ff2e113cc6f62e9974",
+    "screenshots/fr/01-home.png": "b11486e0470474726f7757bb45fc18e6b675b5f3bedd270cdb92052d08e9bf8f",
     "screenshots/fr/02-garments.png": "1be92ea6b9c1344771e27796c1f8ad28dedfb8d96a97624c7187e85f9550e0f8",
-    "screenshots/fr/03-manual-label-review.png": "00505e8a9cf56587ec24e4c2834317abef72b2e357c8e011dcb83586e4332fc6",
+    "screenshots/fr/03-manual-label-review.png": "05b1440902e8cb2335a76ce80dfe989e69c7e7ee0fe34e624d62a8ec86caaf31",
     "screenshots/fr/04-laundry-planner.png": "1ea33c2fe32b1bce396821fbdf51b48af2ac6576777921501e85ae17ee688d8e",
-    "screenshots/fr/05-planned-load.png": "dc65645b6c98966f988bba2279b55fa3538e981a4118c59d0e9fd715927ef707",
+    "screenshots/fr/05-planned-load.png": "2a9f45ebd1ec7c830b0eb3b2a35cdc38ef7c8bcd8ed6a351eca298d6461745b4",
     "screenshots/fr/06-cost-per-wear.png": "97e7dc58976b3358d5fff53b277841c04360cda5df2481396e245c35512a5665",
     "screenshots/fr/07-repair-journal.png": "b427d77e4eddc223ca1651e0d89d5ab267ef5c05b9675306af422ca23e1bb65d",
     "screenshots/fr/08-care-history.png": "738ed7967cbb9fc633c5f2c8e0852d158da401f3b38bb2219ef1494241b997f0"
@@ -208,38 +208,32 @@
     "supported_devices_status": "Console requires App Files to be completed before device selection.",
     "publishing_date": null,
     "export_certification_checked": false,
-    "submit_for_review_clicked": false
+    "submit_for_review_clicked": false,
+    "rechecked_on": "2026-12-11",
+    "track_list_status": "No releases created; existing draft details require a binary before device selection"
   },
   "local_signing_candidate": {
     "artifact": "deliverables/android/release-candidate/Garmentiva-local-signing-candidate.apk",
-    "apk_sha256": "70ca241b5a3a39ba79bf567b6c883fec53d1f196618bf259f88666bfd436f5ad",
+    "apk_sha256": "509f515788c27d8b9baa99e87c0334d62ee90e212b470e2d32be08496640f44b",
     "certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
     "signature_verified": true,
-    "first_launch_smoke": "Passed on dedicated API 36 emulator",
+    "first_launch_smoke": "0.5.0 same-certificate update/launch/navigation passed on owned API 36 emulator; full acceptance incomplete",
     "registered_with_store": false,
     "submission_ready": false
   },
-  "pending_update": {
-    "app_version": "0.5.0",
-    "verified_on": "2026-12-11",
-    "status": "DESCRIPTIONS_SAVED_IMAGES_AWAIT_ACTION_TIME_APPROVAL",
-    "descriptions": {
-      "en-US": {
-        "characters": 1876,
-        "persisted_after_reload": true
-      },
-      "fr-FR": {
-        "characters": 2086,
-        "persisted_after_reload": true
-      }
-    },
-    "target_audience_18_plus_reconfirmed": true,
-    "privacy_yes_reconfirmed": true,
-    "screenshots_deleted": false,
-    "screenshot_replacement_approval": "PENDING",
-    "delete_confirmation_dialog_cancelled": true,
-    "current_binary_uploaded": false,
-    "submitted": false,
-    "viewport_override_reset": true
+  "screenshot_replacement": {
+    "version": "0.5.0",
+    "owner_approved": true,
+    "removed_old_references": 16,
+    "uploaded": 16,
+    "sequential_scene_order": true,
+    "persisted_after_full_reload": true,
+    "all_thumbnails_loaded": true,
+    "english_status": "Complete",
+    "french_status": "Complete",
+    "icons_preserved": true,
+    "viewport_override_reset": true,
+    "historical_backup": "deliverables/store-assets/history/v0.4.1-amazon",
+    "verification_scope": "Observed upload of named local files and new asset IDs/order after reload; no remote binary checksum download."
   }
 }

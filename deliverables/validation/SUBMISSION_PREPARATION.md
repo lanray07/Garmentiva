@@ -28,3 +28,5 @@ The default 0.4.1 regression suite passed all 43 cases on both devices, with 64 
 ## Current 0.5.0 regeneration
 
 The retained Compose 1.8.3 APK generated two passing native capture cases and sixteen actual EN/FR frames. Current local copy, provenance, field budgets, edited-JSON behaviour and image dimensions/hashes pass checks. The existing Amazon app/release IDs and standing adults18+/Yes choices are retained without marking current copy/assets as remotely verified. Historical0.4.1 assets and actual console observations are preserved. The current signed local candidate is deliberately excluded from the review ZIP and has not been uploaded.
+
+Current 0.5.0 draft state now matches verified Amazon descriptions and all sixteen replacement screenshots. The regenerated HTML, JSON and ZIP retain the actual app/release IDs, owner-approved audience/privacy and current asset IDs/hashes. No binary is included. The release form still requires a binary, device selection, reviewer instructions and verified export certification.

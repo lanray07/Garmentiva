@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "intake_complete": false,
+  "runtime_enabled": false,
+  "submission_ready": false,
+  "scope": "File identity and packet completeness only; independent content review required",
+  "blockers": [
+    "Missing versioned model identifier",
+    "Proposed classes must be nonempty unique identifiers",
+    "weights: missing artifact",
+    "class_map: missing artifact",
+    "data_rights: missing artifact",
+    "model_rights: missing artifact",
+    "independent_evaluation: missing artifact",
+    "safety_acceptance_policy: missing artifact",
+    "fire_device_results: missing artifact"
+  ]
+}
