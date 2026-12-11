@@ -1,0 +1,27 @@
+{
+  "source_sha256": "edef20c4ab946b4e760ca03e74314be777b77f8ea35381c71ecdd6b0c6c27a37",
+  "independent_safety_review": "BLOCKED",
+  "packaged_in_product_release": false,
+  "locales": {
+    "de": {
+      "translated": 270,
+      "total": 270,
+      "missing": [],
+      "placeholder_errors": [],
+      "status": "PASS",
+      "machine_generated": true,
+      "independent_review": false,
+      "resource_sha256": "8e3f98a7e0de66ec770c1f87c3b30189ebf1c53d13e5dcf059b43716860902f3"
+    },
+    "es": {
+      "translated": 270,
+      "total": 270,
+      "missing": [],
+      "placeholder_errors": [],
+      "status": "PASS",
+      "machine_generated": true,
+      "independent_review": false,
+      "resource_sha256": "b4fef2c367c939fc9af07c6d67b6a18de8a51c5e5bbd248764e79ae89cbce623"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+> Task :amazon-iap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:preBuild UP-TO-DATE
+> Task :amazon-iap:preDebugBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugResValues UP-TO-DATE
+> Task :amazon-iap:generateDebugResources UP-TO-DATE
+> Task :amazon-iap:packageDebugResources UP-TO-DATE
+> Task :amazon-iap:parseDebugLocalResources UP-TO-DATE
+> Task :amazon-iap:generateDebugRFile UP-TO-DATE
+> Task :amazon-iap:javaPreCompileDebug UP-TO-DATE
+> Task :amazon-iap:preDebugUnitTestBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :amazon-iap:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :amazon-iap:mergeDebugJniLibFolders UP-TO-DATE
+> Task :amazon-iap:mergeDebugNativeLibs NO-SOURCE
+> Task :amazon-iap:stripDebugDebugSymbols NO-SOURCE
+> Task :amazon-iap:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :amazon-iap:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :amazon-iap:mergeDebugShaders UP-TO-DATE
+> Task :amazon-iap:compileDebugShaders NO-SOURCE
+> Task :amazon-iap:generateDebugAssets UP-TO-DATE
+> Task :amazon-iap:mergeDebugAssets UP-TO-DATE
+> Task :amazon-iap:prepareDebugArtProfile UP-TO-DATE
+> Task :amazon-iap:prepareLintJarForPublish UP-TO-DATE
+> Task :amazon-iap:processDebugManifest UP-TO-DATE
+> Task :amazon-iap:writeDebugAarMetadata UP-TO-DATE
+> Task :amazon-iap:preDebugAndroidTestBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :amazon-iap:writeDebugLintModelMetadata UP-TO-DATE
+> Task :amazon-iap:extractProguardFiles UP-TO-DATE
+> Task :amazon-iap:compileDebugKotlin
+> Task :amazon-iap:compileDebugJavaWithJavac NO-SOURCE
+> Task :amazon-iap:bundleLibRuntimeToJarDebug
+> Task :amazon-iap:bundleLibCompileToJarDebug
+> Task :amazon-iap:processDebugJavaRes UP-TO-DATE
+> Task :amazon-iap:extractDebugAnnotations
+> Task :amazon-iap:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :amazon-iap:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :amazon-iap:mergeDebugJavaResource UP-TO-DATE
+> Task :amazon-iap:syncDebugLibJars
+> Task :amazon-iap:bundleDebugAar
+> Task :amazon-iap:assembleDebug
+> Task :amazon-iap:bundleDebugLocalLintAar
+> Task :amazon-iap:createFullJarDebug
+> Task :amazon-iap:compileDebugUnitTestKotlin
+> Task :amazon-iap:generateDebugAndroidTestLintModel
+> Task :amazon-iap:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :amazon-iap:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :amazon-iap:testDebugUnitTest
+> Task :amazon-iap:generateDebugLintReportModel
+> Task :amazon-iap:generateDebugUnitTestLintModel
+> Task :amazon-iap:lintAnalyzeDebugAndroidTest
+> Task :amazon-iap:lintAnalyzeDebugUnitTest
+> Task :amazon-iap:lintAnalyzeDebug
+> Task :amazon-iap:lintReportDebug
+> Task :amazon-iap:lintDebug
+
+BUILD SUCCESSFUL in 11s
+43 actionable tasks: 18 executed, 25 up-to-date

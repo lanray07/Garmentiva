@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="emulator-5562" tests="2" failures="0" skipped="0"><testcase classname="com.garmentiva.app.TranslationDraftTest" name="germanDraftRendersAndCannotSaveUnconfirmedCare" /><testcase classname="com.garmentiva.app.TranslationDraftTest" name="spanishDraftRendersAndCannotSaveUnconfirmedCare" /></testsuite>

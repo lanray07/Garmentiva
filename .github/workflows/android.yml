@@ -15,13 +15,16 @@ jobs:
           log-accepted-android-sdk-licenses: false
       - run: chmod +x gradlew
       - run: python3 scripts/validate_localization.py
+      - run: python3 scripts/prepare_translation_drafts.py --check
       - run: python3 scripts/test_recognition_evidence.py
       - run: python3 scripts/test_recognition_evaluation.py
       - run: python3 scripts/test_localization_validation.py
       - run: python3 billing/test_amazon_receipts.py
       - run: python3 scripts/validate_recognition_evidence.py --expect-blocked
+      - run: ./gradlew :amazon-iap:testDebugUnitTest :amazon-iap:assembleDebug :amazon-iap:lintDebug --console=plain --max-workers=2
       - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:assembleQa :app:assembleQaAndroidTest :app:assembleStorePreview :app:lintDebug :app:lintQa :app:lintStorePreview --console=plain --max-workers=2
       - run: ./gradlew -PstoreCapture=true :app:assembleStorePreviewAndroidTest --console=plain --max-workers=2
+      - run: ./gradlew -PtranslationPreview=true :app:assembleQa :app:assembleQaAndroidTest --console=plain --max-workers=2
       - run: python3 scripts/prepare_submission.py --check
       - name: Verify signing with a disposable CI key
         run: python3 scripts/test_signing_pipeline.py --sdk "$ANDROID_HOME" --ephemeral-ci

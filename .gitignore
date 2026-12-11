@@ -16,3 +16,5 @@ deliverables/android/**/*.apk
 !.env.example
 .qa-avd/
 __pycache__/
+recognition/candidate-assets/
+*.sqlite

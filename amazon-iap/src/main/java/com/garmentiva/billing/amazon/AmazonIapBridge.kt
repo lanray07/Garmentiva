@@ -1,0 +1,137 @@
+package com.garmentiva.billing.amazon
+
+import android.content.Context
+import com.amazon.device.iap.PurchasingListener
+import com.amazon.device.iap.PurchasingService
+import com.amazon.device.iap.model.*
+
+data class ApprovedAmazonProduct(val sku: String, val ownerApproved: Boolean = false, val verificationServiceReady: Boolean = false) {
+    init { require(sku.matches(Regex("[A-Za-z0-9_.-]{1,150}"))) }
+}
+
+sealed interface StoreEvent {
+    data class Unavailable(val reason: String) : StoreEvent
+    data class CustomerChanged(val customer: String?) : StoreEvent
+    data class ProductAvailable(val sku: String, val title: String, val localizedPrice: String) : StoreEvent
+    data class PurchaseStatus(val status: String) : StoreEvent
+    data class AwaitingVerification(val receipt: UnverifiedReceipt) : StoreEvent
+    data object RestoreComplete : StoreEvent
+}
+
+/**
+ * Isolated real SDK adapter. Not linked into :app and never grants/fulfils purchases.
+ * Call on the main thread; marshal callback events to an authenticated verifier.
+ * One process-wide SDK listener is supported. No credentials or prices are embedded.
+ */
+class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val emit: (StoreEvent) -> Unit) : PurchasingListener {
+    private val inbox = ReceiptInbox(product.sku)
+    private var connected = false
+    private var readyProduct = false
+    private var userRequest: String? = null
+    private val requests = mutableMapOf<String, Pair<String, String>>() // id -> operation/customer
+    private var restoring = false
+    private var purchasing = false
+
+    fun connect(context: Context) {
+        if (!product.ownerApproved) { emit(StoreEvent.Unavailable("PRODUCT_NOT_APPROVED")); return }
+        val hasKey = try {
+            context.assets.open("AppstoreAuthenticationKey.pem").use { it.readBytes().isNotEmpty() }
+        } catch (_: Exception) { false }
+        if (!hasKey) { emit(StoreEvent.Unavailable("APP_PUBLIC_KEY_MISSING")); return }
+        try {
+            PurchasingService.registerListener(context.applicationContext, this)
+            connected = true
+            refreshCustomer()
+        } catch (_: Exception) { connected = false; emit(StoreEvent.Unavailable("SDK_UNAVAILABLE")) }
+    }
+
+    fun refreshCustomer() {
+        if (!connected) return
+        try { userRequest = PurchasingService.getUserData().toString() }
+        catch (_: Exception) { clearCustomer(); emit(StoreEvent.Unavailable("CUSTOMER_LOOKUP_FAILED")) }
+    }
+
+    private fun clearCustomer() {
+        inbox.switchCustomer(null); requests.clear(); readyProduct = false; restoring = false; purchasing = false
+        emit(StoreEvent.CustomerChanged(null))
+    }
+
+    override fun onUserDataResponse(response: UserDataResponse) {
+        if (response.requestId.toString() != userRequest) return
+        userRequest = null
+        val customer = response.userData?.userId
+        if (response.requestStatus != UserDataResponse.RequestStatus.SUCCESSFUL || customer.isNullOrBlank()) {
+            clearCustomer(); emit(StoreEvent.Unavailable("CUSTOMER_UNAVAILABLE")); return
+        }
+        if (customer != inbox.customer) {
+            requests.clear(); readyProduct = false; restoring = false; purchasing = false
+            inbox.switchCustomer(customer); emit(StoreEvent.CustomerChanged(customer))
+        }
+        try { requests[PurchasingService.getProductData(setOf(product.sku)).toString()] = "product" to customer }
+        catch (_: Exception) { emit(StoreEvent.Unavailable("PRODUCT_LOOKUP_FAILED")) }
+    }
+
+    override fun onProductDataResponse(response: ProductDataResponse) {
+        val binding = requests.remove(response.requestId.toString()) ?: return
+        if (binding != ("product" to inbox.customer)) return
+        val item = response.productData?.get(product.sku)
+        readyProduct = response.requestStatus == ProductDataResponse.RequestStatus.SUCCESSFUL &&
+            item?.productType == ProductType.ENTITLED && item.sku == product.sku && !item.price.isNullOrBlank() && !item.title.isNullOrBlank()
+        if (readyProduct) emit(StoreEvent.ProductAvailable(item!!.sku, item.title, item.price))
+        else emit(StoreEvent.Unavailable("PRODUCT_UNAVAILABLE"))
+    }
+
+    fun purchase() {
+        val customer = inbox.customer
+        if (!connected || !readyProduct || customer == null || !product.verificationServiceReady || purchasing || restoring) {
+            emit(StoreEvent.Unavailable("PURCHASE_NOT_READY")); return
+        }
+        try {
+            purchasing = true
+            requests[PurchasingService.purchase(product.sku).toString()] = "purchase" to customer
+        } catch (_: Exception) { purchasing = false; emit(StoreEvent.PurchaseStatus("FAILED")) }
+    }
+
+    fun restore() {
+        if (!connected || inbox.customer == null || restoring || purchasing) {
+            emit(StoreEvent.Unavailable("RESTORE_NOT_READY")); return
+        }
+        restoring = true; requestRestore(true)
+    }
+    private fun requestRestore(reset: Boolean) {
+        val customer = inbox.customer ?: return
+        try { requests[PurchasingService.getPurchaseUpdates(reset).toString()] = "restore" to customer }
+        catch (_: Exception) { restoring = false; emit(StoreEvent.Unavailable("RESTORE_FAILED")) }
+    }
+    private fun forward(customer: String?, receipt: Receipt?) {
+        if (customer == null || receipt == null || receipt.productType != ProductType.ENTITLED) return
+        val unverified = UnverifiedReceipt(customer, receipt.receiptId, receipt.sku, receipt.isCanceled)
+        if (inbox.accept(unverified)) emit(StoreEvent.AwaitingVerification(unverified))
+    }
+    override fun onPurchaseResponse(response: PurchaseResponse) {
+        val binding = requests.remove(response.requestId.toString()) ?: return
+        if (binding != ("purchase" to inbox.customer)) return
+        purchasing = false
+        val responseCustomer = response.userData?.userId
+        if (responseCustomer != null && responseCustomer != inbox.customer) {
+            emit(StoreEvent.Unavailable("CUSTOMER_CHANGED")); refreshCustomer(); return
+        }
+        emit(StoreEvent.PurchaseStatus(response.requestStatus.name))
+        if (response.requestStatus == PurchaseResponse.RequestStatus.SUCCESSFUL) {
+            if (responseCustomer == null) { emit(StoreEvent.Unavailable("CUSTOMER_UNAVAILABLE")); refreshCustomer() }
+            else forward(responseCustomer, response.receipt)
+        }
+        if (response.requestStatus == PurchaseResponse.RequestStatus.ALREADY_PURCHASED) restore()
+    }
+    override fun onPurchaseUpdatesResponse(response: PurchaseUpdatesResponse) {
+        val binding = requests.remove(response.requestId.toString()) ?: return
+        if (binding != ("restore" to inbox.customer)) return
+        if (response.requestStatus != PurchaseUpdatesResponse.RequestStatus.SUCCESSFUL || response.userData?.userId != inbox.customer) {
+            restoring = false; emit(StoreEvent.Unavailable("RESTORE_FAILED")); return
+        }
+        response.receipts.orEmpty().forEach { forward(response.userData.userId, it) }
+        if (response.hasMore()) requestRestore(false)
+        else { restoring = false; emit(StoreEvent.RestoreComplete) }
+    }
+    fun pendingVerification(): List<UnverifiedReceipt> = inbox.pending()
+}

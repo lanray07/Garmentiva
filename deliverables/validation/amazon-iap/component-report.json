@@ -1,0 +1,12 @@
+{
+  "sdk": "com.amazon.device:amazon-appstore-sdk:3.0.9",
+  "aar_sha256": "a73f5ad3630c011292e54134f419bbb641f66a9314c9abb0fa7a19e88030c39a",
+  "unit_tests": 7,
+  "unit_failures": 0,
+  "lint_errors": 0,
+  "lint_warnings": 0,
+  "linked_into_product": false,
+  "actual_sdk_purchase_tested": false,
+  "submission_ready": false,
+  "approved_sku": "garmentiva_premium_lifetime"
+}

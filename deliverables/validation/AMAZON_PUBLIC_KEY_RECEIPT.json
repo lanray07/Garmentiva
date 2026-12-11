@@ -1,0 +1,9 @@
+{
+  "app_id": "amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1",
+  "purpose": "Existing Amazon Appstore SDK public authentication key, not APK signing identity or RVS secret",
+  "sha256": "b97fcf8d633ef6678e8152dbf79edcb58299b47fd211f3cb80053fa119186912",
+  "bytes": 451,
+  "source": "Existing app console View public key download",
+  "private_material": false,
+  "product_registered": false
+}

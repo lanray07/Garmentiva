@@ -53,6 +53,12 @@ android {
     val storeCapture = providers.gradleProperty("storeCapture").orNull == "true"
     testBuildType = if (storeCapture) "storePreview" else "qa"
     if (storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/storeCaptureAndroidTest/java")
+    val translationPreview = providers.gradleProperty("translationPreview").orNull == "true"
+    if (translationPreview) {
+        require(!storeCapture) { "Translation drafts must not enter store captures" }
+        sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/drafts/res"))
+        sourceSets.getByName("androidTest").java.srcDir("src/translationPreviewAndroidTest/java")
+    }
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
