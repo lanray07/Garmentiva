@@ -1,0 +1,66 @@
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preStorePreviewBuild UP-TO-DATE
+> Task :app:checkStorePreviewAarMetadata UP-TO-DATE
+> Task :app:generateStorePreviewResValues UP-TO-DATE
+> Task :app:mapStorePreviewSourceSetPaths UP-TO-DATE
+> Task :app:generateStorePreviewResources UP-TO-DATE
+> Task :app:mergeStorePreviewResources UP-TO-DATE
+> Task :app:packageStorePreviewResources UP-TO-DATE
+> Task :app:parseStorePreviewLocalResources UP-TO-DATE
+> Task :app:createStorePreviewCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksStorePreview UP-TO-DATE
+> Task :app:processStorePreviewMainManifest UP-TO-DATE
+> Task :app:processStorePreviewManifest UP-TO-DATE
+> Task :app:processStorePreviewManifestForPackage UP-TO-DATE
+> Task :app:processStorePreviewResources UP-TO-DATE
+> Task :app:javaPreCompileStorePreview UP-TO-DATE
+> Task :app:preStorePreviewAndroidTestBuild SKIPPED
+> Task :app:checkStorePreviewAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateStorePreviewAndroidTestResValues UP-TO-DATE
+> Task :app:mapStorePreviewAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateStorePreviewAndroidTestResources UP-TO-DATE
+> Task :app:mergeStorePreviewAndroidTestResources UP-TO-DATE
+> Task :app:processStorePreviewAndroidTestManifest UP-TO-DATE
+> Task :app:processStorePreviewAndroidTestResources UP-TO-DATE
+> Task :app:javaPreCompileStorePreviewAndroidTest UP-TO-DATE
+> Task :app:mergeStorePreviewAndroidTestShaders UP-TO-DATE
+> Task :app:compileStorePreviewAndroidTestShaders NO-SOURCE
+> Task :app:generateStorePreviewAndroidTestAssets UP-TO-DATE
+> Task :app:mergeStorePreviewAndroidTestAssets UP-TO-DATE
+> Task :app:compressStorePreviewAndroidTestAssets UP-TO-DATE
+> Task :app:checkStorePreviewAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:desugarStorePreviewAndroidTestFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexStorePreviewAndroidTest UP-TO-DATE
+> Task :app:mergeStorePreviewAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeStorePreviewJniLibFolders UP-TO-DATE
+> Task :app:validateSigningStorePreviewAndroidTest UP-TO-DATE
+> Task :app:writeStorePreviewAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :app:kspStorePreviewKotlin UP-TO-DATE
+> Task :app:mergeLibDexStorePreviewAndroidTest UP-TO-DATE
+> Task :app:mergeStorePreviewNativeLibs UP-TO-DATE
+> Task :app:mergeStorePreviewAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripStorePreviewAndroidTestDebugSymbols NO-SOURCE
+> Task :app:compileStorePreviewKotlin
+> Task :app:compileStorePreviewJavaWithJavac
+> Task :app:bundleStorePreviewClassesToCompileJar
+> Task :app:kspStorePreviewAndroidTestKotlin
+> Task :app:compileStorePreviewAndroidTestKotlin
+> Task :app:compileStorePreviewAndroidTestJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderStorePreviewAndroidTest
+> Task :app:mergeStorePreviewAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:processStorePreviewAndroidTestJavaRes UP-TO-DATE
+> Task :app:mergeStorePreviewAndroidTestJavaResource UP-TO-DATE
+> Task :app:mergeProjectDexStorePreviewAndroidTest
+> Task :app:packageStorePreviewAndroidTest
+> Task :app:createStorePreviewAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleStorePreviewAndroidTest
+
+BUILD SUCCESSFUL in 53s
+49 actionable tasks: 9 executed, 40 up-to-date

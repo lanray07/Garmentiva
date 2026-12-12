@@ -96,6 +96,7 @@ android {
     }
     testBuildType = if (latTesting) "lat" else if (storeCapture) "storePreview" else "qa"
     if (latTesting) sourceSets.getByName("androidTest").java.srcDir("src/latValidationAndroidTest/java")
+    if (!storeCapture && !latTesting) sourceSets.getByName("androidTest").java.srcDir("src/qaBillingAndroidTest/java")
     if (!storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/testerSignInAndroidTest/java")
     if (storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/storeCaptureAndroidTest/java")
     if (providers.gradleProperty("voiceValidation").orNull == "true") {
