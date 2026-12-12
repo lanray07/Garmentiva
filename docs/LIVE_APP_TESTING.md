@@ -27,6 +27,9 @@ leave the server outbox pending for an idempotent retry.
 
 - Confirm the final Premium benefits and test their durable delivery. A verified
   receipt alone is not evidence that the paid functionality was provided.
+- Honor the owner's free-only infrastructure constraint in `FREE_ONLY_HOSTING.md`.
+  Zero Trust billing activation/overages are declined. Do not resume that checkout
+  or weaken authentication; a compatible free identity path remains required.
 - Use the owner's selected **Cloudflare Workers + D1** backend. The local Worker,
   migration and signed-token/SQL tests are in `billing/cloudflare`. Cloudflare
   Access is the selected private-pilot gate. Public consumer identity and account

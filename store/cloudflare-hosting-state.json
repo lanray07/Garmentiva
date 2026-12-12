@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "status": "PRIVATE_STAGING_ACCESS_BLOCKED",
+  "status": "PRIVATE_STAGING_FREE_ONLY_AUTH_BLOCKED",
   "account_id": "97dc8a0148e05bf06f5a68b99618001a",
   "workers_plan_observed": "Free",
   "plan_upgraded": false,
@@ -9,7 +9,11 @@
   "jurisdiction": "eu",
   "database_region_reported": "EEUR",
   "remote_migration": "0001_billing.sql APPLIED",
-  "remote_table_readback": ["customer_bindings", "request_limits", "verified_grants"],
+  "remote_table_readback": [
+    "customer_bindings",
+    "request_limits",
+    "verified_grants"
+  ],
   "worker_name": "garmentiva-billing-lat",
   "uploaded_version_id": "cfc012e2-2734-4bf8-942b-8a91ec9ef762",
   "worker_targets_deployed": false,
@@ -21,5 +25,17 @@
   "purchase_ui_enabled": false,
   "scanner_runtime_enabled": false,
   "activation_checkout_submitted": false,
-  "activation_requires": ["Payment details", "Terms acceptance", "Future overage charge authorization"]
+  "activation_requires": [
+    "Payment details",
+    "Terms acceptance",
+    "Future overage charge authorization"
+  ],
+  "cost_constraint": {
+    "monthly_budget_usd": 0,
+    "billing_activation_allowed": false,
+    "paid_upgrades_allowed": false,
+    "overage_authorization_allowed": false,
+    "checkout_exited_without_activation": true,
+    "policy": "docs/FREE_ONLY_HOSTING.md"
+  }
 }

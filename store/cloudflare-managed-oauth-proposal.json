@@ -1,5 +1,5 @@
 {
-  "status": "PREPARED_NOT_APPLIED",
+  "status": "ON_HOLD_FREE_ONLY_DO_NOT_APPLY",
   "scope": "Dedicated Garmentiva LAT Access application only; merge after reviewing actual application configuration",
   "oauth_configuration": {
     "enabled": true,
@@ -7,7 +7,9 @@
       "enabled": true,
       "allow_any_on_localhost": false,
       "allow_any_on_loopback": false,
-      "allowed_uris": ["com.garmentiva.app.qa://oauth/callback"]
+      "allowed_uris": [
+        "com.garmentiva.app.qa://oauth/callback"
+      ]
     },
     "grant": {
       "access_token_lifetime": "5m",
@@ -15,6 +17,6 @@
     }
   },
   "tester_policy": "Named approved testers only; none configured or invited",
-  "activation_blocker": "Owner review of payment details, terms and future overage authorization in Cloudflare Zero Trust Free checkout",
+  "activation_blocker": "Owner requires only free services; observed checkout requires payment/overage authorization and was exited without activation.",
   "source": "https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/"
 }

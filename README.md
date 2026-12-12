@@ -16,8 +16,9 @@ No API keys, credentials, Google Play Services, network access or billing setup 
 The separate QA variant now contains optional Cloudflare tester sign-in. Its
 default host configuration is empty and sign-in stays disabled. A dedicated D1
 database and private Worker are staged without public targets. Zero Trust activation
-requires owner review of payment details/terms/overages; live sign-in and receipt
-verification remain blocked. See [the hosted/mobile handoff](docs/CLOUDFLARE_HOSTING.md).
+is on hold under the owner's [free-only hosting constraint](docs/FREE_ONLY_HOSTING.md);
+the billing checkout was exited. Live sign-in and receipt verification remain
+blocked. See [the hosted/mobile handoff](docs/CLOUDFLARE_HOSTING.md).
 The normal release remains offline and automatic recognition remains unavailable.
 
 ## Architecture

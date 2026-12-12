@@ -174,3 +174,16 @@ its count guard. Implementation commit 2d753e3 passed Cloudflare and Android CI
 (including lint, store-capture/draft compilation and disposable-key signing),
 after retry of a KSP plugin-resolution failure. The complete new native results
 are in `validation/cloudflare-hosted-mobile/full-regression`.
+
+
+## 12 December — free-only infrastructure restriction
+
+The owner specified only free services. The Zero Trust checkout was exited
+without activation, terms acceptance or future overage authorization. Workers/D1
+stay on the existing Free plan; no upgrade, new payment method or paid fallback
+is authorized. The prepared Access settings are now ON_HOLD_FREE_ONLY_DO_NOT_APPLY.
+A compatible free authentication path remains to be implemented and validated;
+no public route or bypass was enabled. Recognition and purchases remain disabled.
+`docs/FREE_ONLY_HOSTING.md` records the constraint and quota/failure behavior.
+This follow-up changes documentation/state only; app and Worker source are
+unchanged. Prior follow-up implementation CI for 8ce0c1e completed successfully.

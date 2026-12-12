@@ -23,7 +23,9 @@ Supabase setup. `billing/cloudflare` contains the Workers API, D1 migration and
 private Access pilot setup. The dedicated D1 database and private Worker are now
 staged without public targets. QA sign-in source exists; live Access activation,
 mobile/provider validation, verified customer linking and actual delivery remain
-open. The current hosted state and owner checkout handoff are in
+open. The owner now requires free-only hosting: the checkout was exited and
+payment/overage authorization is declined. A compatible free identity path is
+still required. See `FREE_ONLY_HOSTING.md`. The current hosted state is in
 `CLOUDFLARE_HOSTING.md`.
 
 ## Signing-candidate handoff

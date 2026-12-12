@@ -6,6 +6,11 @@ public target or configured Access application/RVS secret. See
 [the actual hosted state and mobile handoff](../../docs/CLOUDFLARE_HOSTING.md).
 The Android purchase UI and scanner remain disabled.
 
+The owner requires [free-only infrastructure](../../docs/FREE_ONLY_HOSTING.md).
+The Zero Trust activation checkout was exited without submitting it. Access
+setup below is on hold; do not add billing, authorize overages or expose this
+Access-dependent handler without a validated replacement authentication path.
+
 ## Components
 
 - **Workers** runs the authenticated receipt API in `src/worker.js`.

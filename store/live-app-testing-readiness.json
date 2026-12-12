@@ -21,7 +21,7 @@
     "Managed OAuth Access settings fragment prepared"
   ],
   "blocking": [
-    "Zero Trust activation requires owner review of payment details, terms and future overage authorization; Access app/route and live mobile sign-in remain unconfigured",
+    "Free-only infrastructure required; Zero Trust payment/overage activation declined. Compatible free mobile identity path must be implemented and validated before exposing any route.",
     "RVS server secret and live receipt verification not configured or tested",
     "Independent Amazon customer ownership binding and recovery protocol required",
     "Authenticated Android transport and durable retry not installed",
@@ -41,13 +41,14 @@
     "compute": "Workers",
     "database": "D1",
     "secrets": "Worker secrets",
-    "pilot_authentication": "Cloudflare Access",
-    "public_mobile_authentication": "QA_CODE_IMPLEMENTED_LIVE_PROVIDER_VALIDATION_BLOCKED",
+    "pilot_authentication": "Cloudflare Access prepared but ON_HOLD_FREE_ONLY; replacement not selected",
+    "public_mobile_authentication": "PREPARED_ACCESS_CODE_DISABLED_FREE_AUTH_ALTERNATIVE_REQUIRED",
     "deployed": true,
     "public_routes_enabled": false,
     "access_activated": false,
     "rvs_secret_configured": false
   },
   "hosting_state": "store/cloudflare-hosting-state.json",
-  "mobile_auth_handoff": "docs/CLOUDFLARE_HOSTING.md"
+  "mobile_auth_handoff": "docs/CLOUDFLARE_HOSTING.md",
+  "cost_policy": "docs/FREE_ONLY_HOSTING.md"
 }

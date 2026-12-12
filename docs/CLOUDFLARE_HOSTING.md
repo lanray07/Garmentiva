@@ -19,7 +19,9 @@ new account-wide permission, tester invitation or Amazon submission was made.
 Zero Trust is not activated. Its Free-plan checkout shows $0 due today but requires
 payment details, terms acceptance and authorization for future overage charges.
 No card/address was entered and neither authorization checkbox was selected. The
-owner must review that financial commitment before activation can continue.
+owner subsequently specified **only free**. The checkout was exited without
+activation. Payment details and future overage authorization are not approved;
+do not return to this checkout as a prerequisite. See `FREE_ONLY_HOSTING.md`.
 
 ## QA mobile sign-in implementation
 
@@ -52,7 +54,11 @@ Normal QA packages EN/FR only; the additional 15 join full draft UI resources on
 with `-PtranslationPreview=true`, preventing partial-language activation.
 No draft language was promoted into release. Scanner recognition is unchanged.
 
-## Access configuration to review after activation
+## Archived Access setup — on hold under the free-only constraint
+
+The following prepared steps are retained as technical reference and are not
+authorized for application under the current free-only restriction. A compatible
+free authentication alternative still needs implementation and live validation.
 
 1. Create one dedicated self-hosted Access application for the exact LAT Worker
    hostname, with a policy limited to named, approved pilot testers. Do not allow
