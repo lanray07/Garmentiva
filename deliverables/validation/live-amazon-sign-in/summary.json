@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-12",
+  "submission_ready": false,
+  "actual_fire_silk_consent_and_native_return_verified": true,
+  "fresh_pkce_exchange_and_hosted_session_verified": true,
+  "local_sign_out_observed": true,
+  "fresh_sign_in_after_sign_out_verified": true,
+  "stored_session_verified_after_force_stop": true,
+  "public_provider_schema_and_worker_check_passed": true,
+  "real_negative_checks_passed": true,
+  "worker_tests": 37,
+  "worker_tests_passed": 37,
+  "worker_version": "93e81158-7d1a-43ca-ae72-1c22b4042273",
+  "worker_compatibility_date": "2026-12-01",
+  "outbound_redirect_mode": "manual; non-success responses rejected; no redirect destination followed",
+  "account_identity_or_credential_exported_to_evidence": false,
+  "rvs_secret_configured": false,
+  "rvs_verified": false,
+  "customer_binding_created": false,
+  "entitlement_granted": false,
+  "purchase_ui_enabled": false,
+  "unvalidated_recognition_enabled": false,
+  "paid_plan_or_overage_authorized": false,
+  "remaining_auth_checks": [
+    "actual expiry/re-authentication",
+    "different-account switching",
+    "quota and CPU allowance validation",
+    "remote retention/deletion review"
+  ],
+  "apk_sha256": {
+    "app-qa.apk": "6b1b93ca492d1c6ee6accea71c0b137419739a4a0bea4196c9d484b2a492c04d",
+    "app-qa-androidTest.apk": "0d86a9fa7870fe5e72be2a28143ba17508ead47b0d7cd194d0c80ad620761e8c"
+  },
+  "source_lf_sha256": {
+    "app/src/liveAuthAndroidTest/java/com/garmentiva/app/LiveAuthSetupTest.kt": "aba71f5eb931c1ee1f505eacf229301024534346882d4cc99f876252874fddff",
+    "billing/cloudflare/src/lwa.js": "5e9fb68a1f63b81f72a67e3ef678323498c812732e95ecb9a70e2fe3a1186ca6",
+    "billing/cloudflare/src/worker.js": "ce4937cd42bcd3406c034d93f2c07e9f7b001cc4a6d785a32d649a95ca10ddb7",
+    "billing/cloudflare/wrangler.toml": "bf17bc4e0b000c39cdcbfb76f45f9642b7b04c6e5e819e103cdae924e627fb78"
+  },
+  "mirror": {
+    "source": "https://github.com/Genymobile/scrcpy/releases/tag/v5.1",
+    "asset": "scrcpy-win64-v5.1.zip",
+    "sha256": "c605b06a5875f54dcceecc499dcee0eca0e3102ecfacf738660c12dbcbdc78d4",
+    "official_asset_digest_verified": true,
+    "scope": "USB mirror operated with CUA; no account credentials copied"
+  }
+}

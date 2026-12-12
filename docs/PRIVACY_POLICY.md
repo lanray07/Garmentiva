@@ -27,7 +27,8 @@ sign-out, provider revocation and remote D1 record deletion are separate and are
 not implemented by local deletion. The public-client flow receives no refresh
 token; expiry requires explicit sign-in again. A dedicated free QA Worker endpoint
 and Amazon client are now configured. Rejection/callback checks and desktop
-cancellation were tested; successful authenticated Fire sign-in remains unvalidated. No customer bindings or real receipts have
+cancellation were tested. Actual Fire consent, native token exchange, hosted
+session verification, local sign-out/re-sign-in and restart were also tested. No customer bindings or real receipts have
 been imported. Production billing/authentication require updated disclosures and
 reviewed retention/deletion before release.
 

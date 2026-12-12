@@ -78,7 +78,7 @@ test('verified LAT grant, persistent pending outbox and idempotent client acknow
   assert.deepEqual((await f.send('/v1/fulfilments', {})).body.receipts, []);
   assert.equal((await f.send()).body.fulfilment_pending, false);
   assert.ok(!f.calls[0].url.includes('/sandbox/'));
-  assert.equal(f.calls[0].options.redirect, 'error');
+  assert.equal(f.calls[0].options.redirect, 'manual');
 });
 
 for (const [name, claims] of [

@@ -1,0 +1,41 @@
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LiveAuthProviderDiagnosticTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.LiveAuthProviderDiagnosticTest:
+INSTRUMENTATION_STATUS: test=registeredProviderMetadataMatchesPinnedContract
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LiveAuthProviderDiagnosticTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Provider schema checks: {"provider_status":200,"issuer_matches":true,"audience_matches":true,"subject_matches":true,"expiry_is_number":true,"expiry_valid":true,"provider_error_absent":true,"worker_status":503,"worker_authenticated":false,"worker_reason":"PROVIDER_TRANSPORT"}
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.LiveAuthProviderDiagnosticTest.registeredProviderMetadataMatchesPinnedContract(LiveAuthSetupTest.kt:179)
+
+INSTRUMENTATION_STATUS: stream=
+Error in registeredProviderMetadataMatchesPinnedContract(com.garmentiva.app.LiveAuthProviderDiagnosticTest):
+java.lang.AssertionError: Provider schema checks: {"provider_status":200,"issuer_matches":true,"audience_matches":true,"subject_matches":true,"expiry_is_number":true,"expiry_valid":true,"provider_error_absent":true,"worker_status":503,"worker_authenticated":false,"worker_reason":"PROVIDER_TRANSPORT"}
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.LiveAuthProviderDiagnosticTest.registeredProviderMetadataMatchesPinnedContract(LiveAuthSetupTest.kt:179)
+
+INSTRUMENTATION_STATUS: test=registeredProviderMetadataMatchesPinnedContract
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.419
+There was 1 failure:
+1) registeredProviderMetadataMatchesPinnedContract(com.garmentiva.app.LiveAuthProviderDiagnosticTest)
+java.lang.AssertionError: Provider schema checks: {"provider_status":200,"issuer_matches":true,"audience_matches":true,"subject_matches":true,"expiry_is_number":true,"expiry_valid":true,"provider_error_absent":true,"worker_status":503,"worker_authenticated":false,"worker_reason":"PROVIDER_TRANSPORT"}
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.garmentiva.app.LiveAuthProviderDiagnosticTest.registeredProviderMetadataMatchesPinnedContract(LiveAuthSetupTest.kt:179)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

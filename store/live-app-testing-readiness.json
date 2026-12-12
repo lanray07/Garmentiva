@@ -22,10 +22,11 @@
     "Dedicated free Garmentiva QA LWA profile and exact callback registered and read back",
     "EN-US/FR-FR truthful unpublished Premium test descriptions and original icons saved; Ready to Submit observed after reload; no submission",
     "Actual Amazon authorization consent page and access_denied cancellation-to-Worker callback verified; no token exchange",
-    "Configured QA build and two physical Fire setup checks passed; successful account sign-in still pending"
+    "Configured QA build and two physical Fire setup checks passed; successful account sign-in still pending",
+    "Real physical Fire consent/PKCE/callback/hosted verification, logout/re-sign-in, restart and negative checks passed after Worker redirect compatibility fix"
   ],
   "blocking": [
-    "Actual owner sign-in/consent on configured Fire QA, authenticated Worker validation, expiry/restart/account-switch checks and Free-tier performance validation remain required",
+    "Actual token expiry, different-account switching, quota/CPU validation and remote retention/deletion review remain; basic Fire sign-in/hosted validation/restart now pass",
     "RVS server secret and live receipt verification not configured or tested",
     "Independent Amazon customer ownership binding and recovery protocol required",
     "Authenticated Android transport and durable retry not installed",
@@ -46,7 +47,7 @@
     "database": "D1",
     "secrets": "Worker secrets",
     "pilot_authentication": "Free Login with Amazon; dedicated QA client registered",
-    "public_mobile_authentication": "CONFIGURED_QA_SETUP_PASSED_SESSION_CHECK_BLOCKED_OWNER_SIGN_IN_REQUIRED",
+    "public_mobile_authentication": "FIRE_PKCE_CONSENT_RETURN_SESSION_LOGOUT_AND_RESTART_VERIFIED",
     "deployed": true,
     "public_routes_enabled": true,
     "access_activated": false,
@@ -56,5 +57,5 @@
   "mobile_auth_handoff": "docs/FREE_AUTHENTICATION.md",
   "cost_policy": "docs/FREE_ONLY_HOSTING.md",
   "owner_requested_finish_and_submit": true,
-  "latest_submission_preflight": "deliverables/validation/registered-amazon-client/submission-preflight.json"
+  "latest_submission_preflight": "deliverables/validation/live-amazon-sign-in/summary.json"
 }

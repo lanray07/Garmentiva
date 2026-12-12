@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, customFetch, jwtVerify } from 'jose';
 import { limitedJson } from './http.js';
-import { lwaIdentity, lwaConfiguration, amazonCallback } from './lwa.js';
+import { lwaIdentity, lwaConfiguration, amazonCallback, LwaIdentityError } from './lwa.js';
 
 const SKU = 'garmentiva_premium_lifetime';
 const FRESHNESS = 300_000;
@@ -23,7 +23,7 @@ function remoteKeySet(issuer) {
     if (keySets.size >= 2) keySets.clear();
     keySets.set(issuer, createRemoteJWKSet(new URL(issuer + '/cdn-cgi/access/certs'), {
       timeoutDuration: 5000,
-      [customFetch]: (url, options) => fetch(url, { ...options, redirect: 'error' }),
+      [customFetch]: (url, options) => fetch(url, { ...options, redirect: 'manual' }),
     }));
   }
   return keySets.get(issuer);
@@ -63,7 +63,8 @@ async function verifyReceipt(env, customer, receipt, now, transport) {
   const url = 'https://appstore-sdk.amazon.com/' + prefix + 'version/1.0/verifyReceiptId/developer/' +
     encodeURIComponent(env.RVS_SECRET) + '/user/' + encodeURIComponent(customer) + '/receiptId/' + encodeURIComponent(receipt);
   try {
-    const response = await transport(url, { headers: { Accept: 'application/json' }, redirect: 'error',
+    // Never follow a redirect with a credential-bearing verification URL.
+    const response = await transport(url, { headers: { Accept: 'application/json' }, redirect: 'manual',
       signal: AbortSignal.timeout(10_000) });
     const body = response.status === 200 ? await limitedJson(response.body, 65_536) : null;
     if (response.status !== 200) await response.body?.cancel();
@@ -136,7 +137,7 @@ async function dispatch(path, body, account, env, now, transport) {
 }
 
 // Injection is code-only for synthetic tests. No HTTP/env switch can bypass auth/RVS.
-export function createWorker({ keySet, transport = fetch, now = Date.now } = {}) {
+export function createWorker({ keySet, transport = (url, options) => globalThis.fetch(url, options), now = Date.now } = {}) {
   return {
     async fetch(request, env, ctx) {
       try {
@@ -153,7 +154,10 @@ export function createWorker({ keySet, transport = fetch, now = Date.now } = {})
         try { account = env.AUTH_PROVIDER === 'amazon-lwa'
           ? await lwaIdentity(request, env, time, transport)
           : await identity(request, env, ctx, keySet, time); }
-        catch { return reply(401, { state: 'AUTHENTICATION_REQUIRED' }); }
+        catch (error) {
+          if (error instanceof LwaIdentityError) return reply(503, { state: 'RETRY', reason: error.reason });
+          return reply(401, { state: 'AUTHENTICATION_REQUIRED' });
+        }
         return await dispatch(new URL(request.url).pathname, body, account, env, time, transport);
       } catch { return reply(503, { state: 'RETRY' }); }
     },

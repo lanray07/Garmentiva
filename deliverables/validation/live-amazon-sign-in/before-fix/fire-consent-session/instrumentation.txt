@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LiveAuthExistingSessionTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.LiveAuthExistingSessionTest:
+INSTRUMENTATION_STATUS: test=existingEncryptedSessionIsVerifiedByTheRealWorker
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.LiveAuthExistingSessionTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<VERIFIED> but was:<FAILED>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.garmentiva.app.LiveAuthExistingSessionTest.existingEncryptedSessionIsVerifiedByTheRealWorker(LiveAuthSetupTest.kt:97)
+
+INSTRUMENTATION_STATUS: stream=
+Error in existingEncryptedSessionIsVerifiedByTheRealWorker(com.garmentiva.app.LiveAuthExistingSessionTest):
+java.lang.AssertionError: expected:<VERIFIED> but was:<FAILED>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.garmentiva.app.LiveAuthExistingSessionTest.existingEncryptedSessionIsVerifiedByTheRealWorker(LiveAuthSetupTest.kt:97)
+
+INSTRUMENTATION_STATUS: test=existingEncryptedSessionIsVerifiedByTheRealWorker
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 1.166
+There was 1 failure:
+1) existingEncryptedSessionIsVerifiedByTheRealWorker(com.garmentiva.app.LiveAuthExistingSessionTest)
+java.lang.AssertionError: expected:<VERIFIED> but was:<FAILED>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.garmentiva.app.LiveAuthExistingSessionTest.existingEncryptedSessionIsVerifiedByTheRealWorker(LiveAuthSetupTest.kt:97)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

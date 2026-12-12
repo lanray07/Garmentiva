@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="G001KT0620330AWU" tests="1" failures="1" skipped="0"><testcase classname="com.garmentiva.app.LiveAuthProviderDiagnosticTest" name="registeredProviderMetadataMatchesPinnedContract"><failure>java.lang.AssertionError: Provider schema checks: {"provider_status":200,"issuer_matches":true,"audience_matches":true,"subject_matches":true,"expiry_is_number":true,"expiry_valid":true,"provider_error_absent":true,"worker_status":503,"worker_authenticated":false,"worker_reason":"PROVIDER_TRANSPORT"}</failure></testcase></testsuite>

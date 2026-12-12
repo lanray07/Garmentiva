@@ -23,8 +23,9 @@ Supabase setup. `billing/cloudflare` contains the Workers API, D1 migration and
 the archived Access pilot setup. The dedicated EU D1 and Free Worker are now
 publicly deployed for isolated Amazon QA identity checks. The owner-approved QA
 client/callback are saved; hosted negative checks, provider Cancel and Fire setup
-checks passed. Successful Fire sign-in, verified customer linking and actual
-Premium delivery remain open. Access activation and payment/overage authorization
+checks passed. Real Fire sign-in, hosted session verification, local logout and
+restart also passed after the Worker redirect-mode correction. Verified customer
+linking, live RVS and actual Premium delivery remain open. Access activation and payment/overage authorization
 are declined. See `FREE_AUTHENTICATION.md`, `FREE_ONLY_HOSTING.md` and
 `CLOUDFLARE_HOSTING.md`. Purchases and unvalidated recognition remain disabled.
 

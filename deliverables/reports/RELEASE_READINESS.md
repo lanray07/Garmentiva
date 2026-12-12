@@ -275,3 +275,32 @@ submission-preflight.json. No application/IAP submission or tester invitation
 occurred. User submission intent is recorded; missing authentication, billing
 implementation/live verification, independent safety review and signing/candidate
 requirements still prevent a finished submission. Purchases/recognition remain off.
+
+
+## Real Fire sign-in completed autonomously — 12 December
+
+CUA operated an official, digest-verified free scrcpy mirror of the connected Fire.
+Amazon consent, HTTPS callback and native PKCE exchange worked without password or
+OTP entry. The first hosted verification failed despite valid provider metadata.
+The fault was unsupported redirect:error at the pinned Workers compatibility date;
+manual redirect mode with non-success rejection fixed it without following any
+redirect or weakening identity checks. Provider outages now return safe retry
+classification; a bound global transport has a regression case. 37 Worker tests,
+configured QA assembly, dry-run and final deployment passed.
+
+Actual Fire UI showed Tester session verified, then signed out, then verified a
+fresh full browser/native round trip. The stored-session observer also passed
+after a forced QA process stop. Direct-provider/Worker metadata checks passed;
+missing and invalid synthetic credentials remained rejected. Evidence retains
+real failures before the correction and four scoped passing device runs under
+validation/live-amazon-sign-in. Final Worker: 93e81158-7d1a-43ca-ae72-1c22b4042273.
+No token or account identifier appears in public evidence. D1 aggregate counts
+show no bindings or grants. Prior sign-in-required entries are historical.
+
+Basic owner sign-in is no longer a blocker. Actual expiry/account switching,
+quota/CPU checks and remote retention/deletion review remain. Independent customer
+binding, live RVS, authenticated Android receipt transport, real durable Premium
+delivery/fulfilment, independent safety-language review, approved recoverable
+signing and an exact LAT candidate still prevent submission. No IAP/app submission,
+LAT invitations, paid service, overage authorization or charge occurred. Purchases
+and unvalidated recognition remain disabled.

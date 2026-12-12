@@ -46,10 +46,17 @@ After the owner completes real Amazon sign-in on that QA device, run:
 python scripts/run_device_validation.py --serial G001KT0620330AWU --class-filter com.garmentiva.app.LiveAuthExistingSessionTest --expected-tests 1 --name registered-client-session
 ```
 
-The second command was attempted on 12 December and failed its prerequisite guard:
-`Real owner sign-in is required first`. No session was cleared or exported. After
-owner sign-in, rerun it; it observes the encrypted session through the
-app's own controller and real Worker without exporting credentials. Do not run
+The observer initially failed before real consent, then exposed a hosted transport
+fault after consent. Following the Worker redirect-mode correction it passed,
+including after a forced QA process stop. CUA also observed the actual app's
+verified status, local sign-out and a fresh consent/return/verification round trip.
+Earlier failures remain historical evidence, not current sign-in blockers.
+
+The optional `LiveAuthProviderDiagnosticTest` filter (expected count 1) also passed:
+it validates the encrypted access token against the pinned Amazon endpoint and
+real Worker. It exports only fixed schema booleans/status codes, never raw provider
+bodies, credentials or account identifiers. Raw failure/success evidence and APK
+hashes are under `deliverables/validation/live-amazon-sign-in`. Do not run
 all default cases against configured QA: default configuration tests intentionally
 expect empty host/client values. Preserve the configured APK separately before
 rebuilding other variants. This QA APK must not be uploaded as a production/LAT

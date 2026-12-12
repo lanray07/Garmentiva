@@ -53,7 +53,7 @@ The owner authorized saving the dedicated **Garmentiva QA** profile on 12 Decemb
 - Consent name: Garmentiva QA; repository privacy policy and original app icon.
 
 No client secret was revealed or used. Worker version
-`8a486b5b-f82f-47f4-a8ef-c7dad80ec805` is deployed at that HTTPS origin on the
+`93e81158-7d1a-43ca-ae72-1c22b4042273` is deployed at that HTTPS origin on the
 existing Free plan. Previews and observability remain off; RVS secret is absent.
 QA and Worker use the same public client. Default Android builds still use empty
 host/client values; normal release has no authentication implementation.
@@ -65,13 +65,26 @@ passed on physical Fire KFTRWI/API28: TLS rejects missing/invalid synthetic
 credentials, and the configured sign-in control is enabled while Buy is disabled.
 Evidence: `deliverables/validation/registered-amazon-client`.
 
-Successful owner sign-in on Fire is still required. Open **Garmentiva QA → More →
-Sign in with Amazon**, authenticate/allow in Silk, then choose **Return to
-Garmentiva**. Do not paste credentials or tokens into chat. After successful return,
-run the existing-session observer described in `QA_ISOLATION.md`. Also validate
-restart, expiry/re-authentication, account switching, logout/deletion, replay and
-Free CPU/quota behavior. Desktop cancellation and negative tests do not prove
-these journeys. No paid fallback is authorized.
+Actual Fire sign-in is now verified. CUA operated the official, digest-verified
+free scrcpy USB mirror: Amazon consent → HTTPS Worker callback → native return →
+PKCE token exchange → hosted verification. Local sign-out and a fresh sign-in
+round trip passed. The existing-session observer passed after a forced QA process
+stop. Missing/invalid credentials still fail. No account identifiers or credentials
+were exported to evidence; no paid service, entitlement or charge occurred.
+
+The first attempt exposed a Workers runtime compatibility fault: redirect:error
+was unsupported at the pinned date without an extra flag. Outbound identity, RVS
+and archived JWKS requests now use manual mode, with non-success responses rejected
+and no redirect followed. Provider outages return a fixed retry response without
+raw exceptions/bodies. Exact issuer/audience/subject/expiry checks remain intact.
+37 backend cases passed. See `deliverables/validation/live-amazon-sign-in` for
+actual failures before the correction and passing device/server evidence.
+
+Actual expiry/re-authentication, different-account switching, offline/quota/CPU
+behavior and remote retention/deletion still require validation. These scoped
+passes do not establish production authentication or all LAT acceptance cases.
+No paid fallback is authorized. The optional diagnostic class in
+`QA_ISOLATION.md` reports only fixed validation booleans and HTTP status codes.
 
 ## Remaining billing/LAT gates
 

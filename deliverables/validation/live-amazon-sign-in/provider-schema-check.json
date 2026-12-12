@@ -1,0 +1,11 @@
+{
+  "provider_status": 200,
+  "issuer_matches": true,
+  "audience_matches": true,
+  "subject_matches": true,
+  "expiry_is_number": true,
+  "expiry_valid": true,
+  "provider_error_absent": true,
+  "worker_status": 200,
+  "worker_authenticated": true
+}

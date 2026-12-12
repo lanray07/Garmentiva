@@ -44,10 +44,27 @@ test('LWA identity requires exact audience and grants no Premium without reviewe
   assert.deepEqual(await f.send(), { status: 200, body: { authenticated: true, environment: 'lat' } });
   assert.equal((await f.send('/v1/entitlement')).body.active, false);
   assert.equal((await f.send('/v1/receipts/verify', { receipt: 'synthetic' })).status, 403);
-  assert.ok(f.calls.every(c => c.url.startsWith('https://api.amazon.com/auth/O2/tokeninfo?')));
+  assert.ok(f.calls.every(c => c.url.startsWith('https://api.amazon.com/auth/o2/tokeninfo?')));
   assert.equal(new URL(f.calls[0].url).searchParams.get('access_token'), bearer);
-  assert.equal(f.calls[0].options.redirect, 'error');
+  assert.equal(f.calls[0].options.redirect, 'manual');
   assert.equal(f.sql.prepare('SELECT count(*) AS n FROM verified_grants').get().n, 0);
+});
+
+test('default runtime transport preserves the global fetch receiver', async t => {
+  const f = fixture(t); const original = globalThis.fetch;
+  try {
+    globalThis.fetch = function (url, options) {
+      assert.equal(this, globalThis);
+      assert.equal(new URL(url).origin, 'https://api.amazon.com');
+      assert.equal(options.redirect, 'manual');
+      return Promise.resolve(Response.json(f.body));
+    };
+    const response = await createWorker().fetch(new Request(origin + '/v1/session', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + bearer }, body: '{}',
+    }), f.env, {});
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).authenticated, true);
+  } finally { globalThis.fetch = original; }
 });
 for (const [name, changes] of [
   ['audience', { aud: 'foreign' }], ['issuer', { iss: 'https://foreign.example' }],
@@ -60,13 +77,20 @@ for (const [name, changes] of [
 });
 test('LWA transport errors, redirects, oversized bodies and forged bearer fail closed', async t => {
   const f = fixture(t);
-  for (const response of [() => { throw new Error('secret URL ' + bearer); },
-    () => new Response('', { status: 302 }), () => new Response('x'.repeat(16_385))]) {
-    f.response = response; const result = await f.send(); assert.equal(result.status, 401);
+  for (const [response, status] of [[() => { throw new Error('secret URL ' + bearer); }, 503],
+    [() => new Response('', { status: 302 }), 503], [() => new Response('x'.repeat(16_385)), 401]]) {
+    f.response = response; const result = await f.send(); assert.equal(result.status, status);
     assert.ok(!JSON.stringify(result).includes(bearer));
   }
   const before = f.calls.length; assert.equal((await f.send(undefined, {}, 'forged')).status, 401);
   assert.equal(f.calls.length, before);
+});
+
+test('provider outage is retryable without leaking response bodies or credential URLs', async t => {
+  const f = fixture(t); f.status = 403; f.body = { secret: bearer };
+  assert.deepEqual(await f.send(), { status: 503, body: { state: 'RETRY', reason: 'PROVIDER_HTTP' } });
+  f.status = 400;
+  assert.deepEqual(await f.send(), { status: 401, body: { state: 'AUTHENTICATION_REQUIRED' } });
 });
 test('LWA provider/configuration/production switch cannot bypass validation', async t => {
   const f = fixture(t);

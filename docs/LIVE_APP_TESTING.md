@@ -29,14 +29,15 @@ leave the server outbox pending for an idempotent retry.
   receipt alone is not evidence that the paid functionality was provided.
 - Honor the owner's free-only infrastructure constraint in `FREE_ONLY_HOSTING.md`.
   Zero Trust billing activation/overages are declined. Do not resume that checkout
-  or weaken authentication; the QA Amazon client is registered; successful Fire sign-in still requires validation.
+  or weaken authentication; the QA Amazon client is registered; basic Fire sign-in and hosted session verification now pass; wider validation remains.
 - Use the owner's selected **Cloudflare Workers + D1** backend. The local Worker,
   migration and signed-token/SQL tests are in `billing/cloudflare`.
   The selected free identity provider is Login with Amazon. QA PKCE and Worker
   token-info audience validation are implemented. The dedicated QA profile and
   exact callback are saved; the Free Worker is deployed. Hosted rejection checks,
   actual desktop Cancel return and two Fire setup checks passed. Successful
-  authenticated Fire sign-in and RVS remain unvalidated. Public consumer account
+  authenticated Fire sign-in, local logout/re-sign-in and restart now pass. RVS
+  remains unvalidated; account switching, actual expiry and quota/CPU checks remain. Public consumer account
   management remains incomplete. See `FREE_AUTHENTICATION.md`.
 - Configure the RVS secret in server secret storage, with outbound URL logging
   disabled/redacted. Never put it in Android or paste it into chat.

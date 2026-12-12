@@ -8,11 +8,13 @@ Login with Amazon (LWA), with public-client PKCE in isolated Android QA. See
 ## Actual staging
 
 A dedicated EU D1 database is migrated. Worker version
-`8a486b5b-f82f-47f4-a8ef-c7dad80ec805` is deployed at
+`93e81158-7d1a-43ca-ae72-1c22b4042273` is deployed at
 `https://garmentiva-billing-lat.lanraybanks.workers.dev` with the saved dedicated
 Amazon QA public client. Previews/observability remain disabled. No secret was
 revealed; RVS secret is absent. Hosted negative checks, provider Cancel and Fire
-setup checks passed; successful authenticated sign-in/RVS remain unvalidated.
+setup checks passed. Actual Fire PKCE, hosted verification, logout/re-sign-in and
+restart now pass. RVS remains unvalidated. Outbound requests use manual redirect
+mode and reject non-success responses; see ../../deliverables/validation/live-amazon-sign-in.
 Purchases and unvalidated scanner recognition stay disabled. See
 `../../docs/FREE_AUTHENTICATION.md` for current evidence and exact client settings.
 

@@ -3,25 +3,27 @@
 The owner requires only free services. The Zero Trust checkout was exited without
 activation or payment/overage authorization and will not be resumed. The selected
 free alternative is **Login with Amazon**, documented in `FREE_AUTHENTICATION.md`.
-The dedicated Amazon QA client and callback are saved. Successful authenticated
-Fire sign-in and live RVS remain unvalidated; LAT remains blocked.
+The dedicated Amazon QA client and callback are saved. Actual authenticated Fire sign-in, hosted verification, local logout/re-sign-in
+and restart now pass. Live RVS remains unvalidated; LAT remains blocked.
 
 ## Actual hosted state
 
 - Existing account observed on Workers Free. No upgrade, payment or overage authorization.
 - Dedicated EU D1 `garmentiva-billing-lat`, ID `6e0edf3b-44d9-46bd-9dba-942f55520503`,
   EEUR; migration 0001 applied.
-- Worker version `8a486b5b-f82f-47f4-a8ef-c7dad80ec805` is deployed at
+- Worker version `93e81158-7d1a-43ca-ae72-1c22b4042273` is deployed at
   `https://garmentiva-billing-lat.lanraybanks.workers.dev`.
 - `amazon-lwa` is LAT-only. Public client and exact HTTPS callback match the saved
   QA profile. Previews/observability remain disabled. No client secret was revealed.
 - Access is inactive and unnecessary for this flow; RVS secret remains absent.
 - Six real HTTPS rejection/callback checks, actual Amazon desktop Cancel return,
   and two physical Fire configuration/TLS checks passed. These obtained no token
-  and granted no entitlement. D1 aggregate readback: zero customer bindings and
-  verified grants; one anonymous pre-auth limiter record.
+  and granted no entitlement. Subsequent real Fire consent, PKCE exchange, hosted
+  verification, logout/re-sign-in and restart passed. D1 aggregate readback remains
+  zero customer bindings and grants; authenticated limiter records now exist.
 - Registration metadata: `store/lwa-registration-proposal.json`. Actual evidence:
-  `deliverables/validation/registered-amazon-client`.
+  `deliverables/validation/registered-amazon-client` and the subsequent
+  `deliverables/validation/live-amazon-sign-in`.
 
 ## Mobile and billing boundaries
 

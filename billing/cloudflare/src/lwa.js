@@ -4,6 +4,10 @@ const CLIENT = /^amzn1\.(?:application-oa2-client|o2-client|oa2-client)\.[A-Za-z
 const ORIGIN = /^https:\/\/garmentiva-billing-lat\.[a-z0-9-]+\.workers\.dev$/;
 const SUBJECT = /^amzn1\.account\.[A-Za-z0-9_-]{1,200}$/;
 
+export class LwaIdentityError extends Error {
+  constructor(reason) { super(reason); this.reason = reason; }
+}
+
 export function lwaConfiguration(env) {
   if (env.BILLING_ENVIRONMENT !== 'lat' || !CLIENT.test(env.LWA_CLIENT_ID ?? '') ||
       !ORIGIN.test(env.PUBLIC_ORIGIN ?? '') || !env.DB) throw new Error('Unconfigured LAT identity');
@@ -23,11 +27,20 @@ export async function lwaIdentity(request, env, now, transport) {
   ]);
   if (limits[1].results[0].count > 300) throw new Error('Pilot authentication limit');
   // Amazon documents this endpoint with the bearer in the URL. Never log URLs/errors.
-  const url = new URL('https://api.amazon.com/auth/O2/tokeninfo');
+  const url = new URL('https://api.amazon.com/auth/o2/tokeninfo');
   url.searchParams.set('access_token', header.slice(7));
-  const response = await transport(url.href, { headers: { Accept: 'application/json' },
-    redirect: 'error', signal: AbortSignal.timeout(10_000) });
-  if (response.status !== 200) { await response.body?.cancel(); throw new Error('Identity unavailable'); }
+  let response;
+  try {
+    // The pinned Workers compatibility date does not enable redirect:"error".
+    // Receive redirects without following them; only HTTP 200 is accepted below.
+    response = await transport(url.href, { headers: { Accept: 'application/json' },
+      redirect: 'manual', signal: AbortSignal.timeout(10_000) });
+  } catch { throw new LwaIdentityError('PROVIDER_TRANSPORT'); }
+  if (response.status !== 200) {
+    await response.body?.cancel();
+    if (response.status === 400 || response.status === 401) throw new Error('Invalid token');
+    throw new LwaIdentityError('PROVIDER_HTTP');
+  }
   const body = await limitedJson(response.body, 16_384);
   if (!body || body.iss !== 'https://www.amazon.com' || body.aud !== env.LWA_CLIENT_ID ||
       !SUBJECT.test(body.user_id ?? '') || !Number.isSafeInteger(body.exp) || body.exp <= 0 ||

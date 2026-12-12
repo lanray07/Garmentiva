@@ -11,6 +11,9 @@ import org.junit.Rule
 import org.junit.Test
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
+import java.io.File
+import net.openid.appauth.AuthState
 
 /** Real configured QA/Worker checks. They never create credentials or grant benefits. */
 class LiveAuthSetupTest {
@@ -96,5 +99,84 @@ class LiveAuthExistingSessionTest {
             compose.waitUntil(25_000) { controller.state.value != TesterSession.BUSY }
             assertEquals(TesterSession.VERIFIED, controller.state.value)
         } finally { instrumentation.runOnMainSync { controller.close() } }
+    }
+}
+
+/** Exports only fixed schema checks and status codes, never provider bodies or credentials. */
+class LiveAuthProviderDiagnosticTest {
+    @Test fun registeredProviderMetadataMatchesPinnedContract() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        check(context.packageName == "com.garmentiva.app.qa")
+        check(context.getString(R.string.qa_lwa_client_id) == LiveAuthSetupTest.CLIENT)
+        val saved = OAuthVault(context).read()?.optString("auth")
+        check(!saved.isNullOrEmpty()) { "Real owner sign-in is required first" }
+        val auth = AuthState.jsonDeserialize(saved!!)
+        check(auth.isAuthorized) { "Token exchange did not produce an authorized session" }
+        val token = checkNotNull(auth.accessToken)
+        val report = JSONObject()
+        try {
+            val url = URL("https://api.amazon.com/auth/o2/tokeninfo?access_token=" + URLEncoder.encode(token, "UTF-8"))
+            val conn = url.openConnection() as HttpURLConnection
+            try {
+                conn.instanceFollowRedirects = false
+                conn.connectTimeout = 15_000; conn.readTimeout = 15_000
+                conn.setRequestProperty("Accept", "application/json")
+                report.put("provider_status", conn.responseCode)
+                if (conn.responseCode == 200) {
+                    val bytes = ByteArray(16_385); var used = 0
+                    conn.inputStream.use { input ->
+                        while (used < bytes.size) {
+                            val count = input.read(bytes, used, bytes.size - used)
+                            if (count < 0) break
+                            used += count
+                        }
+                    }
+                    check(used <= 16_384)
+                    val body = JSONObject(String(bytes, 0, used, Charsets.UTF_8))
+                    report.put("issuer_matches", body.opt("iss") == "https://www.amazon.com")
+                    report.put("audience_matches", body.opt("aud") == LiveAuthSetupTest.CLIENT)
+                    report.put("subject_matches", Regex("amzn1\\.account\\.[A-Za-z0-9_-]{1,200}").matches(body.optString("user_id")))
+                    report.put("expiry_is_number", body.opt("exp") is Number)
+                    report.put("expiry_valid", body.opt("exp") is Number && body.optDouble("exp") % 1.0 == 0.0 && body.optLong("exp") in 1L..3600L)
+                    report.put("provider_error_absent", !body.has("error"))
+                }
+            } finally { conn.disconnect() }
+        } catch (_: Exception) {
+            // Exceptions may include the credential-bearing request URL. Never attach them.
+            report.put("transport_or_parse_failed", true)
+        }
+        try {
+            check(context.getString(R.string.qa_lat_base_uri).trimEnd('/') == LiveAuthSetupTest.ORIGIN)
+            val conn = URL(LiveAuthSetupTest.ORIGIN + "/v1/session").openConnection() as HttpURLConnection
+            try {
+                conn.instanceFollowRedirects = false
+                conn.connectTimeout = 15_000; conn.readTimeout = 15_000
+                conn.requestMethod = "POST"; conn.doOutput = true
+                conn.setRequestProperty("Authorization", "Bearer $token")
+                conn.setRequestProperty("Content-Type", "application/json")
+                conn.outputStream.use { it.write("{}".toByteArray()) }
+                val status = conn.responseCode
+                report.put("worker_status", status)
+                val input = if (status == 200) conn.inputStream else conn.errorStream
+                val bytes = ByteArray(8193)
+                var used = 0
+                input.use {
+                    while (used < bytes.size) {
+                        val count = it.read(bytes, used, bytes.size - used)
+                        if (count < 0) break
+                        used += count
+                    }
+                }
+                check(used in 1..8192)
+                val body = JSONObject(String(bytes, 0, used, Charsets.UTF_8))
+                report.put("worker_authenticated", body.opt("authenticated") == true)
+                val reason = body.optString("reason")
+                if (reason in listOf("PROVIDER_TRANSPORT", "PROVIDER_HTTP")) report.put("worker_reason", reason)
+            } finally { conn.disconnect() }
+        } catch (_: Exception) { report.put("worker_transport_or_parse_failed", true) }
+        val folder = File(context.getExternalFilesDir(null), "qa").apply { mkdirs() }
+        File(folder, "provider-schema-check.json").writeText(report.toString(2))
+        assertTrue("Provider schema checks: $report", report.optInt("provider_status") == 200 && report.optBoolean("worker_authenticated") &&
+            listOf("issuer_matches", "audience_matches", "subject_matches", "expiry_valid", "provider_error_absent").all { report.optBoolean(it) })
     }
 }
