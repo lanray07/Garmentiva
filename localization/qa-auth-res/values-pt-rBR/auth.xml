@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">Acesso de teste</string>
     <string name="auth_detail">Continue no navegador. As fotos das roupas e os registros de cuidados ficam neste dispositivo.</string>
-    <string name="auth_sign_in">Entrar com Cloudflare</string>
+    <string name="auth_sign_in">Entrar com Amazon</string>
     <string name="auth_sign_out">Sair neste dispositivo</string>
     <string name="auth_unconfigured">O acesso de teste ainda não está configurado.</string>
     <string name="auth_loading">Verificando o acesso de teste…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Desconectado</string>
     <string name="auth_failed">Não foi possível verificar o acesso. Tente novamente.</string>
     <string name="auth_sign_out_note">A sessão do aplicativo será removida. O navegador pode continuar conectado.</string>
-    <string name="auth_privacy_detail">A versão de teste pode usar os serviços da Amazon e o acesso de teste da Cloudflare. As fotos das roupas e os registros de cuidados ficam neste dispositivo. O acesso pode enviar dados de identidade e sessão aos provedores configurados. Compras e reconhecimento automático continuam indisponíveis.</string>
+    <string name="auth_privacy_detail">A versão de teste pode usar os serviços da Amazon e o acesso de teste da Amazon. As fotos das roupas e os registros de cuidados ficam neste dispositivo. O acesso pode enviar dados de identidade e sessão aos provedores configurados. Compras e reconhecimento automático continuam indisponíveis.</string>
 </resources>

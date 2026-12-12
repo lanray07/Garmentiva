@@ -1,0 +1,132 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync } from 'node:fs';
+import { createWorker } from '../src/worker.js';
+
+const origin = 'https://garmentiva-billing-lat.synthetic.workers.dev';
+const client = 'amzn1.application-oa2-client.synthetic';
+const bearer = 'Atza|synthetic-not-a-real-token';
+function fixture(t) {
+  const sql = new DatabaseSync(':memory:'); t.after(() => sql.close());
+  sql.exec(readFileSync(new URL('../migrations/0001_billing.sql', import.meta.url), 'utf8'));
+  const prepare = (query) => ({ bind: (...args) => ({
+    first: async () => sql.prepare(query).get(...args) ?? null,
+    all: async () => ({ results: sql.prepare(query).all(...args) }),
+    run: async () => ({ meta: { changes: sql.prepare(query).run(...args).changes } }),
+    execute: () => ({ results: sql.prepare(query).all(...args) }),
+  }) });
+  const session = { prepare, async batch(statements) {
+    sql.exec('BEGIN IMMEDIATE');
+    try { const results = statements.map(x => x.execute()); sql.exec('COMMIT'); return results; }
+    catch (error) { sql.exec('ROLLBACK'); throw error; }
+  } };
+  const env = { AUTH_PROVIDER: 'amazon-lwa', BILLING_ENVIRONMENT: 'lat', LWA_CLIENT_ID: client,
+    PUBLIC_ORIGIN: origin, DB: { withSession(mode) { assert.equal(mode, 'first-primary'); return session; } } };
+  const f = { env, sql, calls: [], body: { iss: 'https://www.amazon.com', aud: client,
+    user_id: 'amzn1.account.synthetic', exp: 3500 }, status: 200 };
+  const worker = createWorker({ transport: async (url, options) => {
+    f.calls.push({ url, options });
+    if (url.startsWith('https://appstore-sdk.amazon.com/')) return Response.json(f.receipt);
+    return f.response ? f.response() : Response.json(f.body, { status: f.status });
+  } });
+  f.send = async (path = '/v1/session', body = {}, token = bearer) => {
+    const response = await worker.fetch(new Request(origin + path, { method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body) }), env, {});
+    return { status: response.status, body: await response.json() };
+  };
+  f.callback = (query, headers = {}) => worker.fetch(new Request(origin + '/oauth/amazon/callback?' + query, { headers }), env, {});
+  return f;
+}
+
+test('LWA identity requires exact audience and grants no Premium without reviewed binding', async t => {
+  const f = fixture(t);
+  assert.deepEqual(await f.send(), { status: 200, body: { authenticated: true, environment: 'lat' } });
+  assert.equal((await f.send('/v1/entitlement')).body.active, false);
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'synthetic' })).status, 403);
+  assert.ok(f.calls.every(c => c.url.startsWith('https://api.amazon.com/auth/O2/tokeninfo?')));
+  assert.equal(new URL(f.calls[0].url).searchParams.get('access_token'), bearer);
+  assert.equal(f.calls[0].options.redirect, 'error');
+  assert.equal(f.sql.prepare('SELECT count(*) AS n FROM verified_grants').get().n, 0);
+});
+for (const [name, changes] of [
+  ['audience', { aud: 'foreign' }], ['issuer', { iss: 'https://foreign.example' }],
+  ['expired', { exp: 0 }], ['string expiry', { exp: '3500' }], ['unbounded expiry', { exp: 9999999999 }],
+  ['subject', { user_id: '' }], ['provider error', { error: 'invalid_token' }],
+]) test(`LWA rejects ${name}`, async t => {
+  const f = fixture(t); Object.assign(f.body, changes);
+  const result = await f.send(); assert.equal(result.status, 401);
+  assert.ok(!JSON.stringify(result).includes(bearer));
+});
+test('LWA transport errors, redirects, oversized bodies and forged bearer fail closed', async t => {
+  const f = fixture(t);
+  for (const response of [() => { throw new Error('secret URL ' + bearer); },
+    () => new Response('', { status: 302 }), () => new Response('x'.repeat(16_385))]) {
+    f.response = response; const result = await f.send(); assert.equal(result.status, 401);
+    assert.ok(!JSON.stringify(result).includes(bearer));
+  }
+  const before = f.calls.length; assert.equal((await f.send(undefined, {}, 'forged')).status, 401);
+  assert.equal(f.calls.length, before);
+});
+test('LWA provider/configuration/production switch cannot bypass validation', async t => {
+  const f = fixture(t);
+  for (const changes of [{ AUTH_PROVIDER: '' }, { LWA_CLIENT_ID: '' }, { PUBLIC_ORIGIN: 'https://foreign.example' }, { BILLING_ENVIRONMENT: 'production' }]) {
+    const original = { ...f.env }; Object.assign(f.env, changes);
+    assert.equal((await f.send()).status, 503); assert.equal(f.calls.length, 0); Object.assign(f.env, original);
+  }
+});
+test('LWA pre-provider pilot throttle stops calls even for otherwise valid tokens', async t => {
+  const f = fixture(t); await f.send();
+  f.sql.prepare('UPDATE request_limits SET count=300 WHERE account=?').run('$lwa-preauth');
+  assert.equal((await f.send()).status, 401); assert.equal(f.calls.length, 1);
+});
+test('reviewed LWA account still needs RVS verification before durable grant and acknowledgement', async t => {
+  const f = fixture(t);
+  f.sql.prepare('INSERT INTO customer_bindings VALUES (?,?,?)').run('lat',
+    `https://www.amazon.com|${client}|amzn1.account.synthetic`, 'independently-reviewed-iap-customer');
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'receipt' })).status, 503);
+  f.env.RVS_SECRET = 'synthetic-not-real';
+  f.receipt = { receiptId: 'receipt', productId: 'garmentiva_premium_lifetime', productType: 'ENTITLED',
+    purchaseDate: Date.now() - 1000, cancelDate: null, betaProduct: true, testTransaction: false };
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'receipt' })).body.state, 'ACTIVE');
+  assert.equal((await f.send('/v1/entitlement')).body.active, true);
+  assert.equal((await f.send('/v1/fulfilments')).body.receipts.length, 1);
+  assert.equal((await f.send('/v1/fulfilments/ack', { receipt: 'receipt' })).body.state, 'CLIENT_REPORTED');
+  assert.equal((await f.send('/v1/fulfilments')).body.receipts.length, 0);
+});
+test('malformed JSON is rejected before spending provider work', async t => {
+  const f = fixture(t);
+  assert.equal((await f.send(undefined, 'x'.repeat(8193))).status, 400);
+  assert.equal(f.calls.length, 0);
+});
+test('HTTPS relay contains only fixed app link, localized text and no external content', async t => {
+  const f = fixture(t); const response = await f.callback('code=synthetic-code-12345678&state=' + 's'.repeat(32), { 'Accept-Language': 'fr-FR' });
+  assert.equal(response.status, 200); const html = await response.text();
+  assert.match(html, /Revenir à Garmentiva/); assert.match(html, /com\.garmentiva\.app\.qa:\/\/oauth\/callback/);
+  assert.equal(response.headers.get('Referrer-Policy'), 'no-referrer');
+  assert.match(response.headers.get('Content-Security-Policy'), /default-src 'none'/);
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  assert.equal(f.calls.length, 0);
+  const arabic = await (await f.callback('error=access_denied&state=' + 's'.repeat(32), { 'Accept-Language': 'ar' })).text();
+  assert.match(arabic, /dir="rtl"/); assert.ok(!arabic.includes(bearer));
+});
+test('HTTPS relay rejects duplicate, injected, unsolicited and open-redirect parameters', async t => {
+  const f = fixture(t); const base = 'code=synthetic-code-12345678&state=' + 's'.repeat(32);
+  for (const query of [base + '&state=other', base + '&redirect_uri=https://evil.example',
+    'code=%22%3E%3Cscript%3E&state=' + 's'.repeat(32), 'code=synthetic-code-12345678', base + '&error=denied'])
+    assert.equal((await f.callback(query)).status, 400);
+});
+test('relay return/error copy covers 17 locales with RTL and reliable fallback', async t => {
+  const f = fixture(t);
+  for (const locale of ['en','fr','es','de','it','pt-BR','nl','pl','ar','hi','ja','ko','zh-Hans','zh-Hant','tr','id','sv']) {
+    const headers = { 'Accept-Language': locale };
+    const html = await (await f.callback('code=synthetic-code-12345678&state=' + 's'.repeat(32), headers)).text();
+    const error = await (await f.callback('code=invalid', headers)).text();
+    assert.match(html, /Garmentiva/); assert.ok(error.length > 10);
+    if (locale !== 'en') { assert.ok(!html.includes('Return to Garmentiva')); assert.ok(!error.includes('Sign-in could not be verified')); }
+    if (locale === 'ar') assert.match(html, /dir="rtl"/);
+    if (locale === 'zh-Hant') assert.ok(error.includes('登入'));
+  }
+  const unknown = await (await f.callback('code=invalid', { 'Accept-Language': 'unknown' })).text();
+  assert.match(unknown, /Sign-in could not be verified/);
+});

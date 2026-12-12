@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">परीक्षण के लिए साइन इन</string>
     <string name="auth_detail">अपने ब्राउज़र में जारी रखें। कपड़ों की फ़ोटो और देखभाल के रिकॉर्ड इसी डिवाइस पर रहते हैं।</string>
-    <string name="auth_sign_in">Cloudflare से साइन इन करें</string>
+    <string name="auth_sign_in">Amazon से साइन इन करें</string>
     <string name="auth_sign_out">इस डिवाइस पर साइन आउट करें</string>
     <string name="auth_unconfigured">परीक्षण के लिए साइन इन अभी सेट अप नहीं हुआ है।</string>
     <string name="auth_loading">परीक्षण साइन इन की जाँच हो रही है…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">साइन आउट हो गया</string>
     <string name="auth_failed">साइन इन सत्यापित नहीं हो सका। फिर से कोशिश करें।</string>
     <string name="auth_sign_out_note">इससे ऐप का सत्र हट जाता है। आपका ब्राउज़र साइन इन रह सकता है।</string>
-    <string name="auth_privacy_detail">परीक्षण संस्करण Amazon सेवाओं और Cloudflare परीक्षण साइन इन का उपयोग कर सकता है। कपड़ों की फ़ोटो और देखभाल के रिकॉर्ड इसी डिवाइस पर रहते हैं। साइन इन से पहचान और सत्र की जानकारी कॉन्फ़िगर किए गए प्रदाताओं को भेजी जा सकती है। खरीदारी और स्वचालित पहचान अभी उपलब्ध नहीं हैं।</string>
+    <string name="auth_privacy_detail">परीक्षण संस्करण Amazon सेवाओं और Amazon परीक्षण साइन इन का उपयोग कर सकता है। कपड़ों की फ़ोटो और देखभाल के रिकॉर्ड इसी डिवाइस पर रहते हैं। साइन इन से पहचान और सत्र की जानकारी कॉन्फ़िगर किए गए प्रदाताओं को भेजी जा सकती है। खरीदारी और स्वचालित पहचान अभी उपलब्ध नहीं हैं।</string>
 </resources>

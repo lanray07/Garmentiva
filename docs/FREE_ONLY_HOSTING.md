@@ -34,14 +34,11 @@ observed activation requires payment details and future overage authorization.
 The implementation remains disabled with blank public host configuration. Its
 prepared settings must not be applied under the current cost constraint.
 
-A replacement identity flow must be independently validated as free without
-automatic billing, compatible with Fire browsers/devices, and bound to the
-correct app/client audience. No replacement provider has been registered or
-enabled. Login with Amazon is a candidate for further evaluation, not an
-implemented or cost-certified substitute. Its identity must not be treated as
-proof of ownership of an Amazon IAP customer ID.
-
-The next authentication work must preserve PKCE/state checks, encrypted local
-credentials, logout/deletion behavior, server-side identity validation and rate
-limits. Do not expose the currently Access-dependent Worker as a shortcut.
-Scanner recognition, purchases and LAT distribution remain disabled/blocked.
+The selected replacement is Login with Amazon, which Amazon documents as a free
+service. QA public-client PKCE and Worker audience-bound validation are implemented;
+registration and live Fire/provider validation remain pending. See
+[the free authentication implementation and handoff](FREE_AUTHENTICATION.md).
+No paid email/SMS service or Zero Trust activation is needed. Default QA is still
+unconfigured and the private Worker has no targets. Its identity does not prove
+ownership of an Amazon IAP customer ID. Purchases, scanner recognition and LAT
+remain disabled/blocked.

@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">Tester sign-in</string>
     <string name="auth_detail">Continue in your browser. Garment photos and care records stay on this device.</string>
-    <string name="auth_sign_in">Sign in with Cloudflare</string>
+    <string name="auth_sign_in">Sign in with Amazon</string>
     <string name="auth_sign_out">Sign out on this device</string>
     <string name="auth_unconfigured">Tester sign-in is not configured yet.</string>
     <string name="auth_loading">Checking tester sign-in…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Signed out</string>
     <string name="auth_failed">Sign-in could not be verified. Try again.</string>
     <string name="auth_sign_out_note">This removes the app session. Your browser may remain signed in.</string>
-    <string name="auth_privacy_detail">Developer QA can use Amazon services and Cloudflare tester sign-in. Garment photos and care records stay on this device. Sign-in can send identity and session information to the configured providers. Purchases and automatic recognition remain unavailable.</string>
+    <string name="auth_privacy_detail">Developer QA can use Amazon services and Amazon tester sign-in. Garment photos and care records stay on this device. Sign-in can send identity and session information to the configured providers. Purchases and automatic recognition remain unavailable.</string>
 </resources>

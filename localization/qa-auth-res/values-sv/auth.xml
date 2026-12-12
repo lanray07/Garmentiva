@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">Testinloggning</string>
     <string name="auth_detail">Fortsätt i webbläsaren. Klädfoton och skötseluppgifter stannar på den här enheten.</string>
-    <string name="auth_sign_in">Logga in med Cloudflare</string>
+    <string name="auth_sign_in">Logga in med Amazon</string>
     <string name="auth_sign_out">Logga ut på den här enheten</string>
     <string name="auth_unconfigured">Testinloggningen är inte konfigurerad ännu.</string>
     <string name="auth_loading">Kontrollerar testinloggningen…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Utloggad</string>
     <string name="auth_failed">Inloggningen kunde inte verifieras. Försök igen.</string>
     <string name="auth_sign_out_note">Appsessionen tas bort. Webbläsaren kan fortfarande vara inloggad.</string>
-    <string name="auth_privacy_detail">Testversionen kan använda Amazons tjänster och Cloudflares testinloggning. Klädfoton och skötseluppgifter stannar på den här enheten. Vid inloggning kan identitets- och sessionsuppgifter skickas till konfigurerade leverantörer. Köp och automatisk igenkänning är fortfarande inte tillgängliga.</string>
+    <string name="auth_privacy_detail">Testversionen kan använda Amazons tjänster och Amazons testinloggning. Klädfoton och skötseluppgifter stannar på den här enheten. Vid inloggning kan identitets- och sessionsuppgifter skickas till konfigurerade leverantörer. Köp och automatisk igenkänning är fortfarande inte tillgängliga.</string>
 </resources>

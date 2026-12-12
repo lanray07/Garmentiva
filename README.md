@@ -13,13 +13,14 @@ Use JDK 17, Android SDK platform 35 / build tools 35, and the checked-in Gradle 
 
 No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.5.0 retains database schema 3 with migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; normal release signing remains unset. An explicit local signing-candidate workflow is documented below. No unrelated existing keystore is used.
 
-The separate QA variant now contains optional Cloudflare tester sign-in. Its
-default host configuration is empty and sign-in stays disabled. A dedicated D1
-database and private Worker are staged without public targets. Zero Trust activation
-is on hold under the owner's [free-only hosting constraint](docs/FREE_ONLY_HOSTING.md);
-the billing checkout was exited. Live sign-in and receipt verification remain
-blocked. See [the hosted/mobile handoff](docs/CLOUDFLARE_HOSTING.md).
-The normal release remains offline and automatic recognition remains unavailable.
+The separate QA variant contains optional free Login with Amazon sign-in using
+AppAuth PKCE and server-side audience validation on Workers/D1 Free. Both public
+host/client properties default empty; live registration and Fire/provider testing
+remain blocked by Amazon console sign-in. The Worker is staged without targets,
+so it is not a public verifier. No paid service or overage authorization is used.
+See [free authentication and its handoff](docs/FREE_AUTHENTICATION.md) and the
+[free-only constraint](docs/FREE_ONLY_HOSTING.md). Normal release stays offline;
+purchases and unvalidated automatic recognition remain unavailable.
 
 ## Architecture
 

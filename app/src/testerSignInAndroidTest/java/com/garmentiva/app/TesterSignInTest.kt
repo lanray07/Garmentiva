@@ -8,8 +8,9 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.core.app.ActivityScenario
-import com.garmentiva.core.ManagedOAuthPolicy
+import com.garmentiva.core.AmazonOAuthPolicy
 import net.openid.appauth.AuthorizationRequest
+import net.openid.appauth.AuthorizationResponse
 import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.ResponseTypeValues
 import org.json.JSONObject
@@ -20,7 +21,7 @@ import java.security.GeneralSecurityException
 import java.security.MessageDigest
 import java.util.Locale
 
-/** QA-only local SDK/Keystore/fallback tests, not live Access sign-in or purchases. */
+/** QA-only local SDK/Keystore/fallback tests, not live Amazon sign-in or purchases. */
 class TesterSignInTest {
     @get:Rule val compose = createEmptyComposeRule()
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext.also { check(it.packageName == "com.garmentiva.app.qa") }
@@ -35,7 +36,7 @@ class TesterSignInTest {
         }
     }
     @Test fun unconfiguredQaCannotStartBrowserAuthentication() = withVault {
-        check(context.getString(R.string.qa_access_issuer).isEmpty())
+        check(context.getString(R.string.qa_lwa_client_id).isEmpty())
         val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
         val language = prefs.getString("language", null)
         val hadOnboarding = prefs.contains("onboarded")
@@ -45,7 +46,7 @@ class TesterSignInTest {
             ActivityScenario.launch(MainActivity::class.java).use {
                 compose.onNodeWithText("More", useUnmergedTree = true).performClick()
                 compose.onNodeWithText("This build has no network permission", substring = true).assertDoesNotExist()
-                compose.onNodeWithText("Developer QA can use Amazon services and Cloudflare tester sign-in.", substring = true).assertExists()
+                compose.onNodeWithText("Developer QA can use Amazon services and Amazon tester sign-in.", substring = true).assertExists()
                 compose.onNodeWithTag("tester-sign-in-start").performScrollTo().assertIsNotEnabled()
                 compose.onNodeWithTag("tester-sign-out").performScrollTo().performClick()
                 compose.onNodeWithTag("tester-sign-in-start").assertIsNotEnabled()
@@ -85,14 +86,22 @@ class TesterSignInTest {
         assertNull(vault.read())
     }
     @Test fun appAuthGeneratesS256AndPinnedTransportRejectsForeignHosts() {
-        val policy = ManagedOAuthPolicy("https://garmentiva-billing-lat.synthetic.workers.dev/", "https://synthetic.cloudflareaccess.com")
-        val config = AuthorizationServiceConfiguration(Uri.parse(policy.accessIssuer + "/authorize"), Uri.parse(policy.accessIssuer + "/token"))
-        val request = AuthorizationRequest.Builder(config, "synthetic-client", ResponseTypeValues.CODE, Uri.parse(policy.redirect))
-            .setAdditionalParameters(mapOf("resource" to policy.resource)).build()
+        val policy = AmazonOAuthPolicy("https://garmentiva-billing-lat.synthetic.workers.dev/", "amzn1.application-oa2-client.synthetic")
+        val config = AuthorizationServiceConfiguration(Uri.parse(policy.authorization), Uri.parse(policy.token))
+        val request = AuthorizationRequest.Builder(config, policy.client, ResponseTypeValues.CODE, Uri.parse(policy.redirect))
+            .setScope("profile:user_id").build()
         assertEquals("S256", request.codeVerifierChallengeMethod)
         val digest = MessageDigest.getInstance("SHA-256").digest(request.codeVerifier!!.toByteArray(Charsets.US_ASCII))
         assertEquals(Base64.encodeToString(digest, Base64.NO_PADDING or Base64.NO_WRAP or Base64.URL_SAFE), request.codeVerifierChallenge)
-        assertEquals(policy.resource, request.additionalParameters["resource"])
+        assertEquals("profile:user_id", request.scope)
+        assertEquals(policy.redirect, request.redirectUri.toString())
+        assertTrue(policy.configurationMatches(config.authorizationEndpoint.toString(), config.tokenEndpoint.toString(), null))
+        val relayed = AuthorizationResponse.Builder(request).fromUri(Uri.parse(policy.appRedirect +
+            "?code=synthetic-code-not-valid&state=" + request.state)).build()
+        val exchange = relayed.createTokenExchangeRequest()
+        assertEquals(policy.redirect, exchange.redirectUri.toString())
+        assertEquals(request.codeVerifier, exchange.codeVerifier)
+        assertEquals(policy.client, exchange.clientId)
         assertThrows(IllegalArgumentException::class.java) { PinnedOAuthConnection(policy).openConnection(Uri.parse("https://foreign.example/token")) }
     }
     @Test fun packagedQaSignInLocalesHaveActualTranslatedResources() {
@@ -105,7 +114,7 @@ class TesterSignInTest {
             val config = Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(locale)) }
             val localized = context.createConfigurationContext(config)
             for (key in keys) assertTrue(localized.getString(key).isNotBlank())
-            if (locale != "en") assertNotEquals("Sign in with Cloudflare", localized.getString(R.string.auth_sign_in))
+            if (locale != "en") assertNotEquals("Sign in with Amazon", localized.getString(R.string.auth_sign_in))
         }
     }
 }

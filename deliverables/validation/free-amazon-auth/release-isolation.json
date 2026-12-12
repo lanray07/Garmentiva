@@ -1,0 +1,8 @@
+{
+  "scope": "Current unsigned release, not a signed LAT candidate",
+  "file": "app/build/outputs/apk/release/app-release-unsigned.apk",
+  "sha256": "8bea8edff1f6c19887a1c7f6b13fba7df8b77fc5fd309cb01fedabde2c905002",
+  "internet_permission": false,
+  "appauth_classes": false,
+  "qa_controller_classes": false
+}

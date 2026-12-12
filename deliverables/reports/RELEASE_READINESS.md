@@ -187,3 +187,34 @@ no public route or bypass was enabled. Recognition and purchases remain disabled
 `docs/FREE_ONLY_HOSTING.md` records the constraint and quota/failure behavior.
 This follow-up changes documentation/state only; app and Worker source are
 unchanged. Prior follow-up implementation CI for 8ce0c1e completed successfully.
+
+## 12 December — implemented free Login with Amazon alternative
+
+Amazon documents LWA as a free service. QA now uses public-client S256 PKCE,
+an exact HTTPS Worker callback with a fixed QA app return link, pinned endpoints,
+encrypted authorization state and local logout/deletion. No client secret,
+paid identity/email service or Zero Trust activation is used. The Worker validates
+opaque bearers online against a pinned Amazon endpoint with exact audience,
+issuer, subject and lifetime checks. Malformed JSON rejects before provider work;
+durable pilot throttling and existing receipt/grant/outbox safeguards remain.
+
+All 71 core cases, 64 physical Fire cases and 35 Worker cases passed. QA lint has
+zero errors/129 warnings; QA/test/release/store-preview assemblies passed. The
+unsigned release excludes Internet permission, AppAuth and the QA controller.
+The native S256/relay SDK check uses a synthetic callback; it is not actual LWA
+browser sign-in. A real invalid-synthetic-token probe returned 400/invalid_token
+without identity. It is not successful authentication evidence.
+
+Private Worker version 31e3e944-d017-4d13-b6e8-1727696ef73e is uploaded without
+targets. Its client ID is empty and RVS secret absent. The existing dedicated EU
+D1 database is retained. No profile/client, route, paid plan, payment method or
+overage authorization was created. The console requires Amazon sign-in; exact
+free QA registration fields are prepared in store/lwa-registration-proposal.json.
+No inventory of existing profiles is claimed. Evidence is under
+validation/free-amazon-auth; prior primary and Access artifacts stay historical.
+
+Actual provider/Fire browser tests, Free CPU/quota validation, independent customer
+binding, authenticated durable Android receipt retries, real Premium delivery,
+live RVS/fulfilment, IAP metadata, privacy/remote deletion, reviewed languages,
+approved signing and LAT distribution remain blockers. Scanner recognition and
+purchases remain disabled. No draft locale was promoted into release.

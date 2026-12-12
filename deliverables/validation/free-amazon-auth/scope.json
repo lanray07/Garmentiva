@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "status": "LOCAL_VALIDATION_PASSED_LIVE_SIGN_IN_BLOCKED",
+  "native_tests": 64,
+  "core_tests": 71,
+  "worker_tests": 35,
+  "live_sign_in_tested": false,
+  "live_rvs_verified": false,
+  "purchase_ui_enabled": false,
+  "scanner_recognition_enabled": false,
+  "worker_version_id": "31e3e944-d017-4d13-b6e8-1727696ef73e",
+  "public_targets_enabled": false,
+  "source_sha256": {
+    "app/build.gradle.kts": "7e370c9acff8e077c58ef6b19c838dfd9a6d6ead7bf4f30969a9959c1922de83",
+    "app/src/qa/java/com/garmentiva/app/TesterSignIn.kt": "6a780de9675642726428b23d60bc202dc8353768c6c33a223a836c08c3207a6d",
+    "app/src/qa/java/com/garmentiva/app/OAuthVault.kt": "44f72790303aea448cdbc96a065099e7bf00dac712d36431650ecc9eafcfd501",
+    "app/src/testerSignInAndroidTest/java/com/garmentiva/app/TesterSignInTest.kt": "d19a4453409dc171d62b0f7fe57e83738b9a4a1557e352c357f8faa6ad57c0c7",
+    "core/src/main/kotlin/com/garmentiva/core/AmazonOAuthPolicy.kt": "2c03c4fa1fe13a95d37c6daad8deb3fd8b6145e3acb861160d6608433841bdae",
+    "billing/cloudflare/src/worker.js": "8835f4213ca99d96ae80168d6393e746b0cb491288a252c187e5e46ad143f17e",
+    "billing/cloudflare/src/http.js": "e30aead1a801b59e3cf16139a9dcad05a0f4642b61b240e818b6ca270ba7a064",
+    "billing/cloudflare/src/lwa.js": "ad86e0108b26aa37979ec0f8df288a6ead82393e9a05bfb69cb8f1cc95c47bbc",
+    "billing/cloudflare/wrangler.toml": "d39dab330989b3c996a59e9c842697525b5c4ddc22cd5072c988d1c6592758e1",
+    "localization/qa-auth-copy.json": "d9da56533075e7eabf01ede26b41f67365fb376ad4b3931d0d81a4c50a11793d"
+  }
+}

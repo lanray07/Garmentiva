@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">測試登入</string>
     <string name="auth_detail">請在瀏覽器中繼續。衣物照片和護理記錄保留在此裝置上。</string>
-    <string name="auth_sign_in">使用 Cloudflare 登入</string>
+    <string name="auth_sign_in">使用 Amazon 登入</string>
     <string name="auth_sign_out">在此裝置上登出</string>
     <string name="auth_unconfigured">測試登入尚未設定。</string>
     <string name="auth_loading">正在檢查測試登入…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">已登出</string>
     <string name="auth_failed">無法驗證登入。請重試。</string>
     <string name="auth_sign_out_note">這會移除應用程式工作階段。瀏覽器可能仍保持登入狀態。</string>
-    <string name="auth_privacy_detail">測試版本可以使用 Amazon 服務和 Cloudflare 測試登入。衣物照片和護理記錄保留在此裝置上。登入可能會向已設定的服務提供者傳送身分和工作階段資訊。購買和自動辨識仍無法使用。</string>
+    <string name="auth_privacy_detail">測試版本可以使用 Amazon 服務和 Amazon 測試登入。衣物照片和護理記錄保留在此裝置上。登入可能會向已設定的服務提供者傳送身分和工作階段資訊。購買和自動辨識仍無法使用。</string>
 </resources>

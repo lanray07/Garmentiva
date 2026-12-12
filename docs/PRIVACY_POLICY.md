@@ -12,19 +12,23 @@ The app does not have Android network permission and does not upload these recor
 
 The separate developer-only **Garmentiva QA** application is not the store release described above. Its optional Premium check contacts Amazon's installed Appstore SDK/client to retrieve the current store customer, product details and purchase-update receipts. Customer/receipt identifiers stay in the QA process memory; they are not sent to a Garmentiva verification server, printed in public test results or used to unlock Premium. Amazon's services have their own privacy practices. App Tester checks use synthetic sandbox accounts and temporarily configured test catalogs. The ordinary debug, preview and release variants exclude this SDK. Production billing requires a further privacy review and updated disclosures before enabling purchases.
 
-The QA variant also contains an optional Cloudflare tester sign-in implementation.
-It is disabled in the default build until the public host and Access issuer are
-configured. Once enabled, explicit sign-in opens the system browser and uses the
-selected identity provider and Cloudflare Access; those services process the
-sign-in identity under their own policies. The app sends an opaque user access
-token to its protected session endpoint and stores authorization/refresh state
-encrypted with an Android Keystore key. It does not send garment photos or care
-records. Local sign-out and the local-data deletion UI clear the app's credentials;
-the browser may remain signed in. Server-side session revocation and remote
-account-data deletion have not been implemented or certified. There is no public
-sign-in service or live authentication test yet. The staged LAT database contains
-no imported garment data or configured customer bindings. Public billing/authentication
-still requires a complete privacy, retention and deletion review.
+The QA variant also contains optional Login with Amazon sign-in, disabled in the
+default build until the public host and client ID are configured. It opens the
+system browser, requests only the Amazon user ID and uses PKCE without a client
+secret. Authorization state is stored encrypted with an Android Keystore key.
+The app sends an opaque access token to the configured Cloudflare Worker; the
+Worker validates it with Amazon and stores per-account request-limit records in
+D1. This does not upload garment photos/care records or establish an IAP purchase.
+Garmentiva code does not log tokens or token-info URLs. Provider/platform handling
+and remote retention/deletion still need review before enabling the service.
+
+Local sign-out and the local-data deletion UI clear the app's credentials. Browser
+sign-out, provider revocation and remote D1 record deletion are separate and are
+not implemented by local deletion. The public-client flow receives no refresh
+token; expiry requires explicit sign-in again. No public authentication endpoint
+or live sign-in is enabled/tested yet. No customer bindings or real receipts have
+been imported. Production billing/authentication require updated disclosures and
+reviewed retention/deletion before release.
 
 ## Photos and camera
 

@@ -18,10 +18,11 @@
     "Dedicated EU D1 database created; migration and remote readback passed",
     "Private Worker uploaded with no targets",
     "QA-only AppAuth PKCE, encrypted session storage and local logout/deletion hooks",
-    "Managed OAuth Access settings fragment prepared"
+    "Free LWA public-client PKCE, fixed HTTPS callback relay and online audience-bound Worker identity validation",
+    "Prepared exact free QA LWA registration fields; client not created"
   ],
   "blocking": [
-    "Free-only infrastructure required; Zero Trust payment/overage activation declined. Compatible free mobile identity path must be implemented and validated before exposing any route.",
+    "Amazon Developer Console sign-in and reviewed public-client registration required; then actual Fire/browser/Worker authentication and Free-tier performance validation before enabling a route",
     "RVS server secret and live receipt verification not configured or tested",
     "Independent Amazon customer ownership binding and recovery protocol required",
     "Authenticated Android transport and durable retry not installed",
@@ -41,14 +42,14 @@
     "compute": "Workers",
     "database": "D1",
     "secrets": "Worker secrets",
-    "pilot_authentication": "Cloudflare Access prepared but ON_HOLD_FREE_ONLY; replacement not selected",
-    "public_mobile_authentication": "PREPARED_ACCESS_CODE_DISABLED_FREE_AUTH_ALTERNATIVE_REQUIRED",
+    "pilot_authentication": "Free Login with Amazon; client not registered",
+    "public_mobile_authentication": "QA_LWA_CODE_IMPLEMENTED_REGISTRATION_AND_LIVE_VALIDATION_BLOCKED",
     "deployed": true,
     "public_routes_enabled": false,
     "access_activated": false,
     "rvs_secret_configured": false
   },
   "hosting_state": "store/cloudflare-hosting-state.json",
-  "mobile_auth_handoff": "docs/CLOUDFLARE_HOSTING.md",
+  "mobile_auth_handoff": "docs/FREE_AUTHENTICATION.md",
   "cost_policy": "docs/FREE_ONLY_HOSTING.md"
 }

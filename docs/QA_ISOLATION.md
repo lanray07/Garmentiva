@@ -16,9 +16,9 @@ The optional `-PstoreCapture=true` property selects `storePreview` instrumentati
 
 Device data is separate for each serial. These runs can execute on Fire and the owned AVD in parallel after APK assembly, without concurrent Gradle builds. Android 36 evidence records the exact system-image fingerprint and system animation settings; use the documented instrumentation environment and preserve/restore fixture settings. Native QA screenshots can be collected before removing the runner. Store captures use only the separate preview application and explicit capture class.
 
-QA-only AppAuth and INTERNET permission support the Cloudflare tester flow. Both
-host properties are empty by default, so sign-in is disabled. EN/FR sign-in copy is
+QA-only AppAuth and INTERNET permission support the free Amazon tester flow. Both
+public host/client properties are empty by default, so sign-in is disabled. EN/FR sign-in copy is
 packaged normally; the other 15 machine drafts join the existing draft resources
 only with `-PtranslationPreview=true`. The sign-in test source set is excluded from
 store-preview instrumentation. No AppAuth dependency, sign-in panel or network
-permission is added to debug/release/store-preview. See `CLOUDFLARE_HOSTING.md`.
+permission is added to debug/release/store-preview. See `FREE_AUTHENTICATION.md`.

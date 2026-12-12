@@ -1,0 +1,37 @@
+{
+  "tests": 71,
+  "failures": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "com.garmentiva.core.AmazonOAuthPolicyTest",
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.garmentiva.core.GarmentDetailsTest",
+      "tests": 9,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.garmentiva.core.ManagedOAuthPolicyTest",
+      "tests": 3,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.garmentiva.core.ReminderTest",
+      "tests": 13,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.garmentiva.core.SafetyTest",
+      "tests": 42,
+      "failures": 0,
+      "skipped": 0
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "scope": "Invalid synthetic token probe only; not sign-in validation",
+  "status": 400,
+  "error": "invalid_token",
+  "identity_returned": false
+}

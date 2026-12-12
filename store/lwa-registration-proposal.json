@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_NOT_CREATED_CONSOLE_SIGN_IN_REQUIRED",
+  "infrastructure_budget_usd": 0,
+  "name": "Garmentiva QA",
+  "description": "Isolated Garmentiva QA tester sign-in. No purchases or automatic recognition.",
+  "consent_privacy_notice_url": "https://github.com/lanray07/Garmentiva/blob/main/docs/PRIVACY_POLICY.md",
+  "support_url": "https://github.com/lanray07/Garmentiva/issues",
+  "support_email": "banksmi@mail.com",
+  "allowed_origins": [
+    "https://garmentiva-billing-lat.lanraybanks.workers.dev"
+  ],
+  "allowed_return_urls": [
+    "https://garmentiva-billing-lat.lanraybanks.workers.dev/oauth/amazon/callback"
+  ],
+  "scope": "profile:user_id",
+  "public_client": true,
+  "pkce": "S256",
+  "client_secret_required": false,
+  "existing_profile_inventory": "NOT_CHECKED_CONSOLE_SIGN_IN_REQUIRED",
+  "registration_action": "Review/reuse a suitable dedicated QA profile first; creating a persistent identity client requires owner review of these exact fields",
+  "production_app_association_allowed": false,
+  "paid_services_or_overages_allowed": false,
+  "source": "https://developer.amazon.com/docs/login-with-amazon/authorization-code-grant.html"
+}

@@ -47,7 +47,7 @@ async function fixture(t) {
       cancelDate: null, betaProduct: true, testTransaction: false },
     status: 200, calls: [], sqlite,
   };
-  const env = { BILLING_ENVIRONMENT: 'lat', ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD,
+  const env = { AUTH_PROVIDER: 'cloudflare-access', BILLING_ENVIRONMENT: 'lat', ACCESS_ISSUER: ISSUER, ACCESS_AUD: AUD,
     RVS_SECRET: 'synthetic-never-real', DB: d1(sqlite) };
   const worker = createWorker({ keySet, now: () => state.now, transport: async (url, options) => {
     state.calls.push({ url, options });

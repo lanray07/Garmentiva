@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">Testanmeldung</string>
     <string name="auth_detail">Fahre im Browser fort. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät.</string>
-    <string name="auth_sign_in">Mit Cloudflare anmelden</string>
+    <string name="auth_sign_in">Mit Amazon anmelden</string>
     <string name="auth_sign_out">Auf diesem Gerät abmelden</string>
     <string name="auth_unconfigured">Die Testanmeldung ist noch nicht eingerichtet.</string>
     <string name="auth_loading">Testanmeldung wird geprüft…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Abgemeldet</string>
     <string name="auth_failed">Die Anmeldung konnte nicht bestätigt werden. Versuche es erneut.</string>
     <string name="auth_sign_out_note">Die App-Sitzung wird entfernt. Dein Browser bleibt möglicherweise angemeldet.</string>
-    <string name="auth_privacy_detail">Die Testversion kann Amazon-Dienste und die Cloudflare-Testanmeldung nutzen. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät. Bei der Anmeldung können Identitäts- und Sitzungsdaten an konfigurierte Anbieter gesendet werden. Käufe und automatische Erkennung bleiben nicht verfügbar.</string>
+    <string name="auth_privacy_detail">Die Testversion kann Amazon-Dienste und die Amazon-Testanmeldung nutzen. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät. Bei der Anmeldung können Identitäts- und Sitzungsdaten an konfigurierte Anbieter gesendet werden. Käufe und automatische Erkennung bleiben nicht verfügbar.</string>
 </resources>

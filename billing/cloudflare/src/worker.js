@@ -1,4 +1,6 @@
 import { createRemoteJWKSet, customFetch, jwtVerify } from 'jose';
+import { limitedJson } from './http.js';
+import { lwaIdentity, lwaConfiguration, amazonCallback } from './lwa.js';
 
 const SKU = 'garmentiva_premium_lifetime';
 const FRESHNESS = 300_000;
@@ -6,30 +8,10 @@ const keySets = new Map();
 const validText = (value) => typeof value === 'string' && value.trim().length > 0 && value.length <= 4096;
 const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
-async function limitedJson(stream, maximum) {
-  if (!stream) throw new Error('Missing body');
-  const reader = stream.getReader();
-  const chunks = [];
-  let size = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > maximum) throw new Error('Body limit');
-      chunks.push(value);
-    }
-  } catch (error) {
-    await reader.cancel().catch(() => {});
-    throw error;
-  } finally { reader.releaseLock(); }
-  const bytes = new Uint8Array(size);
-  let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-}
 
 function configuration(env) {
+  if (env.AUTH_PROVIDER === 'amazon-lwa') { lwaConfiguration(env); return; }
+  if (env.AUTH_PROVIDER !== 'cloudflare-access') throw new Error('Authentication provider required');
   if (!['sandbox', 'lat', 'production'].includes(env.BILLING_ENVIRONMENT) ||
       !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(env.ACCESS_ISSUER) ||
       !/^[a-f0-9]{64}$/.test(env.ACCESS_AUD) || !env.DB)
@@ -159,16 +141,19 @@ export function createWorker({ keySet, transport = fetch, now = Date.now } = {})
     async fetch(request, env, ctx) {
       try {
         configuration(env);
+        if (env.AUTH_PROVIDER === 'amazon-lwa' && new URL(request.url).pathname === '/oauth/amazon/callback') return amazonCallback(request, env);
         if (request.method !== 'POST') return reply(405, { state: 'POST_REQUIRED' });
         const time = now();
-        let account;
-        try { account = await identity(request, env, ctx, keySet, time); }
-        catch { return reply(401, { state: 'AUTHENTICATION_REQUIRED' }); }
         if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json')
           return reply(400, { state: 'INVALID_REQUEST' });
         let body;
         try { body = await limitedJson(request.body, 8192); }
         catch { return reply(400, { state: 'INVALID_REQUEST' }); }
+        let account;
+        try { account = env.AUTH_PROVIDER === 'amazon-lwa'
+          ? await lwaIdentity(request, env, time, transport)
+          : await identity(request, env, ctx, keySet, time); }
+        catch { return reply(401, { state: 'AUTHENTICATION_REQUIRED' }); }
         return await dispatch(new URL(request.url).pathname, body, account, env, time, transport);
       } catch { return reply(503, { state: 'RETRY' }); }
     },

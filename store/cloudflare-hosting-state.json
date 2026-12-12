@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "status": "PRIVATE_STAGING_FREE_ONLY_AUTH_BLOCKED",
+  "status": "PRIVATE_STAGING_FREE_LWA_REGISTRATION_BLOCKED",
   "account_id": "97dc8a0148e05bf06f5a68b99618001a",
   "workers_plan_observed": "Free",
   "plan_upgraded": false,
@@ -15,7 +15,7 @@
     "verified_grants"
   ],
   "worker_name": "garmentiva-billing-lat",
-  "uploaded_version_id": "cfc012e2-2734-4bf8-942b-8a91ec9ef762",
+  "uploaded_version_id": "31e3e944-d017-4d13-b6e8-1727696ef73e",
   "worker_targets_deployed": false,
   "access_activated": false,
   "access_configuration_applied": false,
@@ -37,5 +37,11 @@
     "overage_authorization_allowed": false,
     "checkout_exited_without_activation": true,
     "policy": "docs/FREE_ONLY_HOSTING.md"
-  }
+  },
+  "selected_authentication": "Login with Amazon public-client PKCE",
+  "authentication_provider": "amazon-lwa",
+  "lwa_client_registered": false,
+  "lwa_client_id_configured": false,
+  "public_origin": "https://garmentiva-billing-lat.lanraybanks.workers.dev",
+  "registration_proposal": "store/lwa-registration-proposal.json"
 }

@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">Logowanie testowe</string>
     <string name="auth_detail">Kontynuuj w przeglądarce. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu.</string>
-    <string name="auth_sign_in">Zaloguj się przez Cloudflare</string>
+    <string name="auth_sign_in">Zaloguj się przez Amazon</string>
     <string name="auth_sign_out">Wyloguj się na tym urządzeniu</string>
     <string name="auth_unconfigured">Logowanie testowe nie zostało jeszcze skonfigurowane.</string>
     <string name="auth_loading">Sprawdzanie logowania testowego…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Wylogowano</string>
     <string name="auth_failed">Nie udało się zweryfikować logowania. Spróbuj ponownie.</string>
     <string name="auth_sign_out_note">Sesja aplikacji zostanie usunięta. Przeglądarka może pozostać zalogowana.</string>
-    <string name="auth_privacy_detail">Wersja testowa może korzystać z usług Amazon i logowania Cloudflare. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu. Logowanie może wysyłać dane tożsamości i sesji do skonfigurowanych dostawców. Zakupy i automatyczne rozpoznawanie nadal są niedostępne.</string>
+    <string name="auth_privacy_detail">Wersja testowa może korzystać z usług Amazon i logowania Amazon. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu. Logowanie może wysyłać dane tożsamości i sesji do skonfigurowanych dostawców. Zakupy i automatyczne rozpoznawanie nadal są niedostępne.</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">Connexion de test</string>
     <string name="auth_detail">Continuez dans votre navigateur. Les photos des vêtements et les fiches d’entretien restent sur cet appareil.</string>
-    <string name="auth_sign_in">Se connecter avec Cloudflare</string>
+    <string name="auth_sign_in">Se connecter avec Amazon</string>
     <string name="auth_sign_out">Se déconnecter sur cet appareil</string>
     <string name="auth_unconfigured">La connexion de test n’est pas encore configurée.</string>
     <string name="auth_loading">Vérification de la connexion de test…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Déconnecté</string>
     <string name="auth_failed">La connexion n’a pas pu être vérifiée. Réessayez.</string>
     <string name="auth_sign_out_note">La session de l’application sera supprimée. Votre navigateur peut rester connecté.</string>
-    <string name="auth_privacy_detail">La version de test peut utiliser les services Amazon et la connexion Cloudflare. Les photos des vêtements et les fiches d’entretien restent sur cet appareil. La connexion peut transmettre des informations d’identité et de session aux fournisseurs configurés. Les achats et la reconnaissance automatique restent indisponibles.</string>
+    <string name="auth_privacy_detail">La version de test peut utiliser les services Amazon et la connexion Amazon. Les photos des vêtements et les fiches d’entretien restent sur cet appareil. La connexion peut transmettre des informations d’identité et de session aux fournisseurs configurés. Les achats et la reconnaissance automatique restent indisponibles.</string>
 </resources>

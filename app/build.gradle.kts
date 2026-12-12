@@ -28,11 +28,11 @@ android {
             resValue("string", "presentation_title", "Garmentiva QA")
             manifestPlaceholders["appAuthRedirectScheme"] = "com.garmentiva.app.qa"
             val latBase = providers.gradleProperty("garmentivaLatBaseUri").orNull ?: ""
-            val accessIssuer = providers.gradleProperty("garmentivaAccessIssuer").orNull ?: ""
+            val lwaClient = providers.gradleProperty("garmentivaLwaClientId").orNull ?: ""
             require(latBase.isEmpty() || latBase.matches(Regex("https://garmentiva-billing-lat\\.[a-z0-9-]+\\.workers\\.dev/?")))
-            require(accessIssuer.isEmpty() || accessIssuer.matches(Regex("https://[a-z0-9-]+\\.cloudflareaccess\\.com/?")))
+            require(lwaClient.isEmpty() || (lwaClient.length <= 100 && lwaClient.matches(Regex("amzn1\\.(application-oa2-client|o2-client|oa2-client)\\.[A-Za-z0-9_-]{1,64}"))))
             resValue("string", "qa_lat_base_uri", latBase)
-            resValue("string", "qa_access_issuer", accessIssuer)
+            resValue("string", "qa_lwa_client_id", lwaClient)
             resValue("bool", "qa_auth_draft_preview", "false")
         }
         create("storePreview") {

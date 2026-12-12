@@ -1,0 +1,412 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 64,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 64,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "a7acc3139d8f156df4c2cb7c2aecffcb9c65efdfadd9adc9de0fd165cb58e8dd",
+  "test_apk_sha256": "eaf1ca5c0c74d44bbe66ec55f5e2432a9eb16149ab2f3d3cd9705d48b8047b26",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 148.5,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.CareAndTimerTest",
+      "test": "changedCareBlocksResumeAndRetainsPausedState",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.CareAndTimerTest",
+      "test": "configurableTimerTransitionsPersistAcrossReopen",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.CareAndTimerTest",
+      "test": "historyAndCurrentRecordAreWrittenTogetherAndStaleEditsReject",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ImageTest",
+      "test": "darkImageReceivesLightingWarning",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ImageTest",
+      "test": "unreadableImageDoesNotBecomeCareInstructions",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ImageTest",
+      "test": "importedPhotosAreBoundedAndTransformsPersist",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryNotificationTest",
+      "test": "receiverReconcilesPersistedDueLoad",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryNotificationTest",
+      "test": "actualInexactAlarmDeliversWithoutAnOpenActivity",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryNotificationTest",
+      "test": "dueReceiptSurvivesDatabaseReopenAndDoesNotCompleteOrExposeNames",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryNotificationTest",
+      "test": "extensionCancelsOldNotificationAndNewDeadlineCanNotify",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryNotificationTest",
+      "test": "independentLoadsNotifyInSelectedFrenchAndDisableClearsAll",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryNotificationTest",
+      "test": "notificationsAreOptInAndDeletingRecordsCancelsPostedReminders",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryNotificationTest",
+      "test": "staleDeliveryRespectsPauseCancellationCompletionAndDeletion",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryNotificationTest",
+      "test": "devicePermissionDecisionNeverChangesSavedReminder",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryWorkflowTest",
+      "test": "confirmedHistoryIsVisibleAndReadOnly",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LaundryWorkflowTest",
+      "test": "timerControlsPersistTheirActions",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingTest",
+      "test": "savingUsesCurrentRestrictionsAndComposition",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingTest",
+      "test": "invalidNameAndDurationRetainSavedDetails",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingTest",
+      "test": "staleMembershipRejectsEvenWhenAllLoadSettingsAreIdentical",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingTest",
+      "test": "replacementPersistsAndRecalculatesWithoutChangingCare",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingTest",
+      "test": "invalidMembershipNeverChangesTheSavedLoad",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingTest",
+      "test": "startedPausedCompletedAndCancelledLoadsCannotBeEdited",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingTest",
+      "test": "staleMetadataCannotOverwriteAnotherEdit",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingTest",
+      "test": "databaseWriteFailureRollsBackSettingsAndMembershipTogether",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingWorkflowTest",
+      "test": "archivedMemberCanBeRemovedWithoutRelaxingItsCare",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingWorkflowTest",
+      "test": "staleEditorPreservesInputAndCannotOverwriteNewerDetails",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingWorkflowTest",
+      "test": "editChangesMembershipAndDurationAndCancelLeavesRecordsUntouched",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LoadEditingWorkflowTest",
+      "test": "frenchEditorRendersAndSavesLocalizedWorkflow",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LocaleMoneyTest",
+      "test": "frenchDecimalInputUsesComma",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LocaleMoneyTest",
+      "test": "englishDecimalInputUsesPoint",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LocaleMoneyTest",
+      "test": "ambiguousGroupingIsRejected",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LocaleMoneyTest",
+      "test": "yenDisplayHasNoFractionalPart",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LocaleWorkflowTest",
+      "test": "frenchHomeAndManualReviewRender",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.MigrationTest",
+      "test": "versionOneRecordsAndUncertainDatesSurviveMigration",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.MigrationTest",
+      "test": "versionTwoUpgradePreservesCareHistoryAndDoesNotInventPurchaseOrWearData",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.NotificationSettingsWorkflowTest",
+      "test": "notificationDestinationIsConsumedAndRecreationPreservesLaterNavigation",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.NotificationSettingsWorkflowTest",
+      "test": "localizedAccessibleOptInPersistsAndCanBeDisabled",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PersistenceTest",
+      "test": "changedRestrictionBlocksPreviouslySavedLoad",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PersistenceTest",
+      "test": "unknownCareCannotBePersistedAsPlannedLoad",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PersistenceTest",
+      "test": "garmentRepairAndTimerSurviveDatabaseReopen",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PersistenceTest",
+      "test": "archivedGarmentCannotStartPlannedLoad",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "purchaseAndRestoreAreBlockedBeforeProductDiscovery",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "realQaStoreLookupTimesOutOrReportsUnavailableWithoutUnlocking",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "pendingUnverifiedRestoredAndFailureStatesCannotUnlockPremium",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "restoreStartsWithStorePriceButNeverEnablesPurchases",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfilePersistenceTest",
+      "test": "instrumentationUsesAnIsolatedQaPackage",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfilePersistenceTest",
+      "test": "profilesCompositionWearsAndRepairsPersistWithoutChangingCare",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfilePersistenceTest",
+      "test": "futureAndArchivedWearDaysAreRejected",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfilePersistenceTest",
+      "test": "compositionChangeInvalidatesAnExistingMixedLoad",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfilePersistenceTest",
+      "test": "unknownCostsStayUnknownAndCompletedRepairsRequireAnAmount",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfilePersistenceTest",
+      "test": "invalidCompositionAndStaleEditsRollbackAtomically",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfileWorkflowTest",
+      "test": "compositionAboveOneHundredDisablesSaveAndValidCorrectionPersists",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfileWorkflowTest",
+      "test": "plannedRepairCanBeCompletedWithAnExplicitActualCost",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ProfileWorkflowTest",
+      "test": "purchaseAndDuplicateWearEntryDriveRecordedCostPerWear",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.SupportWorkflowTest",
+      "test": "publicSupportControlsRenderInBothLanguagesAndRetainQaIdentity",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TesterSignInTest",
+      "test": "androidKeystoreRoundTripDoesNotStorePlaintext",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TesterSignInTest",
+      "test": "tamperedCiphertextFailsClosed",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TesterSignInTest",
+      "test": "unconfiguredQaCannotStartBrowserAuthentication",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TesterSignInTest",
+      "test": "packagedQaSignInLocalesHaveActualTranslatedResources",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TesterSignInTest",
+      "test": "appAuthGeneratesS256AndPinnedTransportRejectsForeignHosts",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TesterSignInTest",
+      "test": "clearingSessionRemovesEncryptedCredentials",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TesterSignInTest",
+      "test": "deleteAllSessionHookRemovesCredentials",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.WorkflowTest",
+      "test": "manualCareEntryRequiresConfirmationAndPersists",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.WorkflowTest",
+      "test": "touchNavigationWorksWithoutVoiceOrCamera",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

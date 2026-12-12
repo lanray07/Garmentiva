@@ -2,7 +2,7 @@
 <resources>
     <string name="auth_title">测试登录</string>
     <string name="auth_detail">请在浏览器中继续。衣物照片和护理记录保留在此设备上。</string>
-    <string name="auth_sign_in">使用 Cloudflare 登录</string>
+    <string name="auth_sign_in">使用 Amazon 登录</string>
     <string name="auth_sign_out">在此设备上退出登录</string>
     <string name="auth_unconfigured">测试登录尚未配置。</string>
     <string name="auth_loading">正在检查测试登录…</string>
@@ -10,5 +10,5 @@
     <string name="auth_signed_out">已退出登录</string>
     <string name="auth_failed">无法验证登录。请重试。</string>
     <string name="auth_sign_out_note">这会移除应用会话。浏览器可能仍保持登录状态。</string>
-    <string name="auth_privacy_detail">测试版本可以使用 Amazon 服务和 Cloudflare 测试登录。衣物照片和护理记录保留在此设备上。登录可能会向已配置的服务提供商发送身份和会话信息。购买和自动识别仍不可用。</string>
+    <string name="auth_privacy_detail">测试版本可以使用 Amazon 服务和 Amazon 测试登录。衣物照片和护理记录保留在此设备上。登录可能会向已配置的服务提供商发送身份和会话信息。购买和自动识别仍不可用。</string>
 </resources>

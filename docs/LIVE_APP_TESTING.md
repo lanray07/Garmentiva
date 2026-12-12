@@ -29,15 +29,14 @@ leave the server outbox pending for an idempotent retry.
   receipt alone is not evidence that the paid functionality was provided.
 - Honor the owner's free-only infrastructure constraint in `FREE_ONLY_HOSTING.md`.
   Zero Trust billing activation/overages are declined. Do not resume that checkout
-  or weaken authentication; a compatible free identity path remains required.
+  or weaken authentication; Login with Amazon source is implemented but registration/live validation remain required.
 - Use the owner's selected **Cloudflare Workers + D1** backend. The local Worker,
-  migration and signed-token/SQL tests are in `billing/cloudflare`. Cloudflare
-  Access is the selected private-pilot gate. Public consumer identity and account
-  management remain unimplemented. The earlier Supabase adapter/configuration were removed.
-  D1 and a private Worker version are now staged. No public route, Access activation
-  or RVS secret exists yet. QA mobile sign-in source is implemented but provider
-  flows remain unvalidated. See `docs/CLOUDFLARE_HOSTING.md` and
-  `billing/cloudflare/README.md` for exact setup, identity and verification boundaries.
+  migration and signed-token/SQL tests are in `billing/cloudflare`.
+  The selected free identity provider is Login with Amazon. QA PKCE and Worker
+  token-info audience validation are implemented; the Amazon console needs sign-in
+  before public-client registration can be reviewed. No route/client/RVS secret is
+  configured. Public consumer account management remains incomplete. See
+  `docs/FREE_AUTHENTICATION.md` and `billing/cloudflare/README.md`.
 - Configure the RVS secret in server secret storage, with outbound URL logging
   disabled/redacted. Never put it in Android or paste it into chat.
 - Establish independently reviewed Amazon customer bindings. There is no public

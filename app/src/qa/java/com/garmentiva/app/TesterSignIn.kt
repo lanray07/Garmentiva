@@ -17,7 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.garmentiva.core.ManagedOAuthPolicy
+import com.garmentiva.core.AmazonOAuthPolicy
 import net.openid.appauth.*
 import net.openid.appauth.connectivity.ConnectionBuilder
 import org.json.JSONObject
@@ -35,7 +35,7 @@ fun clearTesterSessions(context: Context): Boolean = try {
     true
 } catch (_: Exception) { false }
 
-internal class PinnedOAuthConnection(private val policy: ManagedOAuthPolicy) : ConnectionBuilder {
+internal class PinnedOAuthConnection(private val policy: AmazonOAuthPolicy) : ConnectionBuilder {
     override fun openConnection(uri: Uri): HttpURLConnection =
         (policy.endpoint(uri.toString()).toURL().openConnection() as HttpURLConnection).apply {
             instanceFollowRedirects = false; connectTimeout = 10_000; readTimeout = 10_000
@@ -43,13 +43,13 @@ internal class PinnedOAuthConnection(private val policy: ManagedOAuthPolicy) : C
         }
 }
 
-/** QA-only managed OAuth. A verified sign-in is never a billing entitlement. */
+/** QA-only free Login with Amazon. A verified sign-in is never a billing entitlement. */
 internal class TesterSignInController(private val context: Context) {
     val state = mutableStateOf(TesterSession.SIGNED_OUT)
     private val handler = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
     private val vault = OAuthVault(context)
-    private val policy = runCatching { ManagedOAuthPolicy(context.getString(R.string.qa_lat_base_uri), context.getString(R.string.qa_access_issuer)) }.getOrNull()
+    private val policy = runCatching { AmazonOAuthPolicy(context.getString(R.string.qa_lat_base_uri), context.getString(R.string.qa_lwa_client_id)) }.getOrNull()
     private val connection = policy?.let(::PinnedOAuthConnection)
     private val service = policy?.let { AuthorizationService(context, AppAuthConfiguration.Builder().setConnectionBuilder(connection!!).build()) }
     private var auth: AuthState? = null
@@ -60,11 +60,10 @@ internal class TesterSignInController(private val context: Context) {
         if (policy == null) state.value = TesterSession.UNCONFIGURED
         else try {
             val saved = vault.read()
-            if (saved != null && (saved.optString("resource") != policy.resource || saved.optString("issuer") != policy.accessIssuer)) vault.clear()
+            if (saved != null && (saved.optString("resource") != policy.resource || saved.optString("client") != policy.client || saved.optString("provider") != "amazon-lwa-pkce-v1")) vault.clear()
             else saved?.optString("auth")?.takeIf { it.isNotEmpty() }?.let { auth = AuthState.jsonDeserialize(it) }
             auth?.authorizationServiceConfiguration?.let { config ->
-                policy.endpoint(config.authorizationEndpoint.toString()); policy.endpoint(config.tokenEndpoint.toString())
-                config.registrationEndpoint?.let { policy.endpoint(it.toString()) }
+                check(policy.configurationMatches(config.authorizationEndpoint.toString(), config.tokenEndpoint.toString(), config.registrationEndpoint?.toString()))
             }
         } catch (_: Exception) { runCatching { vault.clear() }; state.value = TesterSession.FAILED }
         testerControllers += this
@@ -74,7 +73,7 @@ internal class TesterSignInController(private val context: Context) {
     private fun main(run: Int, action: () -> Unit) { handler.post { if (current(run)) action() } }
     private fun save(pending: JSONObject? = null) {
         val active = checkNotNull(policy)
-        val value = JSONObject().put("resource", active.resource).put("issuer", active.accessIssuer)
+        val value = JSONObject().put("resource", active.resource).put("client", active.client).put("provider", "amazon-lwa-pkce-v1")
         auth?.let { value.put("auth", it.jsonSerializeString()) }
         pending?.let { value.put("pending", it) }
         vault.write(value)
@@ -110,50 +109,19 @@ internal class TesterSignInController(private val context: Context) {
         val run = ++generation
         state.value = TesterSession.BUSY
         val previous = auth
-        if (previous?.isAuthorized == true) {
-            if (!previous.needsTokenRefresh) { verifySession(run); return }
-            if (previous.refreshToken != null) {
-                try { service!!.performTokenRequest(previous.createTokenRefreshRequest(mapOf("resource" to policy.resource)), NoClientAuthentication.INSTANCE) { response, error ->
-                    if (current(run)) {
-                        try { previous.update(response, error); save(); if (response == null) failed(run) else verifySession(run) }
-                        catch (_: Exception) { failed(run) }
-                    }
-                } } catch (_: Exception) { failed(run) }
-                return
-            }
-        }
-        executor.execute {
-            try {
-                val document = json(policy.resource.trimEnd('/') + "/.well-known/oauth-authorization-server")
-                val authorization = document.getString("authorization_endpoint")
-                val token = document.getString("token_endpoint")
-                val registration = document.getString("registration_endpoint")
-                val pkce = document.getJSONArray("code_challenge_methods_supported").let { array -> (0 until array.length()).map { array.getString(it) }.toSet() }
-                policy.metadata(document.getString("issuer"), authorization, token, registration, pkce)
-                val config = AuthorizationServiceConfiguration(Uri.parse(authorization), Uri.parse(token), Uri.parse(registration))
-                main(run) {
-                    val request = RegistrationRequest.Builder(config, listOf(Uri.parse(policy.redirect)))
-                        .setTokenEndpointAuthenticationMethod("none").setResponseTypeValues(listOf("code"))
-                        .setGrantTypeValues(listOf("authorization_code", "refresh_token"))
-                        .setAdditionalParameters(mapOf("client_name" to "Garmentiva QA")).build()
-                    try { service!!.performRegistrationRequest(request) { response, _ ->
-                        if (current(run)) {
-                            if (response == null || response.clientSecret != null) failed(run)
-                            else try {
-                                auth = AuthState(response)
-                                val authorizationRequest = AuthorizationRequest.Builder(config, response.clientId, ResponseTypeValues.CODE, Uri.parse(policy.redirect))
-                                    .setAdditionalParameters(mapOf("resource" to policy.resource)).build()
-                                check(authorizationRequest.codeVerifierChallengeMethod == "S256")
-                                save(JSONObject().put("state", authorizationRequest.state).put("verifier", authorizationRequest.codeVerifier)
-                                    .put("client", response.clientId).put("expires", System.currentTimeMillis() + 600_000))
-                                launch(service.getAuthorizationRequestIntent(authorizationRequest))
-                            } catch (_: Exception) { failed(run) }
-                        }
-                    } } catch (_: Exception) { failed(run) }
-                }
-            } catch (_: Exception) { main(run) { failed(run) } }
-        }
+        if (previous?.isAuthorized == true && !previous.needsTokenRefresh) { verifySession(run); return }
+        try {
+            val config = AuthorizationServiceConfiguration(Uri.parse(policy.authorization), Uri.parse(policy.token))
+            auth = AuthState()
+            val request = AuthorizationRequest.Builder(config, policy.client, ResponseTypeValues.CODE, Uri.parse(policy.redirect))
+                .setScope("profile:user_id").build()
+            check(request.codeVerifierChallengeMethod == "S256")
+            save(JSONObject().put("state", request.state).put("verifier", request.codeVerifier)
+                .put("expires", System.currentTimeMillis() + 300_000))
+            launch(service!!.getAuthorizationRequestIntent(request))
+        } catch (_: Exception) { failed(run) }
     }
+
     fun complete(data: Intent?) {
         if (closed || policy == null) return
         val run = ++generation
@@ -162,13 +130,16 @@ internal class TesterSignInController(private val context: Context) {
             val response = data?.let(AuthorizationResponse::fromIntent)
             if (response == null) { save(); state.value = TesterSession.SIGNED_OUT; return }
             check(pending != null && policy.callbackMatches(pending.getString("state"), response.state,
-                pending.getString("verifier"), response.request.codeVerifier, pending.getString("client"),
+                pending.getString("verifier"), response.request.codeVerifier,
                 response.request.clientId, response.request.redirectUri.toString(), pending.getLong("expires"), System.currentTimeMillis()))
+            check(policy.configurationMatches(response.request.configuration.authorizationEndpoint.toString(),
+                response.request.configuration.tokenEndpoint.toString(), response.request.configuration.registrationEndpoint?.toString()))
+            check(response.request.scope == "profile:user_id" && response.request.codeVerifierChallengeMethod == "S256")
             val active = checkNotNull(auth)
             active.update(response, null)
             save() // Consume the pending callback BEFORE exchanging its code; no replay.
             state.value = TesterSession.BUSY
-            val exchange = response.createTokenExchangeRequest(mapOf("resource" to policy.resource))
+            val exchange = response.createTokenExchangeRequest()
             service!!.performTokenRequest(exchange, NoClientAuthentication.INSTANCE) { tokens, error ->
                 if (current(run)) try {
                     active.update(tokens, error); save()
@@ -195,8 +166,8 @@ internal class TesterSignInController(private val context: Context) {
     fun resumeStoredSession() {
         val previous = auth ?: return
         if (closed || !previous.isAuthorized) return
-        if (previous.needsTokenRefresh && previous.refreshToken == null) { signOut(); return }
-        // This path either validates/refreshes an existing token or fails. It never opens a browser.
+        if (previous.needsTokenRefresh) { signOut(); return }
+        // Public PKCE clients receive no refresh token. Expiry requires an explicit new browser sign-in.
         signIn { failed(generation) }
     }
     fun close() { closed = true; generation++; testerControllers -= this; handler.removeCallbacksAndMessages(null); executor.shutdownNow(); service?.dispose() }
