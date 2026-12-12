@@ -18,6 +18,11 @@ packet are documented in `billing/README.md` and `LIVE_APP_TESTING.md`. They do
 not enable production billing or constitute live RVS/LAT evidence. Automatic
 scanner recognition stays disabled and the additional 15 locales remain QA-only.
 
+On 12 December 2026 the owner selected Cloudflare instead of the earlier proposed
+Supabase setup. `billing/cloudflare` contains the Workers API, D1 migration and
+private Access pilot setup. No hosted resource or deployed backend exists; public
+mobile authentication, verified customer linking and actual delivery remain open.
+
 ## Signing-candidate handoff
 
 See `SIGNING.md` for the implemented optional signing workflow. The local candidate key is provisional and has not been adopted for an Amazon release. Owner review of the public fingerprint and secure recoverable backup are required before using that identity commercially. A signed APK and successful emulator smoke check do not bypass any product, content, translation, provider or export requirement above. No production keystore was uploaded to CI; its signing tests use a separate disposable identity.

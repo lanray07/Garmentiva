@@ -1,0 +1,19 @@
+[
+  {
+    "results": [
+      {
+        "name": "customer_bindings"
+      },
+      {
+        "name": "request_limits"
+      },
+      {
+        "name": "verified_grants"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]

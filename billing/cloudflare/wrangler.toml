@@ -1,0 +1,20 @@
+name = "garmentiva-billing-lat"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+BILLING_ENVIRONMENT = "lat"
+ACCESS_ISSUER = "https://SET-TEAM.cloudflareaccess.com"
+ACCESS_AUD = "SET_AFTER_ACCESS_APPLICATION_CREATION"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "garmentiva-billing-lat"
+# Placeholder only: no remote resource was provisioned.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

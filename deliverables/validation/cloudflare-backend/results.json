@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-12",
+  "scope": "Local signed synthetic JWT/SQLite-shim tests, dry-run bundle and reference regression checks; not hosted Access/D1/RVS evidence",
+  "deployed": false,
+  "commands": [
+    {
+      "file": "worker-tests.txt",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "exit_code": 0
+    },
+    {
+      "file": "worker-bundle.txt",
+      "command": [
+        "npm.cmd",
+        "run",
+        "check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "file": "production-dependency-audit.json",
+      "command": [
+        "npm.cmd",
+        "audit",
+        "--omit=dev",
+        "--json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "file": "rvs-reference-tests.txt",
+      "command": [
+        "python",
+        "billing/test_amazon_receipts.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "file": "authenticated-reference-tests.txt",
+      "command": [
+        "python",
+        "billing/test_verified_service.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "billing/cloudflare/src/worker.js": "5938b8d99f0f9cebab27265e7403e26b3765aea8cea8d50e9ea160936d346894",
+    "billing/cloudflare/migrations/0001_billing.sql": "b2607e626363e1af1d7917defb95862dd847ad3e83e3561f79e934e304f4f74d",
+    "billing/cloudflare/test/worker.test.js": "d0f2c7f52f62bf8cd4bc385845cbdebaf1df7cb5247ea1cf677ac69bb132b58d",
+    "billing/cloudflare/package-lock.json": "a139db4b234a374845ee27b8c50c6f76f862cf5899049ba586449e54b3b5c51d",
+    "billing/cloudflare/wrangler.toml": "a7141012fc84e17a05e22c782fef95e96c4754e9bc0f8767ef1edb32aefebab6"
+  }
+}

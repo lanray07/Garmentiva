@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "status": "BLOCKED",
   "distributed": false,
   "testers_invited": false,
@@ -10,14 +10,14 @@
   "rvs_endpoint_family": "production",
   "lat_receipts_isolated_from_production": true,
   "prepared": [
-    "Local authenticated WSGI verification reference and tests",
+    "Cloudflare Workers authenticated receipt API and local signed-JWT/SQL tests",
     "Atomic durable grant and fulfilment outbox",
     "Verified delivery coordinator with no installed production adapters",
     "Version-pinned safety wording review packets for 17 languages",
     "LAT preflight checklist and required scenario matrix"
   ],
   "blocking": [
-    "Dedicated backend and identity provider not provisioned",
+    "Dedicated Cloudflare Worker, D1 database and Access policy not provisioned; consumer mobile sign-in not implemented",
     "RVS server secret and live receipt verification not configured or tested",
     "Independent Amazon customer ownership binding and recovery protocol required",
     "Authenticated Android transport and durable retry not installed",
@@ -31,5 +31,14 @@
   "production_purchase_ui_enabled": false,
   "scanner_runtime_enabled": false,
   "independent_translation_safety_review": "BLOCKED",
-  "test_plan": "docs/LIVE_APP_TESTING.md"
+  "test_plan": "docs/LIVE_APP_TESTING.md",
+  "selected_backend": {
+    "provider": "Cloudflare",
+    "compute": "Workers",
+    "database": "D1",
+    "secrets": "Worker secrets",
+    "pilot_authentication": "Cloudflare Access",
+    "public_mobile_authentication": "NOT_IMPLEMENTED",
+    "deployed": false
+  }
 }

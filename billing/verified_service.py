@@ -6,8 +6,6 @@ No HTTP route creates bindings. Never treat an LWA subject as an IAP customer ID
 """
 import json
 import os
-import re
-import uuid
 from contextlib import contextmanager
 import sqlite3
 import time
@@ -65,34 +63,6 @@ class UserInfoAuthentication:
             return subject
         except Exception:
             raise AuthenticationUnavailable() from None
-
-
-class SupabaseAuthentication(UserInfoAuthentication):
-    """Validate with the pinned project's Auth server; never trust JWT metadata.
-
-    Dedicated-project email accounts only. Anonymous, unconfirmed, malformed and
-    foreign-project credentials fail closed. No service_role key is accepted.
-    This adapter does not create users, send emails or provision a project.
-    """
-    def __init__(self, project_ref, publishable_key, *, transport=None):
-        if not isinstance(project_ref, str) or not re.fullmatch(r'[a-z]{20}', project_ref):
-            raise ValueError('Pin the dedicated Supabase project reference')
-        if (not isinstance(publishable_key, str) or not publishable_key.startswith('sb_publishable_') or
-                not 20 <= len(publishable_key) <= 4096 or any(c.isspace() for c in publishable_key)):
-            raise ValueError('Use a publishable key, never a secret/service_role key')
-        endpoint = f'https://{project_ref}.supabase.co/auth/v1/user'
-        def checked_user(url, token):
-            body = (transport or UserInfoAuthentication._request)(url, token, publishable_key)
-            if (not isinstance(body, dict) or body.get('is_anonymous') is not False or
-                    body.get('aud') != 'authenticated' or
-                    not isinstance(body.get('email_confirmed_at'), str) or not body['email_confirmed_at']):
-                raise AuthenticationUnavailable()
-            try:
-                subject = str(uuid.UUID(body['id']))
-            except (KeyError, ValueError, TypeError, AttributeError):
-                raise AuthenticationUnavailable() from None
-            return {'sub': subject}
-        super().__init__(endpoint, transport=checked_user)
 
 
 class VerifiedService:
@@ -273,13 +243,6 @@ def application_from_environment():
     environment = os.environ['GARMENTIVA_BILLING_ENVIRONMENT']
     client = RvsClient(os.environ['GARMENTIVA_AMAZON_RVS_SECRET'],
                        'garmentiva_premium_lifetime', environment=environment)
-    provider = os.environ['GARMENTIVA_AUTH_PROVIDER']
-    if provider == 'supabase':
-        auth = SupabaseAuthentication(os.environ['GARMENTIVA_SUPABASE_PROJECT_REF'],
-                                      os.environ['GARMENTIVA_SUPABASE_PUBLISHABLE_KEY'])
-    elif provider == 'oidc':
-        auth = UserInfoAuthentication(os.environ['GARMENTIVA_USERINFO_ENDPOINT'])
-    else:
-        raise ValueError('Explicit authentication provider required')
+    auth = UserInfoAuthentication(os.environ['GARMENTIVA_USERINFO_ENDPOINT'])
     return VerifiedService(os.environ['GARMENTIVA_BILLING_DATABASE'], auth, client,
                            environment=environment)

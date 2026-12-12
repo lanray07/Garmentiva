@@ -27,11 +27,12 @@ leave the server outbox pending for an idempotent retry.
 
 - Confirm the final Premium benefits and test their durable delivery. A verified
   receipt alone is not evidence that the paid functionality was provided.
-- Provision a dedicated Garmentiva backend and identity provider; email sign-in is
-  the suggested initial choice. No existing connected project was modified. The
-  local WSGI reference supports a documented OIDC userinfo endpoint and a pinned
-  Supabase Auth adapter (confirmed email accounts only). Both have only synthetic
-  tests. A hosted persistent database migration still needs implementation.
+- Use the owner's selected **Cloudflare Workers + D1** backend. The local Worker,
+  migration and signed-token/SQL tests are in `billing/cloudflare`. Cloudflare
+  Access is the proposed private-pilot gate; consumer mobile sign-in/token handoff
+  remains unimplemented. The earlier Supabase adapter/configuration were removed.
+  No hosted resource was provisioned or deployed. See `billing/cloudflare/README.md`
+  for exact setup, identity and verification boundaries.
 - Configure the RVS secret in server secret storage, with outbound URL logging
   disabled/redacted. Never put it in Android or paste it into chat.
 - Establish independently reviewed Amazon customer bindings. There is no public

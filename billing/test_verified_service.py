@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from amazon_receipts import RvsClient
-from verified_service import AuthenticationUnavailable, UserInfoAuthentication, SupabaseAuthentication, VerifiedService
+from verified_service import AuthenticationUnavailable, UserInfoAuthentication, VerifiedService
 
 
 class ServiceTest(unittest.TestCase):
@@ -147,32 +147,6 @@ class ServiceTest(unittest.TestCase):
             with self.assertRaises(AuthenticationUnavailable):
                 auth('Bearer ' + 'a'*20)
 
-    def test_supabase_uses_pinned_project_and_online_user_id(self):
-        captured = []
-        def transport(url, token, key):
-            captured.append((url, token, key))
-            return dict(id='12345678-1234-1234-1234-123456789abc', is_anonymous=False,
-                        aud='authenticated', email_confirmed_at='2026-12-11T00:00:00Z',
-                        user_metadata={'sub': 'attacker', 'amazon_customer': 'fake'})
-        auth = SupabaseAuthentication('a'*20, 'sb_publishable_synthetic', transport=transport)
-        self.assertEqual('12345678-1234-1234-1234-123456789abc', auth('Bearer ' + 'x'*20))
-        self.assertEqual('https://' + 'a'*20 + '.supabase.co/auth/v1/user', captured[0][0])
-        self.assertEqual('sb_publishable_synthetic', captured[0][2])
-
-    def test_supabase_rejects_anonymous_unconfirmed_or_wrong_audience(self):
-        base = dict(id='12345678-1234-1234-1234-123456789abc', is_anonymous=False,
-                    aud='authenticated', email_confirmed_at='2026-12-11T00:00:00Z')
-        for field, value in [('is_anonymous', True), ('email_confirmed_at', None), ('aud', 'service_role'), ('id', 'bad')]:
-            auth = SupabaseAuthentication('a'*20, 'sb_publishable_synthetic',
-                transport=lambda *_, field=field, value=value: dict(base, **{field: value}))
-            with self.assertRaises(AuthenticationUnavailable):
-                auth('Bearer ' + 'x'*20)
-
-    def test_supabase_rejects_unpinned_hosts_and_secret_keys(self):
-        for project, key in [('https://attacker.example', 'sb_publishable_synthetic'),
-                             ('a'*20, 'sb_secret_synthetic'), ('a'*20, 'legacy.jwt.key')]:
-            with self.assertRaises(ValueError):
-                SupabaseAuthentication(project, key)
 
 
 if __name__ == '__main__':

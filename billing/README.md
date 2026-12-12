@@ -1,12 +1,19 @@
 # Authenticated receipt service reference
 
+The owner selected **Cloudflare Workers + D1** on 12 December 2026. See
+[the selected backend implementation](cloudflare/README.md) for current setup.
+The Python implementation below remains a local OIDC/SQLite reference and test
+oracle. It is not the Cloudflare deployment entry point. No hosted backend exists.
+
 This is tested local server code, **not a deployed billing service**. No real RVS
 secret, identity provider, customer binding or production fulfilment is configured.
 The Android purchase UI remains disabled. See [LAT requirements](../docs/LIVE_APP_TESTING.md).
 
 `verified_service.application_from_environment()` is a WSGI application factory.
 Set `PYTHONPATH` to this directory on a server. Configure the commented
-server variables in `.env.example` through a secret manager; the factory does not
+original `GARMENTIVA_BILLING_ENVIRONMENT`, `GARMENTIVA_USERINFO_ENDPOINT`,
+`GARMENTIVA_BILLING_DATABASE` and `GARMENTIVA_AMAZON_RVS_SECRET` variables through
+a secret manager for local reference use only; the factory does not
 load `.env` files or start a public development server. Configure a documented
 HTTPS OIDC userinfo endpoint which validates the intended app's access tokens.
 Deploy only after TLS, issuer/audience, persistent private database storage,
@@ -14,14 +21,10 @@ backups, secret-redacted access/proxy logs and abuse controls are reviewed.
 No wildcard CORS or public binding route is provided. An ingress rate limit is
 still required for unauthenticated requests before identity-provider calls.
 
-For the suggested Supabase configuration select `GARMENTIVA_AUTH_PROVIDER=supabase`
-and pin the dedicated project ref and publishable key. The adapter calls
-[`GET /auth/v1/user` with the access token](https://supabase.com/docs/guides/auth/jwts),
-accepts only confirmed non-anonymous email accounts, and ignores user-editable
-metadata. It never accepts a service_role key. There is no live project/identity
-test yet. Short token lifetimes and strict session revocation checks remain a
-deployment review item; online user lookup alone is not a claim of immediate
-logout invalidation. No SDK dependency or hosted SQL/schema change was introduced.
+The earlier Supabase-specific adapter, tests and configuration were removed.
+Historical evidence from that checkpoint remains dated evidence of the previous
+source revision; it is not evidence of the Cloudflare implementation. Public mobile
+authentication, revocation/logout and customer linking still need implementation.
 
 All routes accept POST JSON and `Authorization: Bearer <access token>`:
 

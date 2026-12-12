@@ -119,3 +119,18 @@ screenshots are historical and predate these corrections; they are not current
 store assets. `docs/LIVE_APP_TESTING.md` and
 `store/live-app-testing-readiness.json` record the concrete LAT handoff and blockers.
 No LAT distribution, production billing enablement or scanner activation occurred.
+
+## 12 December — selected Cloudflare backend
+
+The owner replaced the Supabase proposal with Cloudflare. The selected server
+entry point is now `billing/cloudflare/src/worker.js`, with D1 grants/outbox,
+Worker secret storage and Cloudflare Access for a restricted tester pilot.
+The Supabase-specific Python adapter/configuration/tests were removed; generic
+Python reference verification remains. Earlier evidence is historical, including
+its former Supabase test cases and source hashes.
+
+No Cloudflare resource, route, secret or deployment has been created. Local signed
+synthetic JWT and SQL tests do not establish hosted D1/Access/RVS validity. Public
+mobile sign-in/token handling and independent Amazon ownership linking remain
+unimplemented, and purchase/recognition gates remain disabled. See
+`billing/cloudflare/README.md` for the current setup and test boundaries.

@@ -1,0 +1,32 @@
+
+> garmentiva-billing-worker@0.1.0 test
+> node --test test/*.test.js
+
+(node:16848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified LAT grant, persistent pending outbox and idempotent client acknowledgement (62.027ms)
+✔ rejects invalid issuer before RVS (6.2584ms)
+✔ rejects invalid audience before RVS (5.109ms)
+✔ rejects invalid expiry before RVS (6.0298ms)
+✔ rejects invalid not-before before RVS (5.0601ms)
+✔ rejects invalid service identity before RVS (5.9431ms)
+✔ requires runtime Access context and cryptographically valid JWT (7.4999ms)
+✔ unbound account and client-selected customer cannot claim (5.8981ms)
+✔ receipt cannot move to a second reviewed account (10.8337ms)
+✔ revocation tombstone cancels outbox and survives delayed success (9.7707ms)
+✔ stale grants cannot authorize access or fulfilment (9.2788ms)
+✔ failed storage commit never grants access (6.733ms)
+✔ binding removed during verification cannot receive a late grant (6.2898ms)
+✔ rate limit is persisted and bindings immutable (35.3161ms)
+✔ sandbox uses sandbox endpoint; production and LAT test markers isolated (7.7292ms)
+✔ transport errors are redacted and never grant (7.7405ms)
+✔ unconfigured Worker and oversized requests fail closed (7.074ms)
+✔ malformed dates, product identities and missing cancellation state fail closed (0.3906ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 573.3462
