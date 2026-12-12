@@ -21,6 +21,9 @@ internal class QaReceiptPump(private val context: Context, private val store: Qa
     @Volatile private var customer: String? = null
     @Volatile private var generation = 0
     private var lastRound = 0L
+    private var recoveryOwner: Pair<String, String>? = null
+    private var recoveryAfter: String? = null
+    private var recoveryGeneration = -1
     init {
         synchronized(pumps) { pumps += this }
         executor.scheduleWithFixedDelay({ wake() }, 120, 120, TimeUnit.SECONDS)
@@ -65,6 +68,21 @@ internal class QaReceiptPump(private val context: Context, private val store: Qa
                 val credential = QaBillingCredential.capture(context) ?: return@execute
                 val session = transport.session(credential) ?: return@execute
                 if (!current(run, credential) || customer != sdkCustomer) return@execute
+                if (session.customer == sdkCustomer) {
+                    val owner = session.account to sdkCustomer
+                    if (recoveryOwner != owner || recoveryGeneration != run) {
+                        recoveryOwner = owner; recoveryAfter = null; recoveryGeneration = run
+                    }
+                    val page = transport.outbox(credential, session, recoveryAfter)
+                    if (!foreground || !current(run, credential) || customer != sdkCustomer) return@execute
+                    if (page != null) {
+                        for (receipt in page.receipts) journal.enqueue(session.account, receipt) {
+                            foreground && current(run, credential) && customer == sdkCustomer
+                        }
+                        // Advance only after durable staging; restart safely replays from the start.
+                        recoveryAfter = page.next
+                    }
+                } else { recoveryOwner = null; recoveryAfter = null }
                 for (work in journal.due(session.account, sdkCustomer, now)) {
                     if (!foreground || !current(run, credential) || customer != sdkCustomer) break
                     val result = transport.verify(credential, session, work.receipt)

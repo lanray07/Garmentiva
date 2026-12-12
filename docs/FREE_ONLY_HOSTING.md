@@ -10,8 +10,8 @@ cap or a guarantee about unrelated projects on the shared account.
 ## Existing resources
 
 Keep the dedicated `garmentiva-billing-lat` Worker and EU D1 database on the
-existing Workers Free plan. No route, Access application, RVS secret or live user
-session is configured. The Zero Trust Free checkout was exited without submitting
+existing Workers Free plan. The QA HTTPS routes, Login with Amazon and approved
+encrypted RVS secret are configured; Access remains inactive. The Zero Trust Free checkout was exited without submitting
 it or checking the terms/overage authorizations. No subscription was activated.
 
 Cloudflare documents a Free Workers limit of 100,000 requests/day and 10 ms CPU

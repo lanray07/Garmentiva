@@ -348,7 +348,7 @@ personal app. All six passed. Earlier five-case/UI-three-case hashes and reports
 remain available; the latest configured APK/hash is retained separately.
 
 
-## RVS Cloud Sandbox receipt check � 12 December
+## RVS Cloud Sandbox receipt check — 12 December
 
 Three physical Fire App Tester cases passed. The store callback returned
 ALREADY_PURCHASED; restore recovered the existing transaction. Amazon Cloud
@@ -362,3 +362,28 @@ the configured production RVS key, live LAT receipts, trusted ownership or actua
 Premium delivery. Evidence: validation/rvs-cloud-sandbox. Purchases and unvalidated
 recognition remain disabled. The owner has requested submission; unresolved
 product, safety, identity and signing gates still prevent a truthful submission.
+
+
+## Authenticated outbox recovery staging — 12 December
+
+The Free Worker provides pending receipt hints through bounded cursor pages.
+Stale pending work remains discoverable, while access and acknowledgement still
+require fresh verification. The QA pump requires matching authenticated owner and
+SDK customer, stages hints in the encrypted journal, then advances pagination.
+Restart/page replay preserves backoff and cancellation tombstones. No entitlement,
+benefit delivery or FULFILLED/acknowledgement adapter is enabled.
+
+43 backend tests and 11 scoped Fire checks passed. The Fire run includes four new
+synthetic schema/queue cases, one actual authenticated unbound-outbox response,
+and six existing encrypted-transport regressions. Refreshed real Fire consent,
+callback and hosted sign-in passed before testing. A bound purchasing account
+has not been exercised. The deployment preserves the configured encrypted RVS
+secret, Free settings and inactive Access. Active Worker:
+ce2cdf62-d7d6-4024-95fd-586995908930. Evidence: validation/outbox-recovery.
+
+Trusted ownership/recovery, actual LAT receipts, durable Premium benefit delivery
+and verified fulfilment, independent safety-language/privacy review and release
+signing still prevent submission. Purchases and unvalidated recognition stay off.
+
+QA lint passed with zero errors and 129 warnings. The 16 native EN/FR
+screenshots and two icons also passed submission-asset validation.

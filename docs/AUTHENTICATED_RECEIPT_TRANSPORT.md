@@ -75,6 +75,11 @@ touch the personal app, export credentials or exercise real provider expiry.
 Live checks require the real signed-in, currently unbound QA account. No synthetic
 receipt is submitted as a real purchase or used to unlock a benefit.
 
+The QA pump also stages authenticated pending server rows through bounded outbox
+pagination. These are unverified hints, including stale pending rows; they cannot
+grant access or acknowledge delivery. See `OUTBOX_RECOVERY.md` for the contract,
+identity fences and remaining bound-account recovery test requirement.
+
 The approved RVS secret is configured server-side. Still required: trusted
 operator ownership binding/recovery,
 actual LAT receipts, real Premium benefit delivery and idempotent fulfilment,

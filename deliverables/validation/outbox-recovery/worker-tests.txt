@@ -1,0 +1,59 @@
+
+> garmentiva-billing-worker@0.1.0 test
+> node --test test/*.test.js
+
+(node:19760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ LWA identity requires exact audience and grants no Premium without reviewed binding (402.5626ms)
+✔ default runtime transport preserves the global fetch receiver (45.143ms)
+✔ client account handle is stable, issuer-bound and changes with authenticated owner (26.4282ms)
+✔ LWA rejects audience (9.0017ms)
+✔ LWA rejects issuer (28.2546ms)
+✔ LWA rejects expired (8.0103ms)
+✔ LWA rejects string expiry (7.2915ms)
+✔ LWA rejects unbounded expiry (17.8083ms)
+✔ LWA rejects subject (9.3956ms)
+✔ LWA rejects provider error (21.0374ms)
+✔ LWA transport errors, redirects, oversized bodies and forged bearer fail closed (16.7248ms)
+✔ provider outage is retryable without leaking response bodies or credential URLs (62.8338ms)
+✔ LWA provider/configuration/production switch cannot bypass validation (22.1339ms)
+✔ LWA pre-provider pilot throttle stops calls even for otherwise valid tokens (79.2772ms)
+✔ reviewed LWA account still needs RVS verification before durable grant and acknowledgement (103.9094ms)
+✔ malformed JSON is rejected before spending provider work (3.8031ms)
+✔ HTTPS relay contains only fixed app link, localized text and no external content (28.9778ms)
+✔ HTTPS relay rejects duplicate, injected, unsolicited and open-redirect parameters (48.5856ms)
+✔ relay return/error copy covers 17 locales with RTL and reliable fallback (83.802ms)
+(node:6676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified LAT grant, persistent pending outbox and idempotent client acknowledgement (473.7933ms)
+✔ rejects invalid issuer before RVS (52.7055ms)
+✔ rejects invalid audience before RVS (30.5653ms)
+✔ rejects invalid expiry before RVS (55.1033ms)
+✔ rejects invalid not-before before RVS (23.76ms)
+✔ rejects invalid service identity before RVS (49.7265ms)
+✔ requires runtime Access context and cryptographically valid JWT (47.7952ms)
+✔ unbound account and client-selected customer cannot claim (78.7865ms)
+✔ receipt cannot move to a second reviewed account (62.3051ms)
+✔ revocation tombstone cancels outbox and survives delayed success (40.481ms)
+✔ stale grants cannot authorize access or fulfilment (39.7698ms)
+✔ outbox recovery is bounded, ordered and isolated by account and cursor (173.5622ms)
+✔ outbox rejects malformed cursors and hides revoked or acknowledged work (152.0536ms)
+✔ maximum escaped identifiers fit the bounded outbox response budget (41.2495ms)
+✔ corrupt outbox identifiers fail without exporting malformed recovery work (9.7911ms)
+✔ outbox enforces its encoded byte budget for unusual stored Unicode (32.5208ms)
+✔ failed storage commit never grants access (33.9061ms)
+✔ binding removed during verification cannot receive a late grant (32.9882ms)
+✔ rate limit is persisted and bindings immutable (301.0706ms)
+✔ sandbox uses sandbox endpoint; production and LAT test markers isolated (50.4737ms)
+✔ transport errors are redacted and never grant (15.8537ms)
+✔ unconfigured Worker and oversized requests fail closed (42.2944ms)
+✔ authenticated session is separate from purchases and does not need an RVS secret (17.4301ms)
+✔ malformed dates, product identities and missing cancellation state fail closed (0.6374ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3474.067

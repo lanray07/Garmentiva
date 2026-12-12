@@ -102,5 +102,13 @@ internal class QaBillingTransport {
             else -> Verification(Decision.RETRY)
         }
     }
+    /** No acknowledgement, delivery or entitlement is implied by an outbox row. */
+    fun outbox(credential: QaBillingCredential, session: QaBillingSession, after: String? = null): QaOutboxPage? {
+        if (after != null && !QaOutboxPage.validId(after)) return null
+        val request = JSONObject().also { if (after != null) it.put("after", after) }
+        val response = post(credential, "/v1/fulfilments", request) ?: return null
+        if (response.status != 200) return null
+        return QaOutboxPage.parse(response.body, session, after)
+    }
     companion object { const val SKU = "garmentiva_premium_lifetime" }
 }

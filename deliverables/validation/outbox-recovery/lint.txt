@@ -1,0 +1,102 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :amazon-iap:preBuild UP-TO-DATE
+> Task :amazon-iap:preDebugBuild UP-TO-DATE
+> Task :amazon-iap:mergeDebugJniLibFolders UP-TO-DATE
+> Task :amazon-iap:mergeDebugNativeLibs NO-SOURCE
+> Task :amazon-iap:stripDebugDebugSymbols NO-SOURCE
+> Task :amazon-iap:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :amazon-iap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:generateDebugResValues UP-TO-DATE
+> Task :amazon-iap:generateDebugResources UP-TO-DATE
+> Task :amazon-iap:packageDebugResources UP-TO-DATE
+> Task :amazon-iap:parseDebugLocalResources UP-TO-DATE
+> Task :amazon-iap:generateDebugRFile UP-TO-DATE
+> Task :amazon-iap:compileDebugKotlin UP-TO-DATE
+> Task :amazon-iap:extractDebugAnnotations
+> Task :amazon-iap:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :amazon-iap:mergeDebugShaders UP-TO-DATE
+> Task :amazon-iap:compileDebugShaders NO-SOURCE
+> Task :amazon-iap:generateDebugAssets UP-TO-DATE
+> Task :amazon-iap:mergeDebugAssets UP-TO-DATE
+> Task :amazon-iap:javaPreCompileDebug UP-TO-DATE
+> Task :amazon-iap:compileDebugJavaWithJavac NO-SOURCE
+> Task :amazon-iap:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :amazon-iap:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :amazon-iap:prepareDebugArtProfile UP-TO-DATE
+> Task :amazon-iap:prepareLintJarForPublish UP-TO-DATE
+> Task :amazon-iap:processDebugManifest UP-TO-DATE
+> Task :amazon-iap:processDebugJavaRes UP-TO-DATE
+> Task :amazon-iap:mergeDebugJavaResource UP-TO-DATE
+> Task :amazon-iap:syncDebugLibJars
+> Task :amazon-iap:writeDebugAarMetadata UP-TO-DATE
+> Task :amazon-iap:bundleDebugLocalLintAar
+> Task :amazon-iap:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :amazon-iap:createFullJarDebug
+> Task :amazon-iap:preDebugAndroidTestBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :amazon-iap:writeDebugLintModelMetadata UP-TO-DATE
+> Task :amazon-iap:generateDebugAndroidTestLintModel
+> Task :amazon-iap:extractProguardFiles UP-TO-DATE
+> Task :amazon-iap:generateDebugLintModel
+> Task :amazon-iap:preDebugUnitTestBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugUnitTestLintModel
+> Task :amazon-iap:lintAnalyzeDebug
+> Task :amazon-iap:lintAnalyzeDebugAndroidTest
+> Task :amazon-iap:lintAnalyzeDebugUnitTest
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :amazon-iap:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:compileDebugLibraryResources UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preQaBuild UP-TO-DATE
+> Task :app:checkQaAarMetadata UP-TO-DATE
+> Task :app:generateQaResValues UP-TO-DATE
+> Task :app:mapQaSourceSetPaths UP-TO-DATE
+> Task :app:generateQaResources UP-TO-DATE
+> Task :app:mergeQaResources UP-TO-DATE
+> Task :app:packageQaResources UP-TO-DATE
+> Task :app:parseQaLocalResources UP-TO-DATE
+> Task :app:createQaCompatibleScreenManifests UP-TO-DATE
+> Task :amazon-iap:extractDeepLinksDebug UP-TO-DATE
+> Task :app:extractDeepLinksQa UP-TO-DATE
+> Task :app:processQaMainManifest UP-TO-DATE
+> Task :app:processQaManifest UP-TO-DATE
+> Task :app:processQaManifestForPackage UP-TO-DATE
+> Task :app:processQaResources UP-TO-DATE
+> Task :app:kspQaKotlin UP-TO-DATE
+> Task :app:compileQaKotlin UP-TO-DATE
+> Task :app:javaPreCompileQa UP-TO-DATE
+> Task :app:compileQaJavaWithJavac UP-TO-DATE
+> Task :app:bundleQaClassesToCompileJar UP-TO-DATE
+> Task :app:preQaAndroidTestBuild SKIPPED
+> Task :app:generateQaAndroidTestResValues UP-TO-DATE
+> Task :app:generateQaAndroidTestLintModel
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generateQaLintReportModel
+> Task :app:preQaUnitTestBuild UP-TO-DATE
+> Task :app:generateQaUnitTestLintModel
+> Task :app:lintAnalyzeQa
+> Task :app:lintAnalyzeQaAndroidTest
+> Task :app:lintAnalyzeQaUnitTest
+
+> Task :app:lintReportQa
+Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-qa.html
+
+> Task :app:lintQa
+
+[Incubating] Problems report is available at: file:///D:/App%20Projects/Garmentiva/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 7m 24s
+67 actionable tasks: 18 executed, 49 up-to-date

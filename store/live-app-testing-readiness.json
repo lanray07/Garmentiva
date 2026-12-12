@@ -29,13 +29,14 @@
     "Owner-approved existing RVS key stored as encrypted Worker secret; dashboard reload and CLI presence confirmed without exporting the value",
     "17 QA privacy translations regenerated and validated; all remain unreviewed",
     "Local expired-credential regression passes: pending receipt work retained; original encrypted QA fixtures restored",
-    "Three physical Fire App Tester cases passed, including actual restored receipt validation by RVS Cloud Sandbox; this does not validate the production key or LAT"
+    "Three physical Fire App Tester cases passed, including actual restored receipt validation by RVS Cloud Sandbox; this does not validate the production key or LAT",
+    "Bounded authenticated pending-outbox recovery staging installed; 43 Worker tests and 11 scoped Fire cases pass, including live empty outbox for unbound account"
   ],
   "blocking": [
     "Actual token expiry, different-account switching, quota/CPU validation and remote retention/deletion review remain; basic Fire sign-in/hosted validation/restart now pass",
     "Trusted customer binding and valid live LAT/RVS receipts not yet verified",
     "Independent Amazon customer ownership binding and recovery protocol required",
-    "QA authenticated transport and encrypted foreground retry are installed; real SDK-to-RVS, outbox recovery and Premium delivery/fulfilment remain unvalidated",
+    "QA authenticated transport and encrypted foreground retry are installed; real SDK-to-RVS, bound-account outbox recovery and Premium delivery/fulfilment remain unvalidated",
     "Advertised Premium benefits and idempotent actual delivery not validated",
     "Final commercial Premium benefit copy/review and required authorized IAP test publication state incomplete",
     "SDK/backend privacy, retention and deletion review incomplete",
@@ -64,5 +65,6 @@
   "cost_policy": "docs/FREE_ONLY_HOSTING.md",
   "owner_requested_finish_and_submit": true,
   "latest_submission_preflight": "deliverables/validation/authenticated-receipt-transport/summary.json",
-  "rvs_cloud_sandbox_evidence": "deliverables/validation/rvs-cloud-sandbox/summary.json"
+  "rvs_cloud_sandbox_evidence": "deliverables/validation/rvs-cloud-sandbox/summary.json",
+  "outbox_recovery_evidence": "deliverables/validation/outbox-recovery/summary.json"
 }

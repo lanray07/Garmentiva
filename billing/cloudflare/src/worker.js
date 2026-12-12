@@ -6,6 +6,7 @@ const SKU = 'garmentiva_premium_lifetime';
 const FRESHNESS = 300_000;
 const keySets = new Map();
 const validText = (value) => typeof value === 'string' && value.trim().length > 0 && value.length <= 4096;
+const validOutboxId = (value) => validText(value) && !/[\x00-\x1f\x7f]/.test(value);
 const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 
@@ -99,12 +100,31 @@ async function dispatch(path, body, account, env, now, transport) {
     mode, account, customer, SKU, fresh, mode, account, customer).first();
     return reply(200, { environment: mode, active: !!binding && active, ...clientBinding });
   }
-  if (path === '/v1/fulfilments' && empty) {
+  if (path === '/v1/fulfilments') {
+    const pageRequest = body && typeof body === 'object' && !Array.isArray(body) &&
+      Object.keys(body).length === 1 && Object.hasOwn(body, 'after') && validOutboxId(body.after);
+    if (!empty && !pageRequest) return reply(400, { state: 'INVALID_REQUEST' });
+    const after = empty ? '' : body.after;
+    // Pending rows are recovery hints, including stale rows. Every recovered
+    // receipt must pass fresh RVS verification before delivery/acknowledgement.
+    // One row per page bounds JSON below the Android 64 KiB response budget even
+    // with a repeated receipt cursor and maximum UTF-8 identifiers. Reject control
+    // characters to match the Android journal contract. Read one lookahead.
+    if (binding && !validOutboxId(customer)) return reply(503, { state: 'RETRY' });
     const rows = binding ? await stmt(`SELECT receipt,sku FROM verified_grants WHERE environment=? AND account=? AND customer=?
-      AND state='ACTIVE' AND acknowledgement='PENDING' AND verified_at>=?
-      AND EXISTS(SELECT 1 FROM customer_bindings WHERE environment=? AND account=? AND customer=?)`,
-    mode, account, customer, fresh, mode, account, customer).all() : { results: [] };
-    return reply(200, { environment: mode, receipts: rows.results, ...clientBinding });
+      AND state='ACTIVE' AND acknowledgement='PENDING' AND receipt>?
+      AND EXISTS(SELECT 1 FROM customer_bindings WHERE environment=? AND account=? AND customer=?)
+      ORDER BY receipt COLLATE BINARY LIMIT 2`,
+    mode, account, customer, after, mode, account, customer).all() : { results: [] };
+    const page = rows.results.slice(0, 1);
+    if (page.some(row => !validOutboxId(row.receipt) || row.sku !== SKU)) return reply(503, { state: 'RETRY' });
+    const response = { environment: mode, receipts: page, next: rows.results.length > 1 ? page[0].receipt : null,
+      requires_verification: true, ...clientBinding };
+    // JSON also escapes malformed lone surrogates. Enforce the wire budget rather
+    // than relying on a character-count estimate for unusual stored identifiers.
+    if (new TextEncoder().encode(JSON.stringify(response)).byteLength > 65_536)
+      return reply(503, { state: 'RETRY' });
+    return reply(200, response);
   }
   if (!['/v1/receipts/verify', '/v1/fulfilments/ack'].includes(path)) return reply(404, { state: 'NOT_FOUND' });
   if (!body || Array.isArray(body) || Object.keys(body).length !== 1 || !validText(body.receipt))

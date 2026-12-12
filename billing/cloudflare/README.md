@@ -8,7 +8,7 @@ Login with Amazon (LWA), with public-client PKCE in isolated Android QA. See
 ## Actual staging
 
 A dedicated EU D1 database is migrated. Worker version
-`ec1c23a8-714a-4862-b5ca-4c192eb6f103` is deployed at
+`ce2cdf62-d7d6-4024-95fd-586995908930` is deployed at
 `https://garmentiva-billing-lat.lanraybanks.workers.dev` with the saved dedicated
 Amazon QA public client. Previews/observability remain disabled. No LWA client secret is used. The owner
 approved storing the existing RVS key as an encrypted Worker secret; its value
@@ -39,7 +39,8 @@ no public route creates or moves them.
 
 POST JSON endpoints are `/v1/session`, `/v1/receipts/verify`, `/v1/entitlement`,
 `/v1/fulfilments` and `/v1/fulfilments/ack`. Verify/ack accept exactly
-`{"receipt":"..."}`; the others accept `{}`. Session validation needs no RVS
+`{"receipt":"..."}`; session/entitlement accept `{}`. Outbox accepts
+`{}` or a validated `{"after":"receipt"}` continuation. Session validation needs no RVS
 secret and cannot grant Premium. Invalid/oversized JSON rejects before identity
 provider work. RVS uses the environment pinned in server configuration, never a
 client-selected mode/customer/SKU. LAT requires beta receipts from live RVS;
@@ -54,8 +55,8 @@ D1 primary-first sessions and atomic batch transactions maintain immutable
 reviewed bindings, durable grants, revocation tombstones and a pending fulfilment
 outbox. Five-minute grant freshness remains mandatory. `CLIENT_REPORTED` means
 the client reports calling Amazon's void fulfilment notifier after actual durable
-benefit delivery; it is not an Amazon acknowledgement. Android transport/delivery
-adapters and real FULFILLED/RVS evidence remain missing.
+benefit delivery; it is not an Amazon acknowledgement. QA Android transport is installed; actual benefit delivery
+adapters and real FULFILLED/LAT RVS evidence remain missing.
 
 ## Local checks
 
@@ -97,3 +98,16 @@ only. The active version includes the previous code plus that secret binding.
 No actual LAT/RVS receipt, Premium benefit or fulfilment has passed. Purchases and
 unvalidated recognition stay off. See `AUTHENTICATED_RECEIPT_TRANSPORT.md` in docs
 and `deliverables/validation/authenticated-receipt-transport` from repository root.
+
+## Pending outbox recovery follow-up
+
+The Free Worker now returns one authenticated recovery hint per page, with a
+validated continuation cursor. Stale pending rows remain discoverable but require
+fresh RVS verification; listing cannot refresh entitlement or acknowledge work.
+The QA foreground pump stages matching customer/owner hints in its encrypted
+journal before advancing. See `docs/OUTBOX_RECOVERY.md` from the repository root.
+43 Worker tests and 11 scoped Fire checks passed (four new synthetic recovery
+cases, one live unbound-outbox check and six prior transport regressions).
+Bound purchasing-account recovery, real Premium delivery and fulfilment remain
+unvalidated. No binding, purchase, benefit, acknowledgement or submission occurred.
+The RVS secret name/type remains present after deployment; its value was not read.

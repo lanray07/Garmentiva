@@ -130,8 +130,81 @@ test('stale grants cannot authorize access or fulfilment', async (t) => {
   const freshToken = await token('account', { exp: f.now / 1000 + 60 });
   const options = { token: freshToken };
   assert.equal((await f.send('/v1/entitlement', {}, options)).body.active, false);
-  assert.deepEqual((await f.send('/v1/fulfilments', {}, options)).body.receipts, []);
+  // Stale pending work remains discoverable, but is only a re-verification hint.
+  const recovery = (await f.send('/v1/fulfilments', {}, options)).body;
+  assert.deepEqual(recovery.receipts, [{ receipt: 'receipt', sku: SKU }]);
+  assert.equal(recovery.requires_verification, true);
   assert.equal((await f.send('/v1/fulfilments/ack', undefined, options)).status, 409);
+});
+
+test('outbox recovery is bounded, ordered and isolated by account and cursor', async (t) => {
+  const f = await fixture(t);
+  for (const receipt of ['c', 'a', 'b']) {
+    f.body.receiptId = receipt;
+    assert.equal((await f.send(undefined, { receipt })).status, 200);
+  }
+  f.bind('other', 'other-customer');
+  const other = await f.send('/v1/fulfilments', {}, { token: await token('other') });
+  assert.deepEqual(other.body.receipts, []); assert.equal(other.body.next, null);
+  let after;
+  const found = [];
+  for (let i = 0; i < 3; i++) {
+    const page = (await f.send('/v1/fulfilments', after ? { after } : {})).body;
+    assert.equal(page.requires_verification, true);
+    assert.equal(page.receipts.length, 1);
+    found.push(page.receipts[0].receipt);
+    after = page.next;
+  }
+  assert.deepEqual(found, ['a', 'b', 'c']); assert.equal(after, null);
+  assert.deepEqual((await f.send('/v1/fulfilments', { after: 'z' })).body.receipts, []);
+  assert.equal(f.sqlite.prepare("SELECT count(*) AS n FROM verified_grants WHERE acknowledgement='PENDING'").get().n, 3);
+  assert.equal(f.calls.length, 3); // Listing recovery hints never calls RVS or acknowledges.
+});
+
+test('outbox rejects malformed cursors and hides revoked or acknowledged work', async (t) => {
+  const f = await fixture(t); await f.send();
+  for (const body of [{ after: '' }, { after: null }, { after: 1 }, { after: 'x\n' }, { after: 'x', customer: 'forged' }, []])
+    assert.equal((await f.send('/v1/fulfilments', body)).status, 400);
+  f.body.cancelDate = NOW - 1; await f.send();
+  const page = (await f.send('/v1/fulfilments', {})).body;
+  assert.deepEqual(page.receipts, []); assert.equal(page.next, null);
+  assert.equal((await f.send('/v1/fulfilments', {}, { token: await token('unbound') })).body.customer, null);
+});
+
+test('maximum escaped identifiers fit the bounded outbox response budget', async (t) => {
+  const f = await fixture(t);
+  f.sqlite.exec('DELETE FROM customer_bindings');
+  const customer = '"'.repeat(4095) + 'x';
+  f.bind('account', customer);
+  for (const suffix of ['a', 'b']) f.sqlite.prepare('INSERT INTO verified_grants VALUES (?,?,?,?,?,?,?,?)')
+    .run('lat', '\\'.repeat(4095) + suffix, principal('account'), customer, SKU, 'ACTIVE', NOW, 'PENDING');
+  const page = (await f.send('/v1/fulfilments', {})).body;
+  assert.equal(page.receipts.length, 1);
+  assert.equal(page.next, page.receipts[0].receipt);
+  assert.ok(Buffer.byteLength(JSON.stringify(page)) < 65_536);
+});
+
+test('corrupt outbox identifiers fail without exporting malformed recovery work', async (t) => {
+  const f = await fixture(t);
+  f.sqlite.prepare('INSERT INTO verified_grants VALUES (?,?,?,?,?,?,?,?)')
+    .run('lat', 'invalid\nreceipt', principal('account'), 'amazon-customer', SKU, 'ACTIVE', NOW, 'PENDING');
+  assert.deepEqual(await f.send('/v1/fulfilments', {}), { status: 503, body: { state: 'RETRY' } });
+});
+
+test('outbox enforces its encoded byte budget for unusual stored Unicode', async (t) => {
+  const f = await fixture(t);
+  f.sqlite.exec('DELETE FROM customer_bindings');
+  // SQLite normalizes lone surrogates, so use valid BMP characters for the
+  // real stored query and confirm actual wire bytes including repeated cursor.
+  const customer = '\u4e00'.repeat(4096);
+  f.bind('account', customer);
+  for (const suffix of ['a', 'b']) f.sqlite.prepare('INSERT INTO verified_grants VALUES (?,?,?,?,?,?,?,?)')
+    .run('lat', '\u4e01'.repeat(4095) + suffix, principal('account'), customer, SKU, 'ACTIVE', NOW, 'PENDING');
+  const result = await f.send('/v1/fulfilments', {});
+  assert.equal(result.status, 200);
+  assert.equal(result.body.receipts.length, 1);
+  assert.equal(result.body.next, result.body.receipts[0].receipt);
+  assert.ok(Buffer.byteLength(JSON.stringify(result.body)) <= 65_536);
 });
 
 test('failed storage commit never grants access', async (t) => {
