@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "worker_version": "7b46e0ea-b8e9-47e8-bad0-9b04210ace6e",
+  "local_synthetic_backend_tests": 49,
+  "failures": 0,
+  "hosted_negative_checks": 4,
+  "rvs_secret_name_presence_confirmed": true,
+  "secret_value_read": false,
+  "remote_customer_bindings": 0,
+  "remote_verified_grants": 0,
+  "live_authenticated_billing_validation": false,
+  "paid_services_or_overages_authorized": false,
+  "recognition_enabled": false,
+  "purchases_enabled": false,
+  "submission_ready": false,
+  "source_lf_sha256": {
+    "billing/cloudflare/src/worker.js": "ca1e66457a6e9ad76b7fff1b6af8ef3f2275a24bc6865705064d500ea312de3a",
+    "billing/cloudflare/src/lwa.js": "ad462e118e4def4e568289e462d0b2ba57404a78da9f6e2187c5db15519a6414",
+    "billing/cloudflare/test/worker.test.js": "436c32b56e9f3bd75bdaede7e9749637291b7d9c14f896a181ad498d52bd8f2b"
+  }
+}

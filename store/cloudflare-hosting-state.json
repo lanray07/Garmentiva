@@ -15,7 +15,7 @@
     "verified_grants"
   ],
   "worker_name": "garmentiva-billing-lat",
-  "uploaded_version_id": "ce2cdf62-d7d6-4024-95fd-586995908930",
+  "uploaded_version_id": "7b46e0ea-b8e9-47e8-bad0-9b04210ace6e",
   "worker_targets_deployed": true,
   "access_activated": false,
   "access_configuration_applied": false,
@@ -57,5 +57,7 @@
   "encrypted_qa_foreground_receipt_retry_installed": true,
   "live_receipt_transport_evidence": "deliverables/validation/authenticated-receipt-transport",
   "authenticated_pending_outbox_staging_installed": true,
-  "outbox_recovery_evidence": "deliverables/validation/outbox-recovery"
+  "outbox_recovery_evidence": "deliverables/validation/outbox-recovery",
+  "previous_worker_version": "ce2cdf62-d7d6-4024-95fd-586995908930",
+  "receipt_freshness_update_evidence": "deliverables/validation/receipt-freshness"
 }

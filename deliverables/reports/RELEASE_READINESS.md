@@ -31,6 +31,24 @@ device/voice/accessibility testing and privacy review also remain open. No paid
 service or overage is authorized. No binary upload or commercial submission has
 been made.
 
+## Scanner and billing update - 12 December 2026
+
+Actual host CPU inference now runs the pinned text recognizer on eight generated
+crops. A crop removing "DO NOT" returned "WASH" with a high CTC score. This
+illustrates missing context, not validated scanner accuracy or a model reading
+visible pixels incorrectly. No care instruction was generated. Symbols, garment
+holdout data, rights, Fire inference and acceptance thresholds remain unvalidated;
+recognition stays disabled. See `../../docs/OCR_HOST_FEASIBILITY.md`.
+
+The Free LAT Worker was updated to `7b46e0ea-b8e9-47e8-bad0-9b04210ace6e`.
+Future-dated grants now fail freshness checks. All 49 synthetic backend cases,
+including an interleaved revocation race, pass; four hosted rejection checks pass.
+The existing encrypted secret name is present; its value was not read. Aggregate
+remote readback still shows zero bindings and grants. No real LAT receipt,
+benefit delivery, purchase or fulfilment was performed. See
+`../../docs/RECEIPT_FRESHNESS.md`. All 17 launch languages and other commercial
+gates remain required. No store submission was made.
+
 ## Historical baseline — 11 December 2026
 
 The table and dated updates below preserve earlier evidence; later updates supersede their counts and implementation status.

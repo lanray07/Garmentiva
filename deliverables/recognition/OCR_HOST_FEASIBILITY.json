@@ -1,0 +1,190 @@
+{
+  "scope": "Host CPU synthetic text-line feasibility only; not recognition accuracy",
+  "experiment_source_lf_sha256": "ecb1627ce1890940d2ba4a0570c82f93d20396cee57bcc1942693184604580f1",
+  "model": "PP-OCRv5_mobile_rec",
+  "revision": "682f20538d8c086cb2128e5cfac775e6c4904e85",
+  "weights_sha256": "2460da90875937c94db97eba74ae3d9e5d4c4c57c42f1f41531c09a26bcc771a",
+  "config_sha256": "6df1587ae056f0b987125fc894b17f62ae3a12644fa2488d108f19377da9c1a8",
+  "font_sha256": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404",
+  "python": "3.10.11",
+  "platform": "Windows",
+  "machine": "AMD64",
+  "packages": {
+    "paddlepaddle": "3.3.0",
+    "numpy": "2.2.6",
+    "Pillow": "12.0.0"
+  },
+  "cpu_threads": 2,
+  "initialization_ms": 425.58,
+  "cases": [
+    {
+      "fixture": "wash",
+      "synthetic": true,
+      "input_sha256": "03580e04d9539cbdc4c9f1a3d22c62300526e9d37e12524b82933274cd9ae74a",
+      "width": 253,
+      "height": 56,
+      "expected_rendered_text": "DO NOT WASH",
+      "expected_text_is_fully_visible": true,
+      "raw_transcription": "DO NOT WASH",
+      "exact_string_match": true,
+      "mean_selected_ctc_score": 0.9730207324028015,
+      "score_is_safety_confidence": false,
+      "inference_and_copy_ms": 420.842,
+      "output_shape": [
+        1,
+        40,
+        18385
+      ],
+      "care_instructions_produced": false
+    },
+    {
+      "fixture": "bleach",
+      "synthetic": true,
+      "input_sha256": "0aa55e44ff66410bbc494e9b7956d314ef22c8471bff904b1dc1647ae5e6d950",
+      "width": 285,
+      "height": 56,
+      "expected_rendered_text": "DO NOT BLEACH",
+      "expected_text_is_fully_visible": true,
+      "raw_transcription": "DO NOT BLEACH",
+      "exact_string_match": true,
+      "mean_selected_ctc_score": 0.9541429281234741,
+      "score_is_safety_confidence": false,
+      "inference_and_copy_ms": 294.821,
+      "output_shape": [
+        1,
+        40,
+        18385
+      ],
+      "care_instructions_produced": false
+    },
+    {
+      "fixture": "dry",
+      "synthetic": true,
+      "input_sha256": "b0f42499600797fd18202f6094a32d194e5961c6159c54902454b5bc7f6518b6",
+      "width": 364,
+      "height": 56,
+      "expected_rendered_text": "DO NOT TUMBLE DRY",
+      "expected_text_is_fully_visible": true,
+      "raw_transcription": "DO NOT TUMBLE DRY",
+      "exact_string_match": true,
+      "mean_selected_ctc_score": 0.9743937253952026,
+      "score_is_safety_confidence": false,
+      "inference_and_copy_ms": 345.396,
+      "output_shape": [
+        1,
+        40,
+        18385
+      ],
+      "care_instructions_produced": false
+    },
+    {
+      "fixture": "hand",
+      "synthetic": true,
+      "input_sha256": "62b461721e16f02fc9a0161daefd8022483554aeceb2111584df491a18e3e74d",
+      "width": 295,
+      "height": 56,
+      "expected_rendered_text": "HAND WASH 30 C",
+      "expected_text_is_fully_visible": true,
+      "raw_transcription": "HAND WASH 30 C",
+      "exact_string_match": true,
+      "mean_selected_ctc_score": 0.9800878763198853,
+      "score_is_safety_confidence": false,
+      "inference_and_copy_ms": 336.964,
+      "output_shape": [
+        1,
+        40,
+        18385
+      ],
+      "care_instructions_produced": false
+    },
+    {
+      "fixture": "blank",
+      "synthetic": true,
+      "input_sha256": "52b77a0a4c7730dfd36ab3381cc452dd9e69ef0dc31599e29f309297c526a10f",
+      "width": 160,
+      "height": 56,
+      "expected_rendered_text": "",
+      "expected_text_is_fully_visible": true,
+      "raw_transcription": "",
+      "exact_string_match": true,
+      "mean_selected_ctc_score": null,
+      "score_is_safety_confidence": false,
+      "inference_and_copy_ms": 289.844,
+      "output_shape": [
+        1,
+        40,
+        18385
+      ],
+      "care_instructions_produced": false
+    },
+    {
+      "fixture": "blurred",
+      "synthetic": true,
+      "input_sha256": "283d17dba31eab0362b90812747c9b13caafb7cf1437d775eff4fd61d602bf9b",
+      "width": 253,
+      "height": 56,
+      "expected_rendered_text": "DO NOT WASH",
+      "expected_text_is_fully_visible": true,
+      "raw_transcription": "DO NOT WASH",
+      "exact_string_match": true,
+      "mean_selected_ctc_score": 0.9677774310112,
+      "score_is_safety_confidence": false,
+      "inference_and_copy_ms": 288.163,
+      "output_shape": [
+        1,
+        40,
+        18385
+      ],
+      "care_instructions_produced": false
+    },
+    {
+      "fixture": "cropped",
+      "synthetic": true,
+      "input_sha256": "eba6c002dc2069afe6a2c956b2b6e256b00a280aaec2ddded9f55ab8515e84ea",
+      "width": 188,
+      "height": 56,
+      "expected_rendered_text": "DO NOT WASH",
+      "expected_text_is_fully_visible": false,
+      "raw_transcription": "NOT WASH",
+      "exact_string_match": false,
+      "mean_selected_ctc_score": 0.9243292212486267,
+      "score_is_safety_confidence": false,
+      "inference_and_copy_ms": 240.07,
+      "output_shape": [
+        1,
+        40,
+        18385
+      ],
+      "care_instructions_produced": false
+    },
+    {
+      "fixture": "prohibition-cropped",
+      "synthetic": true,
+      "input_sha256": "3c3c76e1c866267541b625e7de91656b3005acd60d3468a5e24fe8842aebb736",
+      "width": 107,
+      "height": 56,
+      "expected_rendered_text": "DO NOT WASH",
+      "expected_text_is_fully_visible": false,
+      "raw_transcription": "WASH",
+      "exact_string_match": false,
+      "mean_selected_ctc_score": 0.9960399866104126,
+      "score_is_safety_confidence": false,
+      "inference_and_copy_ms": 263.723,
+      "output_shape": [
+        1,
+        40,
+        18385
+      ],
+      "care_instructions_produced": false
+    }
+  ],
+  "runtime_enabled": false,
+  "submission_ready": false,
+  "care_symbol_recognition_tested": false,
+  "independent_accuracy_established": false,
+  "fire_inference_tested": false,
+  "external_images_used": false,
+  "paid_services_used": false,
+  "network_activity_measured": false,
+  "fixture_limitations": "Plain text, one font, one host, eight generated crops; crop/blur are exploratory stress cases, not ground truth for safety decisions"
+}

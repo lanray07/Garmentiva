@@ -11,7 +11,7 @@ and restart now pass. Live RVS remains unvalidated; LAT remains blocked.
 - Existing account observed on Workers Free. No upgrade, payment or overage authorization.
 - Dedicated EU D1 `garmentiva-billing-lat`, ID `6e0edf3b-44d9-46bd-9dba-942f55520503`,
   EEUR; migration 0001 applied.
-- Worker version `ce2cdf62-d7d6-4024-95fd-586995908930` is deployed at
+- Worker version `7b46e0ea-b8e9-47e8-bad0-9b04210ace6e` is deployed at
   `https://garmentiva-billing-lat.lanraybanks.workers.dev`.
 - `amazon-lwa` is LAT-only. Public client and exact HTTPS callback match the saved
   QA profile. Previews/observability remain disabled. No client secret was revealed.

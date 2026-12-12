@@ -137,6 +137,35 @@ test('stale grants cannot authorize access or fulfilment', async (t) => {
   assert.equal((await f.send('/v1/fulfilments/ack', undefined, options)).status, 409);
 });
 
+test('future-dated stored grants cannot authorize access or acknowledgement', async (t) => {
+  const f = await fixture(t); await f.send();
+  f.sqlite.prepare('UPDATE verified_grants SET verified_at=?').run(NOW + 1);
+  assert.equal((await f.send('/v1/entitlement', {})).body.active, false);
+  assert.equal((await f.send('/v1/fulfilments/ack')).status, 409);
+  // Recovery is a hint, never a grant. Actual re-verification repairs freshness.
+  assert.equal((await f.send('/v1/fulfilments', {})).body.requires_verification, true);
+  assert.equal((await f.send()).body.state, 'ACTIVE');
+  assert.equal((await f.send('/v1/entitlement', {})).body.active, true);
+});
+
+test('an in-flight successful RVS response cannot undo a newer revocation', async (t) => {
+  const f = await fixture(t);
+  let release, observed;
+  const started = new Promise(resolve => { observed = resolve; });
+  const oldBody = structuredClone(f.body);
+  f.response = () => { observed(); return new Promise(resolve => { release = resolve; }); };
+  const delayed = f.send();
+  await started;
+  delete f.response;
+  f.body.cancelDate = NOW - 100;
+  assert.equal((await f.send()).body.state, 'REVOKED');
+  release(Response.json(oldBody));
+  assert.equal((await delayed).body.state, 'REVOKED');
+  assert.equal((await f.send('/v1/entitlement', {})).body.active, false);
+  assert.equal((await f.send('/v1/fulfilments/ack')).status, 409);
+  assert.deepEqual((await f.send('/v1/fulfilments', {})).body.receipts, []);
+});
+
 test('outbox recovery is bounded, ordered and isolated by account and cursor', async (t) => {
   const f = await fixture(t);
   for (const receipt of ['c', 'a', 'b']) {

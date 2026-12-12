@@ -42,3 +42,14 @@ This review established commercially permissible **licensing options**, actionab
 ## Subsequent pinned OCR intake
 
 `scripts/acquire_ocr_candidate.py` downloaded the two recommended exact Paddle revisions from the publisher's public Hugging Face repositories. For each, it retained the model card, configuration and inference files under ignored `recognition/candidate-assets/`, checked published sizes, verified weight SHA-256 against the repository LFS metadata and checked the pinned publisher Apache-2.0 declaration. Public hashes/source URLs are in `deliverables/recognition/OCR_CANDIDATE_ACQUISITION.json`. No inference runtime was installed or executed, no symbol dataset was downloaded and no model was enabled. Preserve upstream notices and complete runtime/conversion/dependency review before redistribution or a Fire trial. Text OCR cannot supply automatic care permission.
+
+
+## Local CPU execution - 12 December 2026
+
+The pinned mobile text recognizer has subsequently executed on eight generated
+text-line crops using an isolated free CPU runtime. This is a host feasibility
+experiment, not Fire deployment, a care-symbol model or an independent accuracy
+study. Removing "DO NOT" from an input produced "WASH" with a high transcription
+score; completeness and safety cannot be inferred from that score. No recognition
+adapter was enabled. See [experiment details](OCR_HOST_FEASIBILITY.md) and the
+retained raw outputs/runtime wheel identities under `deliverables/recognition/`.

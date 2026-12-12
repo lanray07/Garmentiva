@@ -1,0 +1,38 @@
+{
+  "version": "7b46e0ea-b8e9-47e8-bad0-9b04210ace6e",
+  "scope": "Public rejection checks only; no login, binding, RVS receipt or grant",
+  "initial_probe": "Default Python user agent rejected by edge with HTTP 403/error 1010; no edge settings changed",
+  "probe_user_agent": "Garmentiva-QA/0.5.0",
+  "checks": [
+    {
+      "case": "get-session",
+      "http_status": 405,
+      "expected_status": 405,
+      "no_store": true,
+      "state": "POST_REQUIRED"
+    },
+    {
+      "case": "unauthenticated-session",
+      "http_status": 401,
+      "expected_status": 401,
+      "no_store": true,
+      "state": "AUTHENTICATION_REQUIRED"
+    },
+    {
+      "case": "unauthenticated-receipt",
+      "http_status": 401,
+      "expected_status": 401,
+      "no_store": true,
+      "state": "AUTHENTICATION_REQUIRED"
+    },
+    {
+      "case": "oversized-json",
+      "http_status": 400,
+      "expected_status": 400,
+      "no_store": true,
+      "state": "INVALID_REQUEST"
+    }
+  ],
+  "all_passed": true,
+  "submission_ready": false
+}

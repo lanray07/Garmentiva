@@ -1,0 +1,4 @@
+INFO: Could not find files for the given pattern(s).
+D:\App Projects\Garmentiva\recognition\candidate-assets\ocr-feasibility-venv\lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+{"inference_cases": 8, "report": "D:\\App Projects\\Garmentiva\\deliverables\\recognition\\OCR_HOST_FEASIBILITY.json", "runtime_enabled": false}

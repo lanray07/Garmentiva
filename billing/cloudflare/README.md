@@ -8,7 +8,7 @@ Login with Amazon (LWA), with public-client PKCE in isolated Android QA. See
 ## Actual staging
 
 A dedicated EU D1 database is migrated. Worker version
-`ce2cdf62-d7d6-4024-95fd-586995908930` is deployed at
+`7b46e0ea-b8e9-47e8-bad0-9b04210ace6e` is deployed at
 `https://garmentiva-billing-lat.lanraybanks.workers.dev` with the saved dedicated
 Amazon QA public client. Previews/observability remain disabled. No LWA client secret is used. The owner
 approved storing the existing RVS key as an encrypted Worker secret; its value

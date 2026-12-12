@@ -32,13 +32,13 @@ and contains unusable client/database placeholders. It is excluded from the
 normal deploy command. Keep resources on the Free plan, observability/previews
 off and all credentials server-side. Do not upgrade or authorize overages.
 
-47 local backend tests pass, including separate client/host activation, rejection
+49 local backend tests pass, including separate client/host activation, rejection
 of a QA-audience token, isolated production throttle records, the production
 callback scheme, foreign-host rejection and rejection of LAT/App Tester receipt
 markers. A separate commercial-LAT case verifies the main package callback while
 keeping beta-receipt requirements. They use synthetic identities and SQLite,
 not live production providers.
-The active LAT deployment has not been replaced with this revision.
+The LAT Worker was updated to version `7b46e0ea-b8e9-47e8-bad0-9b04210ace6e` on 12 December 2026, including these contracts with the existing QA-default settings. Commercial/production activation remains unconfigured; no production identity, secret or database was provisioned.
 
 Before activation, finish the actual Premium benefits and durable delivery,
 customer ownership/recovery, authenticated mobile production variant, reviewed

@@ -95,9 +95,9 @@ async function dispatch(path, body, account, env, now, transport) {
   if (path === '/v1/session' && empty) return reply(200, { authenticated: true, environment: mode, ...clientBinding });
   if (path === '/v1/entitlement' && empty) {
     const active = !!await stmt(`SELECT 1 FROM verified_grants WHERE environment=? AND account=? AND customer=?
-      AND sku=? AND state='ACTIVE' AND verified_at>=?
+      AND sku=? AND state='ACTIVE' AND verified_at>=? AND verified_at<=?
       AND EXISTS(SELECT 1 FROM customer_bindings WHERE environment=? AND account=? AND customer=?) LIMIT 1`,
-    mode, account, customer, SKU, fresh, mode, account, customer).first();
+    mode, account, customer, SKU, fresh, now, mode, account, customer).first();
     return reply(200, { environment: mode, active: !!binding && active, ...clientBinding });
   }
   if (path === '/v1/fulfilments') {
@@ -132,9 +132,9 @@ async function dispatch(path, body, account, env, now, transport) {
   if (!binding) return reply(403, { state: 'CUSTOMER_BINDING_REQUIRED' });
   if (path.endsWith('/ack')) {
     const result = await stmt(`UPDATE verified_grants SET acknowledgement='CLIENT_REPORTED'
-      WHERE environment=? AND account=? AND customer=? AND receipt=? AND state='ACTIVE' AND verified_at>=?
+      WHERE environment=? AND account=? AND customer=? AND receipt=? AND state='ACTIVE' AND verified_at>=? AND verified_at<=?
       AND EXISTS(SELECT 1 FROM customer_bindings WHERE environment=? AND account=? AND customer=?)`,
-    mode, account, customer, body.receipt, fresh, mode, account, customer).run();
+    mode, account, customer, body.receipt, fresh, now, mode, account, customer).run();
     return result.meta.changes === 1 ? reply(200, { state: 'CLIENT_REPORTED' }) : reply(409, { state: 'REVERIFY_REQUIRED' });
   }
   if (!validText(env.RVS_SECRET)) return reply(503, { state: 'VERIFICATION_UNAVAILABLE' });
