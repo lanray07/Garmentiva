@@ -14,6 +14,11 @@ import android.os.Bundle
 import com.amazon.device.iap.PurchasingService
 import com.amazon.device.iap.model.FulfillmentResult
 import android.accessibilityservice.AccessibilityServiceInfo
+import java.net.HttpURLConnection
+import java.net.URL
+import java.net.URLEncoder
+import java.io.File
+import org.json.JSONObject
 
 /** Opt-in Fire App Tester check. No real purchase is ever permitted. */
 class AmazonSandboxTest {
@@ -61,6 +66,53 @@ class AmazonSandboxTest {
         assertTrue(close.performAction(AccessibilityNodeInfo.ACTION_CLICK))
     }
     private val events = CopyOnWriteArrayList<StoreEvent>()
+    /** Amazon Cloud Sandbox accepts a non-secret developer placeholder. This is
+     * test-only provider validation, never LAT, a key check or an entitlement. */
+    private fun verifyCloudSandbox(receipt: UnverifiedReceipt) {
+        assertEquals("SANDBOX", LicensingService.getAppstoreSDKMode())
+        check(receipt.sku == "garmentiva_premium_lifetime" && !receipt.cancelled)
+        val result = JSONObject().put("scope", "App Tester / RVS Cloud Sandbox only")
+        try {
+            fun encoded(value: String): String {
+                require(value.length in 1..4096)
+                return URLEncoder.encode(value, "UTF-8")
+            }
+            val url = URL("https://appstore-sdk.amazon.com/sandbox/version/1.0/verifyReceiptId/developer/" +
+                "garmentiva-nonsecret-sandbox-check/user/" + encoded(receipt.customer) + "/receiptId/" + encoded(receipt.receiptId))
+            val connection = url.openConnection() as HttpURLConnection
+            try {
+                connection.instanceFollowRedirects = false; connection.useCaches = false
+                connection.connectTimeout = 10_000; connection.readTimeout = 10_000
+                connection.setRequestProperty("Accept", "application/json")
+                result.put("http_status", connection.responseCode)
+                if (connection.responseCode == 200) {
+                    val bytes = ByteArray(65_537); var used = 0
+                    connection.inputStream.use { input ->
+                        while (used < bytes.size) {
+                            val count = input.read(bytes, used, bytes.size - used)
+                            if (count < 0) break
+                            used += count
+                        }
+                    }
+                    check(used <= 65_536)
+                    val body = JSONObject(String(bytes, 0, used, Charsets.UTF_8))
+                    result.put("receipt_matches", body.opt("receiptId") == receipt.receiptId)
+                    result.put("sku_matches", body.opt("productId") == receipt.sku)
+                    result.put("entitled_type", body.opt("productType") == "ENTITLED")
+                    result.put("test_transaction", body.opt("testTransaction") == true)
+                    result.put("non_beta_sandbox", body.opt("betaProduct") == false)
+                    result.put("not_cancelled", body.has("cancelDate") && body.isNull("cancelDate"))
+                    result.put("valid_purchase_date", body.opt("purchaseDate") is Number &&
+                        body.optLong("purchaseDate") in 1..System.currentTimeMillis())
+                }
+            } finally { connection.disconnect() }
+        } catch (_: Exception) { result.put("transport_or_schema_failure", true) }
+        // Only status/booleans leave the process. No URL, user ID, receipt or body.
+        val folder = File(InstrumentationRegistry.getInstrumentation().targetContext.getExternalFilesDir(null), "qa").apply { mkdirs() }
+        File(folder, "rvs-cloud-sandbox.json").writeText(result.toString(2))
+        assertTrue("Cloud Sandbox validation: $result", result.optInt("http_status") == 200 &&
+            listOf("receipt_matches", "sku_matches", "entitled_type", "test_transaction", "non_beta_sandbox", "not_cancelled", "valid_purchase_date").all { result.optBoolean(it) })
+    }
     private fun waitUntil(predicate: () -> Boolean) {
         val end = System.currentTimeMillis() + 30_000
         while (!predicate() && System.currentTimeMillis() < end) Thread.sleep(100)
@@ -147,11 +199,15 @@ class AmazonSandboxTest {
         }
         // The adapter never grants access or sends a FULFILLED acknowledgement.
         captureQa("premium-sandbox-unverified-after-restore.png")
-        instrumentation.runOnMainSync {
-            assertEquals("SANDBOX", LicensingService.getAppstoreSDKMode())
-            bridge.pendingVerification().forEach {
-                assertEquals("garmentiva_premium_lifetime", it.sku)
-                PurchasingService.notifyFulfillment(it.receiptId, FulfillmentResult.UNAVAILABLE)
+        try {
+            verifyCloudSandbox(bridge.pendingVerification().first { !it.cancelled })
+        } finally {
+            instrumentation.runOnMainSync {
+                assertEquals("SANDBOX", LicensingService.getAppstoreSDKMode())
+                bridge.pendingVerification().forEach {
+                    assertEquals("garmentiva_premium_lifetime", it.sku)
+                    PurchasingService.notifyFulfillment(it.receiptId, FulfillmentResult.UNAVAILABLE)
+                }
             }
         }
     }

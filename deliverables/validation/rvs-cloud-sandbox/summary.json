@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "submission_ready": false,
+  "scope": "Actual App Tester restored receipt / RVS Cloud Sandbox only",
+  "tests": 3,
+  "failures": 0,
+  "purchase_callback": "ALREADY_PURCHASED",
+  "new_purchase_success_claimed": false,
+  "cloud_sandbox_receipt_verified": true,
+  "production_rvs_secret_validated": false,
+  "valid_live_lat_receipt_verified": false,
+  "trusted_customer_binding_created": false,
+  "premium_granted": false,
+  "fulfilled_acknowledgement_sent": false,
+  "real_money_purchases": 0,
+  "purchases_enabled": false,
+  "unvalidated_recognition_enabled": false,
+  "app_sha256": "2b2697a369e9df735d86af61a4b2c3859e3919ab74a86eb037ead16c796c781d",
+  "test_apk_sha256": "7e57573653b5e649fe1dfe5dbb1a30484da2ca3649a636632d526aeee80b471b",
+  "source_lf_sha256": "6dda1c177012dce79ae55605f5878447dd597fe927952c43d12e8f6da6714873"
+}

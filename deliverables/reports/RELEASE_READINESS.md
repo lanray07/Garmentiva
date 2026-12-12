@@ -346,3 +346,19 @@ sign-out/deletion still clear it. The synthetic expiry fixture preserves/restore
 normal QA ciphertext; it does not exercise actual provider expiry or touch the
 personal app. All six passed. Earlier five-case/UI-three-case hashes and reports
 remain available; the latest configured APK/hash is retained separately.
+
+
+## RVS Cloud Sandbox receipt check — 12 December
+
+Three physical Fire App Tester cases passed. The store callback returned
+ALREADY_PURCHASED; restore recovered the existing transaction. Amazon Cloud
+Sandbox returned HTTP 200 and matched the receipt/SKU, ENTITLED type, test flag,
+non-beta environment, cancellation state and purchase date. No new successful
+purchase is claimed. No benefit or FULFILLED acknowledgement was issued.
+The original tester catalog and sandbox property were restored.
+
+This uses the documented non-secret sandbox placeholder, so it does not validate
+the configured production RVS key, live LAT receipts, trusted ownership or actual
+Premium delivery. Evidence: validation/rvs-cloud-sandbox. Purchases and unvalidated
+recognition remain disabled. The owner has requested submission; unresolved
+product, safety, identity and signing gates still prevent a truthful submission.

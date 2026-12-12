@@ -28,7 +28,8 @@
     "20 billing-module and 38 Worker tests passed; no real receipt delivery or acknowledgement claimed",
     "Owner-approved existing RVS key stored as encrypted Worker secret; dashboard reload and CLI presence confirmed without exporting the value",
     "17 QA privacy translations regenerated and validated; all remain unreviewed",
-    "Local expired-credential regression passes: pending receipt work retained; original encrypted QA fixtures restored"
+    "Local expired-credential regression passes: pending receipt work retained; original encrypted QA fixtures restored",
+    "Three physical Fire App Tester cases passed, including actual restored receipt validation by RVS Cloud Sandbox; this does not validate the production key or LAT"
   ],
   "blocking": [
     "Actual token expiry, different-account switching, quota/CPU validation and remote retention/deletion review remain; basic Fire sign-in/hosted validation/restart now pass",
@@ -40,7 +41,7 @@
     "SDK/backend privacy, retention and deletion review incomplete",
     "LAT signing identity and exact billing-enabled candidate not approved",
     "Independent language safety review and device/accessibility/voice checks incomplete",
-    "LAT scenario execution and distribution authorization pending"
+    "LAT scenario execution and exact ready-candidate distribution record remain; owner has requested submission"
   ],
   "production_purchase_ui_enabled": false,
   "scanner_runtime_enabled": false,
@@ -62,5 +63,6 @@
   "mobile_auth_handoff": "docs/FREE_AUTHENTICATION.md",
   "cost_policy": "docs/FREE_ONLY_HOSTING.md",
   "owner_requested_finish_and_submit": true,
-  "latest_submission_preflight": "deliverables/validation/authenticated-receipt-transport/summary.json"
+  "latest_submission_preflight": "deliverables/validation/authenticated-receipt-transport/summary.json",
+  "rvs_cloud_sandbox_evidence": "deliverables/validation/rvs-cloud-sandbox/summary.json"
 }

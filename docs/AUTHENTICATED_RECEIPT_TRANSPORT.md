@@ -81,3 +81,8 @@ actual LAT receipts, real Premium benefit delivery and idempotent fulfilment,
 expiry/account-switch/device tests, reviewed privacy retention/deletion, independent
 safety translations and approved recoverable release signing. Do not submit the
 QA package or present this transport as completed billing.
+
+A subsequent physical Fire App Tester run validated a restored synthetic store
+receipt against Amazon RVS Cloud Sandbox. See `RVS_CLOUD_SANDBOX.md`. Its non-secret
+placeholder and sandbox identity are isolated from this authenticated LAT
+transport; it does not validate the configured production key or close LAT gates.
