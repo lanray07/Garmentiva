@@ -22,7 +22,8 @@ sealed interface StoreEvent {
 }
 
 /**
- * Real SDK adapter linked only into the isolated QA app; never grants/fulfils purchases.
+ * Real SDK adapter for QA and the explicitly selected main-package LAT candidate.
+ * Receipts never grant access. LAT fulfilment requires the caller's verified durable delivery.
  * Call on the main thread; marshal callback events to an authenticated verifier.
  * One process-wide SDK listener is supported. No credentials or prices are embedded.
  */
@@ -163,4 +164,13 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
         else { restoring = false; emit(StoreEvent.RestoreComplete(batch.correlation)) }
     }
     fun pendingVerification(): List<UnverifiedReceipt> = inbox.pending()
+
+    /** Caller must first verify and durably deliver the exact receipt. Never use for App Tester. */
+    fun reportFulfilled(delivery: VerifiedDelivery) {
+        check(connected && product.ownerApproved && delivery.environment == "lat" &&
+            delivery.customer == inbox.customer && delivery.sku == product.sku &&
+            inbox.pending().any { it.receiptId == delivery.receipt && !it.cancelled } &&
+            LicensingService.getAppstoreSDKMode() == "PRODUCTION")
+        PurchasingService.notifyFulfillment(delivery.receipt, FulfillmentResult.FULFILLED)
+    }
 }

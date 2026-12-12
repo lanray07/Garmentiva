@@ -10,7 +10,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource as s
 import androidx.compose.ui.unit.dp
 
-enum class PremiumStatus { IDLE, LOADING, READY, UNAVAILABLE, PENDING, UNVERIFIED, RESTORED, FAILED }
+enum class PremiumStatus { IDLE, LOADING, READY, UNAVAILABLE, PENDING, UNVERIFIED, RESTORED, FAILED, ACTIVE }
 data class PremiumState(val status: PremiumStatus = PremiumStatus.IDLE, val price: String? = null, val detail: String? = null)
 interface PremiumController {
     val available: Boolean
@@ -21,9 +21,12 @@ interface PremiumController {
     fun close()
     fun resume() = Unit
     fun pause() = Unit
+    val reportsAllowed: Boolean get() = true
+    val purchaseAllowed: Boolean get() = false
+    fun purchase() = Unit
 }
 
-/** Store receipts never constitute a verified entitlement. No local unlock exists. */
+/** Raw store receipts never constitute a verified entitlement. */
 @Composable fun PremiumPanel(controller: PremiumController = rememberPremiumController()) {
     Heading(s(R.string.premium))
     Text(s(R.string.premium_detail))
@@ -41,6 +44,7 @@ interface PremiumController {
             PremiumStatus.UNVERIFIED -> R.string.premium_unverified
             PremiumStatus.RESTORED -> R.string.premium_restore_complete
             PremiumStatus.FAILED -> R.string.premium_failed
+            PremiumStatus.ACTIVE -> R.string.premium_verified_reports
         }
         Text(s(message), Modifier.testTag("premium-status"))
         state.detail?.let { Text(it) }
@@ -49,7 +53,7 @@ interface PremiumController {
             modifier = Modifier.testTag("premium-connect")) { Text(s(R.string.premium_load)) }
         OutlinedButton(onClick = controller::restore, enabled = state.status == PremiumStatus.READY || state.status == PremiumStatus.RESTORED || state.status == PremiumStatus.UNVERIFIED,
             modifier = Modifier.testTag("premium-restore")) { Text(s(R.string.premium_restore)) }
-        Button(onClick = {}, enabled = false, modifier = Modifier.testTag("premium-buy")) { Text(s(R.string.premium_buy_blocked)) }
+        Button(onClick = controller::purchase, enabled = controller.purchaseAllowed, modifier = Modifier.testTag("premium-buy")) { Text(s(R.string.premium_buy_blocked)) }
     }
 }
 

@@ -281,5 +281,7 @@
   "premium_store_price": "商店价格：%1$s",
   "premium_load": "加载高级选项",
   "premium_restore": "恢复购买",
-  "premium_buy_blocked": "暂无购买选项"
+  "premium_buy_blocked": "暂无购买选项",
+  "premium_verified_reports": "已验证的 CSV 报告测试访问权限。",
+  "premium_reports_locked": "请登录并恢复已验证的测试购买以导出报告。现有记录仍可访问。"
 }

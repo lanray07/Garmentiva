@@ -1,5 +1,9 @@
 # Cloudflare billing backend — free LAT pilot
 
+## Current main-package LAT deployment — 12 December 2026
+
+Worker version `3f8608df-7645-4d0b-9b54-3b5f612de551` uses the separately approved commercial LAT public client with APP_VARIANT=commercial and LAT receipt rules. The QA profile remains intact, but its audience is no longer accepted by this endpoint. Workers Free was rechecked; previews/observability remain disabled. The existing encrypted RVS_SECRET binding is still present; no value was read or transferred. All 49 local synthetic backend cases and three hosted rejection/relay checks pass. Remote readback shows zero bindings and zero grants. Main-package positive sign-in, beta receipt verification, purchase, restore and actual SDK fulfilment remain unvalidated. Earlier QA-active statements below retain their historical scope. See [current Android integration](../../docs/PRODUCTION_AMAZON_BILLING.md).
+
 Workers/D1 stay on the existing Free plan. No paid service, Zero Trust activation,
 payment method or overage authorization is used. The selected identity is free
 Login with Amazon (LWA), with public-client PKCE in isolated Android QA. See

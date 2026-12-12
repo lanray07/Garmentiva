@@ -281,5 +281,7 @@
   "premium_store_price": "Mağaza fiyatı: %1$s",
   "premium_load": "Premium seçenekleri yükle",
   "premium_restore": "Satın alımları geri yükle",
-  "premium_buy_blocked": "Satın alma işlemi mümkün değil"
+  "premium_buy_blocked": "Satın alma işlemi mümkün değil",
+  "premium_verified_reports": "CSV raporlarına doğrulanmış test erişimi.",
+  "premium_reports_locked": "Raporları dışa aktarmak için oturum açın ve doğrulanmış bir test satın alımını geri yükleyin. Mevcut kayıtlar kullanılabilir durumda kalır."
 }

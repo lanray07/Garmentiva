@@ -281,5 +281,7 @@
   "premium_store_price": "Harga toko: %1$s",
   "premium_load": "Muat opsi Premium",
   "premium_restore": "Pulihkan pembelian",
-  "premium_buy_blocked": "Pembelian tidak tersedia"
+  "premium_buy_blocked": "Pembelian tidak tersedia",
+  "premium_verified_reports": "Akses uji terverifikasi ke laporan CSV.",
+  "premium_reports_locked": "Masuk dan pulihkan pembelian uji yang terverifikasi untuk mengekspor laporan. Catatan yang ada tetap tersedia."
 }

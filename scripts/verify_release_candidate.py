@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,7 +20,7 @@ def run_tool(tool, *args):
     return result.stdout
 
 
-def verify(apk, sdk, expected_certificate):
+def verify(apk, sdk, expected_certificate, *, lat=False):
     if not apk.is_file():
         raise ValueError('APK is missing')
     expected_certificate = expected_certificate.lower().replace(':', '')
@@ -32,13 +33,43 @@ def verify(apk, sdk, expected_certificate):
     package = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", badging, re.M)
     build = (ROOT / 'app/build.gradle.kts').read_text(encoding='utf-8')
     expected_version = re.search(r'versionName = "([^"]+)"', build).group(1)
+    if lat: expected_version += '-lat'
     expected_code = re.search(r'versionCode = (\d+)', build).group(1)
     if not package or package.groups() != ('com.garmentiva.app', expected_code, expected_version):
         raise ValueError('Wrong product package or version; QA/preview/stale APKs are rejected')
     if 'application-debuggable' in badging:
         raise ValueError('Debuggable APKs are rejected')
-    if "uses-permission: name='android.permission.INTERNET'" in badging:
-        raise ValueError('Unexpected network permission in this offline candidate')
+    internet = "uses-permission: name='android.permission.INTERNET'" in badging
+    if internet != lat:
+        raise ValueError('Network permission does not match the explicitly selected candidate variant')
+    lat_configuration = None
+    if lat:
+        manifest = run_tool(aapt, 'dump', 'xmltree', apk, 'AndroidManifest.xml')
+        if 'com.garmentiva.app.qa' in manifest or 'net.openid.appauth.RedirectUriReceiverActivity' not in manifest or \
+                not re.search(r'android:scheme[^=]*="com\.garmentiva\.app"', manifest) or \
+                not re.search(r'android:host[^=]*="oauth"', manifest) or '/callback' not in manifest:
+            raise ValueError('LAT must contain the exact main-package OAuth callback, not QA')
+        with zipfile.ZipFile(apk) as archive:
+            public_key = archive.read('assets/AppstoreAuthenticationKey.pem')
+        if public_key != (ROOT / 'amazon-iap/src/main/assets/AppstoreAuthenticationKey.pem').read_bytes():
+            raise ValueError('LAT Amazon public authentication key mismatch')
+        table = run_tool(build_tools / ('aapt2.exe' if os.name == 'nt' else 'aapt2'), 'dump', 'resources', apk)
+        def scalar(name):
+            found = re.search(r'^    resource \S+ ' + re.escape(name) + r'\r?\n((?:      .*\r?\n)*)', table, re.M)
+            if not found: raise ValueError('Missing LAT configuration: ' + name)
+            lines = found.group(1).strip().splitlines()
+            if len(lines) != 1 or not lines[0].startswith('() '): raise ValueError('Unexpected configuration overrides')
+            return lines[0][3:]
+        if scalar('bool/commercial_lat') != 'true' or scalar('bool/billing_checkout_enabled') != 'false':
+            raise ValueError('LAT marker required and checkout must stay disabled')
+        client = json.loads(scalar('string/qa_lwa_client_id')); host = json.loads(scalar('string/qa_lat_base_uri'))
+        qa_client = 'amzn1.application-oa2-client.46e779fca46e4180bdaa07ec110a111f'
+        if client == qa_client or bool(client) != bool(host): raise ValueError('Commercial configuration cannot reuse QA or be partial')
+        # Keep public identity metadata in its registration record, separate from
+        # artifact fingerprints; report only the verified configuration state here.
+        lat_configuration = {'public_client_configured': bool(client),
+            'public_client_registration': 'store/commercial-lat-client-proposal.json' if client else None,
+            'host': host, 'configured': bool(client and host), 'checkout_enabled': False}
     if "sdkVersion:'26'" not in badging or "targetSdkVersion:'35'" not in badging:
         raise ValueError('Unexpected minimum/target API values')
     signature = run_tool(apksigner, 'verify', '--verbose', '--print-certs', apk)
@@ -52,10 +83,12 @@ def verify(apk, sdk, expected_certificate):
     return {
         'verified_at_utc': datetime.now(timezone.utc).isoformat(),
         'app_version': expected_version, 'version_code': int(expected_code), 'package': package.group(1),
-        'artifact': 'Garmentiva-local-signing-candidate.apk', 'bytes': apk.stat().st_size,
+        'artifact': 'Garmentiva-lat-candidate.apk' if lat else 'Garmentiva-local-signing-candidate.apk', 'bytes': apk.stat().st_size,
         'apk_sha256': hashlib.sha256(apk.read_bytes()).hexdigest(),
         'certificate_sha256': expected_certificate, 'signature_verified': True,
-        'debuggable': False, 'internet_permission': False, 'min_api': 26, 'target_api': 35,
+        'debuggable': False, 'internet_permission': internet, 'min_api': 26, 'target_api': 35,
+        'variant': 'main-package-lat' if lat else 'offline-release',
+        'lat_configuration': lat_configuration,
         'signature_schemes': [line.strip() for line in signature.splitlines() if line.startswith('Verified using')],
         'submission_ready': False, 'certificate_registered_with_store': False,
         'limitations': ['Local candidate key only; owner review and recoverable backup required before adopting it',
@@ -70,9 +103,10 @@ def main():
     parser.add_argument('--sdk', type=Path, required=True)
     parser.add_argument('--expected-certificate', required=True)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--lat', action='store_true', help='Explicit network-enabled main-package LAT checks; never weakens the offline default')
     args = parser.parse_args()
     try:
-        report = verify(args.apk.resolve(), args.sdk.resolve(), args.expected_certificate)
+        report = verify(args.apk.resolve(), args.sdk.resolve(), args.expected_certificate, lat=args.lat)
     except (OSError, ValueError) as error:
         print(f'REJECTED: {error}', file=sys.stderr)
         return 1

@@ -49,6 +49,8 @@ class ReceiptJournal(private val sku: String, private val store: ReceiptJournalS
         val work = read()
         if (work.remove(value)) store.save(work)
     }
+    /** Remove only the exact completed snapshot; a newer cancellation wins. */
+    fun removeDelivered(value: ReceiptWork) = removeRevoked(value)
     companion object {
         private val gate = Any()
         /** Storage deletion uses the same gate as queue read/modify/write operations. */

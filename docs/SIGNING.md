@@ -22,3 +22,7 @@ This candidate is signed differently from the personal debug installation. Do no
 CI generates its own disposable test key, never imports the local candidate key, runs seven real-APK acceptance/rejection cases and removes its signed test APK. The unsigned baseline is restored for artifacts; the ephemeral signed APK is excluded from uploads. CI test certificates are never production identities.
 
 References checked 11 December 2026: [Android app signing and key custody](https://developer.android.com/studio/publish/app-signing), [Oracle keytool environment-password modifiers](https://docs.oracle.com/en/java/javase/21/docs/specs/man/keytool.html). No export/legal compliance certification follows from this workflow.
+
+## Main-package LAT candidate
+
+`Build-SigningCandidate.ps1 -Target Lat -IncludeLatChecks` explicitly builds and signs the network-enabled, non-debuggable main-package LAT candidate and its matching test runner. It reuses the provisional local key, keeps credentials outside the checkout and verifies the exact artifact with `verify_release_candidate.py --lat`. The ordinary verifier still rejects network-enabled APKs. This does not adopt the key as a release identity or configure a commercial client. See [the implemented LAT path and remaining blockers](PRODUCTION_AMAZON_BILLING.md).

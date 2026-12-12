@@ -211,6 +211,16 @@ class AmazonSandboxTest {
         try {
             val verifiedSandboxReceipt = bridge.pendingVerification().first { !it.cancelled }
             verifyCloudSandbox(verifiedSandboxReceipt)
+            // Even matching receipt/customer/SKU fields cannot report FULFILLED
+            // from App Tester. Only the main LAT verifier/delivery path may do so.
+            instrumentation.runOnMainSync {
+                assertEquals("SANDBOX", LicensingService.getAppstoreSDKMode())
+                assertThrows(IllegalStateException::class.java) {
+                    bridge.reportFulfilled(VerifiedDelivery(verifiedSandboxReceipt.receiptId,
+                        verifiedSandboxReceipt.sku, "a".repeat(64), verifiedSandboxReceipt.customer, "lat"))
+                }
+            }
+            instrumentation.sendStatus(2, Bundle().apply { putString("garmentiva_sandbox_fulfilment_refused", "true") })
             events.clear()
             instrumentation.runOnMainSync { assertTrue(bridge.restore("qa-after-sandbox-check")) }
             waitUntil { events.any { it is StoreEvent.RestoreComplete } }

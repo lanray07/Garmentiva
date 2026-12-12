@@ -25,7 +25,7 @@ internal class QaBillingCredential private constructor(private val context: Cont
     }
     companion object {
         fun capture(context: Context): QaBillingCredential? = runCatching {
-            val policy = AmazonOAuthPolicy(context.getString(R.string.qa_lat_base_uri), context.getString(R.string.qa_lwa_client_id))
+            val policy = AmazonOAuthPolicy(context.getString(R.string.qa_lat_base_uri), context.getString(R.string.qa_lwa_client_id), context.packageName)
             val saved = OAuthVault(context).read() ?: return null
             check(saved.optString("resource") == policy.resource && saved.optString("client") == policy.client &&
                 saved.optString("provider") == "amazon-lwa-pkce-v1")
@@ -43,11 +43,11 @@ internal class QaBillingCredential private constructor(private val context: Cont
 internal class QaBillingTransport {
     data class Reply(val status: Int, val body: JSONObject)
     enum class Decision { DELIVERY_REQUIRED, REVOKED, BLOCKED, RETRY }
-    data class Verification(val decision: Decision, val delivery: VerifiedDelivery? = null)
+    data class Verification(val decision: Decision, val delivery: VerifiedDelivery? = null, val fulfilmentPending: Boolean = false)
 
     /** Only these fixed paths accept a credential. Redirects are never followed. */
     private fun post(credential: QaBillingCredential, path: String, body: JSONObject): Reply? = try {
-        require(path in setOf("/v1/session", "/v1/receipts/verify", "/v1/entitlement", "/v1/fulfilments"))
+        require(path in setOf("/v1/session", "/v1/receipts/verify", "/v1/entitlement", "/v1/fulfilments", "/v1/fulfilments/ack"))
         check(credential.current())
         val bytes = body.toString().toByteArray(Charsets.UTF_8); require(bytes.size <= 8192)
         val conn = URL(credential.policy.resource + path).openConnection() as HttpURLConnection
@@ -90,6 +90,11 @@ internal class QaBillingTransport {
         if (session.customer != receipt.customer || receipt.sku != SKU) return Verification(Decision.BLOCKED)
         val response = post(credential, "/v1/receipts/verify", JSONObject().put("receipt", receipt.receiptId))
             ?: return Verification(Decision.RETRY)
+        return parseVerification(response, session, receipt)
+    }
+    /** Parsing alone never delivers a benefit; the pump obtains this body over authenticated HTTPS. */
+    internal fun parseVerification(response: Reply, session: QaBillingSession, receipt: UnverifiedReceipt): Verification {
+        if (session.customer != receipt.customer || receipt.sku != SKU) return Verification(Decision.BLOCKED)
         if (response.status in setOf(401, 403, 409, 422)) return Verification(Decision.BLOCKED)
         val body = response.body
         if (response.status != 200 || body.optString("environment") != "lat" || body.opt("account") != session.account ||
@@ -97,8 +102,10 @@ internal class QaBillingTransport {
             return Verification(Decision.RETRY)
         return when (body.optString("state")) {
             "REVOKED" -> Verification(Decision.REVOKED)
-            "ACTIVE" -> if (receipt.cancelled) Verification(Decision.BLOCKED) else Verification(Decision.DELIVERY_REQUIRED,
-                VerifiedDelivery(receipt.receiptId, SKU, session.account, receipt.customer, "lat"))
+            "ACTIVE" -> if (receipt.cancelled) Verification(Decision.BLOCKED)
+                else if (body.opt("fulfilment_pending") !is Boolean) Verification(Decision.RETRY)
+                else Verification(Decision.DELIVERY_REQUIRED,
+                    VerifiedDelivery(receipt.receiptId, SKU, session.account, receipt.customer, "lat"), body.getBoolean("fulfilment_pending"))
             else -> Verification(Decision.RETRY)
         }
     }
@@ -109,6 +116,11 @@ internal class QaBillingTransport {
         val response = post(credential, "/v1/fulfilments", request) ?: return null
         if (response.status != 200) return null
         return QaOutboxPage.parse(response.body, session, after)
+    }
+    fun acknowledge(credential: QaBillingCredential, delivery: VerifiedDelivery) {
+        check(delivery.environment == "lat" && delivery.sku == SKU)
+        val response = checkNotNull(post(credential, "/v1/fulfilments/ack", JSONObject().put("receipt", delivery.receipt)))
+        check(response.status == 200 && response.body.opt("state") == "CLIENT_REPORTED" && credential.current())
     }
     companion object { const val SKU = "garmentiva_premium_lifetime" }
 }

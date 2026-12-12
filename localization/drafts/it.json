@@ -281,5 +281,7 @@
   "premium_store_price": "Prezzo del negozio: %1$s",
   "premium_load": "Carica le opzioni Premium",
   "premium_restore": "Ripristina gli acquisti",
-  "premium_buy_blocked": "Acquisti non disponibili"
+  "premium_buy_blocked": "Acquisti non disponibili",
+  "premium_verified_reports": "Accesso di prova verificato ai rapporti CSV.",
+  "premium_reports_locked": "Accedi e ripristina un acquisto di prova verificato per esportare i rapporti. I dati esistenti restano disponibili."
 }

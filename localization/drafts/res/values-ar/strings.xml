@@ -295,4 +295,6 @@
     <string name="premium_load">تحميل الخيارات المميزة</string>
     <string name="premium_restore">استعادة المشتريات</string>
     <string name="premium_buy_blocked">المشتريات غير متاحة</string>
+    <string name="premium_verified_reports">وصول تجريبي تم التحقق منه إلى تقارير CSV.</string>
+    <string name="premium_reports_locked">سجّل الدخول واستعد عملية شراء تجريبية تم التحقق منها لتصدير التقارير. تظل سجلاتك الحالية متاحة.</string>
 </resources>

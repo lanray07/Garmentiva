@@ -44,13 +44,14 @@ internal class PinnedOAuthConnection(private val policy: AmazonOAuthPolicy) : Co
         }
 }
 
-/** QA-only free Login with Amazon. A verified sign-in is never a billing entitlement. */
+/** Free public-client Login with Amazon for QA and main-package LAT.
+ * A verified sign-in is never a billing entitlement. */
 internal class TesterSignInController(private val context: Context) {
     val state = mutableStateOf(TesterSession.SIGNED_OUT)
     private val handler = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
     private val vault = OAuthVault(context)
-    private val policy = runCatching { AmazonOAuthPolicy(context.getString(R.string.qa_lat_base_uri), context.getString(R.string.qa_lwa_client_id)) }.getOrNull()
+    private val policy = runCatching { AmazonOAuthPolicy(context.getString(R.string.qa_lat_base_uri), context.getString(R.string.qa_lwa_client_id), context.packageName) }.getOrNull()
     private val connection = policy?.let(::PinnedOAuthConnection)
     private val service = policy?.let { AuthorizationService(context, AppAuthConfiguration.Builder().setConnectionBuilder(connection!!).build()) }
     private var auth: AuthState? = null

@@ -31,4 +31,23 @@ class AmazonOAuthPolicyTest {
         assertFalse(matches(client = "foreign")); assertFalse(matches(redirect = policy.appRedirect))
         assertFalse(matches(now = 2000)); assertFalse(matches(s = null))
     }
+    @Test fun mainPackageLatUsesMainCallbackWithLatReceiptHost() {
+        val main = AmazonOAuthPolicy(policy.resource, policy.client, "com.garmentiva.app")
+        assertEquals("com.garmentiva.app://oauth/callback", main.appRedirect)
+        assertEquals(policy.resource, main.resource)
+        assertEquals("lat", main.environment)
+    }
+    @Test fun productionCannotReuseQaPackageOrLatHost() {
+        assertThrows(IllegalArgumentException::class.java) {
+            AmazonOAuthPolicy(policy.resource, policy.client, "com.garmentiva.app", "production")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            AmazonOAuthPolicy("https://garmentiva-billing.synthetic.workers.dev", policy.client,
+                "com.garmentiva.app.qa", "production")
+        }
+        val main = AmazonOAuthPolicy("https://garmentiva-billing.synthetic.workers.dev", policy.client,
+            "com.garmentiva.app", "production")
+        assertEquals("com.garmentiva.app://oauth/callback", main.appRedirect)
+        assertThrows(IllegalArgumentException::class.java) { AmazonOAuthPolicy(policy.resource, policy.client, "foreign.app") }
+    }
 }

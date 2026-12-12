@@ -2,6 +2,7 @@ name: Android validation
 on: [push, pull_request, workflow_dispatch]
 jobs:
   cloudflare:
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -19,6 +20,7 @@ jobs:
         env:
           WRANGLER_SEND_METRICS: 'false'
   build:
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,12 +44,15 @@ jobs:
       - run: python3 scripts/prepare_safety_review.py --check
       - run: python3 scripts/prepare_qa_auth_translations.py --check
       - run: python3 scripts/prepare_report_translations.py --check
+      - run: python3 scripts/prepare_lat_resources.py --check
       - run: python3 scripts/test_safety_review.py
       - run: python3 scripts/validate_recognition_evidence.py --expect-blocked
       - run: ./gradlew :amazon-iap:testDebugUnitTest :amazon-iap:assembleDebug :amazon-iap:lintDebug --console=plain --max-workers=2
       - name: Compile isolated offline OCR probe (no model assets or device inference in CI)
         run: ./gradlew -PocrProbe=true :ocr-probe:assembleDebug :ocr-probe:assembleDebugAndroidTest --console=plain --max-workers=2
       - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:assembleQa :app:assembleQaAndroidTest :app:assembleStorePreview :app:lintDebug :app:lintQa :app:lintStorePreview --console=plain --max-workers=2
+      - name: Compile and lint main-package LAT candidate without enabling checkout
+        run: ./gradlew -PcommercialLatTesting=true :app:assembleLat :app:assembleLatAndroidTest :app:lintLat --console=plain --max-workers=2
       - run: ./gradlew -PstoreCapture=true :app:assembleStorePreviewAndroidTest --console=plain --max-workers=2
       - run: ./gradlew -PtranslationPreview=true -PamazonSandboxTesting=true :app:assembleQa :app:assembleQaAndroidTest --console=plain --max-workers=2
       - name: Compile configured QA identity checks without performing login
@@ -55,13 +60,5 @@ jobs:
       - run: python3 scripts/prepare_submission.py --check
       - name: Verify signing with a disposable CI key
         run: python3 scripts/test_signing_pipeline.py --sdk "$ANDROID_HOME" --ephemeral-ci
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: android-validation
-          path: |
-            app/build/outputs/apk/
-            !app/build/outputs/apk/release/app-release.apk
-            app/build/reports/
-            core/build/reports/tests/
-            deliverables/localization/validation/
+      # Keep signed candidates locally and reviewed text evidence in Git.
+      # Automatic artifact storage is excluded from the zero-overage workflow.

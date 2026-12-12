@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.garmentiva.core.CsvReportTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T20:49:28.417Z" hostname="DESKTOP-MAKK9CA" time="0.322">
+  <properties/>
+  <testcase name="boundsRowsAndEncodedBytesIncludingMultibyteText" classname="com.garmentiva.core.CsvReportTest" time="0.29"/>
+  <testcase name="failedWriteFlushOrCloseNeverReturnsSuccessAndAlwaysCloses" classname="com.garmentiva.core.CsvReportTest" time="0.004"/>
+  <testcase name="malformedShapeAndOversizedCellsRejectBeforeDelivery" classname="com.garmentiva.core.CsvReportTest" time="0.014"/>
+  <testcase name="neutralizesFormulaPrefixesEvenAfterWhitespaceOrBom" classname="com.garmentiva.core.CsvReportTest" time="0.01"/>
+  <testcase name="preservesUnicodeQuotesCommasMultilineAndUnknownValues" classname="com.garmentiva.core.CsvReportTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

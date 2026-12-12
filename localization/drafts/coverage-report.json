@@ -1,11 +1,11 @@
 {
-  "source_sha256": "0c20fb2947b4401ba6d94033276175471f3fc0722166a704794122d24acb6101",
+  "source_sha256": "7c7bcd0ae5e926b14b3fd2911bf459a9d319fe008c2183dd98f48244318237fd",
   "independent_safety_review": "BLOCKED",
   "packaged_in_product_release": false,
   "locales": {
     "ar": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -19,11 +19,11 @@
         "many",
         "other"
       ],
-      "resource_sha256": "24c471d3c0531e600322f4b3f8015b2899a3ac1de10ccbcc87fb7333f4c4dbc8"
+      "resource_sha256": "c951d782e1e7d38ade6cff55fa0378543d789407ee9059a1f5203d4a4a841f0e"
     },
     "de": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -33,11 +33,11 @@
         "one",
         "other"
       ],
-      "resource_sha256": "3b1ad3d552b802aadeb4b35dddf086ecffa7ad2a2312841c230c0c3014ba7028"
+      "resource_sha256": "24f0e2bf0f0f942addd6e234d83136d33b47aee2212dacc716d480073ac185b3"
     },
     "es": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -48,11 +48,11 @@
         "many",
         "other"
       ],
-      "resource_sha256": "58764a2a84876305d7fbd2e99da0ac220f28515ff874cc9458c126cf6881f1bd"
+      "resource_sha256": "4818b1bd0a2daa7e9a2c542652def581e269913e41b014707d1282cf6ddfab9c"
     },
     "hi": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -62,11 +62,11 @@
         "one",
         "other"
       ],
-      "resource_sha256": "5f5273bc6b309da4c2f508ccf5ded711abc5bade8cfee0c53f03adc3eeec4546"
+      "resource_sha256": "e9c00557de0f74988383c53dbdf5b6875187a8074337316bc0b4553b4d9f9b01"
     },
     "id": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -75,11 +75,11 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "ca235985086b4b60f521aa3c6d5753e3462287cbdc6ef5d8c3123ccdcce49196"
+      "resource_sha256": "1a21ccf4321a8b9a10718cdc18c1b167bdda573e0712dcdc4daf4c4c51b263f9"
     },
     "it": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -90,11 +90,11 @@
         "many",
         "other"
       ],
-      "resource_sha256": "019a655b1e2f4058c0d75fbe7b914e02478555baa73d99b3ba3ab23ca5372c65"
+      "resource_sha256": "9bc6740ec965b1a87b3473a600551ac5ad962e6243f767fddfde25d7a3b1e5ad"
     },
     "ja": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -103,11 +103,11 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "bec53aa597b09c65ca44f72c3575633d832a7e5a0413451da63c5ec76cc4c446"
+      "resource_sha256": "f0c632fc2e3e086b587b776f1ca90bab98ee578f8fcd493e2cd97ed129337625"
     },
     "ko": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -116,11 +116,11 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "77a29b76c731c976d02b30b077a1dfdfee45bac1e8858d3f720c73ed4201d14d"
+      "resource_sha256": "d302f82a45e106ccdf7a803e9f7f7d7d638e880853b251853e2bad9bbc8a438d"
     },
     "nl": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -130,11 +130,11 @@
         "one",
         "other"
       ],
-      "resource_sha256": "bc7d76dfe11bc4a5c9aa254a5d2699cb1c2ce94123117ca91f0b70469ba47a3c"
+      "resource_sha256": "f9037b7b691c77a3e77ea3dcf8803ca0eafde801d707ce1790fd2e2a255be8ef"
     },
     "pl": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -146,11 +146,11 @@
         "many",
         "other"
       ],
-      "resource_sha256": "e0ed703fd3bf0c2119e323cde2ccbec67bef47261a3c9560b0dc4efef86d591f"
+      "resource_sha256": "d46b7bfa7e1f0f72c0c73a02ca81cb52867558ec420938d73301b2365c42fe6b"
     },
     "pt-BR": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -161,11 +161,11 @@
         "many",
         "other"
       ],
-      "resource_sha256": "b52310ba39980167adb9bf4b0395b12495f5bfacdf3d860d8504e64af3b78b8d"
+      "resource_sha256": "fc2c7af18c7f9c8ecb904117195a1950de5609bdee259259423de009bf85f333"
     },
     "sv": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -175,11 +175,11 @@
         "one",
         "other"
       ],
-      "resource_sha256": "653906e4fd39e3c9c2198c3a45b6a1a9474cffe8fb35d74647639cc934b9ff90"
+      "resource_sha256": "51e3636db93f440de986f312632a18c83a5b805386667b6b174879e359eb2b1e"
     },
     "tr": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -189,11 +189,11 @@
         "one",
         "other"
       ],
-      "resource_sha256": "66ac85df039fbc3369f241c5b25a89933483a9aaa222b78d577879f5e72be9ba"
+      "resource_sha256": "d68758898e819ddcf95325ff1eb90446bae80bb686cc3c6ba2976c2e4b7f1c11"
     },
     "zh-Hans": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -202,11 +202,11 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "d0ba3e46d53fb729a5b5e326025cb8829a056e6eac89e75e2e71f946c0cc3d6b"
+      "resource_sha256": "b932146693d7712963c48560df76f8b2570cf9ad2aaea8522d4570701e82659a"
     },
     "zh-Hant": {
-      "translated": 283,
-      "total": 283,
+      "translated": 285,
+      "total": 285,
       "missing": [],
       "placeholder_errors": [],
       "status": "PASS",
@@ -215,7 +215,7 @@
       "plural_categories": [
         "other"
       ],
-      "resource_sha256": "8459bcd89013bb6e956f669583891febd886886c525b5c0bf5f9c33526247b63"
+      "resource_sha256": "030effb0d61e1e7f9b443f7b7fec5c4d40ce85007c78a5bc52b6f94756b80d53"
     }
   }
 }

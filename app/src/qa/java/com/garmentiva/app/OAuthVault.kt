@@ -11,9 +11,9 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/** QA-only encrypted session storage. No plaintext fallback or garment-data access. */
+/** QA/LAT package-bound encrypted storage. No plaintext fallback or garment-data access. */
 internal class QaEncryptedStore(context: Context, namespace: String) {
-    init { require(namespace in setOf("oauth", "billing", "billing_test")) }
+    init { require(namespace in setOf("oauth", "billing", "billing_test", "premium_delivery", "premium_delivery_test")) }
     private val preferences = context.applicationContext.getSharedPreferences("qa_${namespace}_encrypted", Context.MODE_PRIVATE)
     private val aad = (context.packageName + ":$namespace:v1").toByteArray()
     private val alias = context.packageName + ".$namespace.v1"

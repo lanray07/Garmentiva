@@ -1,5 +1,9 @@
 # Free authentication: Login with Amazon + Cloudflare Workers
 
+## Current main-package LAT identity — 12 December 2026
+
+The separately approved Garmentiva Commercial LAT profile is now registered and enabled. The existing Free Worker uses its distinct public client and fixed main-package callback; the QA profile remains intact, while QA sign-in is retired on this endpoint. Signed main-package setup/locale/gate and real HTTPS negative checks pass. Main-package positive sign-in and actual LAT billing remain unvalidated. See [the current billing candidate](PRODUCTION_AMAZON_BILLING.md). Earlier QA sign-in results below are historical evidence, not current commercial-client validation.
+
 Selected 12 December 2026. Infrastructure budget remains zero. No paid plan,
 Zero Trust activation, payment method or overage authorization is used.
 

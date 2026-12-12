@@ -1,0 +1,513 @@
+{
+  "hash_convention": "LF-normalized UTF8 source bytes",
+  "files": [
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "sha256_lf": "36d5d1b550b1b2820f67793a6fbc5aa82594d90a1f176d05933d463b4c77215a"
+    },
+    {
+      "path": "app/src/main/res/xml/file_paths.xml",
+      "sha256_lf": "0bee45d8ef5722004f00e042f04295014831d4499aafd69a12d3c82cd478b895"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_garmentiva.xml",
+      "sha256_lf": "a92835e76e91e26a8f45f411c3ce76d5444ce9a38e324536a844c097114dafe2"
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_notification_laundry.xml",
+      "sha256_lf": "24569815aa6316b00fd8f24159a920582d93970072fcc9daf4913e38172d55d0"
+    },
+    {
+      "path": "app/src/main/res/values/strings.xml",
+      "sha256_lf": "7c7bcd0ae5e926b14b3fd2911bf459a9d319fe008c2183dd98f48244318237fd"
+    },
+    {
+      "path": "app/src/main/res/values/reports.xml",
+      "sha256_lf": "bdfed8afcf27a573e314d9933d9284f4906e8367355626a25c1e6969f1b97c38"
+    },
+    {
+      "path": "app/src/main/res/values/billing.xml",
+      "sha256_lf": "9689c2e6ccff5dac5001e48c2abd330a426e11fee89c3764a895e5dd1260e569"
+    },
+    {
+      "path": "app/src/main/res/values-fr/strings.xml",
+      "sha256_lf": "dbddd53c7ccbcfa7a2dfdfd27cbb74d3e307ce788ae763e3631cc794f3f9e389"
+    },
+    {
+      "path": "app/src/main/res/values-fr/reports.xml",
+      "sha256_lf": "7d981b758cdd015e17eff5acec24bb9b9c28949e061cd0d26d72a0fa481f3a3e"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/Storage.kt",
+      "sha256_lf": "759283e3c428f1cb18d056af225b18fd32767dd42447c4f6c1bba855c6978bc4"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/LabelImage.kt",
+      "sha256_lf": "2a14dc2be3ff8ec496ba7d9a55e314b358533ef415f41bf181f80e6fa74b46cb"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/MainActivity.kt",
+      "sha256_lf": "115077ed364bc0ba4403e8d79379c20a0364369f27743855faf2009ea001227b"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/CareHistoryUi.kt",
+      "sha256_lf": "7ab84122cc63fe272106fecca493f2dfcac8b8a47990b11c13bcf00d1ae4d1d6"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/LaundryUi.kt",
+      "sha256_lf": "b8cdc36d8e29557818d2639b5f314920d76bf7a70a73dfc9de2f327c9c3550fa"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/GarmentDetailsUi.kt",
+      "sha256_lf": "ec1a4e39a9b4b58c1c223fb13cc2d2544cc08d638dd0895b30279600afc04997"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/SupportLinks.kt",
+      "sha256_lf": "40464e9ad5c9046aa39ddf3aa4f9a343914559fae7b23e7ceba008b6a55fa9f9"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/StoreCapturePresentation.kt",
+      "sha256_lf": "34b8cccdac408d773e408b09f84daffdba6836bdfa662659675c7bc5ab354f6b"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/LaundryNotifications.kt",
+      "sha256_lf": "2cdd2adf305067109ffdbbfb01e80d49a92046fb68294f101d7463240403da3c"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/LaundryNotificationSettings.kt",
+      "sha256_lf": "7d09c2a8fb23db08fcbbd9573b065b70efc393f5961013d13ecb142cb44ed005"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/PremiumPanel.kt",
+      "sha256_lf": "bfc0e7bafd43a617615154834b21213aa00e8e1abb4aa5af9eb4a1a8e21ad627"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/ReportCsv.kt",
+      "sha256_lf": "fa10faaa2f9e3c169420d3279a39b4ad867a5df3e4db6e73cb8e88bdaf8fb021"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/ReportExporter.kt",
+      "sha256_lf": "e49238d65b2a0652f83de9085e2b5fe9a7b8b79ccc7d92e3e5a005ef410478c3"
+    },
+    {
+      "path": "app/src/main/java/com/garmentiva/app/ReportExportPanel.kt",
+      "sha256_lf": "b14692d2f15dab9141a23ba7b36dd33a26c6cb3726a38c3aeee5849ded205db2"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/PersistenceTest.kt",
+      "sha256_lf": "fc094c25016b8b9b4ede891b413b5e6f1872f8cb609f4418203d3f0079db189c"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/WorkflowTest.kt",
+      "sha256_lf": "9fe990311ab83e467e48d3f44b4222ed13ca4a63d966324b19fbf5048cf577de"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/ImageTest.kt",
+      "sha256_lf": "3ebd9cf2e0fef2a2d44b7d9640e508b316d066d647b1b1ff26c505549641fdaa"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/LocaleMoneyTest.kt",
+      "sha256_lf": "602ad75448599982e9a356986e1cdcce895636bcade8f2fbaf479a41a2186ef0"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/LocaleWorkflowTest.kt",
+      "sha256_lf": "76dae08b8793b5471e410b038de3fc69119a54e82bc408a098e8fea4169f99ad"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/CareAndTimerTest.kt",
+      "sha256_lf": "5948d0e2647a688d2808de39203f60a626bb9caec6adda0da23812b3bdaa4c0d"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/MigrationTest.kt",
+      "sha256_lf": "cdd193a97c05b5b63858a2fa92f35c6a21373ea72c698660b3160f3a104e8e46"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/LaundryWorkflowTest.kt",
+      "sha256_lf": "10bb8bca0eaffa52bc6346857e65282e0127e6fc74910631ed19f435baa36fec"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/ProfilePersistenceTest.kt",
+      "sha256_lf": "fc204eb401e83b08bc7070f25c5d9aa4c5e1f78c42a2ba9c84393d0ccbb68db4"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/ProfileWorkflowTest.kt",
+      "sha256_lf": "d305bddf1c9036026c8f46ee7fc9435d68c70996590b4d6d5e9c5383bd8348e7"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/LoadEditingTest.kt",
+      "sha256_lf": "41b50475e66790e85808a037447f292c3f3986fc1ce013bac5b77a68b1279857"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/LoadEditingWorkflowTest.kt",
+      "sha256_lf": "88c684171ab19fdcb964687a9916e4ba883d8a71531a273cf0dfde79fce070aa"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/SupportWorkflowTest.kt",
+      "sha256_lf": "9f476da3a870d32af9aacbd1382f1ba51a07543d764e15635c891165cc431eec"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/LaundryNotificationTest.kt",
+      "sha256_lf": "46e58c4effa6baa5d200df9e33b2920e26659ef61d9124ced4584fa8e1d3176d"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/NotificationSettingsWorkflowTest.kt",
+      "sha256_lf": "8b3a2e7b5fb348843f0d00345497c2e3af4fe024d5e144e5f6187b4cc028fc79"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/RoomUiAwait.kt",
+      "sha256_lf": "a1278fe162315a193f6559dc45cc1d161aaa8195941fc1fee73362cf9349687f"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/PremiumPanelTest.kt",
+      "sha256_lf": "74275626fe6ca369d60a1edcda589672426bb8b2da3efe65316e1b8f81d9f1a3"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/ReportExportTest.kt",
+      "sha256_lf": "b4517b52f436bb05a2c1e786a97a670f357ec11ba28920b0fe173da11bd8e302"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/ReportWorkflowTest.kt",
+      "sha256_lf": "106f800aac0846074e6604553cb06b8758ea6470bc11bab7e73226922a8db973"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/ReportFileTest.kt",
+      "sha256_lf": "fa38682e5848b09722faefbfdc5faea62187366342bfb89d6cab095cea0d043e"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/LabelConfirmationTest.kt",
+      "sha256_lf": "51ea6b687d8c1548a1ab9f73252fd49a5349951639652851271c8efc7a1c1070"
+    },
+    {
+      "path": "app/src/androidTest/java/com/garmentiva/app/PremiumDeliveryTest.kt",
+      "sha256_lf": "9f9028830b6362a53df7adc8c14ce20f3641e5b130430c637c1d76870d1a5259"
+    },
+    {
+      "path": "app/src/storeCaptureAndroidTest/java/com/garmentiva/app/StoreScreenshotTest.kt",
+      "sha256_lf": "c103295a5bc85a14bc10e6108c940dbd30be54c897e1a5e3c4544ab5deca2df7"
+    },
+    {
+      "path": "app/src/translationPreviewAndroidTest/java/com/garmentiva/app/TranslationDraftTest.kt",
+      "sha256_lf": "af402d83a98eb56a2afdb3ef0fbef97ed528dd701e489628aa93c0a4adcf6f1f"
+    },
+    {
+      "path": "app/src/translationPreviewAndroidTest/java/com/garmentiva/app/ReportTranslationTest.kt",
+      "sha256_lf": "a3fc5ce8342361f9d21dfcc51ee5b9561709cbe7010e79de24e1e9aec458a0a5"
+    },
+    {
+      "path": "app/src/billingDisabled/java/com/garmentiva/app/PremiumFactory.kt",
+      "sha256_lf": "becaf1dbe812dd4d54d86e8f3f084414dc0cefb01fd19c547b6989d72502f4bd"
+    },
+    {
+      "path": "app/src/qa/AndroidManifest.xml",
+      "sha256_lf": "2468b5afea6dda8d482bd4ae274ab8a209958ca628db56cebc7859282c639aaf"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/PremiumFactory.kt",
+      "sha256_lf": "a90fd916f17fef075feb4c4f95e727b255dd0e2b151ee3928e00e80d4733e9ab"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/OAuthVault.kt",
+      "sha256_lf": "5b32cb3db540ec87c139a8b015fae0faaf08308d34dc06e7fa6ec29dbc4aacbb"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/TesterSignIn.kt",
+      "sha256_lf": "1ac243c95d352bd756c74a3d353658da35b9489eefb59e8081f5b79486bb37e0"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/QaBillingTransport.kt",
+      "sha256_lf": "0a3827a6376a9c333d8944179da108125e1ba9e0d39c7c3a3850628b716c0e9f"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/QaReceiptStore.kt",
+      "sha256_lf": "a7350754fce29c16e8501e2fec8293d9706c2fd082a97f042780e444e0bec33b"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/QaReceiptPump.kt",
+      "sha256_lf": "ac77a3f1bbf999170b89b90d0ff8a4cdfa9e486b06bd14559b156e8918b4064a"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/QaOutboxPage.kt",
+      "sha256_lf": "e1f57092b5b5ea09e8805a057cfc0b345ff6c71d2700fb3705a379cfa5470917"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/PremiumDeliveryStore.kt",
+      "sha256_lf": "ad22995a24009e59f95512c1c4cbbb58fddef07e46e49cba5eb0ce04e8d6fda5"
+    },
+    {
+      "path": "app/src/qa/res/values/auth.xml",
+      "sha256_lf": "3d04f386c8faef8aa15ab21c457e1161fc86916458edf42e1fadfb4f92168e58"
+    },
+    {
+      "path": "app/src/qa/res/values-fr/auth.xml",
+      "sha256_lf": "3951cc1e049da62ad5d27007986f5194e6064c0774432d0986e5e6aa21ba5bb0"
+    },
+    {
+      "path": "app/src/amazonSandboxAndroidTest/java/com/garmentiva/app/AmazonSandboxTest.kt",
+      "sha256_lf": "85eaa0fa0691181a581e98c0c2bba11c3ba3a67113e32580b8ab008b9302b2f5"
+    },
+    {
+      "path": "app/src/testerSignInAndroidTest/java/com/garmentiva/app/TesterSignInTest.kt",
+      "sha256_lf": "d19a4453409dc171d62b0f7fe57e83738b9a4a1557e352c357f8faa6ad57c0c7"
+    },
+    {
+      "path": "app/src/liveAuthAndroidTest/java/com/garmentiva/app/LiveAuthSetupTest.kt",
+      "sha256_lf": "aba71f5eb931c1ee1f505eacf229301024534346882d4cc99f876252874fddff"
+    },
+    {
+      "path": "app/src/liveAuthAndroidTest/java/com/garmentiva/app/QaReceiptTransportTest.kt",
+      "sha256_lf": "60174c58cc50267b9e6866db37386786b12546857d2e9c8c8465e697eab9ef43"
+    },
+    {
+      "path": "app/src/liveAuthAndroidTest/java/com/garmentiva/app/QaOutboxRecoveryTest.kt",
+      "sha256_lf": "14f97a4ff43dc098036a9bc9ccd29cd99616dd9f18bcd2173ed5a686ff763210"
+    },
+    {
+      "path": "app/src/voiceValidationAndroidTest/java/com/garmentiva/app/VoiceCapabilityTest.kt",
+      "sha256_lf": "854e2b33436c8b9b54692cf8c0eabf8e08408cd3051f43535d6c6420cb31948d"
+    },
+    {
+      "path": "app/src/lat/AndroidManifest.xml",
+      "sha256_lf": "57b1f528f852c2f41182e012b9f1f94687d0fc711571b5580e7dda277a90b2ff"
+    },
+    {
+      "path": "app/src/latValidationAndroidTest/java/com/garmentiva/app/LatCandidateTest.kt",
+      "sha256_lf": "f13546c5c6b153fe5a846001b98fef5e24cb3800f8d9b4e445c7594b28150f38"
+    },
+    {
+      "path": "core/src/main/kotlin/com/garmentiva/core/Care.kt",
+      "sha256_lf": "d8c7a06bca0ba688ddeaeb3afcd801112e33eb220733ab3a6611b7af1f3a07fa"
+    },
+    {
+      "path": "core/src/main/kotlin/com/garmentiva/core/Reminder.kt",
+      "sha256_lf": "4a9ba9e7c4441210a6cd926c57ea8979466de8b1186c603bce20fea71c19d8e5"
+    },
+    {
+      "path": "core/src/main/kotlin/com/garmentiva/core/GarmentDetails.kt",
+      "sha256_lf": "faba015146c6095912b5f3477e298584f8464359fa58709f31c503a02b337f96"
+    },
+    {
+      "path": "core/src/main/kotlin/com/garmentiva/core/ManagedOAuthPolicy.kt",
+      "sha256_lf": "01b2d7c24cb4d3a454ee8a781ef550608917c20fc1915ffb901dc02923bd5816"
+    },
+    {
+      "path": "core/src/main/kotlin/com/garmentiva/core/AmazonOAuthPolicy.kt",
+      "sha256_lf": "43a89b78612633758f3667a86d2a3f7bdbc001e03d8efd506908ea4843df44f2"
+    },
+    {
+      "path": "core/src/main/kotlin/com/garmentiva/core/CsvReport.kt",
+      "sha256_lf": "12522e80001290210868330cbbda4c2707ce871d801041600152cec80a477f48"
+    },
+    {
+      "path": "core/src/test/kotlin/com/garmentiva/core/SafetyTest.kt",
+      "sha256_lf": "faeec4192df1642788da9b17482fa339a894339fbefce679831d822daf56ca21"
+    },
+    {
+      "path": "core/src/test/kotlin/com/garmentiva/core/ReminderTest.kt",
+      "sha256_lf": "2d4ca188b78a7a7dd826e592f2c42e78d015eaa2669047ec32bf0a6afd7332e9"
+    },
+    {
+      "path": "core/src/test/kotlin/com/garmentiva/core/GarmentDetailsTest.kt",
+      "sha256_lf": "f43f15778b8f862a188adda96203b601fdebcb2b1b9c358235d5e2f1156c7e67"
+    },
+    {
+      "path": "core/src/test/kotlin/com/garmentiva/core/ManagedOAuthPolicyTest.kt",
+      "sha256_lf": "628db966097d45471f48a1711dd53ef97252a2f0eb8b05f70cd366fb388f9cbe"
+    },
+    {
+      "path": "core/src/test/kotlin/com/garmentiva/core/AmazonOAuthPolicyTest.kt",
+      "sha256_lf": "88afca009045180ce3e1ad25cd65165fc6edf82dceb65f7c1721ea1856b8d6f5"
+    },
+    {
+      "path": "core/src/test/kotlin/com/garmentiva/core/CsvReportTest.kt",
+      "sha256_lf": "3707aae0bc725265c69cc757866ba90872ae9c21e07b00385cacdb0699a89917"
+    },
+    {
+      "path": "amazon-iap/src/main/AndroidManifest.xml",
+      "sha256_lf": "3d3b33f16001009f7a9d789f4f7bd53b6d88a86fe657d99775cf5f20e3b70166"
+    },
+    {
+      "path": "amazon-iap/src/main/java/com/garmentiva/billing/amazon/ReceiptInbox.kt",
+      "sha256_lf": "051f9566ecb16ff32992902961da8a1daf09e6f40d7a012d15fbfb077ea60cb8"
+    },
+    {
+      "path": "amazon-iap/src/main/java/com/garmentiva/billing/amazon/AmazonIapBridge.kt",
+      "sha256_lf": "ac613adc241d19382d93b3d8534c5fc5726abab7ebe1097e2a7ce83a646c3b8d"
+    },
+    {
+      "path": "amazon-iap/src/main/java/com/garmentiva/billing/amazon/VerifiedFulfilment.kt",
+      "sha256_lf": "1ddc02ff484a41b33fe557e58291b6279a0cb27d47dc9e4afb8a3108cf9d16d5"
+    },
+    {
+      "path": "amazon-iap/src/main/java/com/garmentiva/billing/amazon/ReceiptJournal.kt",
+      "sha256_lf": "6852ec2e83473bbd3284365c9cae58da111183f17c7bfc53b6ae45f378be3fc6"
+    },
+    {
+      "path": "amazon-iap/src/main/assets/AppstoreAuthenticationKey.pem",
+      "sha256_lf": "b97fcf8d633ef6678e8152dbf79edcb58299b47fd211f3cb80053fa119186912"
+    },
+    {
+      "path": "amazon-iap/src/test/java/com/garmentiva/billing/amazon/ReceiptInboxTest.kt",
+      "sha256_lf": "5cfca09064a6af45145dbd1cf13ca10351e0075fb5f261fdaed2b828b7ec5d76"
+    },
+    {
+      "path": "amazon-iap/src/test/java/com/garmentiva/billing/amazon/VerifiedFulfilmentTest.kt",
+      "sha256_lf": "fda082784274b5ef08dc50ec251e351f3e2cc39df0cfd8fb745c459d1faf2219"
+    },
+    {
+      "path": "amazon-iap/src/test/java/com/garmentiva/billing/amazon/ReceiptJournalTest.kt",
+      "sha256_lf": "03c40cb01539c1e6875b505730dd316cfa1f2fae5aff72cb04ef3bc3ec8fbb82"
+    },
+    {
+      "path": "amazon-iap/src/test/java/com/garmentiva/billing/amazon/ReceiptRestoreBatchTest.kt",
+      "sha256_lf": "1d8a2daad0f0b1732d7876516aae1961fa6c240bdec2dcea670721e2766d1f2a"
+    },
+    {
+      "path": "localization/lat-res/values/strings.xml",
+      "sha256_lf": "a83277e8549c1001f7faadcc12a4d0180156241191bffd666c4adccc13ce10be"
+    },
+    {
+      "path": "localization/lat-res/values-fr/strings.xml",
+      "sha256_lf": "abd038a9c7aa8c05151719c85888c82c58bf541502612b7c38fd83c88953bb1a"
+    },
+    {
+      "path": "localization/lat-res/values-es/strings.xml",
+      "sha256_lf": "db5cb37b0ba0062482be9bbf9be1c3fb26b1ea8ef62a6cc37a8e2ede7a1ec236"
+    },
+    {
+      "path": "localization/lat-res/values-de/strings.xml",
+      "sha256_lf": "0001a7d09f69cc41c02984568da1d28be9856efac8dca4968f1eb6247eea77e2"
+    },
+    {
+      "path": "localization/lat-res/values-it/strings.xml",
+      "sha256_lf": "b50e58f4574c492459170761cea0c5f429772ed723f63e965fa18620f2cdb8e0"
+    },
+    {
+      "path": "localization/lat-res/values-pt-rBR/strings.xml",
+      "sha256_lf": "3711135a9f52595dbadf2cca6eb372bbd7689ac2a58612de95de7100cc8ac444"
+    },
+    {
+      "path": "localization/lat-res/values-nl/strings.xml",
+      "sha256_lf": "85a37096253993f1de163fa18274dda7fb28c26dea23b518493fc9ad8a6e7b69"
+    },
+    {
+      "path": "localization/lat-res/values-pl/strings.xml",
+      "sha256_lf": "acf0fb27018d249ccc080b3dbadce258959f102baa9e0b6a89d02c9f8c63d822"
+    },
+    {
+      "path": "localization/lat-res/values-ar/strings.xml",
+      "sha256_lf": "5499f12ad05873d999bd0f64eb570401f4b78cd597a79742d959b8e89371396a"
+    },
+    {
+      "path": "localization/lat-res/values-hi/strings.xml",
+      "sha256_lf": "9f74331ef4fc86fd9d8c9578b6ba1f1ca6e572372025fc7a9e601234e59b4b20"
+    },
+    {
+      "path": "localization/lat-res/values-ja/strings.xml",
+      "sha256_lf": "2ee8dd4f5e74ed1b84bbffc878de295baa179effeb74c7861e65209df56bc75e"
+    },
+    {
+      "path": "localization/lat-res/values-ko/strings.xml",
+      "sha256_lf": "87fdbecfd75fbab49ed1a3f36829dfd172914fa1824917ed6461d18503949788"
+    },
+    {
+      "path": "localization/lat-res/values-b+zh+Hans/strings.xml",
+      "sha256_lf": "6d09efea280731217275eb0e57e6e09b0830304e3201dd9fcd12bb3eff5584df"
+    },
+    {
+      "path": "localization/lat-res/values-b+zh+Hant/strings.xml",
+      "sha256_lf": "244a32cfd9e0944a1c2b3cb4a98034d6c6f17ad512cff6687f222b252731ff2b"
+    },
+    {
+      "path": "localization/lat-res/values-tr/strings.xml",
+      "sha256_lf": "427c8b4cb8d3813f06c85573cce0ab962c5b34a02c1f9c612c632852e61ddddb"
+    },
+    {
+      "path": "localization/lat-res/values-in/strings.xml",
+      "sha256_lf": "56436eb751e906068501f43d3808f2dedab6d3b2f4e1a2506942f3824cf9de2e"
+    },
+    {
+      "path": "localization/lat-res/values-sv/strings.xml",
+      "sha256_lf": "3447bbef8355f218a0207bb2888348da55225651ccda6cc4e6c9194ccea2e253"
+    },
+    {
+      "path": "localization/report-res/values-es/reports.xml",
+      "sha256_lf": "bd2ed29a72214daf908146f949c49b743f196378a4b36f516ca59298eca739bb"
+    },
+    {
+      "path": "localization/report-res/values-de/reports.xml",
+      "sha256_lf": "4605f49c09634b98ab5912895cd422c326ffa3aa78c336d9b7a41d6d295c4119"
+    },
+    {
+      "path": "localization/report-res/values-it/reports.xml",
+      "sha256_lf": "6ceb34e3f6f1e26a84f1c1d62a47fbc6b4548af2b39900da77e5f11ccc545d5d"
+    },
+    {
+      "path": "localization/report-res/values-pt-rBR/reports.xml",
+      "sha256_lf": "84f469043ad51183fda091322da409a6a810d657e8ba6212e570e5308d4d8117"
+    },
+    {
+      "path": "localization/report-res/values-nl/reports.xml",
+      "sha256_lf": "e103a4dfc26a469c6c19618485056e6d118f1ee72dc17f8cf0927b82a403e6d6"
+    },
+    {
+      "path": "localization/report-res/values-pl/reports.xml",
+      "sha256_lf": "ba479ecdfc03c710c556cdaca5ec362d280f2789e16ecd48cc1d6d2fefa3b9ad"
+    },
+    {
+      "path": "localization/report-res/values-ar/reports.xml",
+      "sha256_lf": "fc4d6da7f9c5e170467683ceac2438fb058c3bdaae326ce945bda489f807b241"
+    },
+    {
+      "path": "localization/report-res/values-hi/reports.xml",
+      "sha256_lf": "ad9b4c8a8eb06cae10937dc602ebcb2ec73b5b794411320d044b7ade92db3956"
+    },
+    {
+      "path": "localization/report-res/values-ja/reports.xml",
+      "sha256_lf": "8fd1d25d7283f60f8e7e66b6e1b04ce6b33fdf70eb90f7063efac5ee412411ce"
+    },
+    {
+      "path": "localization/report-res/values-ko/reports.xml",
+      "sha256_lf": "c9a5abef3f33cb20e95a04621633e566cecf8e3c58e214fddaacb1c64da42c11"
+    },
+    {
+      "path": "localization/report-res/values-b+zh+Hans/reports.xml",
+      "sha256_lf": "4e673271238a28032fbee39332276575db557fb84a1809e84e3e51e2e3b2c01f"
+    },
+    {
+      "path": "localization/report-res/values-b+zh+Hant/reports.xml",
+      "sha256_lf": "0c9118022c56c253fe2ca11fbe07284465a4dd6a9a924aa5f0f0bccbb6503153"
+    },
+    {
+      "path": "localization/report-res/values-tr/reports.xml",
+      "sha256_lf": "9f97de7ade87f22d7de7af22ddd150148dcc1d4fb2e8c3e74af7fbe35672e8a2"
+    },
+    {
+      "path": "localization/report-res/values-in/reports.xml",
+      "sha256_lf": "8e118a8cd33fa80c63f14bf2a3644bcdda039b1bc38637f7f8379b77b64f315f"
+    },
+    {
+      "path": "localization/report-res/values-sv/reports.xml",
+      "sha256_lf": "8b7c10671f7a17c2fc129e7d0bf23081a2eb59c03e91bf7ecfc95849da400903"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "sha256_lf": "746768b1e024f31daa64e2bfb4f4377437962d9c785cbe916eae1bca2a75cf9e"
+    },
+    {
+      "path": "scripts/Build-SigningCandidate.ps1",
+      "sha256_lf": "8f693b939a66d267c5b66756bfb58c11c565ab121ef6f18955eae60993857ba6"
+    },
+    {
+      "path": "scripts/verify_release_candidate.py",
+      "sha256_lf": "03e53563f8dd5f9c34c5c9935501cb998be4697f52c170b3390232e40cc5b179"
+    },
+    {
+      "path": "scripts/prepare_lat_resources.py",
+      "sha256_lf": "3f8ba266479426d1ff6fbfcc82b2bcc28c57048fc6d347ef643ecc7b720a8833"
+    },
+    {
+      "path": "scripts/run_lat_candidate_checks.py",
+      "sha256_lf": "4ae09082f7c18475ba506fdfbee8c53bc5061d08c784c9d6149efd8b9ef1971b"
+    }
+  ]
+}

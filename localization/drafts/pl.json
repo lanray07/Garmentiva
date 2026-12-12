@@ -281,5 +281,7 @@
   "premium_store_price": "Cena w sklepie: %1$s",
   "premium_load": "Załaduj opcje Premium",
   "premium_restore": "Przywróć zakupy",
-  "premium_buy_blocked": "Zakupy niedostępne"
+  "premium_buy_blocked": "Zakupy niedostępne",
+  "premium_verified_reports": "Zweryfikowany dostęp testowy do raportów CSV.",
+  "premium_reports_locked": "Zaloguj się i przywróć zweryfikowany zakup testowy, aby eksportować raporty. Istniejące dane pozostają dostępne."
 }

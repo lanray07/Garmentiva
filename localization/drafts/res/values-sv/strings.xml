@@ -287,4 +287,6 @@
     <string name="premium_load">Ladda Premium-alternativ</string>
     <string name="premium_restore">Återställ köp</string>
     <string name="premium_buy_blocked">Köp är inte tillgängliga</string>
+    <string name="premium_verified_reports">Verifierad teståtkomst till CSV-rapporter.</string>
+    <string name="premium_reports_locked">Logga in och återställ ett verifierat testköp för att exportera rapporter. Dina befintliga uppgifter är fortfarande tillgängliga.</string>
 </resources>

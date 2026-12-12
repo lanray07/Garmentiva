@@ -1,0 +1,51 @@
+{
+  "scope": "Main-package LAT preparation, local delivery protocol, actual App Tester and hosted negative checks; not production billing certification",
+  "core": {
+    "tests": 78,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "billing_unit": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fire_delivery_tests": 7,
+  "fire_delivery_complete": true,
+  "fire_app_tester_tests": 3,
+  "fire_app_tester_complete": true,
+  "app_tester_purchase_statuses": [
+    "ALREADY_PURCHASED"
+  ],
+  "signed_main_emulator_tests": 5,
+  "signed_main_emulator_complete": true,
+  "real_main_account_sign_in_validated": false,
+  "real_lat_purchase_validated": false,
+  "real_lat_restore_validated": false,
+  "real_sdk_fulfilled_validated": false,
+  "live_server_acknowledgement_validated": false,
+  "worker_version": "3f8608df-7645-4d0b-9b54-3b5f612de551",
+  "workers_plan_observed": "Free",
+  "secret_binding_present_value_unread": true,
+  "personal_fire_prototype": {
+    "version_name": "0.2.0",
+    "version_code": 2,
+    "debuggable": true,
+    "replaced_by_lat": false
+  },
+  "languages_required": 17,
+  "human_safety_decisions_pending": 357,
+  "recognition_enabled": false,
+  "checkout_enabled": false,
+  "paid_services_used": false,
+  "submission_ready": false,
+  "initial_failures_retained": [
+    "mixed-source signing build",
+    "unquoted QA property rejection",
+    "initial hosted Python probe returned non-JSON; cause/status unknown"
+  ],
+  "sdk_rejects_fulfilled_in_sandbox_with_matching_fields": true,
+  "actual_apk_negative_signature_cases": 5
+}

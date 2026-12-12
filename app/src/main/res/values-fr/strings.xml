@@ -105,4 +105,6 @@
     <string name="premium_load">Charger les options Premium</string>
     <string name="premium_restore">Restaurer les achats</string>
     <string name="premium_buy_blocked">Achats indisponibles</string>
+    <string name="premium_verified_reports">Accès de test vérifié aux rapports CSV.</string>
+    <string name="premium_reports_locked">Connectez-vous et restaurez un achat de test vérifié pour exporter les rapports. Vos données restent accessibles.</string>
 </resources>

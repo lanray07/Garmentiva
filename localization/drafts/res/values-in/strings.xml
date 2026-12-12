@@ -285,4 +285,6 @@
     <string name="premium_load">Muat opsi Premium</string>
     <string name="premium_restore">Pulihkan pembelian</string>
     <string name="premium_buy_blocked">Pembelian tidak tersedia</string>
+    <string name="premium_verified_reports">Akses uji terverifikasi ke laporan CSV.</string>
+    <string name="premium_reports_locked">Masuk dan pulihkan pembelian uji yang terverifikasi untuk mengekspor laporan. Catatan yang ada tetap tersedia.</string>
 </resources>

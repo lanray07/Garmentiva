@@ -287,4 +287,6 @@
     <string name="premium_load">Premium-opties laden</string>
     <string name="premium_restore">Aankopen herstellen</string>
     <string name="premium_buy_blocked">Aankopen niet beschikbaar</string>
+    <string name="premium_verified_reports">Geverifieerde testtoegang tot CSV-rapporten.</string>
+    <string name="premium_reports_locked">Meld je aan en herstel een geverifieerde testaankoop om rapporten te exporteren. Je gegevens blijven beschikbaar.</string>
 </resources>

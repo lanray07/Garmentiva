@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.garmentiva.billing.amazon.ReceiptRestoreBatchTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T20:49:34.701Z" hostname="DESKTOP-MAKK9CA" time="0.007">
+  <properties/>
+  <testcase name="customerAndProductChangesCannotEnterThePriorAttempt" classname="com.garmentiva.billing.amazon.ReceiptRestoreBatchTest" time="0.002"/>
+  <testcase name="malformedCorrelationCannotBeUsedAsCallbackContext" classname="com.garmentiva.billing.amazon.ReceiptRestoreBatchTest" time="0.001"/>
+  <testcase name="newExplicitRestoreReplaysTheSameUnverifiedReceipt" classname="com.garmentiva.billing.amazon.ReceiptRestoreBatchTest" time="0.001"/>
+  <testcase name="cancellationWithinPaginationSupersedesEarlierSuccess" classname="com.garmentiva.billing.amazon.ReceiptRestoreBatchTest" time="0.0"/>
+  <testcase name="cancellationSurvivesNewRestoreAndCannotBecomeSuccess" classname="com.garmentiva.billing.amazon.ReceiptRestoreBatchTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

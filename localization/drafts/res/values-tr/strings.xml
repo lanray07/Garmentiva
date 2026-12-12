@@ -287,4 +287,6 @@
     <string name="premium_load">Premium seçenekleri yükle</string>
     <string name="premium_restore">Satın alımları geri yükle</string>
     <string name="premium_buy_blocked">Satın alma işlemi mümkün değil</string>
+    <string name="premium_verified_reports">CSV raporlarına doğrulanmış test erişimi.</string>
+    <string name="premium_reports_locked">Raporları dışa aktarmak için oturum açın ve doğrulanmış bir test satın alımını geri yükleyin. Mevcut kayıtlar kullanılabilir durumda kalır.</string>
 </resources>

@@ -1,0 +1,64 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 6,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 6,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "40eb38ac219039b008b8155b6eab77cab34ea81775f4789b694c251b50ae6313",
+  "test_apk_sha256": "2f8572b4062f85a655e4e4d7fbb9b831d76f5f54555461c8bc601cb8eecef60a",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 8.25,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.PremiumDeliveryTest",
+      "test": "wrongEnvironmentSkuAndSignedOutOwnerNeverDeliver",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumDeliveryTest",
+      "test": "deliveryPersistsEncryptedAndIsIdempotent",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumDeliveryTest",
+      "test": "leaseExpiresAndCannotCrossAccountsCustomersOrClockReversal",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumDeliveryTest",
+      "test": "failedDeliveryAndChangedOwnerNeverNotify",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumDeliveryTest",
+      "test": "logoutDuringCommitCannotCreateAnAccessLease",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumDeliveryTest",
+      "test": "durableDeliveryPrecedesNotifierAndFailedAckRetriesIdempotently",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

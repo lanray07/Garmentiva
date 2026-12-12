@@ -106,4 +106,6 @@
     <string name="premium_load">Load Premium options</string>
     <string name="premium_restore">Restore purchases</string>
     <string name="premium_buy_blocked">Purchases unavailable</string>
+    <string name="premium_verified_reports">Verified test access to CSV reports.</string>
+    <string name="premium_reports_locked">Sign in and restore a verified test purchase to export reports. Existing records remain available.</string>
 </resources>

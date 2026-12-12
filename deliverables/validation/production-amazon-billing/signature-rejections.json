@@ -1,0 +1,31 @@
+{
+  "actual_apk_cases": [
+    {
+      "case": "offline-as-lat",
+      "rejected": true,
+      "reason": "Wrong product package or version; QA/preview/stale APKs are rejected"
+    },
+    {
+      "case": "lat-as-offline",
+      "rejected": true,
+      "reason": "Wrong product package or version; QA/preview/stale APKs are rejected"
+    },
+    {
+      "case": "qa-as-lat",
+      "rejected": true,
+      "reason": "Wrong product package or version; QA/preview/stale APKs are rejected"
+    },
+    {
+      "case": "wrong-certificate",
+      "rejected": true,
+      "reason": "Signing certificate does not match the pinned candidate fingerprint"
+    },
+    {
+      "case": "tampered-lat",
+      "rejected": true,
+      "reason": "apksigner.bat failed (exit 1): DOES NOT VERIFY\nERROR: Missing META-INF/MANIFEST.MF"
+    }
+  ],
+  "private_key_exposed": false,
+  "device_installation_performed": false
+}

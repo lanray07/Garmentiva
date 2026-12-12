@@ -285,4 +285,6 @@
     <string name="premium_load">加载高级选项</string>
     <string name="premium_restore">恢复购买</string>
     <string name="premium_buy_blocked">暂无购买选项</string>
+    <string name="premium_verified_reports">已验证的 CSV 报告测试访问权限。</string>
+    <string name="premium_reports_locked">请登录并恢复已验证的测试购买以导出报告。现有记录仍可访问。</string>
 </resources>

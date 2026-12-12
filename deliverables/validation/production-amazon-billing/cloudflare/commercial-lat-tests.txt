@@ -1,0 +1,65 @@
+
+> garmentiva-billing-worker@0.1.0 test
+> node --test test/*.test.js
+
+(node:5192) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ LWA identity requires exact audience and grants no Premium without reviewed binding (121.6117ms)
+✔ default runtime transport preserves the global fetch receiver (5.1136ms)
+✔ client account handle is stable, issuer-bound and changes with authenticated owner (13.4851ms)
+✔ LWA rejects audience (3.1694ms)
+✔ LWA rejects issuer (3.5636ms)
+✔ LWA rejects expired (3.0224ms)
+✔ LWA rejects string expiry (2.6705ms)
+✔ LWA rejects unbounded expiry (2.4324ms)
+✔ LWA rejects subject (2.6478ms)
+✔ LWA rejects provider error (4.2822ms)
+✔ LWA transport errors, redirects, oversized bodies and forged bearer fail closed (10.4527ms)
+✔ provider outage is retryable without leaking response bodies or credential URLs (7.3168ms)
+✔ LWA provider/configuration/production switch cannot bypass validation (4.001ms)
+✔ production LWA requires distinct client, explicit activation and matching host (25.3389ms)
+✔ LWA rejects a request on a foreign host before identity-provider work (3.3148ms)
+✔ production LWA cannot grant from LAT or App Tester receipt markers (9.4699ms)
+✔ commercial LAT uses main package callback while retaining strict LAT receipt rules (11.3682ms)
+✔ LWA pre-provider pilot throttle stops calls even for otherwise valid tokens (6.0262ms)
+✔ reviewed LWA account still needs RVS verification before durable grant and acknowledgement (17.5079ms)
+✔ malformed JSON is rejected before spending provider work (4.2363ms)
+✔ HTTPS relay contains only fixed app link, localized text and no external content (6.0105ms)
+✔ HTTPS relay rejects duplicate, injected, unsolicited and open-redirect parameters (4.286ms)
+✔ relay return/error copy covers 17 locales with RTL and reliable fallback (13.3339ms)
+(node:17440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified LAT grant, persistent pending outbox and idempotent client acknowledgement (105.884ms)
+✔ rejects invalid issuer before RVS (6.9201ms)
+✔ rejects invalid audience before RVS (9.826ms)
+✔ rejects invalid expiry before RVS (7.3613ms)
+✔ rejects invalid not-before before RVS (7.4613ms)
+✔ rejects invalid service identity before RVS (7.136ms)
+✔ requires runtime Access context and cryptographically valid JWT (13.3307ms)
+✔ unbound account and client-selected customer cannot claim (12.3401ms)
+✔ receipt cannot move to a second reviewed account (12.3994ms)
+✔ revocation tombstone cancels outbox and survives delayed success (20.4682ms)
+✔ stale grants cannot authorize access or fulfilment (16.0451ms)
+✔ future-dated stored grants cannot authorize access or acknowledgement (16.4544ms)
+✔ an in-flight successful RVS response cannot undo a newer revocation (20.1837ms)
+✔ outbox recovery is bounded, ordered and isolated by account and cursor (31.6725ms)
+✔ outbox rejects malformed cursors and hides revoked or acknowledged work (19.1706ms)
+✔ maximum escaped identifiers fit the bounded outbox response budget (5.9885ms)
+✔ corrupt outbox identifiers fail without exporting malformed recovery work (7.509ms)
+✔ outbox enforces its encoded byte budget for unusual stored Unicode (7.527ms)
+✔ failed storage commit never grants access (10.8494ms)
+✔ binding removed during verification cannot receive a late grant (5.7727ms)
+✔ rate limit is persisted and bindings immutable (45.0234ms)
+✔ sandbox uses sandbox endpoint; production and LAT test markers isolated (9.9315ms)
+✔ transport errors are redacted and never grant (5.4724ms)
+✔ unconfigured Worker and oversized requests fail closed (4.1325ms)
+✔ authenticated session is separate from purchases and does not need an RVS secret (9.3046ms)
+✔ malformed dates, product identities and missing cancellation state fail closed (0.5847ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1582.3113

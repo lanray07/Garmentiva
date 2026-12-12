@@ -289,4 +289,6 @@
     <string name="premium_load">Carregar opções Premium</string>
     <string name="premium_restore">Restaurar compras</string>
     <string name="premium_buy_blocked">Compras indisponíveis</string>
+    <string name="premium_verified_reports">Acesso de teste verificado aos relatórios CSV.</string>
+    <string name="premium_reports_locked">Entre e restaure uma compra de teste verificada para exportar relatórios. Seus registros continuam disponíveis.</string>
 </resources>

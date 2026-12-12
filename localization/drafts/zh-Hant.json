@@ -281,5 +281,7 @@
   "premium_store_price": "商店價格：%1$s",
   "premium_load": "載入進階選項",
   "premium_restore": "恢復購買",
-  "premium_buy_blocked": "暫無購買選項"
+  "premium_buy_blocked": "暫無購買選項",
+  "premium_verified_reports": "已驗證的 CSV 報告測試存取權限。",
+  "premium_reports_locked": "請登入並恢復已驗證的測試購買以匯出報告。現有記錄仍可存取。"
 }

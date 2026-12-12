@@ -34,21 +34,25 @@ import java.util.Locale
     var pendingDescriptions by rememberSaveable { mutableStateOf(false) }
     var pendingLanguage by rememberSaveable { mutableStateOf("en") }
     val busy = awaitingUri || status == ReportStatus.WRITING
+    val premium = (context as? MainActivity)?.premiumController
+    val reportAccess = premium?.reportsAllowed != false
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri: Uri? ->
         awaitingUri = false
-        if (uri != null) exporter.write(uri, ReportKind.valueOf(selected),
+        if (uri != null && premium?.reportsAllowed != false) exporter.write(uri, ReportKind.valueOf(selected),
             ReportOptions(pendingPurchase, pendingRepairs, pendingDescriptions), pendingLanguage)
+        else if (uri != null) exporter.fail()
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("reports-panel")) {
         Heading(context.getString(R.string.reports_title))
         Text(context.getString(R.string.reports_detail))
         Text(context.getString(R.string.reports_privacy))
+        if (!reportAccess) Text(context.getString(R.string.premium_reports_locked))
         ReportOption(context.getString(R.string.reports_purchase), "report-purchase", purchase, !busy) { purchase = it }
         ReportOption(context.getString(R.string.reports_amounts), "report-amounts", repairs, !busy) { repairs = it }
         ReportOption(context.getString(R.string.reports_descriptions), "report-descriptions", descriptions, !busy) { descriptions = it }
         for ((kind, title) in listOf(ReportKind.GARMENTS to R.string.reports_garments,
             ReportKind.REPAIRS to R.string.reports_repairs, ReportKind.WEAR to R.string.reports_wear)) {
-            OutlinedButton(enabled = !busy, modifier = Modifier.testTag("export-${kind.name.lowercase(Locale.ROOT)}"), onClick = {
+            OutlinedButton(enabled = !busy && reportAccess, modifier = Modifier.testTag("export-${kind.name.lowercase(Locale.ROOT)}"), onClick = {
                 selected = kind.name; exporter.reset(); confirming = true
             }) { Text(context.getString(title)) }
         }
@@ -65,6 +69,7 @@ import java.util.Locale
         text = { Text(context.getString(R.string.reports_privacy)) },
         dismissButton = { TextButton(onClick = { confirming = false }) { Text(context.getString(R.string.cancel)) } },
         confirmButton = { TextButton(modifier = Modifier.testTag("report-confirm-save"), onClick = {
+            if (premium?.reportsAllowed == false) { confirming = false; return@TextButton }
             pendingPurchase = purchase; pendingRepairs = repairs; pendingDescriptions = descriptions
             pendingLanguage = language
             confirming = false; awaitingUri = true

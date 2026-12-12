@@ -287,4 +287,6 @@
     <string name="premium_load">प्रीमियम विकल्प लोड करें</string>
     <string name="premium_restore">खरीदारी पुनर्स्थापित करें</string>
     <string name="premium_buy_blocked">खरीदारी उपलब्ध नहीं है</string>
+    <string name="premium_verified_reports">CSV रिपोर्ट का सत्यापित परीक्षण ऐक्सेस।</string>
+    <string name="premium_reports_locked">रिपोर्ट निर्यात करने के लिए साइन इन करें और सत्यापित परीक्षण खरीद बहाल करें। मौजूदा रिकॉर्ड उपलब्ध रहेंगे।</string>
 </resources>

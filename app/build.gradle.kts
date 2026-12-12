@@ -57,12 +57,45 @@ android {
                 }
             }
         }
+        create("lat") {
+            initWith(getByName("release"))
+            isDebuggable = false
+            matchingFallbacks += listOf("release")
+            versionNameSuffix = "-lat"
+            resValue("string", "launcher_name", "Garmentiva LAT")
+            resValue("string", "presentation_title", "Garmentiva LAT")
+            manifestPlaceholders["appAuthRedirectScheme"] = "com.garmentiva.app"
+            val base = providers.gradleProperty("garmentivaCommercialLatBaseUri").orNull ?: ""
+            val client = providers.gradleProperty("garmentivaCommercialLwaClientId").orNull ?: ""
+            require(base.isEmpty() == client.isEmpty()) { "LAT host and separate public client must be configured together" }
+            require(base.isEmpty() || base.matches(Regex("https://garmentiva-billing-lat\\.[a-z0-9-]+\\.workers\\.dev/?")))
+            require(client.isEmpty() || (client.length <= 100 && client.matches(Regex("amzn1\\.(application-oa2-client|o2-client|oa2-client)\\.[A-Za-z0-9_-]{1,64}"))))
+            require(client != "amzn1.application-oa2-client.46e779fca46e4180bdaa07ec110a111f") { "QA client cannot configure a main-package LAT build" }
+            resValue("string", "qa_lat_base_uri", base)
+            resValue("string", "qa_lwa_client_id", client)
+            resValue("bool", "qa_auth_draft_preview", "false")
+            resValue("bool", "commercial_lat", "true")
+            // Purchase activation is intentionally not a Gradle property. Test integration first.
+            resValue("bool", "billing_checkout_enabled", "false")
+        }
+    }
+    sourceSets.getByName("lat").apply {
+        java.srcDir("src/qa/java")
+        res.setSrcDirs(listOf(rootProject.file("localization/lat-res"), rootProject.file("localization/report-res")))
+        assets.srcDir("src/qa/assets")
+        // All 17 draft interfaces are included for LAT review, not certified for launch.
     }
     listOf("debug", "release", "storePreview").forEach {
         sourceSets.getByName(it).java.srcDir("src/billingDisabled/java")
     }
     val storeCapture = providers.gradleProperty("storeCapture").orNull == "true"
-    testBuildType = if (storeCapture) "storePreview" else "qa"
+    val latTesting = providers.gradleProperty("commercialLatTesting").orNull == "true"
+    require(!latTesting || (!storeCapture && providers.gradleProperty("amazonSandboxTesting").orNull != "true" &&
+        providers.gradleProperty("amazonLiveAuthTesting").orNull != "true" && providers.gradleProperty("translationPreview").orNull != "true")) {
+        "Signed main-package LAT checks must remain separate from QA fixtures"
+    }
+    testBuildType = if (latTesting) "lat" else if (storeCapture) "storePreview" else "qa"
+    if (latTesting) sourceSets.getByName("androidTest").java.srcDir("src/latValidationAndroidTest/java")
     if (!storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/testerSignInAndroidTest/java")
     if (storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/storeCaptureAndroidTest/java")
     if (providers.gradleProperty("voiceValidation").orNull == "true") {
@@ -94,6 +127,8 @@ dependencies {
     implementation(project(":core"))
     "qaImplementation"(project(":amazon-iap"))
     "qaImplementation"("net.openid:appauth:0.11.1")
+    "latImplementation"(project(":amazon-iap"))
+    "latImplementation"("net.openid:appauth:0.11.1")
     implementation(platform("androidx.compose:compose-bom:2025.06.01"))
     androidTestImplementation(platform("androidx.compose:compose-bom:2025.06.01"))
     implementation("androidx.activity:activity-compose:1.10.1")

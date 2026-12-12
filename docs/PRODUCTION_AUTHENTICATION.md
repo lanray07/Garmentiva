@@ -1,5 +1,9 @@
 # Production identity preparation
 
+## Main-package LAT follow-up — 12 December 2026
+
+A separately approved commercial LAT public client is registered, the existing Free Worker now runs commercial LAT mode, and a non-debuggable signed main-package candidate is configured. Production non-beta sales remain inactive. The historical QA-default and unregistered-client statements below describe the previous stage. See [the current integration](PRODUCTION_AMAZON_BILLING.md).
+
 This is local backend contract preparation, not an activated production service.
 The deployed Free LAT Worker, QA client and native callback remain unchanged.
 No production Amazon client, database, Worker, secret transfer or account grant

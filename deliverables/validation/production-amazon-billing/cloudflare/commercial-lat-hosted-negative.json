@@ -1,0 +1,28 @@
+{
+  "worker_version": "3f8608df-7645-4d0b-9b54-3b5f612de551",
+  "checks": [
+    {
+      "case": "missing",
+      "http_status": 401,
+      "no_store": true,
+      "authentication_required": true
+    },
+    {
+      "case": "invalid-synthetic",
+      "http_status": 401,
+      "no_store": true,
+      "authentication_required": true
+    },
+    {
+      "case": "main-package-relay",
+      "http_status": 200,
+      "main_callback": true,
+      "qa_callback_absent": true,
+      "no_store": true
+    }
+  ],
+  "real_token_or_receipt_used": false,
+  "positive_identity_or_entitlement_validated": false,
+  "submission_ready": false,
+  "initial_generic_python_probe": "Non-JSON response encountered; status/cause not retained. This later explicit-User-Agent probe is a separate observation."
+}

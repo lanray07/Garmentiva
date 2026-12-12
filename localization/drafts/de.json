@@ -281,5 +281,7 @@
   "premium_store_price": "Preis im Store: %1$s",
   "premium_load": "Premium-Optionen laden",
   "premium_restore": "Käufe wiederherstellen",
-  "premium_buy_blocked": "Käufe nicht verfügbar"
+  "premium_buy_blocked": "Käufe nicht verfügbar",
+  "premium_verified_reports": "Bestätigter Testzugriff auf CSV-Berichte.",
+  "premium_reports_locked": "Melde dich an und stelle einen bestätigten Testkauf wieder her, um Berichte zu exportieren. Deine Einträge bleiben verfügbar."
 }

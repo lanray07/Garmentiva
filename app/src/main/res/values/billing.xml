@@ -1,0 +1,4 @@
+<resources>
+    <bool name="commercial_lat">false</bool>
+    <bool name="billing_checkout_enabled">false</bool>
+</resources>

@@ -281,5 +281,7 @@
   "premium_store_price": "Winkelprijs: %1$s",
   "premium_load": "Premium-opties laden",
   "premium_restore": "Aankopen herstellen",
-  "premium_buy_blocked": "Aankopen niet beschikbaar"
+  "premium_buy_blocked": "Aankopen niet beschikbaar",
+  "premium_verified_reports": "Geverifieerde testtoegang tot CSV-rapporten.",
+  "premium_reports_locked": "Meld je aan en herstel een geverifieerde testaankoop om rapporten te exporteren. Je gegevens blijven beschikbaar."
 }

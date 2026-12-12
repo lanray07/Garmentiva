@@ -1,5 +1,33 @@
 # Garmentiva release readiness — BLOCKED
 
+## Current main-package LAT milestone — 12 December 2026
+
+Commercial release remains **BLOCKED**. A separately approved free Amazon client is
+registered. The existing Free LAT Worker now runs commercial LAT identity mode
+(version `3f8608df-7645-4d0b-9b54-3b5f612de551`); no new Cloudflare service or
+secret transfer was used. The QA profile is intact, but QA sign-in is retired on
+this endpoint. Remote counts remain zero customer bindings and zero grants.
+
+Current retained checks pass: 78 core JVM cases, 25 billing-module cases, seven
+Fire delivery/parser cases, three Fire App Tester cases and five actual-APK
+rejections. App Tester returned ALREADY_PURCHASED and the adapter refused
+FULFILLED in SANDBOX. No fresh live purchase follows from those results.
+
+A configured non-debuggable main-package candidate is signed with the existing
+provisional key. Four earlier unconfigured checks and five configured emulator
+checks pass, including presence of all 17 draft locale resources, disabled
+checkout/report controls and real hosted authentication rejection/callback checks.
+The implemented delivery adapter persists and gates real CSV test access before
+SDK notification and server reporting, with idempotent retry and bounded leases.
+This is a LAT test capability, not the full commercial Premium feature set.
+
+Positive main-package sign-in, trusted binding, active LAT distribution, actual
+beta purchase/restore/RVS and live SDK FULFILLED/server reporting remain unvalidated.
+The Fire personal prototype was not replaced. Full Premium benefits, recoverable
+signing custody and all 357 human safety decisions across 17 languages remain
+required. Recognition and checkout remain disabled. See [integration and exact
+validation scope](../../docs/PRODUCTION_AMAZON_BILLING.md).
+
 ## Latest scanner / billing evidence — 12 December 2026
 
 Commercial release remains **BLOCKED**. Offline generic OCR now passes one JUnit probe containing eight synthetic tensors on each of the physical Fire and emulator. This proves conversion/runtime conformance only; authorized garment holdout data, care-symbol validation and restriction safety thresholds remain missing. Recognition stays disabled. See [Fire probe](../../docs/OCR_FIRE_PROBE.md).

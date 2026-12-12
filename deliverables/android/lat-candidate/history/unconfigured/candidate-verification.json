@@ -1,0 +1,36 @@
+{
+  "verified_at_utc": "2026-12-12T21:13:27.534024+00:00",
+  "app_version": "0.5.0-lat",
+  "version_code": 6,
+  "package": "com.garmentiva.app",
+  "artifact": "Garmentiva-lat-candidate.apk",
+  "bytes": 13014879,
+  "apk_sha256": "5761350a613b31728e45d227c38a69bd6dd81f2edb69b5290907d42db67e186c",
+  "certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
+  "signature_verified": true,
+  "debuggable": false,
+  "internet_permission": true,
+  "min_api": 26,
+  "target_api": 35,
+  "variant": "main-package-lat",
+  "lat_configuration": {
+    "public_client": "",
+    "host": "",
+    "configured": false,
+    "checkout_enabled": false
+  },
+  "signature_schemes": [
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): false",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false"
+  ],
+  "submission_ready": false,
+  "certificate_registered_with_store": false,
+  "limitations": [
+    "Local candidate key only; owner review and recoverable backup required before adopting it",
+    "Product, recognition, licensing, localization and other documented release gates remain open",
+    "Signature verification is not device testing, export certification or store approval"
+  ]
+}

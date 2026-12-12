@@ -33,3 +33,14 @@ Run `./gradlew.bat -PtranslationPreview=true -PamazonSandboxTesting=true :app:as
 Evidence: `deliverables/validation/release-followup/amazon-sandbox-purchase-restore`. These are App Tester tests, not real-money transactions, live RVS, verified server entitlements, full Fire certification or LAT.
 
 The current restore scope and replay checks, including actual Fire App Tester evidence and remaining live LAT limitations, are described in [restore correlation](../docs/RESTORE_CORRELATION.md).
+
+## Main-package LAT integration
+
+The opt-in `lat` variant now also depends on this module, using the main package,
+a separate approved public identity and the existing Free LAT verifier. Its real
+CSV test capability is committed before the guarded SDK notifier and server
+reporting path. Checkout and automatic recognition stay disabled. Seven Android
+delivery/parser cases, three App Tester cases (including actual sandbox FULFILLED
+refusal), and five configured signed-emulator setup/negative checks pass. These
+are not live LAT purchase or verified-fulfilment results. See
+[the current integration and blockers](../docs/PRODUCTION_AMAZON_BILLING.md).

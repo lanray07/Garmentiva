@@ -281,5 +281,7 @@
   "premium_store_price": "سعر المتجر: %1$s",
   "premium_load": "تحميل الخيارات المميزة",
   "premium_restore": "استعادة المشتريات",
-  "premium_buy_blocked": "المشتريات غير متاحة"
+  "premium_buy_blocked": "المشتريات غير متاحة",
+  "premium_verified_reports": "وصول تجريبي تم التحقق منه إلى تقارير CSV.",
+  "premium_reports_locked": "سجّل الدخول واستعد عملية شراء تجريبية تم التحقق منها لتصدير التقارير. تظل سجلاتك الحالية متاحة."
 }

@@ -1,6 +1,6 @@
 # Garmentiva privacy policy
 
-Last updated: 12 December 2026. Applies to the current Garmentiva 0.5.0 development build. The project is maintained at [lanray07/Garmentiva](https://github.com/lanray07/Garmentiva). Contact: [banksmi@mail.com](mailto:banksmi@mail.com).
+Last updated: 12 December 2026. Applies to the offline Garmentiva 0.5.0 development build and the separate 0.5.0-lat test candidate, as distinguished below. The project is maintained at [lanray07/Garmentiva](https://github.com/lanray07/Garmentiva). Contact: [banksmi@mail.com](mailto:banksmi@mail.com).
 
 ## Your clothing records
 
@@ -51,6 +51,29 @@ cancellation were tested. Actual Fire consent, native token exchange, hosted
 session verification, local sign-out/re-sign-in and restart were also tested. No customer bindings or real receipts have
 been imported. Production billing/authentication require updated disclosures and
 reviewed retention/deletion before release.
+
+## Main-package LAT candidate
+
+The separate `0.5.0-lat` test candidate uses the main app package and has network
+permission for optional Amazon sign-in and authenticated receipt verification.
+It shares the package-bound encrypted storage and provider disclosures above.
+It is not the offline release described in the first section. The ordinary
+release remains offline and excludes these integrations.
+
+A freshly verified LAT receipt for an independently bound account can durably
+record test access to CSV exports. Access is short-lived in memory and must be
+reverified after restart, expiry or an account change. The candidate can report
+FULFILLED only after committing that test benefit, then report the SDK call to
+the verification service. That client report is not an acknowledgement from
+Amazon. Raw receipts and stored delivery records alone cannot enable exports.
+Local sign-out/data deletion also clears encrypted test delivery records.
+
+This candidate has checkout disabled. Its separate commercial Amazon client and
+trusted customer binding are not configured yet; no live LAT purchase or
+fulfilment has been validated. It contains 17 draft interfaces for testing, not
+human-approved safety translations. It is not offered as the full commercial
+Premium product. Remote retention/deletion and provider handling still need
+review before activation. Garment photos and care records stay on the device.
 
 ## Photos and camera
 

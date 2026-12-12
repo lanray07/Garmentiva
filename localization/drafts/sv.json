@@ -281,5 +281,7 @@
   "premium_store_price": "Butikspris: %1$s",
   "premium_load": "Ladda Premium-alternativ",
   "premium_restore": "Återställ köp",
-  "premium_buy_blocked": "Köp är inte tillgängliga"
+  "premium_buy_blocked": "Köp är inte tillgängliga",
+  "premium_verified_reports": "Verifierad teståtkomst till CSV-rapporter.",
+  "premium_reports_locked": "Logga in och återställ ett verifierat testköp för att exportera rapporter. Dina befintliga uppgifter är fortfarande tillgängliga."
 }

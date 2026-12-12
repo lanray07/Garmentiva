@@ -380,7 +380,12 @@ fun parseAmount(text: String, locale: Locale): BigDecimal {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Heading(s(R.string.more))
         LaundryNotificationSettings()
-        Choice(s(R.string.language), listOf("", "en", "fr"), prefs.getString("language", "") ?: "", { when(it) { "en" -> "English"; "fr" -> "Français"; else -> s(R.string.system_language) } }) { prefs.edit().putString("language", it).apply(); (context as? Activity)?.recreate() }
+        val languages = if (context.resources.getBoolean(R.bool.commercial_lat))
+            listOf("", "en", "fr", "es", "de", "it", "pt-BR", "nl", "pl", "ar", "hi", "ja", "ko", "zh-Hans", "zh-Hant", "tr", "id", "sv")
+            else listOf("", "en", "fr")
+        Choice(s(R.string.language), languages, prefs.getString("language", "") ?: "", {
+            if (it.isEmpty()) s(R.string.system_language) else Locale.forLanguageTag(it).getDisplayName(Locale.forLanguageTag(it))
+        }) { prefs.edit().putString("language", it).apply(); (context as? Activity)?.recreate() }
         Text(s(R.string.language_note))
         Heading(s(R.string.privacy)); PrivacyDetailText()
         OutlinedButton(onClick = { SupportLinks.open(context, SupportLinks.PRIVACY) }) { Text(s(R.string.privacy_policy_link)) }

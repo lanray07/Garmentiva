@@ -1,0 +1,248 @@
+Starting a Gradle Daemon, 4 busy Daemons could not be reused, use --status for details
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :amazon-iap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:preBuild UP-TO-DATE
+> Task :amazon-iap:preDebugBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugResValues UP-TO-DATE
+> Task :amazon-iap:generateDebugResources UP-TO-DATE
+> Task :amazon-iap:packageDebugResources UP-TO-DATE
+> Task :amazon-iap:parseDebugLocalResources UP-TO-DATE
+> Task :amazon-iap:generateDebugRFile UP-TO-DATE
+> Task :core:compileKotlin
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :amazon-iap:compileDebugKotlin
+> Task :core:compileTestKotlin
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test
+> Task :amazon-iap:javaPreCompileDebug UP-TO-DATE
+> Task :amazon-iap:compileDebugJavaWithJavac NO-SOURCE
+> Task :amazon-iap:bundleLibRuntimeToJarDebug
+> Task :amazon-iap:preDebugUnitTestBuild UP-TO-DATE
+> Task :amazon-iap:bundleLibCompileToJarDebug
+> Task :amazon-iap:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :amazon-iap:compileDebugUnitTestKotlin
+> Task :amazon-iap:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :amazon-iap:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :amazon-iap:processDebugJavaRes UP-TO-DATE
+> Task :amazon-iap:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :amazon-iap:testDebugUnitTest
+> Task :amazon-iap:preReleaseBuild UP-TO-DATE
+> Task :amazon-iap:mergeReleaseJniLibFolders
+> Task :amazon-iap:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preLatBuild UP-TO-DATE
+> Task :amazon-iap:copyReleaseJniLibsProjectOnly
+> Task :app:mergeLatJniLibFolders
+> Task :amazon-iap:generateReleaseResValues
+> Task :amazon-iap:generateReleaseResources
+> Task :app:mergeLatNativeLibs
+> Task :amazon-iap:packageReleaseResources
+
+> Task :app:stripLatDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :amazon-iap:parseReleaseLocalResources
+> Task :app:extractLatNativeSymbolTables
+> Task :app:mergeLatNativeDebugMetadata NO-SOURCE
+> Task :amazon-iap:javaPreCompileRelease
+> Task :amazon-iap:generateReleaseRFile
+> Task :app:checkLatDuplicateClasses
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:compileReleaseLibraryResources
+> Task :amazon-iap:writeReleaseAarMetadata
+> Task :app:checkLatAarMetadata
+> Task :app:generateLatResValues
+> Task :amazon-iap:compileReleaseKotlin
+> Task :app:mapLatSourceSetPaths
+> Task :amazon-iap:compileReleaseJavaWithJavac NO-SOURCE
+> Task :amazon-iap:bundleLibCompileToJarRelease
+> Task :app:generateLatResources
+> Task :amazon-iap:bundleLibRuntimeToDirRelease
+> Task :app:packageLatResources
+> Task :app:parseLatLocalResources
+> Task :app:createLatCompatibleScreenManifests
+> Task :amazon-iap:extractDeepLinksRelease
+> Task :app:mergeLatResources
+> Task :app:extractDeepLinksLat
+> Task :amazon-iap:processReleaseManifest
+> Task :app:javaPreCompileLat
+> Task :app:processLatMainManifest
+> Task :app:processLatManifest
+> Task :app:desugarLatFileDependencies
+> Task :app:processLatManifestForPackage
+> Task :app:mergeLatStartupProfile
+> Task :app:processLatResources
+> Task :app:mergeExtDexLat
+> Task :amazon-iap:prepareReleaseArtProfile
+> Task :app:mergeLatArtProfile
+> Task :amazon-iap:bundleLibRuntimeToJarRelease
+> Task :amazon-iap:mergeReleaseShaders
+> Task :amazon-iap:compileReleaseShaders NO-SOURCE
+> Task :amazon-iap:generateReleaseAssets UP-TO-DATE
+> Task :amazon-iap:mergeReleaseAssets
+> Task :app:mergeLatShaders
+> Task :app:compileLatShaders NO-SOURCE
+> Task :app:generateLatAssets UP-TO-DATE
+> Task :app:kspLatKotlin
+> Task :app:mergeLatAssets
+> Task :app:compressLatAssets
+> Task :app:extractLatVersionControlInfo
+> Task :amazon-iap:extractProguardFiles UP-TO-DATE
+> Task :amazon-iap:generateReleaseLintVitalModel
+> Task :amazon-iap:lintVitalAnalyzeRelease
+> Task :amazon-iap:prepareLintJarForPublish UP-TO-DATE
+> Task :amazon-iap:processReleaseJavaRes
+> Task :amazon-iap:createFullJarRelease
+> Task :amazon-iap:generateReleaseLintModel
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :amazon-iap:stripReleaseDebugSymbols NO-SOURCE
+> Task :amazon-iap:copyReleaseJniLibsProjectAndLocalJars
+> Task :amazon-iap:extractDeepLinksForAarRelease
+> Task :amazon-iap:extractReleaseAnnotations
+> Task :amazon-iap:mergeReleaseGeneratedProguardFiles
+> Task :amazon-iap:mergeReleaseConsumerProguardFiles
+> Task :amazon-iap:mergeReleaseJavaResource
+> Task :amazon-iap:syncReleaseLibJars
+> Task :amazon-iap:bundleReleaseLocalLintAar
+> Task :amazon-iap:writeReleaseLintModelMetadata
+> Task :app:optimizeLatResources
+> Task :app:collectLatDependencies
+> Task :app:sdkLatDependencyData
+> Task :app:writeLatAppMetadata
+> Task :app:writeLatSigningConfigVersions
+> Task :app:preQaBuild UP-TO-DATE
+> Task :app:mergeQaNativeDebugMetadata NO-SOURCE
+> Task :amazon-iap:compileDebugLibraryResources UP-TO-DATE
+> Task :amazon-iap:writeDebugAarMetadata UP-TO-DATE
+> Task :app:compileLatKotlin
+> Task :app:checkQaAarMetadata UP-TO-DATE
+> Task :app:generateQaResValues
+> Task :app:mapQaSourceSetPaths
+> Task :app:generateQaResources
+> Task :app:mergeQaResources
+> Task :app:packageQaResources
+> Task :app:parseQaLocalResources
+> Task :app:createQaCompatibleScreenManifests UP-TO-DATE
+> Task :amazon-iap:extractDeepLinksDebug UP-TO-DATE
+> Task :amazon-iap:processDebugManifest UP-TO-DATE
+> Task :app:extractDeepLinksQa UP-TO-DATE
+> Task :app:processQaMainManifest UP-TO-DATE
+> Task :app:processQaManifest UP-TO-DATE
+> Task :app:processQaManifestForPackage UP-TO-DATE
+> Task :app:processQaResources
+> Task :app:compileLatJavaWithJavac
+> Task :app:dexBuilderLat
+> Task :app:mergeDexLat
+> Task :app:mergeLatGlobalSynthetics
+> Task :app:generateLatLintVitalReportModel
+> Task :app:compileLatArtProfile
+> Task :app:processLatJavaRes
+> Task :app:lintVitalAnalyzeLat
+> Task :app:mergeLatJavaResource
+> Task :app:kspQaKotlin
+> Task :app:compileQaKotlin
+> Task :app:lintVitalReportLat SKIPPED
+> Task :app:lintVitalLat SKIPPED
+> Task :app:packageLat
+> Task :app:createLatApkListingFileRedirect
+> Task :app:assembleLat
+> Task :app:javaPreCompileQa UP-TO-DATE
+> Task :amazon-iap:mergeDebugShaders UP-TO-DATE
+> Task :amazon-iap:compileDebugShaders NO-SOURCE
+> Task :amazon-iap:generateDebugAssets UP-TO-DATE
+> Task :amazon-iap:mergeDebugAssets UP-TO-DATE
+> Task :app:mergeQaShaders UP-TO-DATE
+> Task :app:compileQaShaders NO-SOURCE
+> Task :app:generateQaAssets UP-TO-DATE
+> Task :app:mergeQaAssets UP-TO-DATE
+> Task :app:compressQaAssets UP-TO-DATE
+> Task :app:checkQaDuplicateClasses UP-TO-DATE
+> Task :app:desugarQaFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexQa UP-TO-DATE
+> Task :amazon-iap:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexQa
+> Task :amazon-iap:mergeDebugJniLibFolders UP-TO-DATE
+> Task :amazon-iap:mergeDebugNativeLibs NO-SOURCE
+> Task :amazon-iap:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:mergeQaJniLibFolders UP-TO-DATE
+> Task :app:mergeQaNativeLibs UP-TO-DATE
+> Task :app:stripQaDebugSymbols UP-TO-DATE
+> Task :app:validateSigningQa UP-TO-DATE
+> Task :app:writeQaAppMetadata UP-TO-DATE
+> Task :app:writeQaSigningConfigVersions UP-TO-DATE
+> Task :app:preQaAndroidTestBuild SKIPPED
+> Task :app:checkQaAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateQaAndroidTestResValues
+> Task :app:mapQaAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateQaAndroidTestResources UP-TO-DATE
+> Task :app:compileQaJavaWithJavac UP-TO-DATE
+> Task :app:mergeQaAndroidTestResources
+> Task :app:dexBuilderQa
+> Task :app:mergeQaGlobalSynthetics UP-TO-DATE
+> Task :app:processQaJavaRes UP-TO-DATE
+> Task :app:mergeProjectDexQa
+> Task :app:bundleQaClassesToCompileJar
+> Task :app:processQaAndroidTestManifest UP-TO-DATE
+> Task :app:mergeQaJavaResource
+> Task :app:packageQa
+> Task :app:createQaApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleQa
+> Task :app:javaPreCompileQaAndroidTest UP-TO-DATE
+> Task :app:mergeQaAndroidTestShaders UP-TO-DATE
+> Task :app:compileQaAndroidTestShaders NO-SOURCE
+> Task :app:generateQaAndroidTestAssets UP-TO-DATE
+> Task :app:mergeQaAndroidTestAssets UP-TO-DATE
+> Task :app:compressQaAndroidTestAssets UP-TO-DATE
+> Task :app:processQaAndroidTestResources
+> Task :app:checkQaAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:desugarQaAndroidTestFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexQaAndroidTest UP-TO-DATE
+> Task :app:mergeLibDexQaAndroidTest UP-TO-DATE
+> Task :app:mergeQaAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeQaAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripQaAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningQaAndroidTest UP-TO-DATE
+> Task :app:writeQaAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :amazon-iap:preReleaseUnitTestBuild UP-TO-DATE
+> Task :amazon-iap:generateReleaseUnitTestLintModel
+> Task :app:kspQaAndroidTestKotlin
+> Task :amazon-iap:lintAnalyzeRelease
+> Task :app:compileQaAndroidTestKotlin
+> Task :app:compileQaAndroidTestJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderQaAndroidTest
+> Task :amazon-iap:lintAnalyzeReleaseUnitTest
+> Task :app:mergeQaAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:processQaAndroidTestJavaRes UP-TO-DATE
+> Task :app:mergeProjectDexQaAndroidTest
+> Task :app:mergeQaAndroidTestJavaResource UP-TO-DATE
+> Task :app:generateLatLintReportModel
+> Task :app:packageQaAndroidTest
+> Task :app:createQaAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleQaAndroidTest
+> Task :app:preLatUnitTestBuild UP-TO-DATE
+> Task :app:bundleLatClassesToCompileJar
+> Task :app:generateLatUnitTestLintModel
+> Task :app:lintAnalyzeLat
+> Task :app:lintAnalyzeLatUnitTest
+
+> Task :app:lintReportLat
+Wrote HTML report to file:///D:/App%20Projects/Garmentiva/app/build/reports/lint-results-lat.html
+
+> Task :app:lintLat
+
+[Incubating] Problems report is available at: file:///D:/App%20Projects/Garmentiva/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 13m 30s
+185 actionable tasks: 121 executed, 64 up-to-date

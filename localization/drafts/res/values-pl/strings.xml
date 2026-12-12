@@ -291,4 +291,6 @@
     <string name="premium_load">Załaduj opcje Premium</string>
     <string name="premium_restore">Przywróć zakupy</string>
     <string name="premium_buy_blocked">Zakupy niedostępne</string>
+    <string name="premium_verified_reports">Zweryfikowany dostęp testowy do raportów CSV.</string>
+    <string name="premium_reports_locked">Zaloguj się i przywróć zweryfikowany zakup testowy, aby eksportować raporty. Istniejące dane pozostają dostępne.</string>
 </resources>

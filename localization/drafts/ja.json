@@ -281,5 +281,7 @@
   "premium_store_price": "店舗価格: %1$s",
   "premium_load": "プレミアムオプションを読み込む",
   "premium_restore": "購入を復元する",
-  "premium_buy_blocked": "購入不可"
+  "premium_buy_blocked": "購入不可",
+  "premium_verified_reports": "CSVレポートへの確認済みテストアクセス。",
+  "premium_reports_locked": "レポートをエクスポートするには、サインインして確認済みのテスト購入を復元してください。既存の記録は引き続き利用できます。"
 }
