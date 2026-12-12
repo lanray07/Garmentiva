@@ -1,5 +1,5 @@
 {
-  "status": "REGISTERED_UNPUBLISHED_INCOMPLETE",
+  "status": "REGISTERED_UNPUBLISHED_TEST_METADATA_READY",
   "source": "Owner master brief; proposed values require explicit approval before registration",
   "app_id": "amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1",
   "title": "Garmentiva Premium",
@@ -18,8 +18,8 @@
   "remaining": [
     "Complete truthful product descriptions and icons after the final Premium feature set is validated",
     "Implement and verify the final advertised Premium feature set before offering a purchase",
-    "Deploy and test authenticated receipt verification and durable entitlements",
-    "Connect authenticated verification to production app UI, durable receipt retry and verified fulfilment",
+    "Validate trusted customer binding, real LAT/RVS receipts and durable entitlements",
+    "Complete real Premium delivery and verified fulfilment; QA transport/retry exist but production purchase UI remains disabled",
     "Complete Live App Testing and pending, refund, account-change, offline and multi-device flows",
     "Review SDK/network/backend privacy disclosures before a billing-enabled build"
   ],
@@ -27,8 +27,8 @@
   "amazon_product_id": "amzn1.dex.title.452b7de12ac443edbb1c5c886f9046eb",
   "console_url": "https://developer.amazon.com/apps-and-games/console/app/amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1/iap/entitlement/amzn1.dex.title.452b7de12ac443edbb1c5c886f9046eb/detail",
   "price_persisted_after_reload": true,
-  "amazon_status": "Incomplete",
-  "submit_button_disabled": true,
+  "amazon_status": "Ready to Submit (last observed; not submitted)",
+  "submit_button_disabled": false,
   "test_catalogue_exported": true,
   "test_catalogue_sha256": "b342f88a0bd7a5161e58bc6074e5923aad654ffa9b22493bab588d5f831217b2",
   "qa_app_integration": true,
@@ -36,5 +36,8 @@
   "purchase_ui_enabled": false,
   "app_tester_sandbox_purchase_restore": "PASS_ON_FIRE_API28",
   "sandbox_purchase_status": "SUCCESSFUL",
-  "verified_entitlement_enabled": false
+  "verified_entitlement_enabled": false,
+  "qa_authenticated_transport_installed": true,
+  "qa_encrypted_receipt_journal_installed": true,
+  "rvs_server_secret_configured": true
 }

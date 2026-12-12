@@ -78,8 +78,11 @@ class MainActivity : ComponentActivity() {
     }
     override fun onResume() {
         super.onResume()
+        premiumController.resume()
         lifecycleScope.launch(Dispatchers.IO) { LaundryNotifications.reconcile(applicationContext) }
     }
+    override fun onStop() { premiumController.pause(); super.onStop() }
+    override fun onDestroy() { premiumController.close(); super.onDestroy() }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)

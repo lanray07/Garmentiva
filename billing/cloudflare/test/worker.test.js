@@ -188,7 +188,9 @@ test('unconfigured Worker and oversized requests fail closed', async (t) => {
 test('authenticated session is separate from purchases and does not need an RVS secret', async (t) => {
   const f = await fixture(t);
   delete f.env.RVS_SECRET;
-  assert.deepEqual((await f.send('/v1/session', {})).body, { authenticated: true, environment: 'lat' });
+  const session = (await f.send('/v1/session', {})).body;
+  assert.equal(session.authenticated, true); assert.equal(session.environment, 'lat');
+  assert.match(session.account, /^[a-f0-9]{64}$/);
   assert.equal((await f.send()).status, 503);
   assert.equal((await f.send('/v1/entitlement', {})).body.active, false);
   assert.equal(f.calls.length, 0);

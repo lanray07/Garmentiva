@@ -15,11 +15,11 @@
     "verified_grants"
   ],
   "worker_name": "garmentiva-billing-lat",
-  "uploaded_version_id": "93e81158-7d1a-43ca-ae72-1c22b4042273",
+  "uploaded_version_id": "ec1c23a8-714a-4862-b5ca-4c192eb6f103",
   "worker_targets_deployed": true,
   "access_activated": false,
   "access_configuration_applied": false,
-  "rvs_secret_configured": false,
+  "rvs_secret_configured": true,
   "live_authenticated_sign_in_tested": true,
   "live_rvs_verified": false,
   "purchase_ui_enabled": false,
@@ -51,5 +51,9 @@
   "live_fire_pkce_round_trip_tested": true,
   "local_sign_out_and_fresh_sign_in_tested": true,
   "stored_session_restart_tested": true,
-  "live_auth_evidence": "deliverables/validation/live-amazon-sign-in"
+  "live_auth_evidence": "deliverables/validation/live-amazon-sign-in",
+  "rvs_configuration": "store/rvs-configuration.json",
+  "authenticated_qa_receipt_transport_installed": true,
+  "encrypted_qa_foreground_receipt_retry_installed": true,
+  "live_receipt_transport_evidence": "deliverables/validation/authenticated-receipt-transport"
 }

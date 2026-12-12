@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.garmentiva.billing.amazon.ReceiptInboxTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:20:57.037Z" hostname="DESKTOP-MAKK9CA" time="0.065">
+  <properties/>
+  <testcase name="cancellationSupersedesButCannotBeReversedByStaleSuccess" classname="com.garmentiva.billing.amazon.ReceiptInboxTest" time="0.029"/>
+  <testcase name="noCustomerNeverAccepts" classname="com.garmentiva.billing.amazon.ReceiptInboxTest" time="0.0"/>
+  <testcase name="disconnectedBridgeCannotStartPurchaseOrRestore" classname="com.garmentiva.billing.amazon.ReceiptInboxTest" time="0.033"/>
+  <testcase name="approvedConfigurationDefaultsDisabled" classname="com.garmentiva.billing.amazon.ReceiptInboxTest" time="0.001"/>
+  <testcase name="duplicatesAreNotForwardedTwice" classname="com.garmentiva.billing.amazon.ReceiptInboxTest" time="0.0"/>
+  <testcase name="wrongSkuBlankAndWrongCustomerRejected" classname="com.garmentiva.billing.amazon.ReceiptInboxTest" time="0.001"/>
+  <testcase name="accountChangeDropsPriorUnverifiedReceipts" classname="com.garmentiva.billing.amazon.ReceiptInboxTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

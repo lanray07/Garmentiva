@@ -25,7 +25,9 @@ publicly deployed for isolated Amazon QA identity checks. The owner-approved QA
 client/callback are saved; hosted negative checks, provider Cancel and Fire setup
 checks passed. Real Fire sign-in, hosted session verification, local logout and
 restart also passed after the Worker redirect-mode correction. Verified customer
-linking, live RVS and actual Premium delivery remain open. Access activation and payment/overage authorization
+linking, live RVS and actual Premium delivery remain open. QA authenticated receipt transport/encrypted retry
+checks now pass and the approved RVS secret is configured; these are not valid
+live receipt or fulfilment evidence. See `AUTHENTICATED_RECEIPT_TRANSPORT.md`. Access activation and payment/overage authorization
 are declined. See `FREE_AUTHENTICATION.md`, `FREE_ONLY_HOSTING.md` and
 `CLOUDFLARE_HOSTING.md`. Purchases and unvalidated recognition remain disabled.
 

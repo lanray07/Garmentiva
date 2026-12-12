@@ -1,0 +1,64 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 6,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 6,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "137946d74ee73e31733eab6b2f2c8628ed47b94e5a29bb57f9e84dbd21a2df0c",
+  "test_apk_sha256": "71f2ba488a5d669143dea024d844d6bd2fc9af905b423d9158f75adf53b28d8c",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 10.797,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.QaReceiptTransportTest",
+      "test": "ciphertextTamperingCannotProduceReceiptWork",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.QaReceiptTransportTest",
+      "test": "realAuthenticatedOwnerStagesRetryWorkWithoutGrantOrFulfilment",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.QaReceiptTransportTest",
+      "test": "logoutFenceAndClearCannotLeaveReplayableLocalWork",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.QaReceiptTransportTest",
+      "test": "encryptedReceiptWorkSurvivesReconstructionWithoutPlaintext",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.QaReceiptTransportTest",
+      "test": "credentialExpiryRetainsDurableWorkForSameOwnerRecovery",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.QaReceiptTransportTest",
+      "test": "liveAuthenticatedSessionCannotVerifyAnUnboundStoreCustomer",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

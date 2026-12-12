@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.garmentiva.billing.amazon.VerifiedFulfilmentTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:20:57.173Z" hostname="DESKTOP-MAKK9CA" time="0.022">
+  <properties/>
+  <testcase name="undeliveredContentCannotBeFulfilled" classname="com.garmentiva.billing.amazon.VerifiedFulfilmentTest" time="0.019"/>
+  <testcase name="commitsDeliveryBeforeNotifyAndAck" classname="com.garmentiva.billing.amazon.VerifiedFulfilmentTest" time="0.0"/>
+  <testcase name="cancelledOrDifferentCustomerNeverVerified" classname="com.garmentiva.billing.amazon.VerifiedFulfilmentTest" time="0.001"/>
+  <testcase name="accountSwitchDuringDeliveryBlocksNotify" classname="com.garmentiva.billing.amazon.VerifiedFulfilmentTest" time="0.0"/>
+  <testcase name="wrongIdentityOrEnvironmentCannotDeliver" classname="com.garmentiva.billing.amazon.VerifiedFulfilmentTest" time="0.0"/>
+  <testcase name="noVerificationMeansNoDeliveryOrFulfilment" classname="com.garmentiva.billing.amazon.VerifiedFulfilmentTest" time="0.0"/>
+  <testcase name="lostAckRetriesIdempotentDelivery" classname="com.garmentiva.billing.amazon.VerifiedFulfilmentTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

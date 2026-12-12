@@ -1,0 +1,46 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 3,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 3,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "e93761a114f5361bedb25f809b632a6923f48dc9e3406680c3a30449e505ad60",
+  "test_apk_sha256": "1d7bded9b690e68c3472f7027e75838f72840a2ada1d52efe3e32ebcd74142b1",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 12.032,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "purchaseAndRestoreAreBlockedBeforeProductDiscovery",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "pendingUnverifiedRestoredAndFailureStatesCannotUnlockPremium",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.PremiumPanelTest",
+      "test": "restoreStartsWithStorePriceButNeverEnablesPurchases",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

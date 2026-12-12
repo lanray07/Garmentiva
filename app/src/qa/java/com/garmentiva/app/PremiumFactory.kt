@@ -7,23 +7,42 @@ import androidx.compose.runtime.mutableStateOf
 import com.garmentiva.billing.amazon.*
 
 /** Actual Amazon SDK in the isolated QA app. A missing verifier prevents purchases. */
-fun createPremiumController(context: Context): PremiumController = AmazonPremiumController(context.applicationContext)
+fun createPremiumController(context: Context): PremiumController = AmazonPremiumController(context.applicationContext, context is MainActivity)
 
-private class AmazonPremiumController(private val context: Context) : PremiumController {
+private class AmazonPremiumController(private val context: Context, override val activityOwned: Boolean) : PremiumController {
     override val available = true
     override val state = mutableStateOf(PremiumState())
     private val handler = Handler(Looper.getMainLooper())
     private var active = true
+    private var connected = false
+    private var foreground = true
+    private var sandbox: Boolean? = null
+    private var customer: String? = null
+    private var restoreOwner: QaReceiptPump.RestoreOwner? = null
+    private var pump: QaReceiptPump? = null
+    private fun verifier() = pump ?: QaReceiptPump(context).also { pump = it }
     private val timeout = Runnable { if (active && state.value.status == PremiumStatus.LOADING) state.value = PremiumState(PremiumStatus.UNAVAILABLE) }
     private val bridge: AmazonIapBridge = AmazonIapBridge(ApprovedAmazonProduct("garmentiva_premium_lifetime", ownerApproved = true, verificationServiceReady = false)) { event ->
         handler.post {
             if (active) {
                 when (event) {
-                    is StoreEvent.SandboxStatus -> Unit // No app purchase UI until verification exists.
-                    is StoreEvent.CustomerChanged -> state.value = PremiumState(PremiumStatus.LOADING)
-                    is StoreEvent.ProductAvailable -> state.value = PremiumState(PremiumStatus.READY, event.localizedPrice)
+                    is StoreEvent.SandboxStatus -> {
+                        sandbox = event.enabled
+                        if (event.enabled) { restoreOwner = null; pump?.pause() }
+                    }
+                    is StoreEvent.CustomerChanged -> {
+                        customer = event.customer; restoreOwner = null; pump?.customerChanged(customer)
+                        state.value = PremiumState(PremiumStatus.LOADING)
+                    }
+                    is StoreEvent.ProductAvailable -> {
+                        state.value = PremiumState(PremiumStatus.READY, event.localizedPrice)
+                        if (foreground && sandbox == false) verifier().resume(customer)
+                    }
                     is StoreEvent.Unavailable -> state.value = PremiumState(PremiumStatus.UNAVAILABLE)
-                    is StoreEvent.AwaitingVerification -> state.value = PremiumState(PremiumStatus.UNVERIFIED, state.value.price)
+                    is StoreEvent.AwaitingVerification -> {
+                        restoreOwner?.let { verifier().accept(event.receipt, it) }
+                        state.value = PremiumState(PremiumStatus.UNVERIFIED, state.value.price)
+                    }
                     is StoreEvent.RestoreComplete -> if (bridgeHasPending()) state.value = state.value.copy(status = PremiumStatus.UNVERIFIED) else state.value = state.value.copy(status = PremiumStatus.RESTORED)
                     is StoreEvent.PurchaseStatus -> state.value = state.value.copy(status = if (event.status == "PENDING") PremiumStatus.PENDING else if (event.status == "SUCCESSFUL") PremiumStatus.UNVERIFIED else PremiumStatus.FAILED)
                 }
@@ -34,15 +53,40 @@ private class AmazonPremiumController(private val context: Context) : PremiumCon
     init { bridge.prepare(context) }
     override fun connect() {
         active = true
+        connected = true
         state.value = PremiumState(PremiumStatus.LOADING)
         handler.removeCallbacks(timeout); handler.postDelayed(timeout, 20_000)
         bridge.connect(context)
     }
     override fun restore() {
         active = true
+        if (sandbox != false) {
+            state.value = state.value.copy(status = PremiumStatus.UNVERIFIED,
+                detail = context.getString(R.string.premium_verification_required))
+            return
+        }
         state.value = state.value.copy(status = PremiumStatus.LOADING)
         handler.removeCallbacks(timeout); handler.postDelayed(timeout, 20_000)
-        bridge.restore()
+        val verification = verifier()
+        verification.resume(customer)
+        verification.prepareRestore { owner ->
+            if (active) {
+                restoreOwner = owner
+                if (owner == null) state.value = state.value.copy(status = PremiumStatus.UNVERIFIED,
+                    detail = context.getString(R.string.auth_sign_in))
+                else bridge.restore()
+            }
+        }
     }
-    override fun close() { active = false; handler.removeCallbacksAndMessages(null); state.value = PremiumState() }
+    override fun resume() {
+        foreground = true
+        if (active && connected) {
+            pump?.pause(); restoreOwner = null
+            state.value = state.value.copy(status = PremiumStatus.LOADING)
+            handler.removeCallbacks(timeout); handler.postDelayed(timeout, 20_000)
+            bridge.refreshCustomer()
+        }
+    }
+    override fun pause() { foreground = false; pump?.pause() }
+    override fun close() { active = false; handler.removeCallbacksAndMessages(null); pump?.close(); pump = null; restoreOwner = null; state.value = PremiumState() }
 }

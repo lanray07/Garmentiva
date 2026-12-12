@@ -304,3 +304,45 @@ delivery/fulfilment, independent safety-language review, approved recoverable
 signing and an exact LAT candidate still prevent submission. No IAP/app submission,
 LAT invitations, paid service, overage authorization or charge occurred. Purchases
 and unvalidated recognition remain disabled.
+
+
+## Authenticated receipt transport and approved RVS configuration — 12 December
+
+QA restoration now preflights the authenticated app owner before accepting SDK
+receipts, stores retry work under account/customer in a separate Keystore-backed
+AES-GCM journal, and calls only fixed HTTPS verification paths. Session changes,
+cancellation tombstones, persistence failures and bounded retries cannot grant
+Premium or notify fulfilment. App Tester receipts cannot enter the LAT transport.
+The Worker returns an opaque owner handle plus trusted customer binding and
+identity-matched receipt metadata. No public self-linking route was added.
+
+20 billing-module and 38 backend tests passed. Five physical Fire journal,
+transport and integrated-pump cases passed, along with three simulated UI purchase
+safety gates. The pump case stages synthetic work in an isolated test namespace;
+it does not submit a fake receipt to RVS. QA/test APKs and the unsigned ordinary
+release built; QA lint has zero errors and 129 warnings. Native EN/FR screenshot
+and icon validation passed. QA receipt/privacy wording was regenerated for all
+17 QA locales / 187 strings; it remains unreviewed and expands no launch language.
+
+The owner explicitly approved Free-plan sign-in and secure RVS configuration.
+Amazon's existing key was copied only between authorized browser fields and stored
+as Cloudflare Secret RVS_SECRET. Reload/type readback and CLI secret_text presence
+passed without exporting the value. Active version:
+ec1c23a8-714a-4862-b5ca-4c192eb6f103, based on code version
+cbc73345-12d2-4fad-b80f-c55d70a56e7a. No new key, paid plan, overage authorization,
+customer binding, entitlement, fulfilment, charge or submission was created.
+Evidence: validation/authenticated-receipt-transport and store/rvs-configuration.json.
+
+Still blocked: trusted ownership/recovery, real LAT/RVS receipts, actual Premium
+benefit delivery and verified fulfilment, outbox/account/expiry/quota checks,
+privacy retention/deletion review, independent safety-language review and approved
+recoverable signing/exact LAT candidate. Purchases and unvalidated recognition
+remain disabled. Earlier absent-secret/transport entries are historical.
+
+
+A subsequent six-case Fire run adds local expired-credential recovery. The expiry
+branch now clears authentication without clearing pending receipt work. Explicit
+sign-out/deletion still clear it. The synthetic expiry fixture preserves/restores
+normal QA ciphertext; it does not exercise actual provider expiry or touch the
+personal app. All six passed. Earlier five-case/UI-three-case hashes and reports
+remain available; the latest configured APK/hash is retained separately.

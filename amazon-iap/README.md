@@ -12,9 +12,15 @@ Build and check:
 ./gradlew.bat :amazon-iap:testDebugUnitTest :amazon-iap:assembleDebug :amazon-iap:lintDebug
 ```
 
-Seven JVM unit cases passed and current module lint has zero errors/warnings. These cases test the unverified receipt inbox/configuration gate, not live SDK purchase callbacks. SDK mapping and manifest compile successfully, but Fire App Tester discovery, purchase/restore and the purchase safety gate now pass on API28. LAT, pending and account-change behaviour remain untested.
+The historical bridge packet has seven JVM inbox/configuration cases. The current
+module has 20 passing cases: seven inbox, six durable-journal and seven verified-
+fulfilment protocol cases. These cases test the unverified receipt inbox/configuration gate, not live SDK purchase callbacks. SDK mapping and manifest compile successfully, but Fire App Tester discovery, purchase/restore and the purchase safety gate now pass on API28. LAT, pending and account-change behaviour remain untested.
 
-Before enabling production billing, connect an authenticated verification service and durable verified entitlement store, implement verified fulfilment acknowledgement/retries, production purchase UI and product-lifecycle UX, review all SDK/network/privacy requirements, and test the full real Fire flow. Never treat `SUCCESSFUL`, a local Boolean, `AwaitingVerification` or `RestoreComplete` as an entitlement. A runtime-ready bridge is not claimed by compilation or fake receipts. See [server foundation](../docs/AMAZON_BILLING_FOUNDATION.md) and [review-only product proposal](../store/amazon-premium-proposal.json).
+Before enabling production billing, finish trusted customer bindings, valid live
+LAT/RVS receipts, durable Premium benefit delivery, verified fulfilment/outbox
+recovery and production purchase UX, then review privacy and test the full flow.
+QA authenticated transport and an encrypted foreground retry journal are installed;
+see [their implementation and test limits](../docs/AUTHENTICATED_RECEIPT_TRANSPORT.md). Never treat `SUCCESSFUL`, a local Boolean, `AwaitingVerification` or `RestoreComplete` as an entitlement. A runtime-ready bridge is not claimed by compilation or fake receipts. See [server foundation](../docs/AMAZON_BILLING_FOUNDATION.md) and [review-only product proposal](../store/amazon-premium-proposal.json).
 
 The bridge initializes license checking before reading the SDK mode, and the manifest declares Amazon package visibility. An explicit test-only purchase gate additionally requires the SDK itself to report SANDBOX. The app controller leaves that gate false. Optional instrumentation is compiled with `-PamazonSandboxTesting=true`; it targets only `.qa` and asserts SANDBOX before discovery/restore checks. This is separate from any paid transaction, entitlement verification, fulfilment or LAT certification.
 

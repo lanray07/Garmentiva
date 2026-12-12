@@ -10,7 +10,27 @@ The app does not have Android network permission and does not upload these recor
 
 ## Separate developer QA services
 
-The separate developer-only **Garmentiva QA** application is not the store release described above. Its optional Premium check contacts Amazon's installed Appstore SDK/client to retrieve the current store customer, product details and purchase-update receipts. Customer/receipt identifiers stay in the QA process memory; they are not sent to a Garmentiva verification server, printed in public test results or used to unlock Premium. Amazon's services have their own privacy practices. App Tester checks use synthetic sandbox accounts and temporarily configured test catalogs. The ordinary debug, preview and release variants exclude this SDK. Production billing requires a further privacy review and updated disclosures before enabling purchases.
+The separate developer-only **Garmentiva QA** application is not the store release
+described above. Its optional Premium check contacts Amazon's installed Appstore
+SDK/client to retrieve the current store customer, product details and purchase
+updates. Authenticated non-sandbox restoration can send receipt identifiers and
+an opaque session credential to the configured Cloudflare verification service.
+The server selects the trusted customer binding; the client cannot create one.
+The server returns a hashed app-account handle and, when bound, that account's
+store customer for matching. No garment photos or care records are uploaded.
+
+Receipt retry work is encrypted in a separate Android Keystore-backed namespace
+on this device. Foreground retries are bounded and stop when the activity leaves
+the foreground. Local sign-out and local-data deletion clear this encrypted work;
+Automatic credential expiry preserves encrypted pending receipt work for later
+authenticated recovery; it is distinct from choosing local sign-out. Amazon restore
+remains the source for recovering purchases after local deletion
+or reinstalling. No receipt, token or account identifier is printed in public
+results. App Tester uses synthetic catalogs and remains separate from the LAT
+verification transport. Purchases, Premium benefit unlock and fulfilment remain
+disabled. The ordinary debug, preview and release variants exclude this SDK and
+transport. Amazon and Cloudflare have their own privacy practices. Production
+billing requires a further privacy/retention/deletion review before activation.
 
 The QA variant also contains optional Login with Amazon sign-in, disabled in the
 default build until the public host and client ID are configured. It opens the

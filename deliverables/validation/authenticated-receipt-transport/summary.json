@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-12",
+  "submission_ready": false,
+  "scope": "QA authenticated transport, encrypted foreground retry and safe rejection; not completed Premium fulfilment",
+  "billing_unit_tests": 20,
+  "billing_unit_failures": 0,
+  "worker_tests": 38,
+  "worker_failures": 0,
+  "fire_transport_tests": 6,
+  "fire_transport_failures": 0,
+  "fire_purchase_gate_tests": 3,
+  "fire_purchase_gate_failures": 0,
+  "qa_lint_errors": 0,
+  "qa_lint_warnings": 129,
+  "configured_qa_and_test_apks_built": true,
+  "unsigned_release_built": true,
+  "rvs_secret_configured": true,
+  "rvs_live_receipt_verified": false,
+  "customer_binding_configured": false,
+  "premium_delivery_enabled": false,
+  "fulfilment_enabled": false,
+  "purchases_enabled": false,
+  "unvalidated_recognition_enabled": false,
+  "normal_release_contains_billing": false,
+  "paid_services_or_overage_authorized": false,
+  "worker_code_version": "cbc73345-12d2-4fad-b80f-c55d70a56e7a",
+  "active_worker_version": "ec1c23a8-714a-4862-b5ca-4c192eb6f103",
+  "qa_auth_locales": 17,
+  "qa_auth_strings": 187,
+  "translation_status": "QA_ONLY_UNREVIEWED",
+  "apk_sha256": {
+    "app-qa.apk": "137946d74ee73e31733eab6b2f2c8628ed47b94e5a29bb57f9e84dbd21a2df0c",
+    "app-qa-androidTest.apk": "71f2ba488a5d669143dea024d844d6bd2fc9af905b423d9158f75adf53b28d8c"
+  },
+  "source_lf_sha256": {
+    "app/src/qa/java/com/garmentiva/app/QaBillingTransport.kt": "f5401c2b75f091922c53a5e17ead125963fbea2b0801f2e0097de2fc34ab3eb5",
+    "app/src/qa/java/com/garmentiva/app/QaReceiptPump.kt": "dd589bf1de2fad90a904425a7cc9b4dac7c7aaec94d542006c719575809c457a",
+    "app/src/qa/java/com/garmentiva/app/QaReceiptStore.kt": "a7350754fce29c16e8501e2fec8293d9706c2fd082a97f042780e444e0bec33b",
+    "app/src/qa/java/com/garmentiva/app/OAuthVault.kt": "09356dc65ea0dcfa6e5ce08592aca260e2bd79a9a37d9492a3ff85bac7a6a582",
+    "app/src/qa/java/com/garmentiva/app/PremiumFactory.kt": "a13ea1f18c002fdb01343dfe42b2826c831b69589f10d603b8d0344d2971b8da",
+    "amazon-iap/src/main/java/com/garmentiva/billing/amazon/ReceiptJournal.kt": "ec6c80ee20e8fd2e4b723e2bbf732b610404d31c225d8f58a853e03b26b734f7",
+    "billing/cloudflare/src/worker.js": "73b48c33d51046b1152c0d9a34420edbcf79eaf178cbdb02ec045155d275394f",
+    "app/src/qa/java/com/garmentiva/app/TesterSignIn.kt": "06ac41e6d5576790bc2c6d495ab3849e317ed58c5b6493b08493a25042dae8e5"
+  },
+  "local_expired_auth_recovery_passed": true,
+  "actual_provider_token_expiry_tested": false,
+  "pre_expiry_followup_apk_sha256": {
+    "app-qa.apk": "e93761a114f5361bedb25f809b632a6923f48dc9e3406680c3a30449e505ad60",
+    "app-qa-androidTest.apk": "1d7bded9b690e68c3472f7027e75838f72840a2ada1d52efe3e32ebcd74142b1"
+  }
+}

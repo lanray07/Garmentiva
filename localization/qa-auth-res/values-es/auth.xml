@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Sesión cerrada</string>
     <string name="auth_failed">No se pudo verificar el acceso. Inténtalo de nuevo.</string>
     <string name="auth_sign_out_note">Se elimina la sesión de la aplicación. Tu navegador puede seguir conectado.</string>
-    <string name="auth_privacy_detail">La versión de prueba puede usar los servicios de Amazon y el acceso de Amazon. Las fotos y fichas de cuidado permanecen en este dispositivo. El acceso puede enviar datos de identidad y sesión a los proveedores configurados. Las compras y el reconocimiento automático siguen sin estar disponibles.</string>
+    <string name="auth_privacy_detail">La versión de prueba puede usar los servicios de Amazon y el acceso de Amazon. Las fotos y fichas de cuidado permanecen en este dispositivo. El acceso puede enviar datos de identidad y sesión a los proveedores configurados. Las compras y el reconocimiento automático siguen sin estar disponibles. La restauración autenticada de compras puede enviar identificadores de recibos al servicio de verificación de Cloudflare configurado. Los intentos pendientes se cifran en este dispositivo y se borran al cerrar la sesión local o eliminar los datos locales.</string>
 </resources>

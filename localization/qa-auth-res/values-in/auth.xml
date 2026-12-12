@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Sudah keluar</string>
     <string name="auth_failed">Proses masuk tidak dapat diverifikasi. Coba lagi.</string>
     <string name="auth_sign_out_note">Sesi aplikasi akan dihapus. Browser mungkin tetap dalam keadaan masuk.</string>
-    <string name="auth_privacy_detail">Versi pengujian dapat menggunakan layanan Amazon dan proses masuk pengujian Amazon. Foto pakaian dan catatan perawatan tetap di perangkat ini. Proses masuk dapat mengirim informasi identitas dan sesi ke penyedia yang dikonfigurasi. Pembelian dan pengenalan otomatis tetap tidak tersedia.</string>
+    <string name="auth_privacy_detail">Versi pengujian dapat menggunakan layanan Amazon dan proses masuk pengujian Amazon. Foto pakaian dan catatan perawatan tetap di perangkat ini. Proses masuk dapat mengirim informasi identitas dan sesi ke penyedia yang dikonfigurasi. Pembelian dan pengenalan otomatis tetap tidak tersedia. Pemulihan pembelian setelah masuk dapat mengirim pengenal tanda terima ke layanan verifikasi Cloudflare yang dikonfigurasi. Percobaan verifikasi tertunda dienkripsi di perangkat ini dan dihapus saat Anda keluar secara lokal atau menghapus data lokal.</string>
 </resources>

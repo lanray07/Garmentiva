@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Wylogowano</string>
     <string name="auth_failed">Nie udało się zweryfikować logowania. Spróbuj ponownie.</string>
     <string name="auth_sign_out_note">Sesja aplikacji zostanie usunięta. Przeglądarka może pozostać zalogowana.</string>
-    <string name="auth_privacy_detail">Wersja testowa może korzystać z usług Amazon i logowania Amazon. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu. Logowanie może wysyłać dane tożsamości i sesji do skonfigurowanych dostawców. Zakupy i automatyczne rozpoznawanie nadal są niedostępne.</string>
+    <string name="auth_privacy_detail">Wersja testowa może korzystać z usług Amazon i logowania Amazon. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu. Logowanie może wysyłać dane tożsamości i sesji do skonfigurowanych dostawców. Zakupy i automatyczne rozpoznawanie nadal są niedostępne. Przywracanie zakupów po uwierzytelnieniu może wysyłać identyfikatory potwierdzeń do skonfigurowanej usługi weryfikacji Cloudflare. Oczekujące próby są szyfrowane na tym urządzeniu i usuwane po lokalnym wylogowaniu lub usunięciu danych lokalnych.</string>
 </resources>

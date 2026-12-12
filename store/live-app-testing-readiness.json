@@ -22,14 +22,19 @@
     "Dedicated free Garmentiva QA LWA profile and exact callback registered and read back",
     "EN-US/FR-FR truthful unpublished Premium test descriptions and original icons saved; Ready to Submit observed after reload; no submission",
     "Actual Amazon authorization consent page and access_denied cancellation-to-Worker callback verified; no token exchange",
-    "Configured QA build and two physical Fire setup checks passed; successful account sign-in still pending",
-    "Real physical Fire consent/PKCE/callback/hosted verification, logout/re-sign-in, restart and negative checks passed after Worker redirect compatibility fix"
+    "Configured QA build and two physical Fire setup checks passed; real account sign-in subsequently verified",
+    "Real physical Fire consent/PKCE/callback/hosted verification, logout/re-sign-in, restart and negative checks passed after Worker redirect compatibility fix",
+    "QA authenticated receipt adapter and encrypted foreground retry journal installed; six Fire checks and three purchase-gate cases passed",
+    "20 billing-module and 38 Worker tests passed; no real receipt delivery or acknowledgement claimed",
+    "Owner-approved existing RVS key stored as encrypted Worker secret; dashboard reload and CLI presence confirmed without exporting the value",
+    "17 QA privacy translations regenerated and validated; all remain unreviewed",
+    "Local expired-credential regression passes: pending receipt work retained; original encrypted QA fixtures restored"
   ],
   "blocking": [
     "Actual token expiry, different-account switching, quota/CPU validation and remote retention/deletion review remain; basic Fire sign-in/hosted validation/restart now pass",
-    "RVS server secret and live receipt verification not configured or tested",
+    "Trusted customer binding and valid live LAT/RVS receipts not yet verified",
     "Independent Amazon customer ownership binding and recovery protocol required",
-    "Authenticated Android transport and durable retry not installed",
+    "QA authenticated transport and encrypted foreground retry are installed; real SDK-to-RVS, outbox recovery and Premium delivery/fulfilment remain unvalidated",
     "Advertised Premium benefits and idempotent actual delivery not validated",
     "Final commercial Premium benefit copy/review and required authorized IAP test publication state incomplete",
     "SDK/backend privacy, retention and deletion review incomplete",
@@ -51,11 +56,11 @@
     "deployed": true,
     "public_routes_enabled": true,
     "access_activated": false,
-    "rvs_secret_configured": false
+    "rvs_secret_configured": true
   },
   "hosting_state": "store/cloudflare-hosting-state.json",
   "mobile_auth_handoff": "docs/FREE_AUTHENTICATION.md",
   "cost_policy": "docs/FREE_ONLY_HOSTING.md",
   "owner_requested_finish_and_submit": true,
-  "latest_submission_preflight": "deliverables/validation/live-amazon-sign-in/summary.json"
+  "latest_submission_preflight": "deliverables/validation/authenticated-receipt-transport/summary.json"
 }

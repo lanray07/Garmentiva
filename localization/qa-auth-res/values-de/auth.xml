@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Abgemeldet</string>
     <string name="auth_failed">Die Anmeldung konnte nicht bestätigt werden. Versuche es erneut.</string>
     <string name="auth_sign_out_note">Die App-Sitzung wird entfernt. Dein Browser bleibt möglicherweise angemeldet.</string>
-    <string name="auth_privacy_detail">Die Testversion kann Amazon-Dienste und die Amazon-Testanmeldung nutzen. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät. Bei der Anmeldung können Identitäts- und Sitzungsdaten an konfigurierte Anbieter gesendet werden. Käufe und automatische Erkennung bleiben nicht verfügbar.</string>
+    <string name="auth_privacy_detail">Die Testversion kann Amazon-Dienste und die Amazon-Testanmeldung nutzen. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät. Bei der Anmeldung können Identitäts- und Sitzungsdaten an konfigurierte Anbieter gesendet werden. Käufe und automatische Erkennung bleiben nicht verfügbar. Die authentifizierte Wiederherstellung von Käufen kann Belegkennungen an den eingerichteten Cloudflare-Prüfdienst senden. Ausstehende Prüfungen werden auf diesem Gerät verschlüsselt und beim lokalen Abmelden oder Löschen lokaler Daten entfernt.</string>
 </resources>

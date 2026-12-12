@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Oturum kapatıldı</string>
     <string name="auth_failed">Oturum açma doğrulanamadı. Tekrar deneyin.</string>
     <string name="auth_sign_out_note">Uygulama oturumu kaldırılır. Tarayıcınızın oturumu açık kalabilir.</string>
-    <string name="auth_privacy_detail">Test sürümü Amazon hizmetlerini ve Amazon test oturumunu kullanabilir. Giysi fotoğrafları ve bakım kayıtları bu cihazda kalır. Oturum açma sırasında yapılandırılan sağlayıcılara kimlik ve oturum bilgileri gönderilebilir. Satın alma ve otomatik tanıma hâlâ kullanılamaz.</string>
+    <string name="auth_privacy_detail">Test sürümü Amazon hizmetlerini ve Amazon test oturumunu kullanabilir. Giysi fotoğrafları ve bakım kayıtları bu cihazda kalır. Oturum açma sırasında yapılandırılan sağlayıcılara kimlik ve oturum bilgileri gönderilebilir. Satın alma ve otomatik tanıma hâlâ kullanılamaz. Oturum açtıktan sonra satın alımları geri yüklemek, makbuz tanımlayıcılarını yapılandırılmış Cloudflare doğrulama hizmetine gönderebilir. Bekleyen doğrulama denemeleri bu cihazda şifrelenir ve yerel olarak çıkış yaptığınızda veya yerel verileri sildiğinizde temizlenir.</string>
 </resources>

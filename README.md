@@ -23,6 +23,8 @@ See [free authentication and its handoff](docs/FREE_AUTHENTICATION.md) and the
 [free-only constraint](docs/FREE_ONLY_HOSTING.md). Normal release stays offline;
 purchases and unvalidated automatic recognition remain unavailable.
 
+QA also includes [authenticated receipt transport and encrypted retries](docs/AUTHENTICATED_RECEIPT_TRANSPORT.md). The approved RVS key is stored only as a Worker secret. Real LAT receipt verification, trusted customer binding, actual Premium delivery and fulfilment remain incomplete; purchases stay disabled.
+
 ## Architecture
 
 `core` contains deterministic care/compatibility rules, composition validation, recognition review contracts, conservative chemical-safety triage, decimal-safe financial calculations and a reminder state machine. `app` contains Compose phone/tablet navigation, a lifecycle ViewModel, Room entities and transactional operations. Room is the source of truth. Persisted identifiers are independent of display language. All three database schemas are exported; destructive migrations are not enabled. Introduce tested migrations with every future schema change.

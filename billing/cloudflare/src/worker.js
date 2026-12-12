@@ -85,22 +85,26 @@ async function dispatch(path, body, account, env, now, transport) {
   if (limits[1].results[0].count > 30) return reply(429, { state: 'RETRY' });
   const binding = await stmt('SELECT customer FROM customer_bindings WHERE environment=? AND account=?', mode, account).first();
   const customer = binding?.customer ?? '';
+  // A client may correlate its own authenticated work without receiving the LWA subject.
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(account));
+  const clientBinding = { account: Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, '0')).join(''),
+    customer: binding?.customer ?? null };
   const fresh = now - FRESHNESS;
   const empty = body && typeof body === 'object' && !Array.isArray(body) && Object.keys(body).length === 0;
-  if (path === '/v1/session' && empty) return reply(200, { authenticated: true, environment: mode });
+  if (path === '/v1/session' && empty) return reply(200, { authenticated: true, environment: mode, ...clientBinding });
   if (path === '/v1/entitlement' && empty) {
     const active = !!await stmt(`SELECT 1 FROM verified_grants WHERE environment=? AND account=? AND customer=?
       AND sku=? AND state='ACTIVE' AND verified_at>=?
       AND EXISTS(SELECT 1 FROM customer_bindings WHERE environment=? AND account=? AND customer=?) LIMIT 1`,
     mode, account, customer, SKU, fresh, mode, account, customer).first();
-    return reply(200, { environment: mode, active: !!binding && active });
+    return reply(200, { environment: mode, active: !!binding && active, ...clientBinding });
   }
   if (path === '/v1/fulfilments' && empty) {
     const rows = binding ? await stmt(`SELECT receipt,sku FROM verified_grants WHERE environment=? AND account=? AND customer=?
       AND state='ACTIVE' AND acknowledgement='PENDING' AND verified_at>=?
       AND EXISTS(SELECT 1 FROM customer_bindings WHERE environment=? AND account=? AND customer=?)`,
     mode, account, customer, fresh, mode, account, customer).all() : { results: [] };
-    return reply(200, { environment: mode, receipts: rows.results });
+    return reply(200, { environment: mode, receipts: rows.results, ...clientBinding });
   }
   if (!['/v1/receipts/verify', '/v1/fulfilments/ack'].includes(path)) return reply(404, { state: 'NOT_FOUND' });
   if (!body || Array.isArray(body) || Object.keys(body).length !== 1 || !validText(body.receipt))
@@ -132,7 +136,7 @@ async function dispatch(path, body, account, env, now, transport) {
   ]);
   const stored = result[1].results[0];
   if (!stored) return reply(409, { state: 'REJECTED' });
-  return reply(200, { state: stored.state, environment: mode,
+  return reply(200, { state: stored.state, environment: mode, ...clientBinding, receipt: body.receipt, sku: SKU,
     fulfilment_pending: stored.state === 'ACTIVE' && stored.acknowledgement === 'PENDING' });
 }
 

@@ -11,13 +11,16 @@ import androidx.compose.ui.res.stringResource as s
 import androidx.compose.ui.unit.dp
 
 enum class PremiumStatus { IDLE, LOADING, READY, UNAVAILABLE, PENDING, UNVERIFIED, RESTORED, FAILED }
-data class PremiumState(val status: PremiumStatus = PremiumStatus.IDLE, val price: String? = null)
+data class PremiumState(val status: PremiumStatus = PremiumStatus.IDLE, val price: String? = null, val detail: String? = null)
 interface PremiumController {
     val available: Boolean
+    val activityOwned: Boolean get() = false
     val state: State<PremiumState>
     fun connect()
     fun restore()
     fun close()
+    fun resume() = Unit
+    fun pause() = Unit
 }
 
 /** Store receipts never constitute a verified entitlement. No local unlock exists. */
@@ -26,7 +29,7 @@ interface PremiumController {
     Text(s(R.string.premium_detail))
     if (!controller.available) return
     val state by controller.state
-    DisposableEffect(controller) { onDispose { controller.close() } }
+    DisposableEffect(controller) { onDispose { if (!controller.activityOwned) controller.close() } }
     Column(Modifier.testTag("premium-panel"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(s(R.string.premium_qa_notice))
         val message = when (state.status) {
@@ -40,6 +43,7 @@ interface PremiumController {
             PremiumStatus.FAILED -> R.string.premium_failed
         }
         Text(s(message), Modifier.testTag("premium-status"))
+        state.detail?.let { Text(it) }
         state.price?.let { Text(s(R.string.premium_store_price, it)) }
         OutlinedButton(onClick = controller::connect, enabled = state.status != PremiumStatus.LOADING,
             modifier = Modifier.testTag("premium-connect")) { Text(s(R.string.premium_load)) }

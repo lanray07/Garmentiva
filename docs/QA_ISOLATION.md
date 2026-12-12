@@ -61,3 +61,24 @@ all default cases against configured QA: default configuration tests intentional
 expect empty host/client values. Preserve the configured APK separately before
 rebuilding other variants. This QA APK must not be uploaded as a production/LAT
 candidate. No user sign-in, purchase, entitlement or fulfilment is simulated.
+
+
+## Authenticated receipt journal checks
+
+The same configured amazonLiveAuthTesting source set now contains
+QaReceiptTransportTest has six cases. Most use billing_test encrypted preferences.
+The local-expiry regression temporarily installs synthetic credentials/work into
+the normal QA encrypted stores, preserving and restoring their original ciphertext.
+No fixture touches the personal product package or exports credentials.
+They cover real Keystore persistence/tamper/clear guards, real unbound-account HTTPS
+rejection, and authenticated owner preflight followed by durable synthetic retry
+work in the test namespace. That synthetic receipt is never sent to RVS.
+
+```powershell
+python scripts/run_device_validation.py --serial G001KT0620330AWU --class-filter com.garmentiva.app.QaReceiptTransportTest --expected-tests 6 --name receipt-expiry-recovery-final
+```
+
+All six passed, including retention of pending work when a synthetic expired
+credential ends authentication. Explicit sign-out/deletion still clear the journal. Three explicitly filtered simulated PremiumPanel gate cases also
+passed. They do not constitute real billing or fulfilment evidence. See
+`AUTHENTICATED_RECEIPT_TRANSPORT.md` and the supplemental validation packet.

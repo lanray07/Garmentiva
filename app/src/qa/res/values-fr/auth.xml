@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Déconnecté</string>
     <string name="auth_failed">La connexion n’a pas pu être vérifiée. Réessayez.</string>
     <string name="auth_sign_out_note">La session de l’application sera supprimée. Votre navigateur peut rester connecté.</string>
-    <string name="auth_privacy_detail">La version de test peut utiliser les services Amazon et la connexion Amazon. Les photos des vêtements et les fiches d’entretien restent sur cet appareil. La connexion peut transmettre des informations d’identité et de session aux fournisseurs configurés. Les achats et la reconnaissance automatique restent indisponibles.</string>
+    <string name="auth_privacy_detail">La version de test peut utiliser les services Amazon et la connexion Amazon. Les photos des vêtements et les fiches d’entretien restent sur cet appareil. La connexion peut transmettre des informations d’identité et de session aux fournisseurs configurés. Les achats et la reconnaissance automatique restent indisponibles. La restauration authentifiée des achats peut transmettre des identifiants de reçus au service de vérification Cloudflare configuré. Les vérifications à réessayer sont chiffrées sur cet appareil et effacées lors de la déconnexion locale ou de la suppression des données locales.</string>
 </resources>

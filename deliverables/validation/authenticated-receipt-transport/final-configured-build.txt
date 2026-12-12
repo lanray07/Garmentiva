@@ -1,0 +1,131 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :amazon-iap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:preBuild UP-TO-DATE
+> Task :amazon-iap:preDebugBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugResValues UP-TO-DATE
+> Task :amazon-iap:generateDebugResources UP-TO-DATE
+> Task :amazon-iap:packageDebugResources UP-TO-DATE
+> Task :amazon-iap:parseDebugLocalResources UP-TO-DATE
+> Task :amazon-iap:generateDebugRFile UP-TO-DATE
+> Task :amazon-iap:compileDebugKotlin UP-TO-DATE
+> Task :amazon-iap:javaPreCompileDebug UP-TO-DATE
+> Task :amazon-iap:compileDebugJavaWithJavac NO-SOURCE
+> Task :amazon-iap:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :amazon-iap:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :amazon-iap:preDebugUnitTestBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :amazon-iap:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :amazon-iap:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :amazon-iap:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :amazon-iap:processDebugJavaRes UP-TO-DATE
+> Task :amazon-iap:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :amazon-iap:testDebugUnitTest UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preQaBuild UP-TO-DATE
+> Task :app:mergeQaNativeDebugMetadata NO-SOURCE
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:compileDebugLibraryResources UP-TO-DATE
+> Task :amazon-iap:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkQaAarMetadata UP-TO-DATE
+> Task :app:generateQaResValues UP-TO-DATE
+> Task :app:mapQaSourceSetPaths
+> Task :app:generateQaResources
+> Task :app:mergeQaResources
+> Task :app:packageQaResources
+> Task :app:parseQaLocalResources
+> Task :app:createQaCompatibleScreenManifests UP-TO-DATE
+> Task :amazon-iap:extractDeepLinksDebug UP-TO-DATE
+> Task :amazon-iap:processDebugManifest UP-TO-DATE
+> Task :app:extractDeepLinksQa UP-TO-DATE
+> Task :app:processQaMainManifest UP-TO-DATE
+> Task :app:processQaManifest UP-TO-DATE
+> Task :app:processQaManifestForPackage UP-TO-DATE
+> Task :app:processQaResources
+> Task :app:kspQaKotlin
+> Task :app:compileQaKotlin
+> Task :app:javaPreCompileQa UP-TO-DATE
+> Task :app:compileQaJavaWithJavac UP-TO-DATE
+> Task :amazon-iap:mergeDebugShaders UP-TO-DATE
+> Task :amazon-iap:compileDebugShaders NO-SOURCE
+> Task :amazon-iap:generateDebugAssets UP-TO-DATE
+> Task :amazon-iap:mergeDebugAssets UP-TO-DATE
+> Task :app:mergeQaShaders UP-TO-DATE
+> Task :app:compileQaShaders NO-SOURCE
+> Task :app:generateQaAssets UP-TO-DATE
+> Task :app:mergeQaAssets UP-TO-DATE
+> Task :app:compressQaAssets UP-TO-DATE
+> Task :app:checkQaDuplicateClasses UP-TO-DATE
+> Task :app:desugarQaFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexQa UP-TO-DATE
+> Task :amazon-iap:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :app:mergeLibDexQa UP-TO-DATE
+> Task :app:dexBuilderQa
+> Task :app:mergeProjectDexQa
+> Task :app:mergeQaGlobalSynthetics UP-TO-DATE
+> Task :app:processQaJavaRes UP-TO-DATE
+> Task :app:mergeQaJavaResource UP-TO-DATE
+> Task :amazon-iap:mergeDebugJniLibFolders UP-TO-DATE
+> Task :amazon-iap:mergeDebugNativeLibs NO-SOURCE
+> Task :amazon-iap:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:mergeQaJniLibFolders UP-TO-DATE
+> Task :app:mergeQaNativeLibs UP-TO-DATE
+> Task :app:stripQaDebugSymbols UP-TO-DATE
+> Task :app:validateSigningQa UP-TO-DATE
+> Task :app:writeQaAppMetadata UP-TO-DATE
+> Task :app:writeQaSigningConfigVersions UP-TO-DATE
+> Task :app:packageQa
+> Task :app:createQaApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleQa
+> Task :app:bundleQaClassesToCompileJar
+> Task :app:preQaAndroidTestBuild SKIPPED
+> Task :app:checkQaAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateQaAndroidTestResValues UP-TO-DATE
+> Task :app:mapQaAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateQaAndroidTestResources UP-TO-DATE
+> Task :app:mergeQaAndroidTestResources UP-TO-DATE
+> Task :app:processQaAndroidTestManifest UP-TO-DATE
+> Task :app:processQaAndroidTestResources UP-TO-DATE
+> Task :app:kspQaAndroidTestKotlin
+> Task :app:compileQaAndroidTestKotlin
+> Task :app:javaPreCompileQaAndroidTest UP-TO-DATE
+> Task :app:compileQaAndroidTestJavaWithJavac NO-SOURCE
+> Task :app:mergeQaAndroidTestShaders UP-TO-DATE
+> Task :app:compileQaAndroidTestShaders NO-SOURCE
+> Task :app:generateQaAndroidTestAssets UP-TO-DATE
+> Task :app:mergeQaAndroidTestAssets UP-TO-DATE
+> Task :app:compressQaAndroidTestAssets UP-TO-DATE
+> Task :app:checkQaAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:desugarQaAndroidTestFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexQaAndroidTest UP-TO-DATE
+> Task :app:mergeLibDexQaAndroidTest UP-TO-DATE
+> Task :app:dexBuilderQaAndroidTest
+> Task :app:mergeProjectDexQaAndroidTest
+> Task :app:mergeQaAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:processQaAndroidTestJavaRes UP-TO-DATE
+> Task :app:mergeQaAndroidTestJavaResource UP-TO-DATE
+> Task :app:mergeQaAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeQaAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripQaAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningQaAndroidTest UP-TO-DATE
+> Task :app:writeQaAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:packageQaAndroidTest
+> Task :app:createQaAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleQaAndroidTest
+
+[Incubating] Problems report is available at: file:///D:/App%20Projects/Garmentiva/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 47s
+91 actionable tasks: 17 executed, 74 up-to-date

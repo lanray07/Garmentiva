@@ -88,9 +88,11 @@ No paid fallback is authorized. The optional diagnostic class in
 
 ## Remaining billing/LAT gates
 
-A Login with Amazon user ID is not an IAP customer ownership proof. Independent
-reviewed bindings, RVS secret/live receipts, durable Android receipt transport,
-real Premium delivery and verified fulfilment remain required. Purchase UI stays
+A Login with Amazon user ID is not an IAP customer ownership proof. Independently
+reviewed bindings, valid live RVS receipts, real Premium delivery and verified
+fulfilment remain required. The owner-approved server RVS secret is configured.
+QA authenticated HTTPS and encrypted receipt retries are installed and tested;
+see `AUTHENTICATED_RECEIPT_TRANSPORT.md` for their limits. Purchase UI stays
 disabled. Final IAP metadata, privacy/retention/deletion review, signing identity,
 reviewed translations and approved LAT distribution remain blockers. The QA ID
 and fixed QA callback must not be uploaded as the registered production app.

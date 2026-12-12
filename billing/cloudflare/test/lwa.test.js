@@ -41,7 +41,11 @@ function fixture(t) {
 
 test('LWA identity requires exact audience and grants no Premium without reviewed binding', async t => {
   const f = fixture(t);
-  assert.deepEqual(await f.send(), { status: 200, body: { authenticated: true, environment: 'lat' } });
+  const session = await f.send();
+  assert.equal(session.status, 200); assert.equal(session.body.authenticated, true);
+  assert.equal(session.body.environment, 'lat'); assert.equal(session.body.customer, null);
+  assert.match(session.body.account, /^[a-f0-9]{64}$/);
+  assert.ok(!JSON.stringify(session).includes('amzn1.account.synthetic'));
   assert.equal((await f.send('/v1/entitlement')).body.active, false);
   assert.equal((await f.send('/v1/receipts/verify', { receipt: 'synthetic' })).status, 403);
   assert.ok(f.calls.every(c => c.url.startsWith('https://api.amazon.com/auth/o2/tokeninfo?')));
@@ -65,6 +69,16 @@ test('default runtime transport preserves the global fetch receiver', async t =>
     assert.equal(response.status, 200);
     assert.equal((await response.json()).authenticated, true);
   } finally { globalThis.fetch = original; }
+});
+
+test('client account handle is stable, issuer-bound and changes with authenticated owner', async t => {
+  const f = fixture(t); const first = (await f.send()).body;
+  assert.equal((await f.send()).body.account, first.account);
+  f.body.user_id = 'amzn1.account.different';
+  const different = (await f.send()).body;
+  assert.notEqual(different.account, first.account);
+  assert.equal(different.customer, null);
+  assert.equal((await f.send('/v1/entitlement')).body.active, false);
 });
 for (const [name, changes] of [
   ['audience', { aud: 'foreign' }], ['issuer', { iss: 'https://foreign.example' }],
@@ -112,7 +126,11 @@ test('reviewed LWA account still needs RVS verification before durable grant and
   f.env.RVS_SECRET = 'synthetic-not-real';
   f.receipt = { receiptId: 'receipt', productId: 'garmentiva_premium_lifetime', productType: 'ENTITLED',
     purchaseDate: Date.now() - 1000, cancelDate: null, betaProduct: true, testTransaction: false };
-  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'receipt' })).body.state, 'ACTIVE');
+  const session = (await f.send()).body;
+  const verified = (await f.send('/v1/receipts/verify', { receipt: 'receipt' })).body;
+  assert.equal(verified.state, 'ACTIVE'); assert.equal(verified.account, session.account);
+  assert.equal(verified.customer, 'independently-reviewed-iap-customer');
+  assert.equal(verified.receipt, 'receipt'); assert.equal(verified.sku, 'garmentiva_premium_lifetime');
   assert.equal((await f.send('/v1/entitlement')).body.active, true);
   assert.equal((await f.send('/v1/fulfilments')).body.receipts.length, 1);
   assert.equal((await f.send('/v1/fulfilments/ack', { receipt: 'receipt' })).body.state, 'CLIENT_REPORTED');

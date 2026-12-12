@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Utloggad</string>
     <string name="auth_failed">Inloggningen kunde inte verifieras. Försök igen.</string>
     <string name="auth_sign_out_note">Appsessionen tas bort. Webbläsaren kan fortfarande vara inloggad.</string>
-    <string name="auth_privacy_detail">Testversionen kan använda Amazons tjänster och Amazons testinloggning. Klädfoton och skötseluppgifter stannar på den här enheten. Vid inloggning kan identitets- och sessionsuppgifter skickas till konfigurerade leverantörer. Köp och automatisk igenkänning är fortfarande inte tillgängliga.</string>
+    <string name="auth_privacy_detail">Testversionen kan använda Amazons tjänster och Amazons testinloggning. Klädfoton och skötseluppgifter stannar på den här enheten. Vid inloggning kan identitets- och sessionsuppgifter skickas till konfigurerade leverantörer. Köp och automatisk igenkänning är fortfarande inte tillgängliga. När köp återställs efter inloggning kan kvittoidentifierare skickas till den konfigurerade verifieringstjänsten på Cloudflare. Väntande verifieringsförsök krypteras på den här enheten och rensas när du loggar ut lokalt eller tar bort lokala data.</string>
 </resources>

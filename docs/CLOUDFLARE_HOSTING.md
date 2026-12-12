@@ -11,11 +11,12 @@ and restart now pass. Live RVS remains unvalidated; LAT remains blocked.
 - Existing account observed on Workers Free. No upgrade, payment or overage authorization.
 - Dedicated EU D1 `garmentiva-billing-lat`, ID `6e0edf3b-44d9-46bd-9dba-942f55520503`,
   EEUR; migration 0001 applied.
-- Worker version `93e81158-7d1a-43ca-ae72-1c22b4042273` is deployed at
+- Worker version `ec1c23a8-714a-4862-b5ca-4c192eb6f103` is deployed at
   `https://garmentiva-billing-lat.lanraybanks.workers.dev`.
 - `amazon-lwa` is LAT-only. Public client and exact HTTPS callback match the saved
   QA profile. Previews/observability remain disabled. No client secret was revealed.
-- Access is inactive and unnecessary for this flow; RVS secret remains absent.
+- Access is inactive and unnecessary for this flow. The owner-approved RVS key is
+  configured as an encrypted Worker secret; no real receipt has been verified.
 - Six real HTTPS rejection/callback checks, actual Amazon desktop Cancel return,
   and two physical Fire configuration/TLS checks passed. These obtained no token
   and granted no entitlement. Subsequent real Fire consent, PKCE exchange, hosted
@@ -43,3 +44,17 @@ Independent customer linking, authenticated Android receipt retries, actual paid
 benefits, live RVS and verified fulfilment, final IAP details, remote retention and
 deletion, signing and LAT approval remain open. Purchases and unvalidated scanner
 recognition stay disabled. See `LIVE_APP_TESTING.md` for the scenario matrix.
+
+## Authenticated receipt transport follow-up
+
+QA now includes a fixed-HTTPS adapter and an encrypted foreground retry journal.
+Five Fire transport/journal cases and three purchase-gate cases passed; the billing
+module has 20 passing tests and Worker has 38. The server returns a hashed owner
+handle and trusted customer binding for exact response matching. The original
+provider subject is not returned to the app. No route creates a customer binding.
+
+RVS_SECRET presence was verified in the dashboard after reload and by CLI name/type
+only. The active version includes the previous code plus that secret binding.
+No actual LAT/RVS receipt, Premium benefit or fulfilment has passed. Purchases and
+unvalidated recognition stay off. See `AUTHENTICATED_RECEIPT_TRANSPORT.md` in docs
+and `deliverables/validation/authenticated-receipt-transport` from repository root.

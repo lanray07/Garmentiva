@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "worker": "garmentiva-billing-lat",
+  "name": "RVS_SECRET",
+  "type": "secret_text",
+  "owner_approval_received": true,
+  "configured": true,
+  "dashboard_readback_after_reload": true,
+  "cli_presence_confirmed": true,
+  "value_copied_only_between_authorized_browser_fields": true,
+  "value_in_chat_git_or_apk": false,
+  "source_key_regenerated": false,
+  "worker_version": "ec1c23a8-714a-4862-b5ca-4c192eb6f103",
+  "cloudflare_free_plan_preserved": true,
+  "paid_plan_or_overage_authorized": false,
+  "purchase_enabled": false,
+  "valid_live_receipt_verified": false,
+  "trusted_customer_binding_created": false
+}

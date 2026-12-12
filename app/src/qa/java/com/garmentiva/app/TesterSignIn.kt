@@ -32,6 +32,7 @@ fun clearTesterSessions(context: Context): Boolean = try {
     check(Looper.myLooper() == Looper.getMainLooper())
     testerControllers.toList().forEach { it.signOut() }
     OAuthVault(context).clear()
+    QaReceiptPump.signedOut(context)
     true
 } catch (_: Exception) { false }
 
@@ -160,13 +161,20 @@ internal class TesterSignInController(private val context: Context) {
     }
     fun signOut() {
         generation++; auth = null
-        try { vault.clear(); state.value = if (policy == null) TesterSession.UNCONFIGURED else TesterSession.SIGNED_OUT }
+        try { vault.clear(); QaReceiptPump.signedOut(context); state.value = if (policy == null) TesterSession.UNCONFIGURED else TesterSession.SIGNED_OUT }
         catch (_: Exception) { state.value = TesterSession.FAILED }
     }
     fun resumeStoredSession() {
         val previous = auth ?: return
         if (closed || !previous.isAuthorized) return
-        if (previous.needsTokenRefresh) { signOut(); return }
+        if (previous.needsTokenRefresh) {
+            // Expiry ends authentication, not the durable receipt recovery record.
+            // Explicit user sign-out/deletion still clears that separate journal.
+            generation++; auth = null
+            try { vault.clear(); state.value = TesterSession.SIGNED_OUT }
+            catch (_: Exception) { state.value = TesterSession.FAILED }
+            return
+        }
         // Public PKCE clients receive no refresh token. Expiry requires an explicit new browser sign-in.
         signIn { failed(generation) }
     }

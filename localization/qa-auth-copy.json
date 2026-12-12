@@ -25,7 +25,7 @@
       "Signed out",
       "Sign-in could not be verified. Try again.",
       "This removes the app session. Your browser may remain signed in.",
-      "Developer QA can use Amazon services and Amazon tester sign-in. Garment photos and care records stay on this device. Sign-in can send identity and session information to the configured providers. Purchases and automatic recognition remain unavailable."
+      "Developer QA can use Amazon services and Amazon tester sign-in. Garment photos and care records stay on this device. Sign-in can send identity and session information to the configured providers. Purchases and automatic recognition remain unavailable. Authenticated purchase restoration can send receipt identifiers to the configured Cloudflare verification service. Retry work is encrypted on this device and cleared when you sign out locally or delete local data."
     ],
     "fr": [
       "Connexion de test",
@@ -38,7 +38,7 @@
       "Déconnecté",
       "La connexion n’a pas pu être vérifiée. Réessayez.",
       "La session de l’application sera supprimée. Votre navigateur peut rester connecté.",
-      "La version de test peut utiliser les services Amazon et la connexion Amazon. Les photos des vêtements et les fiches d’entretien restent sur cet appareil. La connexion peut transmettre des informations d’identité et de session aux fournisseurs configurés. Les achats et la reconnaissance automatique restent indisponibles."
+      "La version de test peut utiliser les services Amazon et la connexion Amazon. Les photos des vêtements et les fiches d’entretien restent sur cet appareil. La connexion peut transmettre des informations d’identité et de session aux fournisseurs configurés. Les achats et la reconnaissance automatique restent indisponibles. La restauration authentifiée des achats peut transmettre des identifiants de reçus au service de vérification Cloudflare configuré. Les vérifications à réessayer sont chiffrées sur cet appareil et effacées lors de la déconnexion locale ou de la suppression des données locales."
     ],
     "es": [
       "Acceso de prueba",
@@ -51,7 +51,7 @@
       "Sesión cerrada",
       "No se pudo verificar el acceso. Inténtalo de nuevo.",
       "Se elimina la sesión de la aplicación. Tu navegador puede seguir conectado.",
-      "La versión de prueba puede usar los servicios de Amazon y el acceso de Amazon. Las fotos y fichas de cuidado permanecen en este dispositivo. El acceso puede enviar datos de identidad y sesión a los proveedores configurados. Las compras y el reconocimiento automático siguen sin estar disponibles."
+      "La versión de prueba puede usar los servicios de Amazon y el acceso de Amazon. Las fotos y fichas de cuidado permanecen en este dispositivo. El acceso puede enviar datos de identidad y sesión a los proveedores configurados. Las compras y el reconocimiento automático siguen sin estar disponibles. La restauración autenticada de compras puede enviar identificadores de recibos al servicio de verificación de Cloudflare configurado. Los intentos pendientes se cifran en este dispositivo y se borran al cerrar la sesión local o eliminar los datos locales."
     ],
     "de": [
       "Testanmeldung",
@@ -64,7 +64,7 @@
       "Abgemeldet",
       "Die Anmeldung konnte nicht bestätigt werden. Versuche es erneut.",
       "Die App-Sitzung wird entfernt. Dein Browser bleibt möglicherweise angemeldet.",
-      "Die Testversion kann Amazon-Dienste und die Amazon-Testanmeldung nutzen. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät. Bei der Anmeldung können Identitäts- und Sitzungsdaten an konfigurierte Anbieter gesendet werden. Käufe und automatische Erkennung bleiben nicht verfügbar."
+      "Die Testversion kann Amazon-Dienste und die Amazon-Testanmeldung nutzen. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät. Bei der Anmeldung können Identitäts- und Sitzungsdaten an konfigurierte Anbieter gesendet werden. Käufe und automatische Erkennung bleiben nicht verfügbar. Die authentifizierte Wiederherstellung von Käufen kann Belegkennungen an den eingerichteten Cloudflare-Prüfdienst senden. Ausstehende Prüfungen werden auf diesem Gerät verschlüsselt und beim lokalen Abmelden oder Löschen lokaler Daten entfernt."
     ],
     "it": [
       "Accesso di prova",
@@ -77,7 +77,7 @@
       "Disconnesso",
       "Impossibile verificare l’accesso. Riprova.",
       "La sessione dell’app viene rimossa. Il browser potrebbe restare connesso.",
-      "La versione di prova può usare i servizi Amazon e l’accesso Amazon. Le foto dei capi e le schede di cura restano su questo dispositivo. L’accesso può inviare dati di identità e sessione ai fornitori configurati. Gli acquisti e il riconoscimento automatico restano non disponibili."
+      "La versione di prova può usare i servizi Amazon e l’accesso Amazon. Le foto dei capi e le schede di cura restano su questo dispositivo. L’accesso può inviare dati di identità e sessione ai fornitori configurati. Gli acquisti e il riconoscimento automatico restano non disponibili. Il ripristino autenticato degli acquisti può inviare gli identificativi delle ricevute al servizio di verifica Cloudflare configurato. I tentativi in sospeso sono cifrati su questo dispositivo e cancellati quando esci localmente o elimini i dati locali."
     ],
     "pt-BR": [
       "Acesso de teste",
@@ -90,7 +90,7 @@
       "Desconectado",
       "Não foi possível verificar o acesso. Tente novamente.",
       "A sessão do aplicativo será removida. O navegador pode continuar conectado.",
-      "A versão de teste pode usar os serviços da Amazon e o acesso de teste da Amazon. As fotos das roupas e os registros de cuidados ficam neste dispositivo. O acesso pode enviar dados de identidade e sessão aos provedores configurados. Compras e reconhecimento automático continuam indisponíveis."
+      "A versão de teste pode usar os serviços da Amazon e o acesso de teste da Amazon. As fotos das roupas e os registros de cuidados ficam neste dispositivo. O acesso pode enviar dados de identidade e sessão aos provedores configurados. Compras e reconhecimento automático continuam indisponíveis. A restauração autenticada de compras pode enviar identificadores de recibos ao serviço de verificação da Cloudflare configurado. As tentativas pendentes são criptografadas neste dispositivo e apagadas ao sair da sessão local ou excluir os dados locais."
     ],
     "nl": [
       "Testaanmelding",
@@ -103,7 +103,7 @@
       "Afgemeld",
       "De aanmelding kon niet worden geverifieerd. Probeer het opnieuw.",
       "De app-sessie wordt verwijderd. Je browser kan aangemeld blijven.",
-      "De testversie kan Amazon-diensten en Amazon-testaanmelding gebruiken. Kledingfoto’s en verzorgingsgegevens blijven op dit apparaat. Bij aanmelden kunnen identiteits- en sessiegegevens naar de ingestelde aanbieders worden verzonden. Aankopen en automatische herkenning blijven niet beschikbaar."
+      "De testversie kan Amazon-diensten en Amazon-testaanmelding gebruiken. Kledingfoto’s en verzorgingsgegevens blijven op dit apparaat. Bij aanmelden kunnen identiteits- en sessiegegevens naar de ingestelde aanbieders worden verzonden. Aankopen en automatische herkenning blijven niet beschikbaar. Bij het herstellen van aankopen na aanmelding kunnen ontvangstbewijs-ID’s naar de ingestelde Cloudflare-verificatiedienst worden gestuurd. Openstaande controles worden op dit apparaat versleuteld en gewist als je lokaal uitlogt of lokale gegevens verwijdert."
     ],
     "pl": [
       "Logowanie testowe",
@@ -116,7 +116,7 @@
       "Wylogowano",
       "Nie udało się zweryfikować logowania. Spróbuj ponownie.",
       "Sesja aplikacji zostanie usunięta. Przeglądarka może pozostać zalogowana.",
-      "Wersja testowa może korzystać z usług Amazon i logowania Amazon. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu. Logowanie może wysyłać dane tożsamości i sesji do skonfigurowanych dostawców. Zakupy i automatyczne rozpoznawanie nadal są niedostępne."
+      "Wersja testowa może korzystać z usług Amazon i logowania Amazon. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu. Logowanie może wysyłać dane tożsamości i sesji do skonfigurowanych dostawców. Zakupy i automatyczne rozpoznawanie nadal są niedostępne. Przywracanie zakupów po uwierzytelnieniu może wysyłać identyfikatory potwierdzeń do skonfigurowanej usługi weryfikacji Cloudflare. Oczekujące próby są szyfrowane na tym urządzeniu i usuwane po lokalnym wylogowaniu lub usunięciu danych lokalnych."
     ],
     "ar": [
       "تسجيل دخول تجريبي",
@@ -129,7 +129,7 @@
       "تم تسجيل الخروج",
       "تعذّر التحقق من تسجيل الدخول. حاول مرة أخرى.",
       "يؤدي هذا إلى إزالة جلسة التطبيق. قد يظل متصفحك مسجلاً للدخول.",
-      "قد تستخدم النسخة التجريبية خدمات Amazon وتسجيل الدخول التجريبي عبر Amazon. تبقى صور الملابس وسجلات العناية على هذا الجهاز. قد يرسل تسجيل الدخول معلومات الهوية والجلسة إلى مقدمي الخدمات الذين تم إعدادهم. لا تزال عمليات الشراء والتعرف التلقائي غير متاحة."
+      "قد تستخدم النسخة التجريبية خدمات Amazon وتسجيل الدخول التجريبي عبر Amazon. تبقى صور الملابس وسجلات العناية على هذا الجهاز. قد يرسل تسجيل الدخول معلومات الهوية والجلسة إلى مقدمي الخدمات الذين تم إعدادهم. لا تزال عمليات الشراء والتعرف التلقائي غير متاحة. قد ترسل استعادة المشتريات بعد تسجيل الدخول معرّفات الإيصالات إلى خدمة التحقق المُعدّة على Cloudflare. تُشفَّر محاولات التحقق المعلّقة على هذا الجهاز وتُحذف عند تسجيل الخروج محليًا أو حذف البيانات المحلية."
     ],
     "hi": [
       "परीक्षण के लिए साइन इन",
@@ -142,7 +142,7 @@
       "साइन आउट हो गया",
       "साइन इन सत्यापित नहीं हो सका। फिर से कोशिश करें।",
       "इससे ऐप का सत्र हट जाता है। आपका ब्राउज़र साइन इन रह सकता है।",
-      "परीक्षण संस्करण Amazon सेवाओं और Amazon परीक्षण साइन इन का उपयोग कर सकता है। कपड़ों की फ़ोटो और देखभाल के रिकॉर्ड इसी डिवाइस पर रहते हैं। साइन इन से पहचान और सत्र की जानकारी कॉन्फ़िगर किए गए प्रदाताओं को भेजी जा सकती है। खरीदारी और स्वचालित पहचान अभी उपलब्ध नहीं हैं।"
+      "परीक्षण संस्करण Amazon सेवाओं और Amazon परीक्षण साइन इन का उपयोग कर सकता है। कपड़ों की फ़ोटो और देखभाल के रिकॉर्ड इसी डिवाइस पर रहते हैं। साइन इन से पहचान और सत्र की जानकारी कॉन्फ़िगर किए गए प्रदाताओं को भेजी जा सकती है। खरीदारी और स्वचालित पहचान अभी उपलब्ध नहीं हैं। साइन इन करने के बाद खरीदारी बहाल करने पर रसीद पहचानकर्ता कॉन्फ़िगर की गई Cloudflare सत्यापन सेवा को भेजे जा सकते हैं। लंबित सत्यापन प्रयास इस डिवाइस पर एन्क्रिप्ट किए जाते हैं और स्थानीय साइन आउट या स्थानीय डेटा हटाने पर मिटा दिए जाते हैं।"
     ],
     "ja": [
       "テスト用サインイン",
@@ -155,7 +155,7 @@
       "サインアウト済み",
       "サインインを確認できませんでした。もう一度お試しください。",
       "アプリのセッションを削除します。ブラウザではログイン状態が続く場合があります。",
-      "テスト版ではAmazonのサービスとAmazonのテスト用サインインを利用できます。衣類の写真とお手入れ記録はこの端末に保存されます。サインイン時には、設定されたサービス提供元に本人情報やセッション情報が送信される場合があります。購入と自動認識は引き続き利用できません。"
+      "テスト版ではAmazonのサービスとAmazonのテスト用サインインを利用できます。衣類の写真とお手入れ記録はこの端末に保存されます。サインイン時には、設定されたサービス提供元に本人情報やセッション情報が送信される場合があります。購入と自動認識は引き続き利用できません。 認証後の購入の復元では、設定済みのCloudflare検証サービスにレシート識別子を送信する場合があります。再試行待ちの検証データはこの端末で暗号化され、端末上でのサインアウトまたはローカルデータの削除時に消去されます。"
     ],
     "ko": [
       "테스트 로그인",
@@ -168,7 +168,7 @@
       "로그아웃됨",
       "로그인을 확인하지 못했습니다. 다시 시도하세요.",
       "앱 세션이 삭제됩니다. 브라우저는 로그인 상태로 남아 있을 수 있습니다.",
-      "테스트 버전은 Amazon 서비스와 Amazon 테스트 로그인을 사용할 수 있습니다. 의류 사진과 관리 기록은 이 기기에 보관됩니다. 로그인 시 설정된 제공업체에 신원 및 세션 정보가 전송될 수 있습니다. 구매와 자동 인식은 계속 이용할 수 없습니다."
+      "테스트 버전은 Amazon 서비스와 Amazon 테스트 로그인을 사용할 수 있습니다. 의류 사진과 관리 기록은 이 기기에 보관됩니다. 로그인 시 설정된 제공업체에 신원 및 세션 정보가 전송될 수 있습니다. 구매와 자동 인식은 계속 이용할 수 없습니다. 로그인 후 구매를 복원하면 설정된 Cloudflare 검증 서비스로 영수증 식별자가 전송될 수 있습니다. 재시도 대기 중인 검증 데이터는 이 기기에 암호화되어 저장되며 기기에서 로그아웃하거나 로컬 데이터를 삭제하면 지워집니다."
     ],
     "zh-Hans": [
       "测试登录",
@@ -181,7 +181,7 @@
       "已退出登录",
       "无法验证登录。请重试。",
       "这会移除应用会话。浏览器可能仍保持登录状态。",
-      "测试版本可以使用 Amazon 服务和 Amazon 测试登录。衣物照片和护理记录保留在此设备上。登录可能会向已配置的服务提供商发送身份和会话信息。购买和自动识别仍不可用。"
+      "测试版本可以使用 Amazon 服务和 Amazon 测试登录。衣物照片和护理记录保留在此设备上。登录可能会向已配置的服务提供商发送身份和会话信息。购买和自动识别仍不可用。 登录后恢复购买时，可能会将收据标识符发送至已配置的 Cloudflare 验证服务。待重试的验证数据会在此设备上加密，并在本地退出登录或删除本地数据时清除。"
     ],
     "zh-Hant": [
       "測試登入",
@@ -194,7 +194,7 @@
       "已登出",
       "無法驗證登入。請重試。",
       "這會移除應用程式工作階段。瀏覽器可能仍保持登入狀態。",
-      "測試版本可以使用 Amazon 服務和 Amazon 測試登入。衣物照片和護理記錄保留在此裝置上。登入可能會向已設定的服務提供者傳送身分和工作階段資訊。購買和自動辨識仍無法使用。"
+      "測試版本可以使用 Amazon 服務和 Amazon 測試登入。衣物照片和護理記錄保留在此裝置上。登入可能會向已設定的服務提供者傳送身分和工作階段資訊。購買和自動辨識仍無法使用。 登入後回復購買項目時，可能會將收據識別碼傳送至已設定的 Cloudflare 驗證服務。待重試的驗證資料會在此裝置上加密，並在本機登出或刪除本機資料時清除。"
     ],
     "tr": [
       "Test oturumu açma",
@@ -207,7 +207,7 @@
       "Oturum kapatıldı",
       "Oturum açma doğrulanamadı. Tekrar deneyin.",
       "Uygulama oturumu kaldırılır. Tarayıcınızın oturumu açık kalabilir.",
-      "Test sürümü Amazon hizmetlerini ve Amazon test oturumunu kullanabilir. Giysi fotoğrafları ve bakım kayıtları bu cihazda kalır. Oturum açma sırasında yapılandırılan sağlayıcılara kimlik ve oturum bilgileri gönderilebilir. Satın alma ve otomatik tanıma hâlâ kullanılamaz."
+      "Test sürümü Amazon hizmetlerini ve Amazon test oturumunu kullanabilir. Giysi fotoğrafları ve bakım kayıtları bu cihazda kalır. Oturum açma sırasında yapılandırılan sağlayıcılara kimlik ve oturum bilgileri gönderilebilir. Satın alma ve otomatik tanıma hâlâ kullanılamaz. Oturum açtıktan sonra satın alımları geri yüklemek, makbuz tanımlayıcılarını yapılandırılmış Cloudflare doğrulama hizmetine gönderebilir. Bekleyen doğrulama denemeleri bu cihazda şifrelenir ve yerel olarak çıkış yaptığınızda veya yerel verileri sildiğinizde temizlenir."
     ],
     "id": [
       "Masuk untuk pengujian",
@@ -220,7 +220,7 @@
       "Sudah keluar",
       "Proses masuk tidak dapat diverifikasi. Coba lagi.",
       "Sesi aplikasi akan dihapus. Browser mungkin tetap dalam keadaan masuk.",
-      "Versi pengujian dapat menggunakan layanan Amazon dan proses masuk pengujian Amazon. Foto pakaian dan catatan perawatan tetap di perangkat ini. Proses masuk dapat mengirim informasi identitas dan sesi ke penyedia yang dikonfigurasi. Pembelian dan pengenalan otomatis tetap tidak tersedia."
+      "Versi pengujian dapat menggunakan layanan Amazon dan proses masuk pengujian Amazon. Foto pakaian dan catatan perawatan tetap di perangkat ini. Proses masuk dapat mengirim informasi identitas dan sesi ke penyedia yang dikonfigurasi. Pembelian dan pengenalan otomatis tetap tidak tersedia. Pemulihan pembelian setelah masuk dapat mengirim pengenal tanda terima ke layanan verifikasi Cloudflare yang dikonfigurasi. Percobaan verifikasi tertunda dienkripsi di perangkat ini dan dihapus saat Anda keluar secara lokal atau menghapus data lokal."
     ],
     "sv": [
       "Testinloggning",
@@ -233,7 +233,7 @@
       "Utloggad",
       "Inloggningen kunde inte verifieras. Försök igen.",
       "Appsessionen tas bort. Webbläsaren kan fortfarande vara inloggad.",
-      "Testversionen kan använda Amazons tjänster och Amazons testinloggning. Klädfoton och skötseluppgifter stannar på den här enheten. Vid inloggning kan identitets- och sessionsuppgifter skickas till konfigurerade leverantörer. Köp och automatisk igenkänning är fortfarande inte tillgängliga."
+      "Testversionen kan använda Amazons tjänster och Amazons testinloggning. Klädfoton och skötseluppgifter stannar på den här enheten. Vid inloggning kan identitets- och sessionsuppgifter skickas till konfigurerade leverantörer. Köp och automatisk igenkänning är fortfarande inte tillgängliga. När köp återställs efter inloggning kan kvittoidentifierare skickas till den konfigurerade verifieringstjänsten på Cloudflare. Väntande verifieringsförsök krypteras på den här enheten och rensas när du loggar ut lokalt eller tar bort lokala data."
     ]
   }
 }

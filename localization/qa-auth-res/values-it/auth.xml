@@ -10,5 +10,5 @@
     <string name="auth_signed_out">Disconnesso</string>
     <string name="auth_failed">Impossibile verificare l’accesso. Riprova.</string>
     <string name="auth_sign_out_note">La sessione dell’app viene rimossa. Il browser potrebbe restare connesso.</string>
-    <string name="auth_privacy_detail">La versione di prova può usare i servizi Amazon e l’accesso Amazon. Le foto dei capi e le schede di cura restano su questo dispositivo. L’accesso può inviare dati di identità e sessione ai fornitori configurati. Gli acquisti e il riconoscimento automatico restano non disponibili.</string>
+    <string name="auth_privacy_detail">La versione di prova può usare i servizi Amazon e l’accesso Amazon. Le foto dei capi e le schede di cura restano su questo dispositivo. L’accesso può inviare dati di identità e sessione ai fornitori configurati. Gli acquisti e il riconoscimento automatico restano non disponibili. Il ripristino autenticato degli acquisti può inviare gli identificativi delle ricevute al servizio di verifica Cloudflare configurato. I tentativi in sospeso sono cifrati su questo dispositivo e cancellati quando esci localmente o elimini i dati locali.</string>
 </resources>

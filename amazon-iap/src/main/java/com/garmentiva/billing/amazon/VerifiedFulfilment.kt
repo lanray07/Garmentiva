@@ -1,7 +1,8 @@
 package com.garmentiva.billing.amazon
 
-/** Server response accepted only by a future authenticated HTTPS verifier adapter.
- * No adapter or purchase UI currently constructs this from untrusted store JSON.
+/** Identity-matched proof from an authenticated HTTPS verifier.
+ * The QA adapter constructs this only after matching server account/customer,
+ * receipt, SKU and environment. Raw SDK JSON is never a delivery proof.
  */
 data class VerifiedDelivery(val receipt: String, val sku: String, val account: String,
     val customer: String, val environment: String)

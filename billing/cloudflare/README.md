@@ -8,10 +8,11 @@ Login with Amazon (LWA), with public-client PKCE in isolated Android QA. See
 ## Actual staging
 
 A dedicated EU D1 database is migrated. Worker version
-`93e81158-7d1a-43ca-ae72-1c22b4042273` is deployed at
+`ec1c23a8-714a-4862-b5ca-4c192eb6f103` is deployed at
 `https://garmentiva-billing-lat.lanraybanks.workers.dev` with the saved dedicated
-Amazon QA public client. Previews/observability remain disabled. No secret was
-revealed; RVS secret is absent. Hosted negative checks, provider Cancel and Fire
+Amazon QA public client. Previews/observability remain disabled. No LWA client secret is used. The owner
+approved storing the existing RVS key as an encrypted Worker secret; its value
+was not exported into chat, Git or APKs. Hosted negative checks, provider Cancel and Fire
 setup checks passed. Actual Fire PKCE, hosted verification, logout/re-sign-in and
 restart now pass. RVS remains unvalidated. Outbound requests use manual redirect
 mode and reject non-success responses; see ../../deliverables/validation/live-amazon-sign-in.
@@ -82,3 +83,17 @@ IAP metadata and test state, remote retention/deletion, provider/SDK disclosures
 translation safety review, approved signing and the LAT scenario matrix. The QA
 application ID/callback is not a registered production candidate. No invites or
 store submission are authorized by provisioning code.
+
+## Authenticated receipt transport follow-up
+
+QA now includes a fixed-HTTPS adapter and an encrypted foreground retry journal.
+Five Fire transport/journal cases and three purchase-gate cases passed; the billing
+module has 20 passing tests and Worker has 38. The server returns a hashed owner
+handle and trusted customer binding for exact response matching. The original
+provider subject is not returned to the app. No route creates a customer binding.
+
+RVS_SECRET presence was verified in the dashboard after reload and by CLI name/type
+only. The active version includes the previous code plus that secret binding.
+No actual LAT/RVS receipt, Premium benefit or fulfilment has passed. Purchases and
+unvalidated recognition stay off. See `AUTHENTICATED_RECEIPT_TRANSPORT.md` in docs
+and `deliverables/validation/authenticated-receipt-transport` from repository root.

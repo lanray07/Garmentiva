@@ -39,8 +39,9 @@ leave the server outbox pending for an idempotent retry.
   authenticated Fire sign-in, local logout/re-sign-in and restart now pass. RVS
   remains unvalidated; account switching, actual expiry and quota/CPU checks remain. Public consumer account
   management remains incomplete. See `FREE_AUTHENTICATION.md`.
-- Configure the RVS secret in server secret storage, with outbound URL logging
-  disabled/redacted. Never put it in Android or paste it into chat.
+- The owner-approved existing RVS key is configured in Worker secret storage.
+  Dashboard reload and CLI presence passed; valid live receipts remain untested.
+  Keep outbound URL logging disabled and the key out of Android/Git/chat.
 - Establish independently reviewed Amazon customer bindings. There is no public
   self-link endpoint. Neither a client-posted ID nor an LWA subject establishes
   ownership of an IAP customer. Pilot bindings require trusted operator review;
@@ -48,9 +49,9 @@ leave the server outbox pending for an idempotent retry.
 - Deploy behind TLS, ingress/body/rate limits and authentication. Verify issuer
   and token audience/client configuration, private storage/backups and revocation.
   The local SQLite implementation is a single-host reference, not a hosted backend.
-- Integrate authenticated HTTP transport, durable receipt retries, outbox polling,
-  account-change cancellation, fresh access checks and real idempotent Premium
-  delivery. Keep purchase UI disabled until these pass with actual RVS receipts.
+- QA authenticated HTTP and an encrypted foreground retry journal are installed
+  with identity-change cancellation. Complete real SDK-to-RVS tests, outbox
+  recovery, fresh entitlement checks and idempotent Premium benefit delivery. Keep purchase UI disabled until these pass with actual RVS receipts.
 - Finish truthful unpublished IAP descriptions/icons and submit the IAP to the
   required test state only after owner authorization. Its last observed status
   was Ready to Submit after English/French descriptions and original icons were
