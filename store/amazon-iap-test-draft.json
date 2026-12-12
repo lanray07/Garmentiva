@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-12",
+  "status_observed": "Ready to Submit",
+  "scope": "Unpublished test-item metadata only; no commercial benefit validation or LAT submission",
+  "sku": "garmentiva_premium_lifetime",
+  "product_id": "amzn1.dex.title.452b7de12ac443edbb1c5c886f9046eb",
+  "base_price_gbp": "4.99",
+  "price_changed": false,
+  "submit_iap_clicked": false,
+  "published": false,
+  "test_publication_state_verified": false,
+  "locale_drafts": {
+    "en-US": {
+      "title": "Garmentiva Premium",
+      "description": "Unpublished Garmentiva Premium test entitlement for controlled purchase, restore and server-verification tests. Premium benefit delivery and live verification are not yet validated. Purchases and automatic care-label recognition remain disabled in the current app. Not ready for commercial release.",
+      "remaining_characters_observed": 902
+    },
+    "fr-FR": {
+      "title": "Garmentiva Premium",
+      "description": "Article de test non publié pour Garmentiva Premium, destiné aux essais contrôlés d’achat, de restauration des achats et de vérification côté serveur. La fourniture des avantages Premium et la vérification réelle ne sont pas encore validées. Les achats et la reconnaissance automatique des étiquettes restent désactivés dans la version actuelle. Pas prêt pour une commercialisation.",
+      "remaining_characters_observed": 819
+    }
+  },
+  "icons_each_locale": [
+    {
+      "path": "deliverables/store-assets/amazon/icons/icon-512.png",
+      "sha256": "9c26d2f4d8b7b83d28e6b6d1bbe0fea77bc0b1ef432bc498707a30f3341c0f1c",
+      "remote_natural_width": 512,
+      "remote_natural_height": 512,
+      "remote_loaded_after_reload": true
+    },
+    {
+      "path": "deliverables/store-assets/amazon/icons/icon-114.png",
+      "sha256": "eae6a41a27590ea8f8f85c0438920926aa5c3135f1e3d3fbfe42dabedddb6df6",
+      "remote_natural_width": 114,
+      "remote_natural_height": 114,
+      "remote_loaded_after_reload": true
+    }
+  ],
+  "persisted_after_reload": true,
+  "purchase_ui_enabled": false,
+  "scanner_recognition_enabled": false
+}

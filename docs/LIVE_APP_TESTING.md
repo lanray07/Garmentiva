@@ -33,8 +33,8 @@ leave the server outbox pending for an idempotent retry.
 - Use the owner's selected **Cloudflare Workers + D1** backend. The local Worker,
   migration and signed-token/SQL tests are in `billing/cloudflare`.
   The selected free identity provider is Login with Amazon. QA PKCE and Worker
-  token-info audience validation are implemented; the Amazon console needs sign-in
-  before public-client registration can be reviewed. No route/client/RVS secret is
+  token-info audience validation are implemented; the signed-in Amazon console has a prepared QA profile form
+  awaiting confirmation to create persistent OAuth credentials. No route/client/RVS secret is
   configured. Public consumer account management remains incomplete. See
   `docs/FREE_AUTHENTICATION.md` and `billing/cloudflare/README.md`.
 - Configure the RVS secret in server secret storage, with outbound URL logging

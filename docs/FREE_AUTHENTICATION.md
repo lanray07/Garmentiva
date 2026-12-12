@@ -55,8 +55,10 @@ Prepared registration fields are in `store/lwa-registration-proposal.json`:
 - Allowed origin: `https://garmentiva-billing-lat.lanraybanks.workers.dev`
 - Allowed return URL: `https://garmentiva-billing-lat.lanraybanks.workers.dev/oauth/amazon/callback`
 
-The Amazon Developer Console currently requires sign-in. Existing profile inventory
-has not been checked; no new profile/client was created, enabled or associated.
+The signed-in Amazon Developer Console reports no Login with Amazon setup yet.
+The dedicated QA profile form is filled with these fields and remains unsaved
+while confirmation to create persistent OAuth credentials is pending. No new
+profile/client was created, enabled or associated.
 Reuse a suitable dedicated QA profile if one already exists. Review the exact
 consent details before creating persistent identity credentials. Do not copy a
 client secret: this flow uses only the public client ID.

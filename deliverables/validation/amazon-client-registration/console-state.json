@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "signed_in_browser": "in-app browser",
+  "lwa_overview_observed": "Login with Amazon not set up yet",
+  "profile_form_fields_filled": [
+    "Security Profile Name",
+    "Security Profile Description",
+    "Consent Privacy Notice URL"
+  ],
+  "profile_save_clicked": false,
+  "client_created": false,
+  "creation_confirmation": "PENDING",
+  "iap_state_observed": "Ready to Submit",
+  "iap_draft_locales": [
+    "en-US",
+    "fr-FR"
+  ],
+  "iap_descriptions_and_icons_persisted_after_reload": true,
+  "iap_submit_clicked": false,
+  "price_changed": false,
+  "paid_services_activated": false,
+  "overage_authorized": false,
+  "scanner_recognition_enabled": false,
+  "live_sign_in_tested": false
+}

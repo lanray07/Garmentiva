@@ -3,8 +3,8 @@
 The owner requires only free services. The Zero Trust checkout was exited without
 activation or payment/overage authorization and will not be resumed. The selected
 free alternative is **Login with Amazon**, documented in `FREE_AUTHENTICATION.md`.
-No replacement provider client has been registered yet: the Amazon console needs
-sign-in. Local source validation does not certify live authentication or LAT.
+No replacement provider client has been registered yet: the signed-in Amazon
+console has a prepared QA profile form awaiting creation confirmation. Local source validation does not certify live authentication or LAT.
 
 ## Actual hosted state
 

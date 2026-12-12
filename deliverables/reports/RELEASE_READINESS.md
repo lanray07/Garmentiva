@@ -218,3 +218,19 @@ binding, authenticated durable Android receipt retries, real Premium delivery,
 live RVS/fulfilment, IAP metadata, privacy/remote deletion, reviewed languages,
 approved signing and LAT distribution remain blockers. Scanner recognition and
 purchases remain disabled. No draft locale was promoted into release.
+
+
+## 12 December — signed-in console and bilingual IAP test draft
+
+The actual in-app browser is signed into Amazon. Its LWA overview reports no setup;
+the Garmentiva QA profile form is filled but unsaved pending creation confirmation.
+No OAuth client or public route exists yet, and no live sign-in/RVS test occurred.
+Implementation commit 0f2d4df passed Android and Cloudflare CI.
+
+English/French test-only Premium descriptions and original 512/114px icons now
+persist in the unpublished IAP draft after reload. Status is Ready to Submit;
+Submit IAP was not clicked, the approved GBP4.99 test price was not changed, and
+no charge or publication occurred. The copy explicitly states that real Premium
+delivery/live verification are unvalidated and purchases/recognition remain off.
+Final commercial benefit copy/review and authorized test publication remain gates.
+See validation/amazon-client-registration and store/amazon-iap-test-draft.json.
