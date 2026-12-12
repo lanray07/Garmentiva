@@ -5,6 +5,7 @@ an independent holdout, a care-symbol evaluation, or a scanner acceptance test.
 No output is converted into garment-care permission. No network is needed here.
 """
 import hashlib
+import argparse
 import importlib.metadata
 import json
 import math
@@ -22,6 +23,10 @@ def sha(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prepare-mobile-reference', action='store_true',
+                        help='Write ignored FP32 input/output tensors for conversion/device conformance')
+    args = parser.parse_args()
     # Heavy optional dependencies are confined to the ignored experiment venv.
     import numpy as np
     from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -57,6 +62,11 @@ def main():
              ('blank', ''), ('blurred', 'DO NOT WASH'), ('cropped', 'DO NOT WASH'),
              ('prohibition-cropped', 'DO NOT WASH')]
     rows = []
+    mobile = ROOT / 'recognition/candidate-assets/mobile-probe'
+    mobile_rows = []
+    if args.prepare_mobile_reference:
+        mobile.mkdir(exist_ok=True)
+        (mobile / 'characters.json').write_bytes((json.dumps(characters, ensure_ascii=True) + '\n').encode('utf-8'))
     for name, expected in cases:
         width = max(160, math.ceil(font.getlength(expected)) + 24)
         image = Image.new('RGB', (width, 56), 'white')
@@ -90,6 +100,15 @@ def main():
         maxima = probabilities[0].max(axis=1)
         selected = [i for i, index in enumerate(indices) if index != 0 and (i == 0 or index != indices[i - 1])]
         text = ''.join(characters[int(indices[i])] for i in selected)
+        if args.prepare_mobile_reference:
+            input_file = mobile / (name + '.input.f32')
+            reference_file = mobile / (name + '.reference.f32')
+            input_file.write_bytes(np.ascontiguousarray(tensor, dtype='<f4').tobytes())
+            reference_file.write_bytes(np.ascontiguousarray(probabilities, dtype='<f4').tobytes())
+            mobile_rows.append({'fixture': name, 'input': input_file.name, 'input_sha256': sha(input_file),
+                                'input_shape': list(tensor.shape), 'reference': reference_file.name,
+                                'reference_sha256': sha(reference_file), 'reference_shape': list(probabilities.shape),
+                                'reference_text': text})
         rows.append({'fixture': name, 'synthetic': True, 'input_sha256': sha(path),
                      'width': image.width, 'height': image.height, 'expected_rendered_text': expected,
                      'expected_text_is_fully_visible': name not in {'cropped', 'prohibition-cropped'},
@@ -108,9 +127,17 @@ def main():
               'independent_accuracy_established': False, 'fire_inference_tested': False,
               'external_images_used': False, 'paid_services_used': False,
               'network_activity_measured': False,
+              'mobile_reference_prepared': args.prepare_mobile_reference,
               'fixture_limitations': 'Plain text, one font, one host, eight generated crops; crop/blur are exploratory stress cases, not ground truth for safety decisions'}
     destination = ROOT / 'deliverables/recognition/OCR_HOST_FEASIBILITY.json'
     destination.write_text(json.dumps(report, indent=2, ensure_ascii=True) + '\n', encoding='utf-8')
+    if args.prepare_mobile_reference:
+        reference = {'scope': 'Synthetic Paddle FP32 reference; no garment accuracy or runtime enablement',
+                     'source_weights_sha256': sha(model_dir / 'inference.pdiparams'),
+                     'characters_sha256': sha(mobile / 'characters.json'),
+                     'reference_engine': report['packages'], 'cases': mobile_rows,
+                     'runtime_enabled': False, 'submission_ready': False}
+        (mobile / 'reference.json').write_bytes((json.dumps(reference, indent=2) + '\n').encode('utf-8'))
     print(json.dumps({'inference_cases': len(rows), 'report': str(destination), 'runtime_enabled': False}))
 
 

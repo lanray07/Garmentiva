@@ -13,8 +13,8 @@ Build and check:
 ```
 
 The historical bridge packet has seven JVM inbox/configuration cases. The current
-module has 20 passing cases: seven inbox, six durable-journal and seven verified-
-fulfilment protocol cases. These cases test the unverified receipt inbox/configuration gate, not live SDK purchase callbacks. SDK mapping and manifest compile successfully, but Fire App Tester discovery, purchase/restore and the purchase safety gate now pass on API28. LAT, pending and account-change behaviour remain untested.
+module has 25 passing cases: seven inbox, six durable-journal, seven verified-
+fulfilment protocol and five restore-batch cases. These cases test the unverified receipt inbox/configuration gate, not live SDK purchase callbacks. SDK mapping and manifest compile successfully, but Fire App Tester discovery, purchase/restore and the purchase safety gate now pass on API28. LAT, pending and account-change behaviour remain untested.
 
 Before enabling production billing, finish trusted customer bindings, valid live
 LAT/RVS receipts, durable Premium benefit delivery, verified fulfilment/outbox
@@ -31,3 +31,5 @@ Three real SDK checks passed on Fire API28 with SDK3.0.9. The purchase response 
 Run `./gradlew.bat -PtranslationPreview=true -PamazonSandboxTesting=true :app:assembleQa :app:assembleQaAndroidTest`, then `python scripts/run_amazon_sandbox_checks.py --serial <physical-Fire-serial> --name amazon-sandbox`. The wrapper opens the installed tester normally before SDK calls, merges only the approved SKU and restores the prior catalog bytes and global sandbox property in finally. Do not run another App Tester session concurrently. Android background-service restrictions require the tester to be opened; no background whitelist is applied. Store discovery starts after license initialization without waiting for a DRM response. The harness acknowledges observed test purchase/outcome dialogs, and rejects only this QA SKU’s synthetic receipts with **UNAVAILABLE** to prepare/clean fixtures. It never notifies FULFILLED and never grants an entitlement. Existing other-app transactions are not deleted.
 
 Evidence: `deliverables/validation/release-followup/amazon-sandbox-purchase-restore`. These are App Tester tests, not real-money transactions, live RVS, verified server entitlements, full Fire certification or LAT.
+
+The current restore scope and replay checks, including actual Fire App Tester evidence and remaining live LAT limitations, are described in [restore correlation](../docs/RESTORE_CORRELATION.md).

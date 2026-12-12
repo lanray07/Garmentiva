@@ -1,0 +1,11 @@
+{
+  "scope": "Eight synthetic text tensors; conversion and CPU runtime conformance only",
+  "runtime_enabled": false,
+  "submission_ready": false,
+  "test_completed": false,
+  "internet_permission_granted": false,
+  "care_instructions_produced": false,
+  "garment_accuracy_measured": false,
+  "thread_count": 2,
+  "cases": []
+}

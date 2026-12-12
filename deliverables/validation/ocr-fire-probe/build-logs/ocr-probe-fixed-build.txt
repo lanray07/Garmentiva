@@ -1,0 +1,89 @@
+> Task :ocr-probe:preBuild UP-TO-DATE
+> Task :ocr-probe:preDebugBuild UP-TO-DATE
+> Task :ocr-probe:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :ocr-probe:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ocr-probe:checkDebugAarMetadata
+> Task :ocr-probe:generateDebugResValues UP-TO-DATE
+> Task :ocr-probe:mapDebugSourceSetPaths UP-TO-DATE
+> Task :ocr-probe:generateDebugResources UP-TO-DATE
+> Task :ocr-probe:mergeDebugResources UP-TO-DATE
+> Task :ocr-probe:packageDebugResources UP-TO-DATE
+> Task :ocr-probe:parseDebugLocalResources UP-TO-DATE
+> Task :ocr-probe:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :ocr-probe:extractDeepLinksDebug UP-TO-DATE
+> Task :ocr-probe:processDebugMainManifest
+> Task :ocr-probe:processDebugManifest
+> Task :ocr-probe:processDebugManifestForPackage
+> Task :ocr-probe:processDebugResources
+> Task :ocr-probe:compileDebugKotlin NO-SOURCE
+> Task :ocr-probe:javaPreCompileDebug UP-TO-DATE
+> Task :ocr-probe:compileDebugJavaWithJavac NO-SOURCE
+> Task :ocr-probe:mergeDebugShaders UP-TO-DATE
+> Task :ocr-probe:compileDebugShaders NO-SOURCE
+> Task :ocr-probe:generateDebugAssets UP-TO-DATE
+> Task :ocr-probe:mergeDebugAssets UP-TO-DATE
+> Task :ocr-probe:compressDebugAssets UP-TO-DATE
+> Task :ocr-probe:desugarDebugFileDependencies UP-TO-DATE
+> Task :ocr-probe:dexBuilderDebug
+> Task :ocr-probe:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :ocr-probe:processDebugJavaRes NO-SOURCE
+> Task :ocr-probe:mergeDebugJavaResource
+> Task :ocr-probe:checkDebugDuplicateClasses
+> Task :ocr-probe:mergeExtDexDebug
+> Task :ocr-probe:mergeLibDexDebug UP-TO-DATE
+> Task :ocr-probe:mergeProjectDexDebug
+> Task :ocr-probe:mergeDebugJniLibFolders UP-TO-DATE
+> Task :ocr-probe:mergeDebugNativeLibs
+
+> Task :ocr-probe:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libonnxruntime.so, libonnxruntime4j_jni.so.
+
+> Task :ocr-probe:validateSigningDebug UP-TO-DATE
+> Task :ocr-probe:writeDebugAppMetadata UP-TO-DATE
+> Task :ocr-probe:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :ocr-probe:packageDebug
+> Task :ocr-probe:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :ocr-probe:assembleDebug
+> Task :ocr-probe:bundleDebugClassesToCompileJar
+> Task :ocr-probe:preDebugAndroidTestBuild SKIPPED
+> Task :ocr-probe:checkDebugAndroidTestAarMetadata
+> Task :ocr-probe:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :ocr-probe:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :ocr-probe:generateDebugAndroidTestResources UP-TO-DATE
+> Task :ocr-probe:mergeDebugAndroidTestResources UP-TO-DATE
+
+> Task :ocr-probe:processDebugAndroidTestManifest
+D:\App Projects\Garmentiva\ocr-probe\src\androidTest\AndroidManifest.xml:2:5-87 Warning:
+	uses-permission#android.permission.INTERNET was tagged at AndroidManifest.xml:2 to remove other declarations but no other declaration present
+D:\App Projects\Garmentiva\ocr-probe\build\intermediates\tmp\manifest\androidTest\debug\tempFile2ProcessTestManifest8326659735029423538.xml:10:5-12:31 Warning:
+	uses-permission#android.permission.INTERNET was tagged at tempFile2ProcessTestManifest8326659735029423538.xml:10 to remove other declarations but no other declaration present
+
+> Task :ocr-probe:processDebugAndroidTestResources
+> Task :ocr-probe:compileDebugAndroidTestKotlin
+> Task :ocr-probe:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :ocr-probe:compileDebugAndroidTestJavaWithJavac NO-SOURCE
+> Task :ocr-probe:mergeDebugAndroidTestShaders UP-TO-DATE
+> Task :ocr-probe:compileDebugAndroidTestShaders NO-SOURCE
+> Task :ocr-probe:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :ocr-probe:mergeDebugAndroidTestAssets UP-TO-DATE
+> Task :ocr-probe:compressDebugAndroidTestAssets UP-TO-DATE
+> Task :ocr-probe:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :ocr-probe:dexBuilderDebugAndroidTest
+> Task :ocr-probe:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :ocr-probe:processDebugAndroidTestJavaRes UP-TO-DATE
+> Task :ocr-probe:mergeDebugAndroidTestJavaResource
+> Task :ocr-probe:checkDebugAndroidTestDuplicateClasses
+> Task :ocr-probe:mergeExtDexDebugAndroidTest
+> Task :ocr-probe:mergeLibDexDebugAndroidTest UP-TO-DATE
+> Task :ocr-probe:mergeProjectDexDebugAndroidTest
+> Task :ocr-probe:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :ocr-probe:mergeDebugAndroidTestNativeLibs
+> Task :ocr-probe:stripDebugAndroidTestDebugSymbols
+> Task :ocr-probe:validateSigningDebugAndroidTest UP-TO-DATE
+> Task :ocr-probe:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :ocr-probe:packageDebugAndroidTest
+> Task :ocr-probe:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :ocr-probe:assembleDebugAndroidTest
+
+BUILD SUCCESSFUL in 40s
+62 actionable tasks: 26 executed, 36 up-to-date

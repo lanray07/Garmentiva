@@ -16,8 +16,8 @@ sealed interface StoreEvent {
     data class CustomerChanged(val customer: String?) : StoreEvent
     data class ProductAvailable(val sku: String, val title: String, val localizedPrice: String) : StoreEvent
     data class PurchaseStatus(val status: String) : StoreEvent
-    data class AwaitingVerification(val receipt: UnverifiedReceipt) : StoreEvent
-    data object RestoreComplete : StoreEvent
+    data class AwaitingVerification(val receipt: UnverifiedReceipt, val restoreCorrelation: String? = null) : StoreEvent
+    data class RestoreComplete(val restoreCorrelation: String? = null) : StoreEvent
     data class SandboxStatus(val enabled: Boolean) : StoreEvent
 }
 
@@ -31,7 +31,8 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
     private var connected = false
     private var readyProduct = false
     private var userRequest: String? = null
-    private val requests = mutableMapOf<String, Pair<String, String>>() // id -> operation/customer
+    private data class Request(val operation: String, val customer: String, val restore: ReceiptRestoreBatch? = null)
+    private val requests = mutableMapOf<String, Request>()
     private var restoring = false
     private var purchasing = false
 
@@ -83,13 +84,13 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
             requests.clear(); readyProduct = false; restoring = false; purchasing = false
             inbox.switchCustomer(customer); emit(StoreEvent.CustomerChanged(customer))
         }
-        try { requests[PurchasingService.getProductData(setOf(product.sku)).toString()] = "product" to customer }
+        try { requests[PurchasingService.getProductData(setOf(product.sku)).toString()] = Request("product", customer) }
         catch (_: Exception) { emit(StoreEvent.Unavailable("PRODUCT_LOOKUP_FAILED")) }
     }
 
     override fun onProductDataResponse(response: ProductDataResponse) {
         val binding = requests.remove(response.requestId.toString()) ?: return
-        if (binding != ("product" to inbox.customer)) return
+        if (binding.operation != "product" || binding.customer != inbox.customer) return
         val item = response.productData?.get(product.sku)
         readyProduct = response.requestStatus == ProductDataResponse.RequestStatus.SUCCESSFUL &&
             item?.productType == ProductType.ENTITLED && item.sku == product.sku && !item.price.isNullOrBlank() && !item.title.isNullOrBlank()
@@ -109,29 +110,35 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
         }
         try {
             purchasing = true
-            requests[PurchasingService.purchase(product.sku).toString()] = "purchase" to customer
+            requests[PurchasingService.purchase(product.sku).toString()] = Request("purchase", customer)
         } catch (_: Exception) { purchasing = false; emit(StoreEvent.PurchaseStatus("FAILED")) }
     }
 
-    fun restore() {
-        if (!connected || inbox.customer == null || restoring || purchasing) {
-            emit(StoreEvent.Unavailable("RESTORE_NOT_READY")); return
+    fun restore(correlation: String? = null): Boolean {
+        val customer = inbox.customer
+        if (!connected || customer == null || restoring || purchasing) {
+            emit(StoreEvent.Unavailable("RESTORE_NOT_READY")); return false
         }
-        restoring = true; requestRestore(true)
+        val batch = ReceiptRestoreBatch(customer, correlation, product.sku)
+        restoring = true
+        return requestRestore(true, batch)
     }
-    private fun requestRestore(reset: Boolean) {
-        val customer = inbox.customer ?: return
-        try { requests[PurchasingService.getPurchaseUpdates(reset).toString()] = "restore" to customer }
-        catch (_: Exception) { restoring = false; emit(StoreEvent.Unavailable("RESTORE_FAILED")) }
+    private fun requestRestore(reset: Boolean, batch: ReceiptRestoreBatch): Boolean {
+        if (batch.customer != inbox.customer) { restoring = false; return false }
+        return try {
+            requests[PurchasingService.getPurchaseUpdates(reset).toString()] = Request("restore", batch.customer, batch)
+            true
+        } catch (_: Exception) { restoring = false; emit(StoreEvent.Unavailable("RESTORE_FAILED")); false }
     }
-    private fun forward(customer: String?, receipt: Receipt?) {
+    private fun forward(customer: String?, receipt: Receipt?, batch: ReceiptRestoreBatch? = null) {
         if (customer == null || receipt == null || receipt.productType != ProductType.ENTITLED) return
         val unverified = UnverifiedReceipt(customer, receipt.receiptId, receipt.sku, receipt.isCanceled)
-        if (inbox.accept(unverified)) emit(StoreEvent.AwaitingVerification(unverified))
+        val accepted = if (batch == null) inbox.accept(unverified) else batch.accept(unverified, inbox)
+        if (accepted) emit(StoreEvent.AwaitingVerification(unverified, batch?.correlation))
     }
     override fun onPurchaseResponse(response: PurchaseResponse) {
         val binding = requests.remove(response.requestId.toString()) ?: return
-        if (binding != ("purchase" to inbox.customer)) return
+        if (binding.operation != "purchase" || binding.customer != inbox.customer) return
         purchasing = false
         val responseCustomer = response.userData?.userId
         if (responseCustomer != null && responseCustomer != inbox.customer) {
@@ -146,13 +153,14 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
     }
     override fun onPurchaseUpdatesResponse(response: PurchaseUpdatesResponse) {
         val binding = requests.remove(response.requestId.toString()) ?: return
-        if (binding != ("restore" to inbox.customer)) return
+        if (binding.operation != "restore" || binding.customer != inbox.customer) return
+        val batch = binding.restore ?: return
         if (response.requestStatus != PurchaseUpdatesResponse.RequestStatus.SUCCESSFUL || response.userData?.userId != inbox.customer) {
             restoring = false; emit(StoreEvent.Unavailable("RESTORE_FAILED")); return
         }
-        response.receipts.orEmpty().forEach { forward(response.userData.userId, it) }
-        if (response.hasMore()) requestRestore(false)
-        else { restoring = false; emit(StoreEvent.RestoreComplete) }
+        response.receipts.orEmpty().forEach { forward(response.userData.userId, it, batch) }
+        if (response.hasMore()) requestRestore(false, batch)
+        else { restoring = false; emit(StoreEvent.RestoreComplete(batch.correlation)) }
     }
     fun pendingVerification(): List<UnverifiedReceipt> = inbox.pending()
 }

@@ -1,6 +1,6 @@
 {
   "scope": "Host CPU synthetic text-line feasibility only; not recognition accuracy",
-  "experiment_source_lf_sha256": "ecb1627ce1890940d2ba4a0570c82f93d20396cee57bcc1942693184604580f1",
+  "experiment_source_lf_sha256": "97f781edb0e0bb2867e55064cdb999682c4768d6f0905b83b59722a1251156b9",
   "model": "PP-OCRv5_mobile_rec",
   "revision": "682f20538d8c086cb2128e5cfac775e6c4904e85",
   "weights_sha256": "2460da90875937c94db97eba74ae3d9e5d4c4c57c42f1f41531c09a26bcc771a",
@@ -15,7 +15,7 @@
     "Pillow": "12.0.0"
   },
   "cpu_threads": 2,
-  "initialization_ms": 425.58,
+  "initialization_ms": 5155.364,
   "cases": [
     {
       "fixture": "wash",
@@ -29,7 +29,7 @@
       "exact_string_match": true,
       "mean_selected_ctc_score": 0.9730207324028015,
       "score_is_safety_confidence": false,
-      "inference_and_copy_ms": 420.842,
+      "inference_and_copy_ms": 2854.629,
       "output_shape": [
         1,
         40,
@@ -49,7 +49,7 @@
       "exact_string_match": true,
       "mean_selected_ctc_score": 0.9541429281234741,
       "score_is_safety_confidence": false,
-      "inference_and_copy_ms": 294.821,
+      "inference_and_copy_ms": 375.622,
       "output_shape": [
         1,
         40,
@@ -69,7 +69,7 @@
       "exact_string_match": true,
       "mean_selected_ctc_score": 0.9743937253952026,
       "score_is_safety_confidence": false,
-      "inference_and_copy_ms": 345.396,
+      "inference_and_copy_ms": 377.818,
       "output_shape": [
         1,
         40,
@@ -89,7 +89,7 @@
       "exact_string_match": true,
       "mean_selected_ctc_score": 0.9800878763198853,
       "score_is_safety_confidence": false,
-      "inference_and_copy_ms": 336.964,
+      "inference_and_copy_ms": 312.536,
       "output_shape": [
         1,
         40,
@@ -109,7 +109,7 @@
       "exact_string_match": true,
       "mean_selected_ctc_score": null,
       "score_is_safety_confidence": false,
-      "inference_and_copy_ms": 289.844,
+      "inference_and_copy_ms": 327.008,
       "output_shape": [
         1,
         40,
@@ -129,7 +129,7 @@
       "exact_string_match": true,
       "mean_selected_ctc_score": 0.9677774310112,
       "score_is_safety_confidence": false,
-      "inference_and_copy_ms": 288.163,
+      "inference_and_copy_ms": 345.448,
       "output_shape": [
         1,
         40,
@@ -149,7 +149,7 @@
       "exact_string_match": false,
       "mean_selected_ctc_score": 0.9243292212486267,
       "score_is_safety_confidence": false,
-      "inference_and_copy_ms": 240.07,
+      "inference_and_copy_ms": 295.588,
       "output_shape": [
         1,
         40,
@@ -169,7 +169,7 @@
       "exact_string_match": false,
       "mean_selected_ctc_score": 0.9960399866104126,
       "score_is_safety_confidence": false,
-      "inference_and_copy_ms": 263.723,
+      "inference_and_copy_ms": 338.683,
       "output_shape": [
         1,
         40,
@@ -186,5 +186,6 @@
   "external_images_used": false,
   "paid_services_used": false,
   "network_activity_measured": false,
+  "mobile_reference_prepared": true,
   "fixture_limitations": "Plain text, one font, one host, eight generated crops; crop/blur are exploratory stress cases, not ground truth for safety decisions"
 }

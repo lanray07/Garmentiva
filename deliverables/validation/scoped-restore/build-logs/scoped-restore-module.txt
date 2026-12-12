@@ -1,0 +1,47 @@
+> Task :amazon-iap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:preBuild UP-TO-DATE
+> Task :amazon-iap:preDebugBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugResValues UP-TO-DATE
+> Task :amazon-iap:generateDebugResources UP-TO-DATE
+> Task :amazon-iap:packageDebugResources UP-TO-DATE
+> Task :amazon-iap:parseDebugLocalResources UP-TO-DATE
+> Task :amazon-iap:generateDebugRFile UP-TO-DATE
+> Task :amazon-iap:compileDebugKotlin
+> Task :amazon-iap:javaPreCompileDebug UP-TO-DATE
+> Task :amazon-iap:compileDebugJavaWithJavac NO-SOURCE
+> Task :amazon-iap:bundleLibRuntimeToJarDebug
+> Task :amazon-iap:bundleLibCompileToJarDebug
+> Task :amazon-iap:preDebugUnitTestBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :amazon-iap:compileDebugUnitTestKotlin
+> Task :amazon-iap:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :amazon-iap:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :amazon-iap:processDebugJavaRes UP-TO-DATE
+> Task :amazon-iap:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :amazon-iap:testDebugUnitTest
+
+ReceiptRestoreBatchTest > newExplicitRestoreReplaysTheSameUnverifiedReceipt FAILED
+    java.lang.AssertionError at ReceiptRestoreBatchTest.kt:14
+
+ReceiptRestoreBatchTest > cancellationWithinPaginationSupersedesEarlierSuccess FAILED
+    java.lang.AssertionError at ReceiptRestoreBatchTest.kt:33
+
+ReceiptRestoreBatchTest > cancellationSurvivesNewRestoreAndCannotBecomeSuccess FAILED
+    java.lang.AssertionError at ReceiptRestoreBatchTest.kt:27
+
+25 tests completed, 3 failed
+
+> Task :amazon-iap:testDebugUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':amazon-iap:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///D:/App%20Projects/Garmentiva/amazon-iap/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 14s
+15 actionable tasks: 5 executed, 10 up-to-date

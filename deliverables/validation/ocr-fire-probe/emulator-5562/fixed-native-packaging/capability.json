@@ -1,0 +1,117 @@
+{
+  "scope": "Eight synthetic text tensors; conversion and CPU runtime conformance only",
+  "runtime_enabled": false,
+  "submission_ready": false,
+  "test_completed": true,
+  "run_id": "367a15dc058f4b95a14624689864522c",
+  "internet_permission_granted": false,
+  "care_instructions_produced": false,
+  "garment_accuracy_measured": false,
+  "thread_count": 2,
+  "cases": [
+    {
+      "fixture": "wash",
+      "transcription": "DO NOT WASH",
+      "max_abs_difference": 2.0265579223632812e-06,
+      "inference_and_output_copy_ms": 81.1164,
+      "mean_selected_ctc_score": 0.9730204939842224,
+      "score_is_safety_confidence": false,
+      "process_memory_kib": {
+        "VmHWM": 226932,
+        "VmRSS": 223448
+      }
+    },
+    {
+      "fixture": "bleach",
+      "transcription": "DO NOT BLEACH",
+      "max_abs_difference": 3.4570693969726562e-06,
+      "inference_and_output_copy_ms": 219.9882,
+      "mean_selected_ctc_score": 0.9541426667800317,
+      "score_is_safety_confidence": false,
+      "process_memory_kib": {
+        "VmHWM": 228952,
+        "VmRSS": 221552
+      }
+    },
+    {
+      "fixture": "dry",
+      "transcription": "DO NOT TUMBLE DRY",
+      "max_abs_difference": 2.5033950805664062e-06,
+      "inference_and_output_copy_ms": 155.2274,
+      "mean_selected_ctc_score": 0.9743937955183142,
+      "score_is_safety_confidence": false,
+      "process_memory_kib": {
+        "VmHWM": 234224,
+        "VmRSS": 226460
+      }
+    },
+    {
+      "fixture": "hand",
+      "transcription": "HAND WASH 30 C",
+      "max_abs_difference": 1.33514404296875e-05,
+      "inference_and_output_copy_ms": 38.9896,
+      "mean_selected_ctc_score": 0.9800880593912942,
+      "score_is_safety_confidence": false,
+      "process_memory_kib": {
+        "VmHWM": 235804,
+        "VmRSS": 227500
+      }
+    },
+    {
+      "fixture": "blank",
+      "transcription": "",
+      "max_abs_difference": 7.033348083496094e-06,
+      "inference_and_output_copy_ms": 83.3348,
+      "mean_selected_ctc_score": null,
+      "score_is_safety_confidence": false,
+      "process_memory_kib": {
+        "VmHWM": 236204,
+        "VmRSS": 227516
+      }
+    },
+    {
+      "fixture": "blurred",
+      "transcription": "DO NOT WASH",
+      "max_abs_difference": 4.231929779052734e-06,
+      "inference_and_output_copy_ms": 61.4881,
+      "mean_selected_ctc_score": 0.9677778265692971,
+      "score_is_safety_confidence": false,
+      "process_memory_kib": {
+        "VmHWM": 236204,
+        "VmRSS": 221520
+      }
+    },
+    {
+      "fixture": "cropped",
+      "transcription": "NOT WASH",
+      "max_abs_difference": 0.00016379356384277344,
+      "inference_and_output_copy_ms": 32.2983,
+      "mean_selected_ctc_score": 0.9243084937334061,
+      "score_is_safety_confidence": false,
+      "process_memory_kib": {
+        "VmHWM": 236204,
+        "VmRSS": 226448
+      }
+    },
+    {
+      "fixture": "prohibition-cropped",
+      "transcription": "WASH",
+      "max_abs_difference": 4.76837158203125e-07,
+      "inference_and_output_copy_ms": 34.7896,
+      "mean_selected_ctc_score": 0.996040090918541,
+      "score_is_safety_confidence": false,
+      "process_memory_kib": {
+        "VmHWM": 236204,
+        "VmRSS": 226456
+      }
+    }
+  ],
+  "manifest_sha256": "b5658e10f1b56a6e66c3cf40c9a50bb525e986bf2464c13220f7760d79b7f711",
+  "model_sha256": "45efd6931f4d4b2671961143551886714150b669e2b0b2d6ce900e1c55972c3a",
+  "ort_version": "1.23.2",
+  "process_memory_before_kib": {
+    "VmHWM": 201152,
+    "VmRSS": 165384
+  },
+  "session_initialization_ms": 1914.6671
+}

@@ -1,0 +1,4 @@
+{
+  "ocr-probe-debug.apk": "package: com.garmentiva.ocrprobe",
+  "ocr-probe-debug-androidTest.apk": "package: com.garmentiva.ocrprobe.test\nuses-permission: name='android.permission.REORDER_TASKS'"
+}

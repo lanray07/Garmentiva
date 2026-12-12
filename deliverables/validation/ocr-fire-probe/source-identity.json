@@ -1,0 +1,33 @@
+{
+  "hash_convention": "SHA256 of UTF-8 file bytes with CRLF normalized to LF, matching Git text storage",
+  "files": [
+    {
+      "path": "ocr-probe/build.gradle.kts",
+      "sha256_lf": "3d4c65a18671b2af89f9e513c9b3233385bd135d1abc8d3fd74af818d2932555"
+    },
+    {
+      "path": "ocr-probe/src/main/AndroidManifest.xml",
+      "sha256_lf": "a44764931f048a3e5f474aabfe67ad22219507f2b3f107ccb069ebec18cc5f36"
+    },
+    {
+      "path": "ocr-probe/src/androidTest/AndroidManifest.xml",
+      "sha256_lf": "e2efac34c10af8dee076b90fb8f528540bef07fbafbd8edcf3600372c2cdb07c"
+    },
+    {
+      "path": "ocr-probe/src/androidTest/java/com/garmentiva/ocrprobe/OcrParityTest.kt",
+      "sha256_lf": "b7d8bb48c4d340bb314f27e405d070524039892685750c13b1e692691534f1d4"
+    },
+    {
+      "path": "scripts/convert_ocr_candidate.py",
+      "sha256_lf": "f0aa5cc79c0fc1bcbadadb5903da9bf989101820026781454dfa24e30408324e"
+    },
+    {
+      "path": "scripts/probe_ocr_candidate.py",
+      "sha256_lf": "97f781edb0e0bb2867e55064cdb999682c4768d6f0905b83b59722a1251156b9"
+    },
+    {
+      "path": "scripts/run_ocr_device_probe.py",
+      "sha256_lf": "67b22d91300c230345e72892bc93f1aa95f53da90f3ac069603eb76de8f6abfc"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+INSTRUMENTATION_STATUS: class=com.garmentiva.ocrprobe.OcrParityTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.ocrprobe.OcrParityTest:
+INSTRUMENTATION_STATUS: test=pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.ocrprobe.OcrParityTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.UnsatisfiedLinkError: dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/data/app/com.garmentiva.ocrprobe.test-UrcjZFP6Vh15kHPBjWH6yg==/base.apk", zip file "/data/app/com.garmentiva.ocrprobe-0ycoss02P6tArNnxg5fe9Q==/base.apk"],nativeLibraryDirectories=[/data/app/com.garmentiva.ocrprobe.test-UrcjZFP6Vh15kHPBjWH6yg==/lib/arm64, /data/app/com.garmentiva.ocrprobe-0ycoss02P6tArNnxg5fe9Q==/lib/arm64, /system/lib64]]] couldn't find "libonnxruntime4j_jni.so"
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+	at java.lang.System.loadLibrary(System.java:1669)
+	at ai.onnxruntime.OnnxRuntime.load(OnnxRuntime.java:338)
+	at ai.onnxruntime.OnnxRuntime.init(OnnxRuntime.java:175)
+	at ai.onnxruntime.OrtEnvironment.<clinit>(OrtEnvironment.java:34)
+	at ai.onnxruntime.OrtEnvironment.getEnvironment(Unknown Source:0)
+	at com.garmentiva.ocrprobe.OcrParityTest.pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(OcrParityTest.kt:71)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(com.garmentiva.ocrprobe.OcrParityTest):
+java.lang.UnsatisfiedLinkError: dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/data/app/com.garmentiva.ocrprobe.test-UrcjZFP6Vh15kHPBjWH6yg==/base.apk", zip file "/data/app/com.garmentiva.ocrprobe-0ycoss02P6tArNnxg5fe9Q==/base.apk"],nativeLibraryDirectories=[/data/app/com.garmentiva.ocrprobe.test-UrcjZFP6Vh15kHPBjWH6yg==/lib/arm64, /data/app/com.garmentiva.ocrprobe-0ycoss02P6tArNnxg5fe9Q==/lib/arm64, /system/lib64]]] couldn't find "libonnxruntime4j_jni.so"
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+	at java.lang.System.loadLibrary(System.java:1669)
+	at ai.onnxruntime.OnnxRuntime.load(OnnxRuntime.java:338)
+	at ai.onnxruntime.OnnxRuntime.init(OnnxRuntime.java:175)
+	at ai.onnxruntime.OrtEnvironment.<clinit>(OrtEnvironment.java:34)
+	at ai.onnxruntime.OrtEnvironment.getEnvironment(Unknown Source:0)
+	at com.garmentiva.ocrprobe.OcrParityTest.pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(OcrParityTest.kt:71)
+
+INSTRUMENTATION_STATUS: test=pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.476
+There was 1 failure:
+1) pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(com.garmentiva.ocrprobe.OcrParityTest)
+java.lang.UnsatisfiedLinkError: dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/data/app/com.garmentiva.ocrprobe.test-UrcjZFP6Vh15kHPBjWH6yg==/base.apk", zip file "/data/app/com.garmentiva.ocrprobe-0ycoss02P6tArNnxg5fe9Q==/base.apk"],nativeLibraryDirectories=[/data/app/com.garmentiva.ocrprobe.test-UrcjZFP6Vh15kHPBjWH6yg==/lib/arm64, /data/app/com.garmentiva.ocrprobe-0ycoss02P6tArNnxg5fe9Q==/lib/arm64, /system/lib64]]] couldn't find "libonnxruntime4j_jni.so"
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+	at java.lang.System.loadLibrary(System.java:1669)
+	at ai.onnxruntime.OnnxRuntime.load(OnnxRuntime.java:338)
+	at ai.onnxruntime.OnnxRuntime.init(OnnxRuntime.java:175)
+	at ai.onnxruntime.OrtEnvironment.<clinit>(OrtEnvironment.java:34)
+	at ai.onnxruntime.OrtEnvironment.getEnvironment(Unknown Source:0)
+	at com.garmentiva.ocrprobe.OcrParityTest.pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(OcrParityTest.kt:71)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

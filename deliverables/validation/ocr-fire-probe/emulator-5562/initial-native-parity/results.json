@@ -1,0 +1,19 @@
+{
+  "scope": "One JUnit probe / eight synthetic text tensors; not care-symbol or garment accuracy",
+  "serial": "emulator-5562",
+  "device": {
+    "ro.product.model": "Android SDK built for x86_64",
+    "ro.build.version.sdk": "36",
+    "ro.build.fingerprint": "Android/sdk_phone64_x86_64/emu64x:16/BE2A.250530.026.D1/13818094:userdebug/test-keys"
+  },
+  "app_sha256": "cf3937728f6a98cd6c461ba8d131d329105266ae4f470d180d58978c2a49a991",
+  "test_apk_sha256": "4afe349f76ec3caf7e49d39bc10ff9041ab1cd283d3b9484dd3af5624be032d8",
+  "complete": false,
+  "expected_junit_tests": 1,
+  "successful_junit_terminal_statuses": 0,
+  "synthetic_model_cases": 0,
+  "elapsed_seconds": 38.734,
+  "runtime_enabled": false,
+  "submission_ready": false,
+  "product_and_qa_packages_modified": false
+}

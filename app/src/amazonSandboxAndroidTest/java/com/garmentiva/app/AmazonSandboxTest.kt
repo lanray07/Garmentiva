@@ -139,8 +139,17 @@ class AmazonSandboxTest {
         val product = events.filterIsInstance<StoreEvent.ProductAvailable>().single()
         assertEquals("garmentiva_premium_lifetime", product.sku)
         assertTrue(product.localizedPrice.isNotBlank())
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { bridge.restore() }
-        waitUntil { StoreEvent.RestoreComplete in events }
+        val correlation = "qa-explicit-restore"
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { assertTrue(bridge.restore(correlation)) }
+        waitUntil { events.any { it is StoreEvent.RestoreComplete } }
+        assertTrue(events.filterIsInstance<StoreEvent.RestoreComplete>().all { it.restoreCorrelation == correlation })
+        assertTrue(events.filterIsInstance<StoreEvent.AwaitingVerification>().all { it.restoreCorrelation == correlation })
+        // A new preflight must receive unchanged raw receipts again, once per run.
+        events.clear()
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { assertTrue(bridge.restore("qa-next-restore")) }
+        waitUntil { events.any { it is StoreEvent.RestoreComplete } }
+        assertTrue(events.filterIsInstance<StoreEvent.AwaitingVerification>().all { it.restoreCorrelation == "qa-next-restore" })
+        assertEquals(bridge.pendingVerification().size, events.filterIsInstance<StoreEvent.AwaitingVerification>().size)
         // Receipt presence does not grant entitlement; there is no unlock API.
     }
     @Test fun actualSandboxCannotPurchaseWithoutVerifierOrExplicitTestGate() {
@@ -157,7 +166,7 @@ class AmazonSandboxTest {
         // Reject only this QA SKU's old synthetic receipts as unavailable. This is
         // negative test-fixture cleanup, never FULFILLED or an entitlement grant.
         instrumentation.runOnMainSync { bridge.restore() }
-        waitUntil { events.contains(StoreEvent.RestoreComplete) }
+        waitUntil { events.any { it is StoreEvent.RestoreComplete } }
         instrumentation.runOnMainSync {
             assertEquals("com.garmentiva.app.qa", instrumentation.targetContext.packageName)
             assertEquals("SANDBOX", LicensingService.getAppstoreSDKMode())
@@ -193,14 +202,22 @@ class AmazonSandboxTest {
         assertTrue("Sandbox purchase status: " + status, status in setOf("SUCCESSFUL", "ALREADY_PURCHASED"))
         waitUntil { events.any { it is StoreEvent.AwaitingVerification } }
         if (status == "SUCCESSFUL") instrumentation.runOnMainSync { bridge.restore() }
-        waitUntil { events.contains(StoreEvent.RestoreComplete) }
+        waitUntil { events.any { it is StoreEvent.RestoreComplete } }
         instrumentation.runOnMainSync {
             assertTrue(bridge.pendingVerification().any { it.sku == "garmentiva_premium_lifetime" && !it.cancelled })
         }
         // The adapter never grants access or sends a FULFILLED acknowledgement.
         captureQa("premium-sandbox-unverified-after-restore.png")
         try {
-            verifyCloudSandbox(bridge.pendingVerification().first { !it.cancelled })
+            val verifiedSandboxReceipt = bridge.pendingVerification().first { !it.cancelled }
+            verifyCloudSandbox(verifiedSandboxReceipt)
+            events.clear()
+            instrumentation.runOnMainSync { assertTrue(bridge.restore("qa-after-sandbox-check")) }
+            waitUntil { events.any { it is StoreEvent.RestoreComplete } }
+            val replayed = events.filterIsInstance<StoreEvent.AwaitingVerification>()
+            assertTrue(replayed.any { it.receipt == verifiedSandboxReceipt })
+            assertTrue(replayed.all { it.restoreCorrelation == "qa-after-sandbox-check" })
+            assertEquals(1, replayed.count { it.receipt == verifiedSandboxReceipt })
         } finally {
             instrumentation.runOnMainSync {
                 assertEquals("SANDBOX", LicensingService.getAppstoreSDKMode())

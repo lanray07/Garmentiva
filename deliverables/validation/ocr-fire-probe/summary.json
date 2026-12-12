@@ -1,0 +1,32 @@
+{
+  "device_runs": [
+    {
+      "serial": "G001KT0620330AWU",
+      "complete": true,
+      "junit_cases": 1,
+      "synthetic_tensors": 8,
+      "max_absolute_difference": 3.904104232788086e-05,
+      "median_inference_and_output_copy_ms": 150.70761499999998,
+      "process_max_VmHWM_KiB": 220712,
+      "internet_permission_granted": false
+    },
+    {
+      "serial": "emulator-5562",
+      "complete": true,
+      "junit_cases": 1,
+      "synthetic_tensors": 8,
+      "max_absolute_difference": 0.00016379356384277344,
+      "median_inference_and_output_copy_ms": 71.30225,
+      "process_max_VmHWM_KiB": 236204,
+      "internet_permission_granted": false
+    }
+  ],
+  "absolute_tolerance": 0.001,
+  "full_photo_pipeline_tested": false,
+  "independent_garment_accuracy_measured": false,
+  "care_symbol_recognition_tested": false,
+  "runtime_enabled": false,
+  "submission_ready": false,
+  "initial_jni_failures_preserved": true,
+  "log_format_normalization": "NUL bytes and ANSI colour escapes removed from conversion console output; text line endings normalized to LF."
+}

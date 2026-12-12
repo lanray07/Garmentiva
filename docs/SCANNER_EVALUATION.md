@@ -1,6 +1,6 @@
 # Held-out recognition evaluation
 
-`scripts/evaluate_recognition.py` evaluates **supplied** inference records. It does not run a model. No authorised corpus or weights have been obtained; no real recognition accuracy has been measured. The app still returns unsupported for every image. The existing manual confirmation and deterministic restrictions are unchanged.
+`scripts/evaluate_recognition.py` evaluates **supplied** inference records. It does not run a model. No authorised garment holdout corpus or validated care-symbol model has been obtained; no independent garment recognition accuracy has been measured. A generic text recognizer has separately been acquired and tested for host/Fire runtime conformance; see [the offline probe](OCR_FIRE_PROBE.md). The app still returns unsupported for every image. The existing manual confirmation and deterministic restrictions are unchanged.
 
 An evidence packet now requires nine hashed files, adding `dataset_manifest` and `predictions` to the seven intake artifacts described in [the intake guide](SCANNER_EVIDENCE_INTAKE.md). All evidence stays within the packet directory. The dataset manifest may be in a subdirectory; its image paths are relative to that manifest. Keep restricted/private material outside public Git.
 

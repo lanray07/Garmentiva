@@ -1,0 +1,11 @@
+{
+  "scope": "App Tester / RVS Cloud Sandbox only",
+  "http_status": 200,
+  "receipt_matches": true,
+  "sku_matches": true,
+  "entitled_type": true,
+  "test_transaction": true,
+  "non_beta_sandbox": true,
+  "not_cancelled": true,
+  "valid_purchase_date": true
+}

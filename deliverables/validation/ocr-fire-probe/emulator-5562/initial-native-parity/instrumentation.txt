@@ -1,0 +1,53 @@
+INSTRUMENTATION_STATUS: class=com.garmentiva.ocrprobe.OcrParityTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.ocrprobe.OcrParityTest:
+INSTRUMENTATION_STATUS: test=pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.garmentiva.ocrprobe.OcrParityTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.UnsatisfiedLinkError: dlopen failed: library "libonnxruntime4j_jni.so" not found
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1090)
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+	at java.lang.System.loadLibrary(System.java:1765)
+	at ai.onnxruntime.OnnxRuntime.load(OnnxRuntime.java:338)
+	at ai.onnxruntime.OnnxRuntime.init(OnnxRuntime.java:175)
+	at ai.onnxruntime.OrtEnvironment.<clinit>(OrtEnvironment.java:34)
+	at com.garmentiva.ocrprobe.OcrParityTest.pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(OcrParityTest.kt:71)
+
+INSTRUMENTATION_STATUS: stream=
+Error in pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(com.garmentiva.ocrprobe.OcrParityTest):
+java.lang.UnsatisfiedLinkError: dlopen failed: library "libonnxruntime4j_jni.so" not found
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1090)
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+	at java.lang.System.loadLibrary(System.java:1765)
+	at ai.onnxruntime.OnnxRuntime.load(OnnxRuntime.java:338)
+	at ai.onnxruntime.OnnxRuntime.init(OnnxRuntime.java:175)
+	at ai.onnxruntime.OrtEnvironment.<clinit>(OrtEnvironment.java:34)
+	at com.garmentiva.ocrprobe.OcrParityTest.pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(OcrParityTest.kt:71)
+
+INSTRUMENTATION_STATUS: test=pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 6.557
+There was 1 failure:
+1) pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(com.garmentiva.ocrprobe.OcrParityTest)
+java.lang.UnsatisfiedLinkError: dlopen failed: library "libonnxruntime4j_jni.so" not found
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1090)
+	at java.lang.Runtime.loadLibrary0(Runtime.java:1012)
+	at java.lang.System.loadLibrary(System.java:1765)
+	at ai.onnxruntime.OnnxRuntime.load(OnnxRuntime.java:338)
+	at ai.onnxruntime.OnnxRuntime.init(OnnxRuntime.java:175)
+	at ai.onnxruntime.OrtEnvironment.<clinit>(OrtEnvironment.java:34)
+	at com.garmentiva.ocrprobe.OcrParityTest.pinnedConvertedModelMatchesSyntheticPaddleReferencesWithoutNetworkPermission(OcrParityTest.kt:71)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

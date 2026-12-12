@@ -1,0 +1,20 @@
+INFO: Could not find files for the given pattern(s).
+D:\App Projects\Garmentiva\recognition\candidate-assets\ocr-conversion-venv\lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:717: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[Paddle2ONNX] Start parsing the Paddle model file...
+[Paddle2ONNX] Use opset_version = 19 for ONNX export.
+[Paddle2ONNX] PaddlePaddle model is exported as ONNX format now.
+2026-12-12 17:22:27 [INFO]	ONNX model saved in D:\App Projects\Garmentiva\recognition\candidate-assets\mobile-probe\model.onnx.
+2026-12-12 17:22:30.1407524 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.4.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1549500 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.26.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1568922 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.2.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1587112 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.6.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1612605 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.7.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1653820 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.3.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1678004 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.34.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1699057 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full_int_array.21.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1727413 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.1.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.1982399 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.8.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.2009435 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.9.0'. It is not used by any node and should be removed from the model.
+2026-12-12 17:22:30.2038370 [W:onnxruntime:, graph.cc:4885 onnxruntime::Graph::CleanUnusedInitializersAndNodeArgs] Removing initializer 'p2o.pd_op.full.13.0'. It is not used by any node and should be removed from the model.
+{"conversion_cases": 8, "conformance_complete": true, "runtime_enabled": false}

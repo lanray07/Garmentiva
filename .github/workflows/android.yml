@@ -45,6 +45,8 @@ jobs:
       - run: python3 scripts/test_safety_review.py
       - run: python3 scripts/validate_recognition_evidence.py --expect-blocked
       - run: ./gradlew :amazon-iap:testDebugUnitTest :amazon-iap:assembleDebug :amazon-iap:lintDebug --console=plain --max-workers=2
+      - name: Compile isolated offline OCR probe (no model assets or device inference in CI)
+        run: ./gradlew -PocrProbe=true :ocr-probe:assembleDebug :ocr-probe:assembleDebugAndroidTest --console=plain --max-workers=2
       - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:assembleQa :app:assembleQaAndroidTest :app:assembleStorePreview :app:lintDebug :app:lintQa :app:lintStorePreview --console=plain --max-workers=2
       - run: ./gradlew -PstoreCapture=true :app:assembleStorePreviewAndroidTest --console=plain --max-workers=2
       - run: ./gradlew -PtranslationPreview=true -PamazonSandboxTesting=true :app:assembleQa :app:assembleQaAndroidTest --console=plain --max-workers=2

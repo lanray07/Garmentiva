@@ -1,5 +1,15 @@
 # Garmentiva release readiness — BLOCKED
 
+## Latest scanner / billing evidence — 12 December 2026
+
+Commercial release remains **BLOCKED**. Offline generic OCR now passes one JUnit probe containing eight synthetic tensors on each of the physical Fire and emulator. This proves conversion/runtime conformance only; authorized garment holdout data, care-symbol validation and restriction safety thresholds remain missing. Recognition stays disabled. See [Fire probe](../../docs/OCR_FIRE_PROBE.md).
+
+The Amazon bridge has 25 passing JVM cases and three passing actual Fire App Tester cases, including correlated restore retries and positive Cloud Sandbox receipt verification. The purchase status was ALREADY_PURCHASED. These are not live LAT or verified fulfilment results. QA lint has zero errors/130 warnings; library lint has zero issues. See [restore evidence](../../docs/RESTORE_CORRELATION.md).
+
+An unsubmitted LAT draft and approved global tester group exist. Amazon rejected test-specific tester association; no invitation, binary upload or Submit Test occurred. Main-package identity, trusted customer binding/recovery, actual Premium benefit delivery, verified fulfilment and live billing remain blocked. All 17 languages and all 357 pending human safety decisions remain required. Paid services/overages are not authorized. See [LAT preparation](../../docs/AMAZON_LAT_PREPARATION.md).
+
+The sections below retain earlier observations; references to missing Fire inference mean the earlier state, not the new isolated text-runtime probe. No production recognition validation follows from the probe.
+
 ## Current release decision — 12 December 2026
 
 **BLOCKED.** The owner requires the full commercial feature set and all 17

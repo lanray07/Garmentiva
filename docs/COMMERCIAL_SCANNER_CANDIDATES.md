@@ -53,3 +53,7 @@ study. Removing "DO NOT" from an input produced "WASH" with a high transcription
 score; completeness and safety cannot be inferred from that score. No recognition
 adapter was enabled. See [experiment details](OCR_HOST_FEASIBILITY.md) and the
 retained raw outputs/runtime wheel identities under `deliverables/recognition/`.
+
+## Subsequent isolated Fire execution
+
+The generic text candidate now passes eight synthetic tensor parity checks in a separate offline diagnostic package on the physical Fire and emulator. This supersedes earlier statements that Fire runtime execution had not occurred; it does not establish garment or care-symbol accuracy. No runtime enters a product variant. See [offline probe evidence and limitations](OCR_FIRE_PROBE.md).

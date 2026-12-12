@@ -1,0 +1,72 @@
+Collecting paddlepaddle==3.0.0
+  Downloading paddlepaddle-3.0.0-cp310-cp310-win_amd64.whl (97.0 MB)
+     ---------------------------------------- 97.0/97.0 MB 6.1 MB/s eta 0:00:00
+Collecting paddle2onnx==2.1.0
+  Downloading paddle2onnx-2.1.0-cp310-cp310-win_amd64.whl (2.0 MB)
+     ---------------------------------------- 2.0/2.0 MB 10.7 MB/s eta 0:00:00
+Collecting onnx==1.17.0
+  Downloading onnx-1.17.0-cp310-cp310-win_amd64.whl (14.5 MB)
+     --------------------------------------- 14.5/14.5 MB 15.2 MB/s eta 0:00:00
+Collecting onnxruntime==1.23.2
+  Downloading onnxruntime-1.23.2-cp310-cp310-win_amd64.whl (13.5 MB)
+     --------------------------------------- 13.5/13.5 MB 12.8 MB/s eta 0:00:00
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp310-cp310-win_amd64.whl (15.8 MB)
+     --------------------------------------- 15.8/15.8 MB 13.4 MB/s eta 0:00:00
+Collecting Pillow==12.0.0
+  Using cached pillow-12.0.0-cp310-cp310-win_amd64.whl (7.0 MB)
+Collecting protobuf<6
+  Downloading protobuf-5.29.6-cp310-abi3-win_amd64.whl (435 kB)
+     -------------------------------------- 435.2/435.2 kB 9.0 MB/s eta 0:00:00
+Collecting networkx
+  Using cached networkx-3.4.2-py3-none-any.whl (1.7 MB)
+Collecting httpx
+  Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+Collecting astor
+  Downloading astor-0.8.1-py2.py3-none-any.whl (27 kB)
+Collecting opt-einsum==3.3.0
+  Using cached opt_einsum-3.3.0-py3-none-any.whl (65 kB)
+Collecting typing-extensions
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting decorator
+  Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+Collecting polygraphy>=0.49.20
+  Downloading polygraphy-0.53.6-py3-none-any.whl (485 kB)
+     ------------------------------------- 485.4/485.4 kB 10.1 MB/s eta 0:00:00
+Collecting onnxoptimizer==0.3.13
+  Downloading onnxoptimizer-0.3.13-cp310-cp310-win_amd64.whl (381 kB)
+     ------------------------------------- 381.7/381.7 kB 12.0 MB/s eta 0:00:00
+Collecting sympy
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ---------------------------------------- 6.3/6.3 MB 13.0 MB/s eta 0:00:00
+Collecting coloredlogs
+  Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+     ---------------------------------------- 46.0/46.0 kB 1.2 MB/s eta 0:00:00
+Collecting packaging
+  Downloading packaging-26.4-py3-none-any.whl (140 kB)
+     -------------------------------------- 140.0/140.0 kB 8.1 MB/s eta 0:00:00
+Collecting flatbuffers
+  Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+Collecting humanfriendly>=9.1
+  Downloading humanfriendly-10.1-py2.py3-none-any.whl (86 kB)
+     ---------------------------------------- 86.9/86.9 kB 5.1 MB/s eta 0:00:00
+Collecting certifi
+  Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Collecting idna
+  Using cached idna-3.22-py3-none-any.whl (70 kB)
+Collecting anyio
+  Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Collecting httpcore==1.*
+  Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Collecting h11>=0.16
+  Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting mpmath<1.4,>=1.1.0
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ------------------------------------- 536.2/536.2 kB 11.2 MB/s eta 0:00:00
+Collecting pyreadline3
+  Downloading pyreadline3-3.5.6-py3-none-any.whl (85 kB)
+     ---------------------------------------- 85.2/85.2 kB 5.0 MB/s eta 0:00:00
+Collecting exceptiongroup>=1.0.2
+  Using cached exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Installing collected packages: mpmath, flatbuffers, typing-extensions, sympy, pyreadline3, protobuf, polygraphy, Pillow, packaging, numpy, networkx, idna, h11, decorator, certifi, astor, opt-einsum, onnx, humanfriendly, httpcore, exceptiongroup, onnxoptimizer, coloredlogs, anyio, paddle2onnx, onnxruntime, httpx, paddlepaddle
+Successfully installed Pillow-12.0.0 anyio-4.16.0 astor-0.8.1 certifi-2026.11.20 coloredlogs-15.0.1 decorator-5.3.2 exceptiongroup-1.3.2 flatbuffers-26.12.11 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 humanfriendly-10.1 idna-3.22 mpmath-1.3.0 networkx-3.4.2 numpy-1.26.4 onnx-1.17.0 onnxoptimizer-0.3.13 onnxruntime-1.23.2 opt-einsum-3.3.0 packaging-26.4 paddle2onnx-2.1.0 paddlepaddle-3.0.0 polygraphy-0.53.6 protobuf-5.29.6 pyreadline3-3.5.6 sympy-1.14.0 typing-extensions-4.16.0

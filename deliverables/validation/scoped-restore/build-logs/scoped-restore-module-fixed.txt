@@ -1,0 +1,44 @@
+> Task :amazon-iap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:preBuild UP-TO-DATE
+> Task :amazon-iap:preDebugBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugResValues UP-TO-DATE
+> Task :amazon-iap:generateDebugResources UP-TO-DATE
+> Task :amazon-iap:packageDebugResources UP-TO-DATE
+> Task :amazon-iap:parseDebugLocalResources UP-TO-DATE
+> Task :amazon-iap:generateDebugRFile UP-TO-DATE
+> Task :amazon-iap:compileDebugKotlin
+> Task :amazon-iap:javaPreCompileDebug UP-TO-DATE
+> Task :amazon-iap:compileDebugJavaWithJavac NO-SOURCE
+> Task :amazon-iap:bundleLibRuntimeToJarDebug
+> Task :amazon-iap:bundleLibCompileToJarDebug
+> Task :amazon-iap:preDebugUnitTestBuild UP-TO-DATE
+> Task :amazon-iap:generateDebugUnitTestStubRFile UP-TO-DATE
+> Task :amazon-iap:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :amazon-iap:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :amazon-iap:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :amazon-iap:processDebugJavaRes UP-TO-DATE
+> Task :amazon-iap:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :amazon-iap:testDebugUnitTest
+> Task :amazon-iap:mergeDebugJniLibFolders UP-TO-DATE
+> Task :amazon-iap:mergeDebugNativeLibs NO-SOURCE
+> Task :amazon-iap:stripDebugDebugSymbols NO-SOURCE
+> Task :amazon-iap:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :amazon-iap:extractDebugAnnotations
+> Task :amazon-iap:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :amazon-iap:mergeDebugShaders UP-TO-DATE
+> Task :amazon-iap:compileDebugShaders NO-SOURCE
+> Task :amazon-iap:generateDebugAssets UP-TO-DATE
+> Task :amazon-iap:mergeDebugAssets UP-TO-DATE
+> Task :amazon-iap:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :amazon-iap:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :amazon-iap:prepareDebugArtProfile UP-TO-DATE
+> Task :amazon-iap:prepareLintJarForPublish UP-TO-DATE
+> Task :amazon-iap:processDebugManifest UP-TO-DATE
+> Task :amazon-iap:mergeDebugJavaResource UP-TO-DATE
+> Task :amazon-iap:syncDebugLibJars
+> Task :amazon-iap:writeDebugAarMetadata UP-TO-DATE
+> Task :amazon-iap:bundleDebugAar
+> Task :amazon-iap:assembleDebug
+
+BUILD SUCCESSFUL in 35s
+30 actionable tasks: 7 executed, 23 up-to-date

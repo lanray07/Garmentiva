@@ -1,0 +1,25 @@
+{
+  "hash_convention": "SHA256 of UTF-8 file bytes with CRLF normalized to LF, matching Git text storage",
+  "files": [
+    {
+      "path": "amazon-iap/src/main/java/com/garmentiva/billing/amazon/ReceiptInbox.kt",
+      "sha256_lf": "051f9566ecb16ff32992902961da8a1daf09e6f40d7a012d15fbfb077ea60cb8"
+    },
+    {
+      "path": "amazon-iap/src/main/java/com/garmentiva/billing/amazon/AmazonIapBridge.kt",
+      "sha256_lf": "8ddda868304a0aaa2550642e84a539fdf67137037d15d7ad176ce7f6fdd25f73"
+    },
+    {
+      "path": "app/src/qa/java/com/garmentiva/app/PremiumFactory.kt",
+      "sha256_lf": "478f76946880904a7bd63bf883f098c53033ff436e4e94b08a663ecdd69f4b88"
+    },
+    {
+      "path": "app/src/amazonSandboxAndroidTest/java/com/garmentiva/app/AmazonSandboxTest.kt",
+      "sha256_lf": "85eaa0fa0691181a581e98c0c2bba11c3ba3a67113e32580b8ab008b9302b2f5"
+    },
+    {
+      "path": "amazon-iap/src/test/java/com/garmentiva/billing/amazon/ReceiptRestoreBatchTest.kt",
+      "sha256_lf": "1d8a2daad0f0b1732d7876516aae1961fa6c240bdec2dcea670721e2766d1f2a"
+    }
+  ]
+}

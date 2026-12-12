@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- No INTERNET, camera, microphone, storage or product data permissions. -->
+    <application android:label="Garmentiva OCR Probe" android:allowBackup="false"
+        android:usesCleartextTraffic="false" android:supportsRtl="true" />
+</manifest>

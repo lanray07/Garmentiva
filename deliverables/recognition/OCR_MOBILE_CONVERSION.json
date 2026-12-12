@@ -1,0 +1,78 @@
+{
+  "scope": "Synthetic conversion conformance only; not garment/symbol accuracy",
+  "packages": {
+    "paddlepaddle": "3.1.1",
+    "paddle2onnx": "2.1.0",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.23.2",
+    "numpy": "1.26.4"
+  },
+  "source_weights_sha256": "2460da90875937c94db97eba74ae3d9e5d4c4c57c42f1f41531c09a26bcc771a",
+  "source_graph_sha256": "24587345250c7332d0fc6f9a44e794d078cdaeb64c302fef906f325619de2569",
+  "model_sha256": "45efd6931f4d4b2671961143551886714150b669e2b0b2d6ce900e1c55972c3a",
+  "model_bytes": 16529870,
+  "initialization_ms": 1901.584,
+  "absolute_tolerance": 0.001,
+  "cases": [
+    {
+      "fixture": "wash",
+      "max_abs_difference": 2.0265579223632812e-06,
+      "raw_transcription": "DO NOT WASH",
+      "conversion_parity": true,
+      "inference_and_output_copy_ms": 295.419
+    },
+    {
+      "fixture": "bleach",
+      "max_abs_difference": 3.4570693969726562e-06,
+      "raw_transcription": "DO NOT BLEACH",
+      "conversion_parity": true,
+      "inference_and_output_copy_ms": 42.405
+    },
+    {
+      "fixture": "dry",
+      "max_abs_difference": 2.5033950805664062e-06,
+      "raw_transcription": "DO NOT TUMBLE DRY",
+      "conversion_parity": true,
+      "inference_and_output_copy_ms": 65.474
+    },
+    {
+      "fixture": "hand",
+      "max_abs_difference": 1.33514404296875e-05,
+      "raw_transcription": "HAND WASH 30 C",
+      "conversion_parity": true,
+      "inference_and_output_copy_ms": 161.379
+    },
+    {
+      "fixture": "blank",
+      "max_abs_difference": 7.033348083496094e-06,
+      "raw_transcription": "",
+      "conversion_parity": true,
+      "inference_and_output_copy_ms": 96.141
+    },
+    {
+      "fixture": "blurred",
+      "max_abs_difference": 4.231929779052734e-06,
+      "raw_transcription": "DO NOT WASH",
+      "conversion_parity": true,
+      "inference_and_output_copy_ms": 170.445
+    },
+    {
+      "fixture": "cropped",
+      "max_abs_difference": 0.00016379356384277344,
+      "raw_transcription": "NOT WASH",
+      "conversion_parity": true,
+      "inference_and_output_copy_ms": 75.331
+    },
+    {
+      "fixture": "prohibition-cropped",
+      "max_abs_difference": 4.76837158203125e-07,
+      "raw_transcription": "WASH",
+      "conversion_parity": true,
+      "inference_and_output_copy_ms": 97.734
+    }
+  ],
+  "conformance_complete": true,
+  "runtime_enabled": false,
+  "submission_ready": false,
+  "paid_services_used": false
+}

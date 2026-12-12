@@ -11,7 +11,7 @@ publisher acquisition receipt before inference. The optional runtime's 15 exact
 wheel URLs/hashes, metadata licence declarations and installed notice hashes are
 retained in `deliverables/recognition/OCR_HOST_RUNTIME_INVENTORY.json`.
 This inventory does not audit every bundled native dependency or authorize
-redistribution. No runtime or weights enter Android/Fire builds. Model licences,
+redistribution. No runtime or weights enter product Android/Fire variants; the subsequent isolated diagnostic module is described below. Model licences,
 care-symbol rights, training/evaluation rights and runtime notices remain separate.
 
 The script uses the pinned model dictionary, CTC blank/repeat removal and a local
@@ -73,3 +73,7 @@ disabled and no submission approval follows from this experiment.
 References: [publisher model](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec/tree/682f20538d8c086cb2128e5cfac775e6c4904e85),
 [official inference API](https://paddle-inference.readthedocs.io/en/master/guides/quick_start/python_demo.html),
 [text-recognition documentation](https://www.paddleocr.ai/latest/en/version3.x/module_usage/text_recognition.html).
+
+## Subsequent isolated Fire execution
+
+The generic text candidate now passes eight synthetic tensor parity checks in a separate offline diagnostic package on the physical Fire and emulator. This supersedes earlier statements that Fire runtime execution had not occurred; it does not establish garment or care-symbol accuracy. No runtime enters a product variant. See [offline probe evidence and limitations](OCR_FIRE_PROBE.md).

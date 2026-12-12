@@ -19,6 +19,8 @@ private class AmazonPremiumController(private val context: Context, override val
     private var sandbox: Boolean? = null
     private var customer: String? = null
     private var restoreOwner: QaReceiptPump.RestoreOwner? = null
+    private var restoreCorrelation: String? = null
+    private fun clearRestore() { restoreOwner = null; restoreCorrelation = null }
     private var pump: QaReceiptPump? = null
     private fun verifier() = pump ?: QaReceiptPump(context).also { pump = it }
     private val timeout = Runnable { if (active && state.value.status == PremiumStatus.LOADING) state.value = PremiumState(PremiumStatus.UNAVAILABLE) }
@@ -28,22 +30,27 @@ private class AmazonPremiumController(private val context: Context, override val
                 when (event) {
                     is StoreEvent.SandboxStatus -> {
                         sandbox = event.enabled
-                        if (event.enabled) { restoreOwner = null; pump?.pause() }
+                        if (event.enabled) { clearRestore(); pump?.pause() }
                     }
                     is StoreEvent.CustomerChanged -> {
-                        customer = event.customer; restoreOwner = null; pump?.customerChanged(customer)
+                        customer = event.customer; clearRestore(); pump?.customerChanged(customer)
                         state.value = PremiumState(PremiumStatus.LOADING)
                     }
                     is StoreEvent.ProductAvailable -> {
                         state.value = PremiumState(PremiumStatus.READY, event.localizedPrice)
                         if (foreground && sandbox == false) verifier().resume(customer)
                     }
-                    is StoreEvent.Unavailable -> state.value = PremiumState(PremiumStatus.UNAVAILABLE)
+                    is StoreEvent.Unavailable -> { clearRestore(); state.value = PremiumState(PremiumStatus.UNAVAILABLE) }
                     is StoreEvent.AwaitingVerification -> {
-                        restoreOwner?.let { verifier().accept(event.receipt, it) }
-                        state.value = PremiumState(PremiumStatus.UNVERIFIED, state.value.price)
+                        if (event.restoreCorrelation != null && event.restoreCorrelation == restoreCorrelation) {
+                            restoreOwner?.let { verifier().accept(event.receipt, it) }
+                            state.value = PremiumState(PremiumStatus.UNVERIFIED, state.value.price)
+                        }
                     }
-                    is StoreEvent.RestoreComplete -> if (bridgeHasPending()) state.value = state.value.copy(status = PremiumStatus.UNVERIFIED) else state.value = state.value.copy(status = PremiumStatus.RESTORED)
+                    is StoreEvent.RestoreComplete -> if (event.restoreCorrelation != null && event.restoreCorrelation == restoreCorrelation) {
+                        clearRestore()
+                        state.value = state.value.copy(status = if (bridgeHasPending()) PremiumStatus.UNVERIFIED else PremiumStatus.RESTORED)
+                    }
                     is StoreEvent.PurchaseStatus -> state.value = state.value.copy(status = if (event.status == "PENDING") PremiumStatus.PENDING else if (event.status == "SUCCESSFUL") PremiumStatus.UNVERIFIED else PremiumStatus.FAILED)
                 }
             }
@@ -60,6 +67,7 @@ private class AmazonPremiumController(private val context: Context, override val
     }
     override fun restore() {
         active = true
+        clearRestore()
         if (sandbox != false) {
             state.value = state.value.copy(status = PremiumStatus.UNVERIFIED,
                 detail = context.getString(R.string.premium_verification_required))
@@ -71,22 +79,25 @@ private class AmazonPremiumController(private val context: Context, override val
         verification.resume(customer)
         verification.prepareRestore { owner ->
             if (active) {
-                restoreOwner = owner
                 if (owner == null) state.value = state.value.copy(status = PremiumStatus.UNVERIFIED,
                     detail = context.getString(R.string.auth_sign_in))
-                else bridge.restore()
+                else {
+                    val correlation = java.util.UUID.randomUUID().toString()
+                    restoreOwner = owner; restoreCorrelation = correlation
+                    if (!bridge.restore(correlation)) clearRestore()
+                }
             }
         }
     }
     override fun resume() {
         foreground = true
         if (active && connected) {
-            pump?.pause(); restoreOwner = null
+            pump?.pause(); clearRestore()
             state.value = state.value.copy(status = PremiumStatus.LOADING)
             handler.removeCallbacks(timeout); handler.postDelayed(timeout, 20_000)
             bridge.refreshCustomer()
         }
     }
-    override fun pause() { foreground = false; pump?.pause() }
-    override fun close() { active = false; handler.removeCallbacksAndMessages(null); pump?.close(); pump = null; restoreOwner = null; state.value = PremiumState() }
+    override fun pause() { foreground = false; clearRestore(); pump?.pause() }
+    override fun close() { active = false; handler.removeCallbacksAndMessages(null); pump?.close(); pump = null; clearRestore(); state.value = PremiumState() }
 }

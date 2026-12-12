@@ -1,0 +1,32 @@
+{
+  "observed_on": "2026-12-12",
+  "status": "UNSUBMITTED_BILLING_VALIDATION_DRAFT",
+  "app_id": "amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1",
+  "release_id": "amzn1.devportal.apprelease.38aff913326146a48f12adf66c73660e",
+  "release_name": "Garmentiva billing validation 2026-12-12",
+  "console_url": "https://developer.amazon.com/apps-and-games/console/app/amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1/beta-release/amzn1.devportal.apprelease.38aff913326146a48f12adf66c73660e/submit",
+  "binary_uploaded": false,
+  "tester_groups_selected": false,
+  "tester_invitation_sent": false,
+  "owner_provided_tester_details_held_privately": true,
+  "export_certification_checked": false,
+  "submit_test_clicked": false,
+  "commercial_submission": false,
+  "required_commercial_launch_locales": 17,
+  "copied_language_checkboxes": [
+    "English",
+    "French"
+  ],
+  "all_17_languages_approved": false,
+  "purchases_enabled": false,
+  "recognition_enabled": false,
+  "paid_services_or_overages_authorized": false,
+  "global_group_name": "Garmentiva Billing LAT",
+  "global_group_created": true,
+  "global_group_members": 1,
+  "owner_confirmed_adult_consent_and_rights": true,
+  "intended_tester_verified": true,
+  "test_specific_enrolment_succeeded": false,
+  "enrolment_error_observed": "An error occurred in adding requested tester(s)",
+  "group_checkbox_persisted_after_reload": false
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "One JUnit probe / eight synthetic text tensors; not care-symbol or garment accuracy",
+  "serial": "G001KT0620330AWU",
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "app_sha256": "058fbf6a75ea89f45b96dc486869ea2f7aa6915af8c1bf27358c565b50f54fde",
+  "test_apk_sha256": "edf841335079d6ce6b9ad3827f8a4c4bbd398ddcc0ae547e65dd3a0b11199251",
+  "complete": true,
+  "run_id": "b9d914ced76b4dfba72a5244675ce16a",
+  "current_run_report_received": true,
+  "expected_junit_tests": 1,
+  "successful_junit_terminal_statuses": 1,
+  "synthetic_model_cases": 8,
+  "elapsed_seconds": 6.454,
+  "runtime_enabled": false,
+  "submission_ready": false,
+  "product_and_qa_packages_modified": false
+}
