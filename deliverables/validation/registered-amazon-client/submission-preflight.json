@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-12",
+  "submission_requested_by_owner": true,
+  "submitted": false,
+  "reason": "Required release acceptance checks remain incomplete",
+  "amazon_console": {
+    "app_status": "Not Submitted / Incomplete",
+    "release_tracks": "No releases created",
+    "live_app_testing": "No active test app",
+    "testers_invited": false
+  },
+  "fire_session_check": {
+    "attempted": true,
+    "tests": 1,
+    "failures": 1,
+    "complete": false,
+    "reason": "Real owner sign-in is required first",
+    "credential_exported": false,
+    "session_cleared": false
+  },
+  "implementation_ci": {
+    "commit": "de9ad37edd1adc3e3fa2a37dbe05cff94d49ffe8",
+    "run_id": 48974594929,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/lanray07/Garmentiva/actions/runs/48974594929"
+  },
+  "remaining": [
+    "Owner completes real Amazon sign-in in Garmentiva QA on Fire",
+    "Authenticated receipt verification, ownership binding and actual durable Premium delivery/fulfilment",
+    "Independent language and garment-care safety review",
+    "Approved recoverable signing identity and exact LAT candidate"
+  ],
+  "purchases_enabled": false,
+  "unvalidated_recognition_enabled": false,
+  "paid_services_or_overages_authorized": false
+}

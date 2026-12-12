@@ -46,7 +46,9 @@ After the owner completes real Amazon sign-in on that QA device, run:
 python scripts/run_device_validation.py --serial G001KT0620330AWU --class-filter com.garmentiva.app.LiveAuthExistingSessionTest --expected-tests 1 --name registered-client-session
 ```
 
-The second command is pending; it observes the encrypted session through the
+The second command was attempted on 12 December and failed its prerequisite guard:
+`Real owner sign-in is required first`. No session was cleared or exported. After
+owner sign-in, rerun it; it observes the encrypted session through the
 app's own controller and real Worker without exporting credentials. Do not run
 all default cases against configured QA: default configuration tests intentionally
 expect empty host/client values. Preserve the configured APK separately before

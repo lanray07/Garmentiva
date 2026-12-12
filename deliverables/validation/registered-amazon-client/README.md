@@ -22,3 +22,13 @@ Historical default/core/Worker evidence is not overwritten or recounted.
 Configured local APK copies are ignored under android/qa/registered-amazon-client;
 summary.json records their hashes. No token, client secret or account identity
 is included. See docs/FREE_AUTHENTICATION.md and docs/QA_ISOLATION.md.
+
+## Subsequent submission preflight
+
+The owner requested finishing and submitting. Implementation CI 48974594929 passed.
+Fresh Amazon console inspection shows Incomplete/Not Submitted, no created release
+and no active Live App Test. The existing-session check was attempted: one test
+failed its prerequisite guard because real owner sign-in has not occurred. This
+is not an authenticated backend pass and does not invalidate the two earlier
+setup checks. Raw results are under session-check; submission-preflight.json
+records the current gate. No submission, entitlement grant or paid action occurred.

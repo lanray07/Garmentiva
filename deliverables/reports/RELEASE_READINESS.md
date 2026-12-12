@@ -260,3 +260,18 @@ switching, Free CPU/quota checks, independent customer binding, RVS secret/live
 receipts, authenticated Android delivery/fulfilment, privacy retention/deletion,
 reviewed translations, signing and authorized LAT distribution remain open.
 Purchases and unvalidated scanner recognition remain disabled; LAT is not ready.
+
+
+## Submission request preflight — 12 December
+
+Owner requested finish and submit. Android/Worker CI for de9ad37 passed in run
+48974594929. Fresh console inspection shows Garmentiva Incomplete/Not Submitted,
+no created release and no active Live App Test. The actual existing-session Fire
+check failed its prerequisite guard: Real owner sign-in is required first.
+No credential was exported or session cleared. The earlier two setup passes are
+preserved; this is one subsequent failed prerequisite check, not a live sign-in
+pass. Evidence: validation/registered-amazon-client/session-check and
+submission-preflight.json. No application/IAP submission or tester invitation
+occurred. User submission intent is recorded; missing authentication, billing
+implementation/live verification, independent safety review and signing/candidate
+requirements still prevent a finished submission. Purchases/recognition remain off.

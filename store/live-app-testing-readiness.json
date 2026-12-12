@@ -46,7 +46,7 @@
     "database": "D1",
     "secrets": "Worker secrets",
     "pilot_authentication": "Free Login with Amazon; dedicated QA client registered",
-    "public_mobile_authentication": "CONFIGURED_QA_INSTALLED_SETUP_PASSED_REAL_USER_SIGN_IN_PENDING",
+    "public_mobile_authentication": "CONFIGURED_QA_SETUP_PASSED_SESSION_CHECK_BLOCKED_OWNER_SIGN_IN_REQUIRED",
     "deployed": true,
     "public_routes_enabled": true,
     "access_activated": false,
@@ -54,5 +54,7 @@
   },
   "hosting_state": "store/cloudflare-hosting-state.json",
   "mobile_auth_handoff": "docs/FREE_AUTHENTICATION.md",
-  "cost_policy": "docs/FREE_ONLY_HOSTING.md"
+  "cost_policy": "docs/FREE_ONLY_HOSTING.md",
+  "owner_requested_finish_and_submit": true,
+  "latest_submission_preflight": "deliverables/validation/registered-amazon-client/submission-preflight.json"
 }
