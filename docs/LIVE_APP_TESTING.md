@@ -1,6 +1,6 @@
 # Garmentiva Live App Testing preparation
 
-11 December 2026. **NOT READY TO DISTRIBUTE.** Nothing has been submitted to LAT.
+Updated 12 December 2026. **NOT READY TO DISTRIBUTE.** Nothing has been submitted to LAT.
 The current production APK excludes billing. The QA APK has a disabled buy button;
 neither is a billing-enabled LAT candidate. Historical signed 0.5.0 artifacts must
 not be relabelled as containing this work.
@@ -29,10 +29,12 @@ leave the server outbox pending for an idempotent retry.
   receipt alone is not evidence that the paid functionality was provided.
 - Use the owner's selected **Cloudflare Workers + D1** backend. The local Worker,
   migration and signed-token/SQL tests are in `billing/cloudflare`. Cloudflare
-  Access is the proposed private-pilot gate; consumer mobile sign-in/token handoff
-  remains unimplemented. The earlier Supabase adapter/configuration were removed.
-  No hosted resource was provisioned or deployed. See `billing/cloudflare/README.md`
-  for exact setup, identity and verification boundaries.
+  Access is the selected private-pilot gate. Public consumer identity and account
+  management remain unimplemented. The earlier Supabase adapter/configuration were removed.
+  D1 and a private Worker version are now staged. No public route, Access activation
+  or RVS secret exists yet. QA mobile sign-in source is implemented but provider
+  flows remain unvalidated. See `docs/CLOUDFLARE_HOSTING.md` and
+  `billing/cloudflare/README.md` for exact setup, identity and verification boundaries.
 - Configure the RVS secret in server secret storage, with outbound URL logging
   disabled/redacted. Never put it in Android or paste it into chat.
 - Establish independently reviewed Amazon customer bindings. There is no public

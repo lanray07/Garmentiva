@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="auth_title">تسجيل دخول تجريبي</string>
+    <string name="auth_detail">تابع في متصفحك. تبقى صور الملابس وسجلات العناية على هذا الجهاز.</string>
+    <string name="auth_sign_in">تسجيل الدخول باستخدام Cloudflare</string>
+    <string name="auth_sign_out">تسجيل الخروج على هذا الجهاز</string>
+    <string name="auth_unconfigured">لم يتم إعداد تسجيل الدخول التجريبي بعد.</string>
+    <string name="auth_loading">جارٍ التحقق من تسجيل الدخول التجريبي…</string>
+    <string name="auth_signed_in">تم التحقق من الجلسة التجريبية. لا تزال عمليات الشراء غير متاحة.</string>
+    <string name="auth_signed_out">تم تسجيل الخروج</string>
+    <string name="auth_failed">تعذّر التحقق من تسجيل الدخول. حاول مرة أخرى.</string>
+    <string name="auth_sign_out_note">يؤدي هذا إلى إزالة جلسة التطبيق. قد يظل متصفحك مسجلاً للدخول.</string>
+    <string name="auth_privacy_detail">قد تستخدم النسخة التجريبية خدمات Amazon وتسجيل الدخول التجريبي عبر Cloudflare. تبقى صور الملابس وسجلات العناية على هذا الجهاز. قد يرسل تسجيل الدخول معلومات الهوية والجلسة إلى مقدمي الخدمات الذين تم إعدادهم. لا تزال عمليات الشراء والتعرف التلقائي غير متاحة.</string>
+</resources>

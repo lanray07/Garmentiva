@@ -134,3 +134,33 @@ synthetic JWT and SQL tests do not establish hosted D1/Access/RVS validity. Publ
 mobile sign-in/token handling and independent Amazon ownership linking remain
 unimplemented, and purchase/recognition gates remain disabled. See
 `billing/cloudflare/README.md` for the current setup and test boundaries.
+
+## 12 December — private hosting and QA mobile sign-in
+
+The dedicated EU D1 database is created, migrated and remotely read back. A Worker
+version is uploaded without targets; no public route or RVS secret is configured.
+Cloudflare's Workers Free plan was observed. Zero Trust activation reaches a $0
+checkout that requires payment details, terms and future overage authorization;
+it remains unsubmitted pending owner review. No plan upgrade, tester invitation
+or Amazon submission occurred.
+
+QA-only AppAuth now implements browser authorization code/S256 PKCE, pinned HTTPS
+discovery/back-channel endpoints, resource indicators, encrypted Keystore session
+storage, refresh and local logout/deletion hooks. Production and store-preview
+exclude sign-in and its dependency. An authenticated session response cannot
+grant Premium. Final QA/test/release/store-preview assemblies passed; current
+unsigned release inspection confirms no Internet permission or AppAuth/controller
+classes. This is not a new signed candidate.
+
+The focused physical Fire run passed 11 cases, alongside 67 local core cases and
+19 local Worker cases. These counts are separate from historical primary app
+evidence. The new QA privacy disclosure is verified on the actual More screen.
+Authentication copy has 187 structurally checked entries across 17 locales;
+normal QA packages EN/FR, with the additional 15 available only in explicit draft
+preview. No independent linguistic/safety approval is claimed.
+
+Actual hosted Access/mobile sign-in and RVS remain unvalidated. Customer binding,
+authenticated receipt retries, durable paid delivery/fulfilment, final IAP metadata,
+remote privacy/deletion, signing and LAT distribution remain blockers. Purchases
+and unvalidated recognition stay disabled. Evidence and exact tested APK/source
+identities are under `validation/cloudflare-hosted-mobile`.

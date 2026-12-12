@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="auth_title">テスト用サインイン</string>
+    <string name="auth_detail">ブラウザで続行してください。衣類の写真とお手入れ記録はこの端末に保存されます。</string>
+    <string name="auth_sign_in">Cloudflareでサインイン</string>
+    <string name="auth_sign_out">この端末でサインアウト</string>
+    <string name="auth_unconfigured">テスト用サインインはまだ設定されていません。</string>
+    <string name="auth_loading">テスト用サインインを確認中…</string>
+    <string name="auth_signed_in">テスト用セッションを確認しました。購入は引き続き利用できません。</string>
+    <string name="auth_signed_out">サインアウト済み</string>
+    <string name="auth_failed">サインインを確認できませんでした。もう一度お試しください。</string>
+    <string name="auth_sign_out_note">アプリのセッションを削除します。ブラウザではログイン状態が続く場合があります。</string>
+    <string name="auth_privacy_detail">テスト版ではAmazonのサービスとCloudflareのテスト用サインインを利用できます。衣類の写真とお手入れ記録はこの端末に保存されます。サインイン時には、設定されたサービス提供元に本人情報やセッション情報が送信される場合があります。購入と自動認識は引き続き利用できません。</string>
+</resources>

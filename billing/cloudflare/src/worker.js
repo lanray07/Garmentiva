@@ -32,7 +32,7 @@ async function limitedJson(stream, maximum) {
 function configuration(env) {
   if (!['sandbox', 'lat', 'production'].includes(env.BILLING_ENVIRONMENT) ||
       !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(env.ACCESS_ISSUER) ||
-      !/^[a-f0-9]{64}$/.test(env.ACCESS_AUD) || !validText(env.RVS_SECRET) || !env.DB)
+      !/^[a-f0-9]{64}$/.test(env.ACCESS_AUD) || !env.DB)
     throw new Error('Unconfigured pilot');
 }
 
@@ -104,6 +104,7 @@ async function dispatch(path, body, account, env, now, transport) {
   const customer = binding?.customer ?? '';
   const fresh = now - FRESHNESS;
   const empty = body && typeof body === 'object' && !Array.isArray(body) && Object.keys(body).length === 0;
+  if (path === '/v1/session' && empty) return reply(200, { authenticated: true, environment: mode });
   if (path === '/v1/entitlement' && empty) {
     const active = !!await stmt(`SELECT 1 FROM verified_grants WHERE environment=? AND account=? AND customer=?
       AND sku=? AND state='ACTIVE' AND verified_at>=?
@@ -129,6 +130,7 @@ async function dispatch(path, body, account, env, now, transport) {
     mode, account, customer, body.receipt, fresh, mode, account, customer).run();
     return result.meta.changes === 1 ? reply(200, { state: 'CLIENT_REPORTED' }) : reply(409, { state: 'REVERIFY_REQUIRED' });
   }
+  if (!validText(env.RVS_SECRET)) return reply(503, { state: 'VERIFICATION_UNAVAILABLE' });
   const state = await verifyReceipt(env, customer, body.receipt, now, transport);
   if (!['ACTIVE', 'REVOKED'].includes(state)) return reply(state === 'RETRY' ? 503 : 422, { state });
   const result = await db.batch([

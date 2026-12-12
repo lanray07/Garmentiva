@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="auth_title">Acceso de prueba</string>
+    <string name="auth_detail">Continúa en tu navegador. Las fotos y fichas de cuidado de las prendas permanecen en este dispositivo.</string>
+    <string name="auth_sign_in">Iniciar sesión con Cloudflare</string>
+    <string name="auth_sign_out">Cerrar sesión en este dispositivo</string>
+    <string name="auth_unconfigured">El acceso de prueba aún no está configurado.</string>
+    <string name="auth_loading">Comprobando el acceso de prueba…</string>
+    <string name="auth_signed_in">Sesión de prueba verificada. Las compras siguen sin estar disponibles.</string>
+    <string name="auth_signed_out">Sesión cerrada</string>
+    <string name="auth_failed">No se pudo verificar el acceso. Inténtalo de nuevo.</string>
+    <string name="auth_sign_out_note">Se elimina la sesión de la aplicación. Tu navegador puede seguir conectado.</string>
+    <string name="auth_privacy_detail">La versión de prueba puede usar los servicios de Amazon y el acceso de Cloudflare. Las fotos y fichas de cuidado permanecen en este dispositivo. El acceso puede enviar datos de identidad y sesión a los proveedores configurados. Las compras y el reconocimiento automático siguen sin estar disponibles.</string>
+</resources>

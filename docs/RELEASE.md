@@ -20,8 +20,11 @@ scanner recognition stays disabled and the additional 15 locales remain QA-only.
 
 On 12 December 2026 the owner selected Cloudflare instead of the earlier proposed
 Supabase setup. `billing/cloudflare` contains the Workers API, D1 migration and
-private Access pilot setup. No hosted resource or deployed backend exists; public
-mobile authentication, verified customer linking and actual delivery remain open.
+private Access pilot setup. The dedicated D1 database and private Worker are now
+staged without public targets. QA sign-in source exists; live Access activation,
+mobile/provider validation, verified customer linking and actual delivery remain
+open. The current hosted state and owner checkout handoff are in
+`CLOUDFLARE_HOSTING.md`.
 
 ## Signing-candidate handoff
 

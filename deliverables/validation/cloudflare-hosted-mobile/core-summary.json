@@ -1,0 +1,5 @@
+{
+  "tests": 67,
+  "failures": 0,
+  "scope": "Local JVM core tests, including three new OAuth endpoint/callback cases"
+}

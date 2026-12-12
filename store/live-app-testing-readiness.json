@@ -14,10 +14,14 @@
     "Atomic durable grant and fulfilment outbox",
     "Verified delivery coordinator with no installed production adapters",
     "Version-pinned safety wording review packets for 17 languages",
-    "LAT preflight checklist and required scenario matrix"
+    "LAT preflight checklist and required scenario matrix",
+    "Dedicated EU D1 database created; migration and remote readback passed",
+    "Private Worker uploaded with no targets",
+    "QA-only AppAuth PKCE, encrypted session storage and local logout/deletion hooks",
+    "Managed OAuth Access settings fragment prepared"
   ],
   "blocking": [
-    "Dedicated Cloudflare Worker, D1 database and Access policy not provisioned; consumer mobile sign-in not implemented",
+    "Zero Trust activation requires owner review of payment details, terms and future overage authorization; Access app/route and live mobile sign-in remain unconfigured",
     "RVS server secret and live receipt verification not configured or tested",
     "Independent Amazon customer ownership binding and recovery protocol required",
     "Authenticated Android transport and durable retry not installed",
@@ -38,7 +42,12 @@
     "database": "D1",
     "secrets": "Worker secrets",
     "pilot_authentication": "Cloudflare Access",
-    "public_mobile_authentication": "NOT_IMPLEMENTED",
-    "deployed": false
-  }
+    "public_mobile_authentication": "QA_CODE_IMPLEMENTED_LIVE_PROVIDER_VALIDATION_BLOCKED",
+    "deployed": true,
+    "public_routes_enabled": false,
+    "access_activated": false,
+    "rvs_secret_configured": false
+  },
+  "hosting_state": "store/cloudflare-hosting-state.json",
+  "mobile_auth_handoff": "docs/CLOUDFLARE_HOSTING.md"
 }

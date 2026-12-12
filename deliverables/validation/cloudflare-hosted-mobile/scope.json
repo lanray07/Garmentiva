@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "scope": "Private hosted foundation and local/isolated QA tests; live sign-in and RVS unvalidated",
+  "worker_tests": 19,
+  "native_focused_tests": 11,
+  "hosted_access_activated": false,
+  "public_targets_enabled": false,
+  "source_sha256": {
+    "app/src/qa/java/com/garmentiva/app/TesterSignIn.kt": "dbf2e8fef1785d4af43471bccdd918104b5754ac2636b2ab84eb8c5d379faf8e",
+    "app/src/qa/java/com/garmentiva/app/OAuthVault.kt": "44f72790303aea448cdbc96a065099e7bf00dac712d36431650ecc9eafcfd501",
+    "core/src/main/kotlin/com/garmentiva/core/ManagedOAuthPolicy.kt": "01b2d7c24cb4d3a454ee8a781ef550608917c20fc1915ffb901dc02923bd5816",
+    "billing/cloudflare/src/worker.js": "914ffbbc49185ab34019a9203f8a2c0d6629e1d63f77253af35a3aa4d0d9e51c",
+    "billing/cloudflare/wrangler.toml": "9462832bfb7425354c3d3d238046a474e2d2820968e4d5fcc69e0fa4e05de5c5",
+    "app/src/testerSignInAndroidTest/java/com/garmentiva/app/TesterSignInTest.kt": "b1de2353d7bc132cbd6fcffd326d3df5752b3e8ad30c3a797f887dfeb99b13d9",
+    "app/src/main/java/com/garmentiva/app/MainActivity.kt": "8c236938c4884f79ac09d2df8c840177adf57c64cd90e7ebaa90a571ff215806",
+    "app/src/billingDisabled/java/com/garmentiva/app/PremiumFactory.kt": "becaf1dbe812dd4d54d86e8f3f084414dc0cefb01fd19c547b6989d72502f4bd",
+    "app/src/qa/AndroidManifest.xml": "2468b5afea6dda8d482bd4ae274ab8a209958ca628db56cebc7859282c639aaf",
+    "app/build.gradle.kts": "739856ef2e51492051876cdc7859aa01eb03596a0bc9000767fd56151709d4cf",
+    "localization/qa-auth-copy.json": "50a55cd92aa8aa36b47a6d2316e8bf799c7c79311404d34317db91e8c2d743ec",
+    "app/src/qa/res/values/auth.xml": "3887cca6fa486661c3342759a2e2d185f3c902f5b3135b799f850751edabd958",
+    "app/src/qa/res/values-fr/auth.xml": "5338d24645d9e31066fcb404b76733d45da13c2c102c8dd8a753078923fe51e0"
+  },
+  "native_scope": "Seven QA auth/Keystore/SDK/resource cases including actual More-screen navigation and accurate QA privacy disclosure, four Premium cases; default EN/FR QA configuration; no live provider flow",
+  "earlier_successful_execution": "Two earlier 11-case executions passed before the final QA privacy disclosure correction; retained artifacts are the final execution, not an aggregate."
+}

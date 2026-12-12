@@ -1,0 +1,9 @@
+{
+  "scope": "Current unsigned release artifact inspection; not a signed store candidate",
+  "file": "app/build/outputs/apk/release/app-release-unsigned.apk",
+  "sha256": "6339b0a6aa6c5e88e37286548300748ac073c79da0ba20afb639eba808cdd988",
+  "internet_permission": false,
+  "appauth_classes": false,
+  "qa_controller_classes": false,
+  "qa_license_asset_present": true
+}

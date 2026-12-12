@@ -40,6 +40,7 @@ jobs:
       - run: python3 billing/test_amazon_receipts.py
       - run: python3 billing/test_verified_service.py
       - run: python3 scripts/prepare_safety_review.py --check
+      - run: python3 scripts/prepare_qa_auth_translations.py --check
       - run: python3 scripts/test_safety_review.py
       - run: python3 scripts/validate_recognition_evidence.py --expect-blocked
       - run: ./gradlew :amazon-iap:testDebugUnitTest :amazon-iap:assembleDebug :amazon-iap:lintDebug --console=plain --max-workers=2

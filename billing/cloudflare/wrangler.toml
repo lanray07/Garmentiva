@@ -1,4 +1,5 @@
 name = "garmentiva-billing-lat"
+account_id = "97dc8a0148e05bf06f5a68b99618001a"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
@@ -15,6 +16,6 @@ ACCESS_AUD = "SET_AFTER_ACCESS_APPLICATION_CREATION"
 [[d1_databases]]
 binding = "DB"
 database_name = "garmentiva-billing-lat"
-# Placeholder only: no remote resource was provisioned.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "6e0edf3b-44d9-46bd-9dba-942f55520503"
+jurisdiction = "eu"
 migrations_dir = "migrations"

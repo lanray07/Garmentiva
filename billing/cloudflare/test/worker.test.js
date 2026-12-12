@@ -185,6 +185,15 @@ test('unconfigured Worker and oversized requests fail closed', async (t) => {
   assert.equal(f.calls.length, 0);
 });
 
+test('authenticated session is separate from purchases and does not need an RVS secret', async (t) => {
+  const f = await fixture(t);
+  delete f.env.RVS_SECRET;
+  assert.deepEqual((await f.send('/v1/session', {})).body, { authenticated: true, environment: 'lat' });
+  assert.equal((await f.send()).status, 503);
+  assert.equal((await f.send('/v1/entitlement', {})).body.active, false);
+  assert.equal(f.calls.length, 0);
+});
+
 test('malformed dates, product identities and missing cancellation state fail closed', () => {
   const valid = { receiptId: 'r', productId: SKU, productType: 'ENTITLED', purchaseDate: NOW - 100,
     cancelDate: null, betaProduct: true, testTransaction: false };

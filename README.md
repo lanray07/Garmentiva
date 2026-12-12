@@ -13,6 +13,13 @@ Use JDK 17, Android SDK platform 35 / build tools 35, and the checked-in Gradle 
 
 No API keys, credentials, Google Play Services, network access or billing setup are needed for this development build. Version 0.5.0 retains database schema 3 with migrations from schemas 1 and 2. `assembleRelease` produces an **unsigned** artifact; normal release signing remains unset. An explicit local signing-candidate workflow is documented below. No unrelated existing keystore is used.
 
+The separate QA variant now contains optional Cloudflare tester sign-in. Its
+default host configuration is empty and sign-in stays disabled. A dedicated D1
+database and private Worker are staged without public targets. Zero Trust activation
+requires owner review of payment details/terms/overages; live sign-in and receipt
+verification remain blocked. See [the hosted/mobile handoff](docs/CLOUDFLARE_HOSTING.md).
+The normal release remains offline and automatic recognition remains unavailable.
+
 ## Architecture
 
 `core` contains deterministic care/compatibility rules, composition validation, recognition review contracts, conservative chemical-safety triage, decimal-safe financial calculations and a reminder state machine. `app` contains Compose phone/tablet navigation, a lifecycle ViewModel, Room entities and transactional operations. Room is the source of truth. Persisted identifiers are independent of display language. All three database schemas are exported; destructive migrations are not enabled. Introduce tested migrations with every future schema change.

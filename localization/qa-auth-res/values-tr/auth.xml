@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="auth_title">Test oturumu açma</string>
+    <string name="auth_detail">Tarayıcınızda devam edin. Giysi fotoğrafları ve bakım kayıtları bu cihazda kalır.</string>
+    <string name="auth_sign_in">Cloudflare ile oturum aç</string>
+    <string name="auth_sign_out">Bu cihazda oturumu kapat</string>
+    <string name="auth_unconfigured">Test oturumu açma henüz yapılandırılmadı.</string>
+    <string name="auth_loading">Test oturumu denetleniyor…</string>
+    <string name="auth_signed_in">Test oturumu doğrulandı. Satın alma işlemleri hâlâ kullanılamıyor.</string>
+    <string name="auth_signed_out">Oturum kapatıldı</string>
+    <string name="auth_failed">Oturum açma doğrulanamadı. Tekrar deneyin.</string>
+    <string name="auth_sign_out_note">Uygulama oturumu kaldırılır. Tarayıcınızın oturumu açık kalabilir.</string>
+    <string name="auth_privacy_detail">Test sürümü Amazon hizmetlerini ve Cloudflare test oturumunu kullanabilir. Giysi fotoğrafları ve bakım kayıtları bu cihazda kalır. Oturum açma sırasında yapılandırılan sağlayıcılara kimlik ve oturum bilgileri gönderilebilir. Satın alma ve otomatik tanıma hâlâ kullanılamaz.</string>
+</resources>

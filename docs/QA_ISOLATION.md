@@ -12,6 +12,13 @@ The optional `-PstoreCapture=true` property selects `storePreview` instrumentati
 
 ## Reproducible 0.5.0 device runner
 
-`scripts/run_device_validation.py --serial <explicit-device> --reset-qa --name primary --expected-tests 53` validates both APK identities and the instrumentation target before installation. Reset is optional and only ever names `com.garmentiva.app.qa`; it cannot clear product records. Owned emulator execution additionally checks the AVD identity and rejects visible ANR dialogs before/after the run. The raw AndroidJUnitRunner status stream is retained. Its terminal test statuses are mechanically translated to JSON/JUnit without inventing per-case timings. Nonzero statuses, skips, duplicate/missing cases and an absent final OK prevent a complete result. Physical-device emulator-health fields are not a separate OS certification.
+`scripts/run_device_validation.py --serial <explicit-device> --reset-qa --name current-qa --expected-tests 60` validates both APK identities and the instrumentation target before installation. The historical primary suite had 53 cases; the current default adds seven isolated sign-in/Keystore cases. Historical results are not overwritten or recounted. Optional translation/sandbox filters still need their own explicit expected count. Reset is optional and only ever names `com.garmentiva.app.qa`; it cannot clear product records. Owned emulator execution additionally checks the AVD identity and rejects visible ANR dialogs before/after the run. The raw AndroidJUnitRunner status stream is retained. Its terminal test statuses are mechanically translated to JSON/JUnit without inventing per-case timings. Nonzero statuses, skips, duplicate/missing cases and an absent final OK prevent a complete result. Physical-device emulator-health fields are not a separate OS certification.
 
 Device data is separate for each serial. These runs can execute on Fire and the owned AVD in parallel after APK assembly, without concurrent Gradle builds. Android 36 evidence records the exact system-image fingerprint and system animation settings; use the documented instrumentation environment and preserve/restore fixture settings. Native QA screenshots can be collected before removing the runner. Store captures use only the separate preview application and explicit capture class.
+
+QA-only AppAuth and INTERNET permission support the Cloudflare tester flow. Both
+host properties are empty by default, so sign-in is disabled. EN/FR sign-in copy is
+packaged normally; the other 15 machine drafts join the existing draft resources
+only with `-PtranslationPreview=true`. The sign-in test source set is excluded from
+store-preview instrumentation. No AppAuth dependency, sign-in panel or network
+permission is added to debug/release/store-preview. See `CLOUDFLARE_HOSTING.md`.

@@ -26,6 +26,14 @@ android {
             matchingFallbacks += listOf("debug")
             resValue("string", "launcher_name", "Garmentiva QA")
             resValue("string", "presentation_title", "Garmentiva QA")
+            manifestPlaceholders["appAuthRedirectScheme"] = "com.garmentiva.app.qa"
+            val latBase = providers.gradleProperty("garmentivaLatBaseUri").orNull ?: ""
+            val accessIssuer = providers.gradleProperty("garmentivaAccessIssuer").orNull ?: ""
+            require(latBase.isEmpty() || latBase.matches(Regex("https://garmentiva-billing-lat\\.[a-z0-9-]+\\.workers\\.dev/?")))
+            require(accessIssuer.isEmpty() || accessIssuer.matches(Regex("https://[a-z0-9-]+\\.cloudflareaccess\\.com/?")))
+            resValue("string", "qa_lat_base_uri", latBase)
+            resValue("string", "qa_access_issuer", accessIssuer)
+            resValue("bool", "qa_auth_draft_preview", "false")
         }
         create("storePreview") {
             initWith(getByName("debug"))
@@ -55,11 +63,14 @@ android {
     }
     val storeCapture = providers.gradleProperty("storeCapture").orNull == "true"
     testBuildType = if (storeCapture) "storePreview" else "qa"
+    if (!storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/testerSignInAndroidTest/java")
     if (storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/storeCaptureAndroidTest/java")
     val translationPreview = providers.gradleProperty("translationPreview").orNull == "true"
     if (translationPreview) {
         require(!storeCapture) { "Translation drafts must not enter store captures" }
         sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/drafts/res"))
+        sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/qa-auth-res"))
+        buildTypes.getByName("qa").resValue("bool", "qa_auth_draft_preview", "true")
         sourceSets.getByName("androidTest").java.srcDir("src/translationPreviewAndroidTest/java")
     }
     if (providers.gradleProperty("amazonSandboxTesting").orNull == "true") {
@@ -71,6 +82,7 @@ ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {
     implementation(project(":core"))
     "qaImplementation"(project(":amazon-iap"))
+    "qaImplementation"("net.openid:appauth:0.11.1")
     implementation(platform("androidx.compose:compose-bom:2025.06.01"))
     androidTestImplementation(platform("androidx.compose:compose-bom:2025.06.01"))
     implementation("androidx.activity:activity-compose:1.10.1")

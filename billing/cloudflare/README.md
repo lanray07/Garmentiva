@@ -1,8 +1,10 @@
 # Cloudflare billing backend — private LAT pilot
 
 Selected on 12 December 2026 in place of the earlier proposed Supabase backend.
-No Cloudflare project, D1 database, Access application, route or secret has been
-created. Nothing is deployed. The Android purchase UI and scanner remain disabled.
+The dedicated D1 database and private Worker version are now staged; there is no
+public target or configured Access application/RVS secret. See
+[the actual hosted state and mobile handoff](../../docs/CLOUDFLARE_HOSTING.md).
+The Android purchase UI and scanner remain disabled.
 
 ## Components
 
@@ -19,16 +21,18 @@ created. Nothing is deployed. The Android purchase UI and scanner remain disable
   RS256 key set, validity period, subject and user email. A header alone is not
   authentication. Subjects are namespaced by issuer and audience, not by email.
 
-Access is a **private pilot** identity solution here. A public consumer mobile
-sign-in/registration, secure token handoff, refresh/logout and account recovery
-flow is not implemented. It must be designed and tested on Fire devices before
-public billing. Do not embed an Access service token in the app. An Access subject
+Access is a **private pilot** identity solution here. QA-only mobile sign-in source
+now implements browser PKCE, resource indicators, encrypted state, refresh and
+local logout, but live provider/device flows are not validated. Public-release
+identity integration and account recovery remain open. Do not embed an Access
+service token in the app. An Access subject
 still does not prove ownership of an Amazon IAP customer ID. Bindings require an
 independent reviewed process; there is no public self-link endpoint.
 
-All existing API paths remain POST JSON: `/v1/receipts/verify`, `/v1/entitlement`,
+All API paths are POST JSON: `/v1/session`, `/v1/receipts/verify`, `/v1/entitlement`,
 `/v1/fulfilments`, `/v1/fulfilments/ack`. Verification/ack accept exactly
-`{"receipt":"..."}`; the two read routes accept `{}`. The client cannot choose
+`{"receipt":"..."}`; the session and two read routes accept `{}`. Session
+verification does not require an RVS secret and never grants a paid entitlement. The client cannot choose
 customer, SKU, environment, price or verification result. Records have a five-minute
 freshness window; stale records do not grant access or permission to fulfil.
 
@@ -57,8 +61,8 @@ under `.wrangler`; real local secrets belong in ignored `.dev.vars`.
 
 1. Select the owner's Cloudflare account and review the applicable plan/costs.
    Do not create a paid resource or change account-wide Access settings implicitly.
-2. Create a dedicated LAT D1 database, replace the zero-ID placeholder and apply
-   `migrations/0001_billing.sql` to that database only. Use a separate Worker/database,
+2. The dedicated LAT D1 database and migration are staged and remotely checked.
+   Use a separate Worker/database,
    secret and Access application for production. Review location/jurisdiction,
    backup/recovery and data retention/deletion requirements.
 3. Create an Access application/policy limited to approved pilot testers. Protect

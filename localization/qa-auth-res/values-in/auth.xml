@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="auth_title">Masuk untuk pengujian</string>
+    <string name="auth_detail">Lanjutkan di browser. Foto pakaian dan catatan perawatan tetap disimpan di perangkat ini.</string>
+    <string name="auth_sign_in">Masuk dengan Cloudflare</string>
+    <string name="auth_sign_out">Keluar di perangkat ini</string>
+    <string name="auth_unconfigured">Proses masuk untuk pengujian belum dikonfigurasi.</string>
+    <string name="auth_loading">Memeriksa proses masuk untuk pengujian…</string>
+    <string name="auth_signed_in">Sesi pengujian terverifikasi. Pembelian tetap tidak tersedia.</string>
+    <string name="auth_signed_out">Sudah keluar</string>
+    <string name="auth_failed">Proses masuk tidak dapat diverifikasi. Coba lagi.</string>
+    <string name="auth_sign_out_note">Sesi aplikasi akan dihapus. Browser mungkin tetap dalam keadaan masuk.</string>
+    <string name="auth_privacy_detail">Versi pengujian dapat menggunakan layanan Amazon dan proses masuk pengujian Cloudflare. Foto pakaian dan catatan perawatan tetap di perangkat ini. Proses masuk dapat mengirim informasi identitas dan sesi ke penyedia yang dikonfigurasi. Pembelian dan pengenalan otomatis tetap tidak tersedia.</string>
+</resources>

@@ -373,15 +373,19 @@ fun parseAmount(text: String, locale: Locale): BigDecimal {
         LaundryNotificationSettings()
         Choice(s(R.string.language), listOf("", "en", "fr"), prefs.getString("language", "") ?: "", { when(it) { "en" -> "English"; "fr" -> "Français"; else -> s(R.string.system_language) } }) { prefs.edit().putString("language", it).apply(); (context as? Activity)?.recreate() }
         Text(s(R.string.language_note))
-        Heading(s(R.string.privacy)); Text(s(R.string.privacy_detail))
+        Heading(s(R.string.privacy)); PrivacyDetailText()
         OutlinedButton(onClick = { SupportLinks.open(context, SupportLinks.PRIVACY) }) { Text(s(R.string.privacy_policy_link)) }
         OutlinedButton(onClick = { SupportLinks.open(context, SupportLinks.SUPPORT) }) { Text(s(R.string.support_project)) }
         OutlinedButton(onClick = { SupportLinks.open(context, SupportLinks.EMAIL_URI) }) { Text(s(R.string.support_email_link)) }
         Text(s(R.string.support_contact, SupportLinks.EMAIL))
         OutlinedButton(onClick = { val engine = tts; if (speechReady && engine != null && engine.setLanguage(locale) >= 0) engine.speak(speechText, TextToSpeech.QUEUE_FLUSH, null, "safety") else Toast.makeText(context, ttsUnavailable, Toast.LENGTH_LONG).show() }) { Text(s(R.string.speak)) }
         TextButton(onClick = { tts?.stop() }) { Text(s(R.string.stop_speaking)) }
+        TesterSignInPanel()
         PremiumPanel()
         TextButton(onClick = { delete = true }) { Text(s(R.string.delete_data)) }
     }
-    if (delete) AlertDialog(onDismissRequest = { delete = false }, text = { Text(s(R.string.delete_confirm)) }, dismissButton = { TextButton(onClick = { delete = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = { vm.deleteAll(); delete = false }) { Text(s(R.string.delete)) } })
+    if (delete) AlertDialog(onDismissRequest = { delete = false }, text = { Text(s(R.string.delete_confirm)) }, dismissButton = { TextButton(onClick = { delete = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = {
+        if (clearTesterSessions(context)) { vm.deleteAll(); delete = false }
+        else Toast.makeText(context, context.getString(R.string.operation_error), Toast.LENGTH_LONG).show()
+    }) { Text(s(R.string.delete)) } })
 }
