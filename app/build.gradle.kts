@@ -77,6 +77,12 @@ android {
         require(!storeCapture) { "Sandbox checks require isolated QA" }
         sourceSets.getByName("androidTest").java.srcDir("src/amazonSandboxAndroidTest/java")
     }
+    if (providers.gradleProperty("amazonLiveAuthTesting").orNull == "true") {
+        require(!storeCapture && !translationPreview && providers.gradleProperty("amazonSandboxTesting").orNull != "true") {
+            "Live identity checks require isolated QA without store captures or sandbox billing fixtures"
+        }
+        sourceSets.getByName("androidTest").java.srcDir("src/liveAuthAndroidTest/java")
+    }
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 dependencies {

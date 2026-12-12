@@ -1,0 +1,40 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 2,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 2,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "6b1b93ca492d1c6ee6accea71c0b137419739a4a0bea4196c9d484b2a492c04d",
+  "test_apk_sha256": "5fc6bbfc103947f03ecd70ecec56786a567e3f197492d651273672beecc98564",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 17.516,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.LiveAuthSetupTest",
+      "test": "configuredSignInIsAvailableWhilePurchaseRemainsDisabled",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LiveAuthSetupTest",
+      "test": "fireTlsSessionRejectsMissingAndInvalidSyntheticCredentials",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

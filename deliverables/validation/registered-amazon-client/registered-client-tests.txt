@@ -1,0 +1,51 @@
+
+> garmentiva-billing-worker@0.1.0 test
+> node --test test/*.test.js
+
+(node:20824) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ LWA identity requires exact audience and grants no Premium without reviewed binding (141.3262ms)
+✔ LWA rejects audience (4.4799ms)
+✔ LWA rejects issuer (3.7645ms)
+✔ LWA rejects expired (2.9083ms)
+✔ LWA rejects string expiry (3.3318ms)
+✔ LWA rejects unbounded expiry (3.0341ms)
+✔ LWA rejects subject (3.2685ms)
+✔ LWA rejects provider error (2.9274ms)
+✔ LWA transport errors, redirects, oversized bodies and forged bearer fail closed (7.8378ms)
+✔ LWA provider/configuration/production switch cannot bypass validation (4.9474ms)
+✔ LWA pre-provider pilot throttle stops calls even for otherwise valid tokens (4.1144ms)
+✔ reviewed LWA account still needs RVS verification before durable grant and acknowledgement (8.2832ms)
+✔ malformed JSON is rejected before spending provider work (2.5872ms)
+✔ HTTPS relay contains only fixed app link, localized text and no external content (3.5176ms)
+✔ HTTPS relay rejects duplicate, injected, unsolicited and open-redirect parameters (2.9096ms)
+✔ relay return/error copy covers 17 locales with RTL and reliable fallback (16.9508ms)
+(node:2028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified LAT grant, persistent pending outbox and idempotent client acknowledgement (89.1848ms)
+✔ rejects invalid issuer before RVS (17.6654ms)
+✔ rejects invalid audience before RVS (6.7299ms)
+✔ rejects invalid expiry before RVS (7.0473ms)
+✔ rejects invalid not-before before RVS (10.2756ms)
+✔ rejects invalid service identity before RVS (6.3108ms)
+✔ requires runtime Access context and cryptographically valid JWT (6.1276ms)
+✔ unbound account and client-selected customer cannot claim (6.7129ms)
+✔ receipt cannot move to a second reviewed account (14.2828ms)
+✔ revocation tombstone cancels outbox and survives delayed success (8.8491ms)
+✔ stale grants cannot authorize access or fulfilment (8.8882ms)
+✔ failed storage commit never grants access (6.8135ms)
+✔ binding removed during verification cannot receive a late grant (7.5226ms)
+✔ rate limit is persisted and bindings immutable (35.5456ms)
+✔ sandbox uses sandbox endpoint; production and LAT test markers isolated (7.2002ms)
+✔ transport errors are redacted and never grant (4.8454ms)
+✔ unconfigured Worker and oversized requests fail closed (4.5003ms)
+✔ authenticated session is separate from purchases and does not need an RVS secret (7.9465ms)
+✔ malformed dates, product identities and missing cancellation state fail closed (1.0387ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2202.9896

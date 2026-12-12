@@ -36,9 +36,9 @@ prepared settings must not be applied under the current cost constraint.
 
 The selected replacement is Login with Amazon, which Amazon documents as a free
 service. QA public-client PKCE and Worker audience-bound validation are implemented;
-registration and live Fire/provider validation remain pending. See
+the QA client is registered and the Free Worker is deployed. Successful Fire sign-in remains unvalidated. See
 [the free authentication implementation and handoff](FREE_AUTHENTICATION.md).
 No paid email/SMS service or Zero Trust activation is needed. Default QA is still
-unconfigured and the private Worker has no targets. Its identity does not prove
+unconfigured; an explicitly configured QA build can reach the deployed Worker. Its identity does not prove
 ownership of an Amazon IAP customer ID. Purchases, scanner recognition and LAT
 remain disabled/blocked.

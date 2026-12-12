@@ -47,6 +47,8 @@ jobs:
       - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:assembleQa :app:assembleQaAndroidTest :app:assembleStorePreview :app:lintDebug :app:lintQa :app:lintStorePreview --console=plain --max-workers=2
       - run: ./gradlew -PstoreCapture=true :app:assembleStorePreviewAndroidTest --console=plain --max-workers=2
       - run: ./gradlew -PtranslationPreview=true -PamazonSandboxTesting=true :app:assembleQa :app:assembleQaAndroidTest --console=plain --max-workers=2
+      - name: Compile configured QA identity checks without performing login
+        run: ./gradlew -PamazonLiveAuthTesting=true -PgarmentivaLatBaseUri=https://garmentiva-billing-lat.lanraybanks.workers.dev -PgarmentivaLwaClientId=amzn1.application-oa2-client.46e779fca46e4180bdaa07ec110a111f :app:assembleQa :app:assembleQaAndroidTest --console=plain --max-workers=2
       - run: python3 scripts/prepare_submission.py --check
       - name: Verify signing with a disposable CI key
         run: python3 scripts/test_signing_pipeline.py --sdk "$ANDROID_HOME" --ephemeral-ci

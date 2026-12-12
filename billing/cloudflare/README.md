@@ -7,11 +7,14 @@ Login with Amazon (LWA), with public-client PKCE in isolated Android QA. See
 
 ## Actual staging
 
-A dedicated EU D1 database is migrated and a private Worker version is uploaded.
-`workers_dev=false`, previews/observability disabled, no public target. LWA client
-ID is empty, RVS secret absent, and live authentication/RVS are unvalidated. The
-Amazon console needs sign-in before registration can be reviewed. No profile was
-created or associated. Purchases and unvalidated scanner recognition stay disabled.
+A dedicated EU D1 database is migrated. Worker version
+`8a486b5b-f82f-47f4-a8ef-c7dad80ec805` is deployed at
+`https://garmentiva-billing-lat.lanraybanks.workers.dev` with the saved dedicated
+Amazon QA public client. Previews/observability remain disabled. No secret was
+revealed; RVS secret is absent. Hosted negative checks, provider Cancel and Fire
+setup checks passed; successful authenticated sign-in/RVS remain unvalidated.
+Purchases and unvalidated scanner recognition stay disabled. See
+`../../docs/FREE_AUTHENTICATION.md` for current evidence and exact client settings.
 
 ## Identity and API boundary
 

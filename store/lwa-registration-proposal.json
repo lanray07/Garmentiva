@@ -1,5 +1,5 @@
 {
-  "status": "PROFILE_FORM_FILLED_AWAITING_CREATION_CONFIRMATION",
+  "status": "REGISTERED_QA_ONLY_CALLBACK_VERIFIED",
   "infrastructure_budget_usd": 0,
   "name": "Garmentiva QA",
   "description": "Isolated Garmentiva QA tester sign-in. No purchases or automatic recognition.",
@@ -16,11 +16,18 @@
   "public_client": true,
   "pkce": "S256",
   "client_secret_required": false,
-  "existing_profile_inventory": "LWA_OVERVIEW_REPORTS_NOT_SET_UP_YET",
-  "registration_action": "Review/reuse a suitable dedicated QA profile first; creating a persistent identity client requires owner review of these exact fields",
+  "existing_profile_inventory": "NO_LWA_SETUP_BEFORE_DEDICATED_QA_CREATION",
+  "registration_action": "Owner explicitly authorized save and continue; dedicated free QA profile and callback saved",
   "production_app_association_allowed": false,
   "paid_services_or_overages_allowed": false,
   "source": "https://developer.amazon.com/docs/login-with-amazon/authorization-code-grant.html",
   "console_signed_in": true,
-  "profile_save_clicked": false
+  "profile_save_clicked": true,
+  "public_client_id": "amzn1.application-oa2-client.46e779fca46e4180bdaa07ec110a111f",
+  "security_profile_id": "amzn1.application.e895bb10d08e44df948fcee5f11580cd",
+  "callback_settings_saved": true,
+  "callback_readback_verified": true,
+  "client_secret_revealed": false,
+  "successful_user_sign_in_tested": false,
+  "provider_cancel_flow_verified": true
 }

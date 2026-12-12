@@ -3,22 +3,25 @@
 The owner requires only free services. The Zero Trust checkout was exited without
 activation or payment/overage authorization and will not be resumed. The selected
 free alternative is **Login with Amazon**, documented in `FREE_AUTHENTICATION.md`.
-No replacement provider client has been registered yet: the signed-in Amazon
-console has a prepared QA profile form awaiting creation confirmation. Local source validation does not certify live authentication or LAT.
+The dedicated Amazon QA client and callback are saved. Successful authenticated
+Fire sign-in and live RVS remain unvalidated; LAT remains blocked.
 
 ## Actual hosted state
 
-- Existing account observed on Workers Free. No upgrade or payment was made.
-- Dedicated D1 `garmentiva-billing-lat`, ID `6e0edf3b-44d9-46bd-9dba-942f55520503`,
-  EU jurisdiction / EEUR. Migration 0001 is already applied.
-- Worker `garmentiva-billing-lat`, version `31e3e944-d017-4d13-b6e8-1727696ef73e`,
-  uploaded with **No targets deployed**. workers.dev and previews stay disabled.
-- Provider is now `amazon-lwa`, LAT only. `LWA_CLIENT_ID` is empty. The public origin
-  is reserved in configuration but no public endpoint is enabled. RVS secret is
-  absent. Access is inactive and is not needed for the selected free design.
-- Public callback registration and owner-console handoff are prepared in
-  `store/lwa-registration-proposal.json`. No profile/client was created and no
-  expanded CLI billing/Access scopes were requested.
+- Existing account observed on Workers Free. No upgrade, payment or overage authorization.
+- Dedicated EU D1 `garmentiva-billing-lat`, ID `6e0edf3b-44d9-46bd-9dba-942f55520503`,
+  EEUR; migration 0001 applied.
+- Worker version `8a486b5b-f82f-47f4-a8ef-c7dad80ec805` is deployed at
+  `https://garmentiva-billing-lat.lanraybanks.workers.dev`.
+- `amazon-lwa` is LAT-only. Public client and exact HTTPS callback match the saved
+  QA profile. Previews/observability remain disabled. No client secret was revealed.
+- Access is inactive and unnecessary for this flow; RVS secret remains absent.
+- Six real HTTPS rejection/callback checks, actual Amazon desktop Cancel return,
+  and two physical Fire configuration/TLS checks passed. These obtained no token
+  and granted no entitlement. D1 aggregate readback: zero customer bindings and
+  verified grants; one anonymous pre-auth limiter record.
+- Registration metadata: `store/lwa-registration-proposal.json`. Actual evidence:
+  `deliverables/validation/registered-amazon-client`.
 
 ## Mobile and billing boundaries
 

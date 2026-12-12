@@ -1,0 +1,16 @@
+{
+  "scope": "Actual registered LWA authorization/cancellation in signed-in desktop browser; not successful user sign-in or Fire end-to-end validation",
+  "registered_client_recognized": true,
+  "consent_page_displayed": true,
+  "requested_scope": "profile:user_id",
+  "pkce_method": "S256",
+  "cancel_clicked": true,
+  "allow_clicked": false,
+  "callback_error": "access_denied",
+  "state_preserved": true,
+  "fixed_qa_app_return_link_verified": true,
+  "callback_layout_visually_checked": true,
+  "verifier_discarded_before_test": true,
+  "token_exchange_performed": false,
+  "access_token_obtained": false
+}

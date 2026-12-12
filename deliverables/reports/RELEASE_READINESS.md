@@ -234,3 +234,29 @@ no charge or publication occurred. The copy explicitly states that real Premium
 delivery/live verification are unvalidated and purchases/recognition remain off.
 Final commercial benefit copy/review and authorized test publication remain gates.
 See validation/amazon-client-registration and store/amazon-iap-test-draft.json.
+
+
+## 12 December — saved free Amazon QA registration and hosted setup checks
+
+The owner authorized Save. Amazon confirmed the dedicated Garmentiva QA profile;
+public client and exact origin/HTTPS callback were saved and read back. No client
+secret was revealed. Worker version 8a486b5b-f82f-47f4-a8ef-c7dad80ec805 is deployed
+on existing Workers Free. No paid plan, payment method or overage authorization.
+Earlier entries describing an unsaved profile/private Worker are historical.
+
+Configured QA assembly succeeded. Two setup cases passed on physical Fire
+KFTRWI/API28: real TLS rejects missing/invalid synthetic credentials, and sign-in
+is enabled with purchases disabled. Six hosted negative/callback checks passed.
+Actual Amazon desktop consent recognized the client; Cancel returned access_denied
+with matching state through the fixed Worker/app callback. No token was obtained.
+Worker regression tests: 35 passed; deployment dry-run passed. Supplemental evidence
+and configured APK hashes: validation/registered-amazon-client. Historical primary
+and prior authentication artifacts are preserved.
+
+Successful owner Fire sign-in remains a manual gate: Garmentiva QA → More → Sign
+in with Amazon, authenticate/allow, then Return to Garmentiva. The optional
+existing-session observer is prepared but has not run. Restart/expiry/account
+switching, Free CPU/quota checks, independent customer binding, RVS secret/live
+receipts, authenticated Android delivery/fulfilment, privacy retention/deletion,
+reviewed translations, signing and authorized LAT distribution remain open.
+Purchases and unvalidated scanner recognition remain disabled; LAT is not ready.

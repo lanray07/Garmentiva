@@ -15,9 +15,10 @@ No API keys, credentials, Google Play Services, network access or billing setup 
 
 The separate QA variant contains optional free Login with Amazon sign-in using
 AppAuth PKCE and server-side audience validation on Workers/D1 Free. Both public
-host/client properties default empty; live registration and Fire/provider testing
-remain pending confirmation of the prepared QA profile and actual provider testing. The Worker is staged without targets,
-so it is not a public verifier. No paid service or overage authorization is used.
+host/client properties default empty. The owner-approved QA client is now registered
+and the Worker is deployed on the existing Free plan. Hosted rejection/callback
+checks and two configured Fire setup checks passed; successful Fire sign-in is
+still unvalidated. No paid service or overage authorization is used.
 See [free authentication and its handoff](docs/FREE_AUTHENTICATION.md) and the
 [free-only constraint](docs/FREE_ONLY_HOSTING.md). Normal release stays offline;
 purchases and unvalidated automatic recognition remain unavailable.

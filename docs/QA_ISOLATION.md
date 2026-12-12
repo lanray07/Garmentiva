@@ -22,3 +22,33 @@ packaged normally; the other 15 machine drafts join the existing draft resources
 only with `-PtranslationPreview=true`. The sign-in test source set is excluded from
 store-preview instrumentation. No AppAuth dependency, sign-in panel or network
 permission is added to debug/release/store-preview. See `FREE_AUTHENTICATION.md`.
+
+## Registered Amazon QA checks
+
+The optional `-PamazonLiveAuthTesting=true` source set requires the public QA host
+and registered client properties in `.env.example`. It cannot be combined with
+translationPreview, storeCapture or amazonSandboxTesting. Compile with
+`:app:assembleQa :app:assembleQaAndroidTest`; this never performs a login.
+
+Run only the explicit setup filter before owner sign-in:
+
+```powershell
+python scripts/run_device_validation.py --serial G001KT0620330AWU --class-filter com.garmentiva.app.LiveAuthSetupTest --expected-tests 2 --name registered-client-setup
+```
+
+Both cases passed on physical Fire. They preserve settings, refuse to clear an
+existing auth session, reject absent/synthetic credentials over real TLS, and check
+that sign-in is enabled while Buy stays disabled. No token is acquired.
+
+After the owner completes real Amazon sign-in on that QA device, run:
+
+```powershell
+python scripts/run_device_validation.py --serial G001KT0620330AWU --class-filter com.garmentiva.app.LiveAuthExistingSessionTest --expected-tests 1 --name registered-client-session
+```
+
+The second command is pending; it observes the encrypted session through the
+app's own controller and real Worker without exporting credentials. Do not run
+all default cases against configured QA: default configuration tests intentionally
+expect empty host/client values. Preserve the configured APK separately before
+rebuilding other variants. This QA APK must not be uploaded as a production/LAT
+candidate. No user sign-in, purchase, entitlement or fulfilment is simulated.

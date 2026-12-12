@@ -1,0 +1,54 @@
+{
+  "scope": "Actual hosted negative/synthetic callback probes; not successful sign-in or RVS evidence",
+  "results": [
+    {
+      "name": "session without bearer",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "no_store": true,
+      "grants_access": false
+    },
+    {
+      "name": "malformed body",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "no_store": true,
+      "grants_access": false
+    },
+    {
+      "name": "invalid synthetic bearer",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "no_store": true,
+      "grants_access": false
+    },
+    {
+      "name": "entitlement without bearer",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "no_store": true,
+      "grants_access": false
+    },
+    {
+      "name": "fixed callback",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "no_store": true,
+      "grants_access": false
+    },
+    {
+      "name": "foreign callback destination",
+      "status": 400,
+      "expected": 400,
+      "pass": true,
+      "no_store": true,
+      "grants_access": false
+    }
+  ],
+  "pass": true
+}

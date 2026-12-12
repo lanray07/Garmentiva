@@ -29,14 +29,15 @@ leave the server outbox pending for an idempotent retry.
   receipt alone is not evidence that the paid functionality was provided.
 - Honor the owner's free-only infrastructure constraint in `FREE_ONLY_HOSTING.md`.
   Zero Trust billing activation/overages are declined. Do not resume that checkout
-  or weaken authentication; Login with Amazon source is implemented but registration/live validation remain required.
+  or weaken authentication; the QA Amazon client is registered; successful Fire sign-in still requires validation.
 - Use the owner's selected **Cloudflare Workers + D1** backend. The local Worker,
   migration and signed-token/SQL tests are in `billing/cloudflare`.
   The selected free identity provider is Login with Amazon. QA PKCE and Worker
-  token-info audience validation are implemented; the signed-in Amazon console has a prepared QA profile form
-  awaiting confirmation to create persistent OAuth credentials. No route/client/RVS secret is
-  configured. Public consumer account management remains incomplete. See
-  `docs/FREE_AUTHENTICATION.md` and `billing/cloudflare/README.md`.
+  token-info audience validation are implemented. The dedicated QA profile and
+  exact callback are saved; the Free Worker is deployed. Hosted rejection checks,
+  actual desktop Cancel return and two Fire setup checks passed. Successful
+  authenticated Fire sign-in and RVS remain unvalidated. Public consumer account
+  management remains incomplete. See `FREE_AUTHENTICATION.md`.
 - Configure the RVS secret in server secret storage, with outbound URL logging
   disabled/redacted. Never put it in Android or paste it into chat.
 - Establish independently reviewed Amazon customer bindings. There is no public
@@ -51,7 +52,8 @@ leave the server outbox pending for an idempotent retry.
   delivery. Keep purchase UI disabled until these pass with actual RVS receipts.
 - Finish truthful unpublished IAP descriptions/icons and submit the IAP to the
   required test state only after owner authorization. Its last observed status
-  was Incomplete; this document is not a fresh console check.
+  was Ready to Submit after English/French descriptions and original icons were
+  saved and reloaded. Submit IAP has not been clicked.
 - Approve/secure the signing identity and build a separate LAT candidate with the
   correct registered app identity. Do not upload the QA/preview application IDs.
 - Review SDK, sign-in, receipt/backend privacy disclosures, retention and deletion.

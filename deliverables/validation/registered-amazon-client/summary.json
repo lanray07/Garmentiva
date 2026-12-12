@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "submission_ready": false,
+  "worker_version": "8a486b5b-f82f-47f4-a8ef-c7dad80ec805",
+  "public_client_id": "amzn1.application-oa2-client.46e779fca46e4180bdaa07ec110a111f",
+  "client_secret_revealed": false,
+  "fire_setup_tests": 2,
+  "fire_setup_passed": true,
+  "successful_owner_sign_in": false,
+  "existing_session_observer_run": false,
+  "rvs_secret_configured": false,
+  "purchases_enabled": false,
+  "recognition_enabled": false,
+  "paid_service_or_overage_authorized": false,
+  "apk_sha256": {
+    "app-qa.apk": "6b1b93ca492d1c6ee6accea71c0b137419739a4a0bea4196c9d484b2a492c04d",
+    "app-qa-androidTest.apk": "5fc6bbfc103947f03ecd70ecec56786a567e3f197492d651273672beecc98564"
+  }
+}

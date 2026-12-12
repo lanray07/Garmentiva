@@ -20,13 +20,13 @@ scanner recognition stays disabled and the additional 15 locales remain QA-only.
 
 On 12 December 2026 the owner selected Cloudflare instead of the earlier proposed
 Supabase setup. `billing/cloudflare` contains the Workers API, D1 migration and
-private Access pilot setup. The dedicated D1 database and private Worker are now
-staged without public targets. QA sign-in source exists; live Access activation,
-mobile/provider validation, verified customer linking and actual delivery remain
-open. The owner now requires free-only hosting: the checkout was exited and
-payment/overage authorization is declined. Free Login with Amazon source is now implemented; registration and live validation
-remain required. See `FREE_AUTHENTICATION.md`. See `FREE_ONLY_HOSTING.md`. The current hosted state is in
-`CLOUDFLARE_HOSTING.md`.
+the archived Access pilot setup. The dedicated EU D1 and Free Worker are now
+publicly deployed for isolated Amazon QA identity checks. The owner-approved QA
+client/callback are saved; hosted negative checks, provider Cancel and Fire setup
+checks passed. Successful Fire sign-in, verified customer linking and actual
+Premium delivery remain open. Access activation and payment/overage authorization
+are declined. See `FREE_AUTHENTICATION.md`, `FREE_ONLY_HOSTING.md` and
+`CLOUDFLARE_HOSTING.md`. Purchases and unvalidated recognition remain disabled.
 
 ## Signing-candidate handoff
 

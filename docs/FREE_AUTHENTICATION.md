@@ -41,34 +41,37 @@ explicit sign-in. This implementation requests only `profile:user_id`.
   server provider setting and never acts as a fallback. No Access activation is
   needed. Production and store-preview still exclude authentication and AppAuth.
 
-## Actual staging and registration handoff
+## Registered QA client and deployed pilot
 
-Worker version `31e3e944-d017-4d13-b6e8-1727696ef73e` is uploaded with **no targets**.
-The LWA client remains empty, making APIs/callback unavailable. D1 is unchanged.
-The account subdomain was read through the authenticated Cloudflare API; no new
-subdomain or paid domain was registered.
+The owner authorized saving the dedicated **Garmentiva QA** profile on 12 December
+2026. Amazon confirmed creation. Exact Web Settings were saved and read back:
 
-Prepared registration fields are in `store/lwa-registration-proposal.json`:
-
-- Name: Garmentiva QA
-- Consent privacy notice: the repository's current `docs/PRIVACY_POLICY.md` URL
+- Public client ID: `amzn1.application-oa2-client.46e779fca46e4180bdaa07ec110a111f`
+- Profile ID: `amzn1.application.e895bb10d08e44df948fcee5f11580cd`
 - Allowed origin: `https://garmentiva-billing-lat.lanraybanks.workers.dev`
 - Allowed return URL: `https://garmentiva-billing-lat.lanraybanks.workers.dev/oauth/amazon/callback`
+- Consent name: Garmentiva QA; repository privacy policy and original app icon.
 
-The signed-in Amazon Developer Console reports no Login with Amazon setup yet.
-The dedicated QA profile form is filled with these fields and remains unsaved
-while confirmation to create persistent OAuth credentials is pending. No new
-profile/client was created, enabled or associated.
-Reuse a suitable dedicated QA profile if one already exists. Review the exact
-consent details before creating persistent identity credentials. Do not copy a
-client secret: this flow uses only the public client ID.
+No client secret was revealed or used. Worker version
+`8a486b5b-f82f-47f4-a8ef-c7dad80ec805` is deployed at that HTTPS origin on the
+existing Free plan. Previews and observability remain off; RVS secret is absent.
+QA and Worker use the same public client. Default Android builds still use empty
+host/client values; normal release has no authentication implementation.
 
-After registration, configure the same client ID on Worker and QA. Enable a route
-only for the reviewed pilot, with normal quotas and no paid fallback. Execute
-actual sign-in/cancel, HTTPS-to-app browser return, wrong/replayed/expired callback,
-process restart, expiry/re-authentication, offline/quota behavior, account switching
-and logout/deletion on Fire. Local tests do not establish these live flows or
-performance within the Free plan's CPU allowance.
+Six real HTTPS negative/callback checks passed. Amazon recognized this client in
+the desktop consent flow; Cancel preserved state and returned `access_denied`
+through the Worker to the fixed QA app link. No token was obtained. Two checks
+passed on physical Fire KFTRWI/API28: TLS rejects missing/invalid synthetic
+credentials, and the configured sign-in control is enabled while Buy is disabled.
+Evidence: `deliverables/validation/registered-amazon-client`.
+
+Successful owner sign-in on Fire is still required. Open **Garmentiva QA → More →
+Sign in with Amazon**, authenticate/allow in Silk, then choose **Return to
+Garmentiva**. Do not paste credentials or tokens into chat. After successful return,
+run the existing-session observer described in `QA_ISOLATION.md`. Also validate
+restart, expiry/re-authentication, account switching, logout/deletion, replay and
+Free CPU/quota behavior. Desktop cancellation and negative tests do not prove
+these journeys. No paid fallback is authorized.
 
 ## Remaining billing/LAT gates
 

@@ -1,0 +1,11 @@
+{
+  "normalization": "CRLF to LF",
+  "sources": {
+    ".github/workflows/android.yml": "9a54622c1f8dc567ea312af0faada6293116b41f6dd725a1cc65d75a02c97d89",
+    "app/build.gradle.kts": "dbaeb4f68323943c29b0c81bdbac4ab5e51f9aad63bc8c26aae9c0a52a66ceaf",
+    "app/src/liveAuthAndroidTest/java/com/garmentiva/app/LiveAuthSetupTest.kt": "b0dca8d7340f56210ad0a2a042966b815caac47890b3513fb90e1bd228772387",
+    "billing/cloudflare/wrangler.toml": "bf17bc4e0b000c39cdcbfb76f45f9642b7b04c6e5e819e103cdae924e627fb78",
+    "billing/cloudflare/src/worker.js": "8835f4213ca99d96ae80168d6393e746b0cb491288a252c187e5e46ad143f17e",
+    "billing/cloudflare/src/lwa.js": "ad86e0108b26aa37979ec0f8df288a6ead82393e9a05bfb69cb8f1cc95c47bbc"
+  }
+}
