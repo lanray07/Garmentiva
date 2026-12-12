@@ -1,0 +1,23 @@
+{
+  "scope": "Installed-provider probe and optional English offline TTS-to-file only",
+  "microphone_requested": false,
+  "speaker_playback_tested": false,
+  "tts_synthesized": true,
+  "human_voice_review": false,
+  "provider_network_activity_measured": false,
+  "raw_audio_published": false,
+  "recognition_provider_count": 0,
+  "speech_recognition_tested": false,
+  "default_engine": "com.ivona.tts.oem",
+  "installed_offline_english_voices": 1,
+  "selected_voice_locale": "en-GB-x-lvariant-amy",
+  "selected_voice_requires_network": false,
+  "source_key": "stain_do_not_mix",
+  "source_text_sha256": "252d246a12be4c8c5b13703c7b56ede3daee9688822e7bd5188659ef5bc9394c",
+  "outcome": "OFFLINE_ENGLISH_WAVE_COMPLETED",
+  "audio_file": "qa-voice-f68c19ce-fdb4-4538-99c2-12f176759c9f.wav",
+  "audio_bytes": 280152,
+  "audio_data_bytes": 280108,
+  "non_silent_audio_data": true,
+  "audio_sha256": "abaad7b5d8fa623e9b7b2c60ff4050c013b500ba9c9b561d8e0801a6e7142940"
+}

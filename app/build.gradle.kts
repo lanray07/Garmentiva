@@ -65,6 +65,10 @@ android {
     testBuildType = if (storeCapture) "storePreview" else "qa"
     if (!storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/testerSignInAndroidTest/java")
     if (storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/storeCaptureAndroidTest/java")
+    if (providers.gradleProperty("voiceValidation").orNull == "true") {
+        require(!storeCapture) { "Voice capability probes require isolated QA" }
+        sourceSets.getByName("androidTest").java.srcDir("src/voiceValidationAndroidTest/java")
+    }
     val translationPreview = providers.gradleProperty("translationPreview").orNull == "true"
     if (translationPreview) {
         require(!storeCapture) { "Translation drafts must not enter store captures" }

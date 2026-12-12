@@ -1,0 +1,34 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "emulator-5562",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 1,
+  "device": {
+    "ro.product.model": "Android SDK built for x86_64",
+    "ro.build.version.sdk": "36",
+    "ro.build.fingerprint": "Android/sdk_phone64_x86_64/emu64x:16/BE2A.250530.026.D1/13818094:userdebug/test-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 1,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "365ec719ee945402ea290389b3ebb48a38f2c0ecd5b5fe0e061e8bfd5676142b",
+  "test_apk_sha256": "995f8f3eec336ef233b01db24ed055bf9ddc789f68dd9a4bc6de548523d7b910",
+  "animation_scales": {
+    "window_animation_scale": "0",
+    "transition_animation_scale": "0",
+    "animator_duration_scale": "0"
+  },
+  "elapsed_seconds": 6.187,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.VoiceCapabilityTest",
+      "test": "measureInstalledProvidersAndSynthesizeOnlyInstalledOfflineEnglishVoice",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

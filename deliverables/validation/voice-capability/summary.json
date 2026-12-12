@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-12",
+  "distinct_probe_cases": 1,
+  "device_executions": 2,
+  "probe_failures": 0,
+  "fire_offline_english_synthesis": true,
+  "fire_delegated_recognition_handlers": 0,
+  "emulator_tts_available": false,
+  "human_voice_review": false,
+  "microphone_or_speaker_tested": false,
+  "raw_audio_published": false,
+  "all_17_locale_voice_certification": false,
+  "submission_ready": false,
+  "source_sha256": "854e2b33436c8b9b54692cf8c0eabf8e08408cd3051f43535d6c6420cb31948d"
+}

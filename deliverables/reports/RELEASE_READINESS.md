@@ -14,7 +14,7 @@ checks report controls across 15 additional locales. QA/release lint reports zer
 errors and 130/123 warnings. A real document-picker export saved 14 garment rows
 with financial fields omitted; the observation identifies its earlier APK hash.
 See `../validation/local-reports/summary.json` and `../../docs/LOCAL_REPORTS.md`.
-These checks do not certify all commercial features or translation meaning.
+These checks do not certify all commercial features or translation meaning. One additional opt-in capability case passed on each device: the physical Fire produced an offline English WAV, while the AOSP emulator reported TTS initialization unavailable. Both reported zero delegated recognition handlers. No microphone, speaker, human voice or 17-language speech certification follows. See `../../docs/VOICE_VALIDATION.md`.
 
 A free Cloudflare LAT backend and isolated QA authentication exist; local
 commercial identity contracts have 47 passing synthetic Worker cases. Production

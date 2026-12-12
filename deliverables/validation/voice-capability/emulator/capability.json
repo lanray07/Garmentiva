@@ -1,0 +1,12 @@
+{
+  "scope": "Installed-provider probe and optional English offline TTS-to-file only",
+  "microphone_requested": false,
+  "speaker_playback_tested": false,
+  "tts_synthesized": false,
+  "human_voice_review": false,
+  "provider_network_activity_measured": false,
+  "raw_audio_published": false,
+  "recognition_provider_count": 0,
+  "speech_recognition_tested": false,
+  "outcome": "INITIALIZATION_UNAVAILABLE"
+}
