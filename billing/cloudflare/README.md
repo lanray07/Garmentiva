@@ -21,7 +21,7 @@ Purchases and unvalidated scanner recognition stay disabled. See
 
 ## Identity and API boundary
 
-`AUTH_PROVIDER=amazon-lwa` requires LAT mode, an exact configured public client ID,
+The active `AUTH_PROVIDER=amazon-lwa` QA deployment requires LAT mode, an exact configured public client ID,
 a pinned Worker origin and D1. Every authenticated request validates its opaque
 bearer with Amazon's HTTPS token-info endpoint, checking issuer, exact audience,
 subject and remaining expiry. No redirect, stale cached identity or client-chosen
@@ -98,6 +98,17 @@ only. The active version includes the previous code plus that secret binding.
 No actual LAT/RVS receipt, Premium benefit or fulfilment has passed. Purchases and
 unvalidated recognition stay off. See `AUTHENTICATED_RECEIPT_TRANSPORT.md` in docs
 and `deliverables/validation/authenticated-receipt-transport` from repository root.
+
+## Inactive commercial identity preparation
+
+The local verifier also supports explicitly configured commercial LAT/production
+contracts with a distinct public client, fixed main-package callback and pinned
+environment/host. 47 synthetic backend tests and a bundle check pass. The example
+production configuration is inactive and has unusable placeholders. It has not
+been deployed; the active LAT Worker/version above is unchanged. No production
+resource, credential transfer, binding, purchase or benefit has been created.
+See `docs/PRODUCTION_AUTHENTICATION.md` and the validation packet under
+`deliverables/validation/commercial-auth-preparation` from repository root.
 
 ## Pending outbox recovery follow-up
 

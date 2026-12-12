@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "owner_selected_goal": "FULL_COMMERCIAL_RELEASE_AFTER_ALL_REQUIREMENTS_PASS",
+  "reduced_free_manual_care_release_selected": false,
+  "lat_is_validation_only": true,
+  "designated_human_reviewer": "O. Bankole",
+  "human_safety_review_approval_received": false,
+  "safety_review_handoff": "localization/SAFETY_REVIEW_HANDOFF.md",
+  "paid_services_or_overages_authorized": false,
+  "unvalidated_recognition_enabled": false,
+  "submission_ready": false,
+  "submitted": false
+}

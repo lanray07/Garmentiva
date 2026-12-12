@@ -1,0 +1,63 @@
+
+> garmentiva-billing-worker@0.1.0 test
+> node --test test/*.test.js
+
+(node:12284) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ LWA identity requires exact audience and grants no Premium without reviewed binding (97.9879ms)
+✔ default runtime transport preserves the global fetch receiver (6.7206ms)
+✔ client account handle is stable, issuer-bound and changes with authenticated owner (11.995ms)
+✔ LWA rejects audience (4.8003ms)
+✔ LWA rejects issuer (4.9362ms)
+✔ LWA rejects expired (3.8577ms)
+✔ LWA rejects string expiry (3.6071ms)
+✔ LWA rejects unbounded expiry (3.7448ms)
+✔ LWA rejects subject (4.2869ms)
+✔ LWA rejects provider error (4.5784ms)
+✔ LWA transport errors, redirects, oversized bodies and forged bearer fail closed (8.0402ms)
+✔ provider outage is retryable without leaking response bodies or credential URLs (6.8694ms)
+✔ LWA provider/configuration/production switch cannot bypass validation (7.8395ms)
+✔ production LWA requires distinct client, explicit activation and matching host (26.2215ms)
+✔ LWA rejects a request on a foreign host before identity-provider work (3.3883ms)
+✔ production LWA cannot grant from LAT or App Tester receipt markers (19.8907ms)
+✔ commercial LAT uses main package callback while retaining strict LAT receipt rules (12.1156ms)
+✔ LWA pre-provider pilot throttle stops calls even for otherwise valid tokens (7.5933ms)
+✔ reviewed LWA account still needs RVS verification before durable grant and acknowledgement (18.5734ms)
+✔ malformed JSON is rejected before spending provider work (3.9147ms)
+✔ HTTPS relay contains only fixed app link, localized text and no external content (4.5511ms)
+✔ HTTPS relay rejects duplicate, injected, unsolicited and open-redirect parameters (4.6701ms)
+✔ relay return/error copy covers 17 locales with RTL and reliable fallback (18.1678ms)
+(node:13016) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified LAT grant, persistent pending outbox and idempotent client acknowledgement (129.6089ms)
+✔ rejects invalid issuer before RVS (14.2629ms)
+✔ rejects invalid audience before RVS (10.474ms)
+✔ rejects invalid expiry before RVS (11.3289ms)
+✔ rejects invalid not-before before RVS (11.5965ms)
+✔ rejects invalid service identity before RVS (9.3486ms)
+✔ requires runtime Access context and cryptographically valid JWT (10.2391ms)
+✔ unbound account and client-selected customer cannot claim (12.8798ms)
+✔ receipt cannot move to a second reviewed account (20.2557ms)
+✔ revocation tombstone cancels outbox and survives delayed success (15.7932ms)
+✔ stale grants cannot authorize access or fulfilment (17.3867ms)
+✔ outbox recovery is bounded, ordered and isolated by account and cursor (25.5866ms)
+✔ outbox rejects malformed cursors and hides revoked or acknowledged work (27.6358ms)
+✔ maximum escaped identifiers fit the bounded outbox response budget (9.0748ms)
+✔ corrupt outbox identifiers fail without exporting malformed recovery work (7.0159ms)
+✔ outbox enforces its encoded byte budget for unusual stored Unicode (9.3307ms)
+✔ failed storage commit never grants access (8.978ms)
+✔ binding removed during verification cannot receive a late grant (7.1295ms)
+✔ rate limit is persisted and bindings immutable (53.4461ms)
+✔ sandbox uses sandbox endpoint; production and LAT test markers isolated (11.8163ms)
+✔ transport errors are redacted and never grant (7.8054ms)
+✔ unconfigured Worker and oversized requests fail closed (6.7058ms)
+✔ authenticated session is separate from purchases and does not need an RVS secret (7.995ms)
+✔ malformed dates, product identities and missing cancellation state fail closed (0.3791ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 957.6022

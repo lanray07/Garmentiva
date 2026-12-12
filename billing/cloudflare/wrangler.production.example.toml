@@ -1,0 +1,31 @@
+# Inactive preparation template. Do not deploy with placeholders or enable auth
+# until the production public client, candidate, privacy and key custody are reviewed.
+name = "garmentiva-billing"
+account_id = "97dc8a0148e05bf06f5a68b99618001a"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+BILLING_ENVIRONMENT = "production"
+AUTH_PROVIDER = "amazon-lwa"
+APP_VARIANT = "commercial"
+PRODUCTION_AUTH_READY = "false"
+LWA_CLIENT_ID = ""
+LWA_QA_CLIENT_ID = "amzn1.application-oa2-client.46e779fca46e4180bdaa07ec110a111f"
+PUBLIC_ORIGIN = "https://garmentiva-billing.lanraybanks.workers.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "garmentiva-billing-production"
+database_id = "REQUIRES_APPROVED_PRODUCTION_DATABASE"
+jurisdiction = "eu"
+migrations_dir = "migrations"
+
+# RVS_SECRET is server-only secret storage. No value belongs in this file.
+# Its existing approval covers the LAT Worker only; no production credential
+# transfer, resource creation, paid plan or overage is performed by this template.

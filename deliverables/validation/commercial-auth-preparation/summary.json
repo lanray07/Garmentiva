@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-12",
+  "submission_ready": false,
+  "scope": "Local commercial LWA identity/callback/receipt-environment contracts; no activation",
+  "backend_tests": 47,
+  "backend_failures": 0,
+  "bundle_check_passed": true,
+  "production_deployed": false,
+  "production_client_registered": false,
+  "production_secret_transferred": false,
+  "real_customer_binding_created": false,
+  "valid_live_receipt_verified": false,
+  "purchases_enabled": false,
+  "unvalidated_recognition_enabled": false,
+  "paid_plan_or_overage_authorized": false,
+  "active_lat_worker_version_unchanged": "ce2cdf62-d7d6-4024-95fd-586995908930",
+  "source_lf_sha256": {
+    "billing/cloudflare/src/lwa.js": "ad462e118e4def4e568289e462d0b2ba57404a78da9f6e2187c5db15519a6414",
+    "billing/cloudflare/src/worker.js": "96aa541f9d26df19695eb0aac1ee17d4688a09e67a0cc9406f794d6d64850a59",
+    "billing/cloudflare/test/lwa.test.js": "7734da2fc52873f0070708442e5de9d36f03b62531efdc0796209384096c8c77",
+    "billing/cloudflare/wrangler.production.example.toml": "47b26c2acb7a26cf926b3c18330e9e6440e203abc4f9c33adaf22cb27c5085a0"
+  }
+}

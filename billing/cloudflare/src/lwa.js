@@ -1,7 +1,10 @@
 import { limitedJson } from './http.js';
 
 const CLIENT = /^amzn1\.(?:application-oa2-client|o2-client|oa2-client)\.[A-Za-z0-9_-]{1,64}$/;
-const ORIGIN = /^https:\/\/garmentiva-billing-lat\.[a-z0-9-]+\.workers\.dev$/;
+const ORIGINS = {
+  lat: /^https:\/\/garmentiva-billing-lat\.[a-z0-9-]+\.workers\.dev$/,
+  production: /^https:\/\/garmentiva-billing\.[a-z0-9-]+\.workers\.dev$/,
+};
 const SUBJECT = /^amzn1\.account\.[A-Za-z0-9_-]{1,200}$/;
 
 export class LwaIdentityError extends Error {
@@ -9,8 +12,18 @@ export class LwaIdentityError extends Error {
 }
 
 export function lwaConfiguration(env) {
-  if (env.BILLING_ENVIRONMENT !== 'lat' || !CLIENT.test(env.LWA_CLIENT_ID ?? '') ||
-      !ORIGIN.test(env.PUBLIC_ORIGIN ?? '') || !env.DB) throw new Error('Unconfigured LAT identity');
+  const origin = ORIGINS[env.BILLING_ENVIRONMENT];
+  if (!origin || !CLIENT.test(env.LWA_CLIENT_ID ?? '') ||
+      !origin.test(env.PUBLIC_ORIGIN ?? '') || !env.DB) throw new Error('Unconfigured identity');
+  const variant = env.APP_VARIANT ?? 'qa';
+  if (!['qa', 'commercial'].includes(variant) || (env.BILLING_ENVIRONMENT === 'production' && variant !== 'commercial'))
+    throw new Error('Application variant not configured');
+  // A commercial LAT candidate uses the main app callback but LAT receipt rules.
+  // Production activation needs a separate reviewed public client and host.
+  // Changing only the environment can never promote the QA identity to production.
+  if (variant === 'commercial' && (env.PRODUCTION_AUTH_READY !== 'true' ||
+      !CLIENT.test(env.LWA_QA_CLIENT_ID ?? '') || env.LWA_CLIENT_ID === env.LWA_QA_CLIENT_ID))
+    throw new Error('Production identity not configured separately');
 }
 
 /** No cached identity or client-selected subject. Provider is pinned by server config. */
@@ -22,8 +35,8 @@ export async function lwaIdentity(request, env, now, transport) {
   const limits = await db.batch([
     db.prepare(`INSERT INTO request_limits VALUES (?,?,?,1) ON CONFLICT(environment,account) DO UPDATE SET
       count=CASE WHEN request_limits.bucket=excluded.bucket THEN request_limits.count+1 ELSE 1 END,
-      bucket=excluded.bucket`).bind('lat', '$lwa-preauth', Math.floor(now / 3_600_000)),
-    db.prepare('SELECT count FROM request_limits WHERE environment=? AND account=?').bind('lat', '$lwa-preauth'),
+      bucket=excluded.bucket`).bind(env.BILLING_ENVIRONMENT, '$lwa-preauth', Math.floor(now / 3_600_000)),
+    db.prepare('SELECT count FROM request_limits WHERE environment=? AND account=?').bind(env.BILLING_ENVIRONMENT, '$lwa-preauth'),
   ]);
   if (limits[1].results[0].count > 300) throw new Error('Pilot authentication limit');
   // Amazon documents this endpoint with the bearer in the URL. Never log URLs/errors.
@@ -94,7 +107,8 @@ export function amazonCallback(request, env) {
   if (!/^[A-Za-z0-9_-]{16,256}$/.test(state) || (!!code === !!error) ||
       (code !== null && !/^[A-Za-z0-9._~+/-]{18,256}$/.test(code)))
     return new Response(invalid[lang], { status: 400, headers });
-  const target = new URL('com.garmentiva.app.qa://oauth/callback');
+  const target = new URL(env.APP_VARIANT === 'commercial'
+    ? 'com.garmentiva.app://oauth/callback' : 'com.garmentiva.app.qa://oauth/callback');
   target.searchParams.set('state', state);
   target.searchParams.set(code ? 'code' : 'error', code || 'access_denied');
   const label = returns[lang];

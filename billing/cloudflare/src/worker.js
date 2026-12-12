@@ -166,6 +166,8 @@ export function createWorker({ keySet, transport = (url, options) => globalThis.
     async fetch(request, env, ctx) {
       try {
         configuration(env);
+        if (env.AUTH_PROVIDER === 'amazon-lwa' && new URL(request.url).origin !== env.PUBLIC_ORIGIN)
+          return reply(400, { state: 'INVALID_REQUEST' });
         if (env.AUTH_PROVIDER === 'amazon-lwa' && new URL(request.url).pathname === '/oauth/amazon/callback') return amazonCallback(request, env);
         if (request.method !== 'POST') return reply(405, { state: 'POST_REQUIRED' });
         const time = now();

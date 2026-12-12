@@ -31,11 +31,12 @@ function fixture(t) {
     return f.response ? f.response() : Response.json(f.body, { status: f.status });
   } });
   f.send = async (path = '/v1/session', body = {}, token = bearer) => {
-    const response = await worker.fetch(new Request(origin + path, { method: 'POST',
+    const response = await worker.fetch(new Request(env.PUBLIC_ORIGIN + path, { method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body) }), env, {});
     return { status: response.status, body: await response.json() };
   };
-  f.callback = (query, headers = {}) => worker.fetch(new Request(origin + '/oauth/amazon/callback?' + query, { headers }), env, {});
+  f.callback = (query, headers = {}) => worker.fetch(new Request(env.PUBLIC_ORIGIN + '/oauth/amazon/callback?' + query, { headers }), env, {});
+  f.worker = worker;
   return f;
 }
 
@@ -113,6 +114,75 @@ test('LWA provider/configuration/production switch cannot bypass validation', as
     assert.equal((await f.send()).status, 503); assert.equal(f.calls.length, 0); Object.assign(f.env, original);
   }
 });
+test('production LWA requires distinct client, explicit activation and matching host', async t => {
+  const f = fixture(t);
+  const lat = await f.send();
+  const productionClient = 'amzn1.application-oa2-client.synthetic-production';
+  Object.assign(f.env, { APP_VARIANT: 'commercial', BILLING_ENVIRONMENT: 'production', PUBLIC_ORIGIN: 'https://garmentiva-billing.synthetic.workers.dev',
+    LWA_CLIENT_ID: productionClient, LWA_QA_CLIENT_ID: client });
+  assert.equal((await f.send()).status, 503);
+  f.env.PRODUCTION_AUTH_READY = 'true';
+  assert.equal((await f.send()).status, 401); // A QA-audience token is still not a production identity.
+  f.body.aud = productionClient;
+  const production = await f.send();
+  assert.equal(production.status, 200); assert.equal(production.body.environment, 'production');
+  assert.notEqual(production.body.account, lat.body.account);
+  assert.equal((await f.send('/v1/entitlement')).body.active, false);
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'synthetic' })).status, 403);
+  assert.ok(f.sql.prepare("SELECT count FROM request_limits WHERE environment='production' AND account='$lwa-preauth'").get().count > 0);
+  const response = await f.callback('code=synthetic-code-12345678&state=' + 's'.repeat(32));
+  const html = await response.text();
+  assert.match(html, /com\.garmentiva\.app:\/\/oauth\/callback/);
+  assert.ok(!html.includes('com.garmentiva.app.qa:'));
+  f.env.LWA_QA_CLIENT_ID = productionClient;
+  assert.equal((await f.send()).status, 503);
+});
+
+test('LWA rejects a request on a foreign host before identity-provider work', async t => {
+  const f = fixture(t);
+  const response = await f.worker.fetch(new Request('https://foreign.example/v1/session', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + bearer }, body: '{}' }), f.env, {});
+  assert.equal(response.status, 400); assert.equal(f.calls.length, 0);
+});
+
+test('production LWA cannot grant from LAT or App Tester receipt markers', async t => {
+  const f = fixture(t);
+  const productionClient = 'amzn1.application-oa2-client.synthetic-production';
+  Object.assign(f.env, { APP_VARIANT: 'commercial', BILLING_ENVIRONMENT: 'production', PUBLIC_ORIGIN: 'https://garmentiva-billing.synthetic.workers.dev',
+    LWA_CLIENT_ID: productionClient, LWA_QA_CLIENT_ID: client, PRODUCTION_AUTH_READY: 'true', RVS_SECRET: 'synthetic-not-real' });
+  f.body.aud = productionClient;
+  f.sql.prepare('INSERT INTO customer_bindings VALUES (?,?,?)').run('production',
+    `https://www.amazon.com|${productionClient}|amzn1.account.synthetic`, 'synthetic-customer');
+  f.receipt = { receiptId: 'receipt', productId: 'garmentiva_premium_lifetime', productType: 'ENTITLED',
+    purchaseDate: 1, cancelDate: null, betaProduct: true, testTransaction: false };
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'receipt' })).status, 422);
+  f.receipt.betaProduct = false; f.receipt.testTransaction = true;
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'receipt' })).status, 422);
+  assert.equal((await f.send('/v1/entitlement')).body.active, false);
+  f.receipt.testTransaction = false;
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'receipt' })).body.state, 'ACTIVE');
+});
+
+test('commercial LAT uses main package callback while retaining strict LAT receipt rules', async t => {
+  const f = fixture(t);
+  const commercialClient = 'amzn1.application-oa2-client.synthetic-commercial';
+  Object.assign(f.env, { APP_VARIANT: 'commercial', LWA_CLIENT_ID: commercialClient, LWA_QA_CLIENT_ID: client });
+  assert.equal((await f.send()).status, 503);
+  f.env.PRODUCTION_AUTH_READY = 'true'; f.body.aud = commercialClient;
+  assert.equal((await f.send()).body.environment, 'lat');
+  const html = await (await f.callback('code=synthetic-code-12345678&state=' + 's'.repeat(32))).text();
+  assert.match(html, /com\.garmentiva\.app:\/\/oauth\/callback/);
+  assert.ok(!html.includes('com.garmentiva.app.qa:'));
+  f.sql.prepare('INSERT INTO customer_bindings VALUES (?,?,?)').run('lat',
+    `https://www.amazon.com|${commercialClient}|amzn1.account.synthetic`, 'synthetic-commercial-customer');
+  f.env.RVS_SECRET = 'synthetic-not-real';
+  f.receipt = { receiptId: 'receipt', productId: 'garmentiva_premium_lifetime', productType: 'ENTITLED',
+    purchaseDate: 1, cancelDate: null, betaProduct: false, testTransaction: false };
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'receipt' })).status, 422);
+  f.receipt.betaProduct = true;
+  assert.equal((await f.send('/v1/receipts/verify', { receipt: 'receipt' })).body.state, 'ACTIVE');
+});
+
 test('LWA pre-provider pilot throttle stops calls even for otherwise valid tokens', async t => {
   const f = fixture(t); await f.send();
   f.sql.prepare('UPDATE request_limits SET count=300 WHERE account=?').run('$lwa-preauth');
