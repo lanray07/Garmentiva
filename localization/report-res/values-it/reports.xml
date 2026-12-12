@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">I tuoi dati, pronti da esportare</string>
+    <string name="reports_detail">Esporta capi, riparazioni o giorni di utilizzo. Il CSV usa codici di colonna fissi, date ISO e punti decimali. Gli importi mantengono la valuta registrata. Alcuni testi iniziano con una tabulazione per precauzione nei fogli di calcolo.</string>
+    <string name="reports_privacy">I rapporti contengono dati personali in chiaro. Scegli una posizione affidabile. Foto e istruzioni di cura sono escluse. I rapporti non sono copie di backup.</string>
+    <string name="reports_garments">Esporta i capi</string>
+    <string name="reports_repairs">Esporta le riparazioni</string>
+    <string name="reports_wear">Esporta i giorni di utilizzo</string>
+    <string name="reports_busy">Salvataggio del rapporto…</string>
+    <string name="reports_saved">Rapporto CSV salvato.</string>
+    <string name="reports_failed">Impossibile salvare il rapporto. Potrebbe rimanere un file incompleto. Eliminalo o riprova con un nuovo file.</string>
+    <string name="reports_purchase">Includi i prezzi di acquisto</string>
+    <string name="reports_amounts">Includi importi delle riparazioni e costi di sostituzione stimati</string>
+    <string name="reports_descriptions">Includi le descrizioni delle riparazioni</string>
+    <string name="reports_confirm">Esportare questi dati personali?</string>
+    <string name="reports_choose">Scegli dove salvare</string>
+</resources>

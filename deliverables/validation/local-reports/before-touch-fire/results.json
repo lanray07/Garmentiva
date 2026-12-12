@@ -1,0 +1,70 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "G001KT0620330AWU",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 7,
+  "device": {
+    "ro.product.model": "KFTRWI",
+    "ro.build.version.sdk": "28",
+    "ro.build.fingerprint": "Amazon/trona/trona:9/PS7331.4463N/0031575863040:user/amz-p,release-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 7,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "02c3adfe1bc07d0108701e5cec5f08876c0b67b4285ec5548f5774dd75822e38",
+  "test_apk_sha256": "33286b7429c64cc11a0f9ee5c781b633ec6caf5f994c61418670bcca9b0dd561",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 26.438,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.ReportExportTest",
+      "test": "emptyCollectionStillProducesDocumentedHeaderWithoutFakeRows",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ReportExportTest",
+      "test": "orphanRecordsCannotProduceMisleadingReport",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ReportExportTest",
+      "test": "financialAmountsAndDescriptionsAreExcludedUntilExplicitlyIncluded",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ReportExportTest",
+      "test": "transactionalReportsPreserveUnknownAmountsCurrenciesAndUnicode",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ReportFileTest",
+      "test": "activityRecreationRetainsOwnerAndFinishesPendingWrite",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ReportFileTest",
+      "test": "actualContentProviderWriteClosesSuccessfullyAndFileUriIsRejected",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ReportWorkflowTest",
+      "test": "exportChoicesAndPlaintextNoticeRenderInEnglishAndFrench",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

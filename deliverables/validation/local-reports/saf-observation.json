@@ -1,0 +1,14 @@
+{
+  "scope": "Actual Fire system CreateDocument picker; local Downloads; QA records; financial options off",
+  "rows": 14,
+  "active_rows": 13,
+  "archived_rows": 1,
+  "utf8_bom": true,
+  "amounts_redacted": true,
+  "private_paths_or_care_fields_exported": false,
+  "csv_sha256": "04f3f0cd842d04840dfd9afdf82a423e50becf3a2fc8a6a6100296bc1b8764dc",
+  "raw_report_published": false,
+  "provider_upload_or_email": false,
+  "ui_observed": "CSV report saved.",
+  "local_file_retained_for_owner": "Download/Garmentiva-QA-report-export-5a96b412.csv"
+}

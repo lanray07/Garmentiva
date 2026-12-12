@@ -7,7 +7,9 @@ it does not approve a translation or claim competence in any language. All
 The owner subsequently identified English as the review language. O. Bankole's
 initial review surface is therefore [the English 21-entry packet](safety-review/en.md).
 Per-key decisions, competence details and device/context findings have not yet
-been supplied. Other languages still need identified review coverage.
+been supplied. Other languages still need identified review coverage. The owner explicitly
+retained all 17 languages for the first commercial release on 12 December 2026;
+English-only launch is not authorized.
 
 The master brief requires: “Require appropriate human review of safety-critical
 translated content before release.” Model-authored corrections and structural

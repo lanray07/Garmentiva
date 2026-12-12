@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">Twoje dane gotowe do eksportu</string>
+    <string name="reports_detail">Eksportuj ubrania, naprawy lub dni noszenia. CSV używa stałych kodów kolumn, dat ISO i kropki dziesiętnej. Kwoty zachowują zapisaną walutę. Część tekstu poprzedza tabulator jako środek ostrożności w arkuszach kalkulacyjnych.</string>
+    <string name="reports_privacy">Raporty zawierają dane osobowe w postaci niezaszyfrowanego tekstu. Wybierz zaufaną lokalizację. Zdjęcia i instrukcje pielęgnacji są pomijane. Raporty nie są kopiami zapasowymi.</string>
+    <string name="reports_garments">Eksportuj ubrania</string>
+    <string name="reports_repairs">Eksportuj naprawy</string>
+    <string name="reports_wear">Eksportuj dni noszenia</string>
+    <string name="reports_busy">Zapisywanie raportu…</string>
+    <string name="reports_saved">Raport CSV zapisany.</string>
+    <string name="reports_failed">Nie udało się zapisać raportu. Może pozostać niekompletny plik. Usuń go lub spróbuj ponownie z nowym plikiem.</string>
+    <string name="reports_purchase">Dołącz ceny zakupu</string>
+    <string name="reports_amounts">Dołącz kwoty napraw i szacowane koszty zastąpienia</string>
+    <string name="reports_descriptions">Dołącz opisy napraw</string>
+    <string name="reports_confirm">Eksportować te dane osobowe?</string>
+    <string name="reports_choose">Wybierz miejsce zapisu</string>
+</resources>

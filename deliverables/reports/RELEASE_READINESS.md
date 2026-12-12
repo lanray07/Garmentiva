@@ -1,5 +1,40 @@
 # Garmentiva release readiness — BLOCKED
 
+## Current release decision — 12 December 2026
+
+**BLOCKED.** The owner requires the full commercial feature set and all 17
+languages at first launch. English-only launch is not authorized. O. Bankole is
+designated for English review; no human approval has been received. All 357
+safety source/target decisions remain pending.
+
+Local garment, repair and wear CSV reports are implemented. Retained validation
+covers 76 passing core cases, seven report-specific physical Fire cases and 16
+draft translation emulator cases with zero final failures/skips. One draft case
+checks report controls across 15 additional locales. QA/release lint reports zero
+errors and 130/123 warnings. A real document-picker export saved 14 garment rows
+with financial fields omitted; the observation identifies its earlier APK hash.
+See `../validation/local-reports/summary.json` and `../../docs/LOCAL_REPORTS.md`.
+These checks do not certify all commercial features or translation meaning.
+
+A free Cloudflare LAT backend and isolated QA authentication exist; local
+commercial identity contracts have 47 passing synthetic Worker cases. Production
+identity, trusted customer binding, live Amazon receipt/purchase/restore and
+verified fulfilment remain blocked. The unpublished test SKU exists; older rows
+saying no SKU or SDK reflect their original dates. Premium sales remain disabled.
+
+Unvalidated automatic recognition remains disabled. Scanner rights, independent
+accuracy evidence and Fire inference validation remain open. The other 15
+languages are QA-only drafts; all 17 need completed human safety review and
+matching localized store assets. PDF reports, encrypted backup/restore and other
+master-brief features remain incomplete. Final signing custody, exact-artifact
+device/voice/accessibility testing and privacy review also remain open. No paid
+service or overage is authorized. No binary upload or commercial submission has
+been made.
+
+## Historical baseline — 11 December 2026
+
+The table and dated updates below preserve earlier evidence; later updates supersede their counts and implementation status.
+
 Assessment date: 11 December 2026. Version 0.5.0 adds optional local laundry notifications with explicit opt-in, permission/channel checks, deadline receipts and current-state validation. Compose is aligned to 1.8.3 through BOM 2025.06.01. Schema 3 and garment-care safeguards remain unchanged. The master brief remains incomplete.
 
 Amazon's unpublished draft now contains both descriptions, sixteen screenshots, original icons, support/privacy/deletion links, an adults 18+ target audience and the completed content questionnaire. The detailed speech-audio privacy questionnaire is Saved for review. The current 0.5.0 English/French descriptions and all sixteen replacement screenshots were verified in the console after a full reload, with both asset sections Complete. The owner explicitly approved removing the previous screenshot references; their local backup is retained. These selections persisted. No binary was uploaded and no app was submitted or published. A separately verified local signing candidate is now delivered; it is not an approved production release. Reviewer instructions did not persist in the release form after reload and are retained locally. Production signing/testing and export certification remain required. See `validation/AMAZON_DRAFT_SAVED.md` and `store/amazon-console-state.json` for evidence and actual IDs.
@@ -37,7 +72,7 @@ Amazon's unpublished draft now contains both descriptions, sixteen screenshots, 
 
 ## Remaining implementation
 
-Household profiles; complete garment lifecycle actions and richer maintenance history; manufacturer/fabric reference library; washing-machine profiles; drying workflows; long-Doze/reboot notification certification and recurring schedules; stain-specific reviewed content; laundry expense management; seasonal storage; secure documents; transactional backup/restore; reports/exports; complete onboarding region/currency/temperature preferences; DataStore preferences; complete 17-locale resources, RTL and long-text/accessibility tests; complete original creative package; approved localized store metadata and screenshots; Amazon IAP; final release signing and exact-artifact device validation.
+Household profiles; complete garment lifecycle actions and richer maintenance history; manufacturer/fabric reference library; washing-machine profiles; drying workflows; long-Doze/reboot notification certification and recurring schedules; stain-specific reviewed content; laundry expense management; seasonal storage; secure documents; transactional backup/restore; PDF reports (local CSV exports now implemented); complete onboarding region/currency/temperature preferences; DataStore preferences; complete 17-locale resources, RTL and long-text/accessibility tests; complete original creative package; approved localized store metadata and screenshots; Amazon IAP; final release signing and exact-artifact device validation.
 
 Confirmed manual care revisions, read-only history, stale-edit rejection and the schema 1→2 migration are implemented. Reminders support custom names/durations, pause/resume, a 15-minute extension, cancellation and explicit completion; optional local background notifications are implemented. Inexact delivery, battery restrictions and force-stop limits are displayed. Notifications never complete a load. No historical record can be selected to bypass current restrictions.
 

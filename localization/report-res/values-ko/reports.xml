@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">기록을 내보낼 준비가 되었어요</string>
+    <string name="reports_detail">의류, 수선 또는 착용일을 내보냅니다. CSV는 고정 열 코드, ISO 날짜와 소수점을 사용합니다. 금액은 기록된 통화를 유지합니다. 스프레드시트 안전을 위해 일부 텍스트 앞에 탭이 추가됩니다.</string>
+    <string name="reports_privacy">보고서에는 암호화되지 않은 개인 기록이 포함됩니다. 신뢰할 수 있는 저장 위치를 선택하세요. 사진과 관리 지침은 제외됩니다. 보고서는 백업이 아닙니다.</string>
+    <string name="reports_garments">의류 보고서 내보내기</string>
+    <string name="reports_repairs">수선 보고서 내보내기</string>
+    <string name="reports_wear">착용일 보고서 내보내기</string>
+    <string name="reports_busy">보고서 저장 중…</string>
+    <string name="reports_saved">CSV 보고서를 저장했어요.</string>
+    <string name="reports_failed">보고서를 저장하지 못했어요. 불완전한 파일이 남아 있을 수 있습니다. 삭제하거나 새 파일로 다시 시도하세요.</string>
+    <string name="reports_purchase">구매 가격 포함</string>
+    <string name="reports_amounts">수선 금액과 예상 교체 비용 포함</string>
+    <string name="reports_descriptions">수선 설명 포함</string>
+    <string name="reports_confirm">이 개인 기록을 내보낼까요?</string>
+    <string name="reports_choose">저장 위치 선택</string>
+</resources>

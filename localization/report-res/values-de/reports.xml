@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">Deine Einträge zum Exportieren</string>
+    <string name="reports_detail">Exportiere Kleidungsstücke, Reparaturen oder Tragetage. CSV verwendet feste Spaltencodes, ISO-Daten und Dezimalpunkte. Beträge behalten ihre erfasste Währung. Einige Texte erhalten aus Sicherheitsgründen für Tabellenkalkulationen einen führenden Tabulator.</string>
+    <string name="reports_privacy">Berichte enthalten persönliche Daten im Klartext. Wähle einen vertrauenswürdigen Speicherort. Fotos und Pflegehinweise sind ausgeschlossen. Berichte sind keine Datensicherungen.</string>
+    <string name="reports_garments">Kleidungsbericht exportieren</string>
+    <string name="reports_repairs">Reparaturbericht exportieren</string>
+    <string name="reports_wear">Tragetage exportieren</string>
+    <string name="reports_busy">Bericht wird gespeichert…</string>
+    <string name="reports_saved">CSV-Bericht gespeichert.</string>
+    <string name="reports_failed">Der Bericht konnte nicht gespeichert werden. Möglicherweise bleibt eine unvollständige Datei zurück. Entferne sie oder versuche es mit einer neuen Datei.</string>
+    <string name="reports_purchase">Kaufpreise einschließen</string>
+    <string name="reports_amounts">Reparaturbeträge und geschätzte Ersatzkosten einschließen</string>
+    <string name="reports_descriptions">Reparaturbeschreibungen einschließen</string>
+    <string name="reports_confirm">Diese persönlichen Daten exportieren?</string>
+    <string name="reports_choose">Speicherort wählen</string>
+</resources>

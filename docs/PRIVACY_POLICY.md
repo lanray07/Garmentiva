@@ -68,6 +68,22 @@ Background reminders are off by default. You can enable them in More and allow n
 
 You can disable this feature in More or device settings. Pausing, cancelling or completing a reminder removes its notification; deleting all local records cancels their notifications and clears their notification receipts. Device settings and battery restrictions can delay delivery. Force-stopping the app prevents reminders until you reopen it. Reboot, app update and clock-change handling rebuild schedules from saved records when the operating system permits it. A notification does not monitor the appliance or confirm a completed cycle.
 
+## Reports you choose to export
+
+The CSV report controls let you save garment profile, repair or wear-day records
+through the system document picker. Reports contain personal records in plain
+text and are not encrypted backups. They exclude label photos, care instructions,
+private image paths, sign-in credentials and purchase receipts. Choose a storage
+location you trust. Purchase prices, repair amounts and repair descriptions are
+excluded unless you opt in. A confirmation precedes the save-location picker.
+Your chosen document provider may store or synchronize the
+file under its own settings and privacy practices; Garmentiva does not upload it
+directly. No report is sent by email automatically.
+
+Deleting app records, clearing storage or uninstalling Garmentiva does not delete
+reports you exported. Manage those files through your chosen document provider.
+Cancelled or interrupted writes may leave an incomplete file there.
+
 ## Support and external links
 
 Opening the support or privacy links launches your browser and visits GitHub. GitHub may process information under its own privacy policy. Public issue reports can be read by others. Do not post private garment photos, receipts, household details or other sensitive information in public issues.

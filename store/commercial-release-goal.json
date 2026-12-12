@@ -9,5 +9,8 @@
   "paid_services_or_overages_authorized": false,
   "unvalidated_recognition_enabled": false,
   "submission_ready": false,
-  "submitted": false
+  "submitted": false,
+  "required_launch_locale_count": 17,
+  "english_only_launch_authorized": false,
+  "locale_decision_source": "Owner explicitly retained all 17 languages for first commercial release on 2026-12-12"
 }

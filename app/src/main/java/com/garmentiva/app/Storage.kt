@@ -80,8 +80,20 @@ data class CareRevision(
 @Entity(tableName = "load_garments", primaryKeys = ["loadId", "garmentId"], foreignKeys = [ForeignKey(entity = LaundryLoad::class, parentColumns = ["id"], childColumns = ["loadId"], onDelete = ForeignKey.CASCADE), ForeignKey(entity = Garment::class, parentColumns = ["id"], childColumns = ["garmentId"], onDelete = ForeignKey.CASCADE)], indices = [Index("garmentId")])
 data class LoadGarment(val loadId: String, val garmentId: String)
 data class LoadSnapshot(val load: LaundryLoad, val members: Set<String>)
+data class ReportSnapshot(val garments: List<Garment>, val profiles: List<GarmentProfile>,
+    val repairs: List<Repair>, val wears: List<WearDay>)
 @Dao
 interface GarmentDao {
+    @Query("SELECT * FROM garments ORDER BY id LIMIT 10001") suspend fun reportGarments(): List<Garment>
+    @Query("SELECT * FROM garment_profiles ORDER BY garmentId LIMIT 10001") suspend fun reportProfiles(): List<GarmentProfile>
+    @Query("SELECT * FROM repairs ORDER BY id LIMIT 10001") suspend fun reportRepairs(): List<Repair>
+    @Query("SELECT * FROM wear_days ORDER BY id LIMIT 10001") suspend fun reportWears(): List<WearDay>
+    @Transaction suspend fun reportSnapshot(): ReportSnapshot {
+        val result = ReportSnapshot(reportGarments(), reportProfiles(), reportRepairs(), reportWears())
+        require(listOf(result.garments.size, result.profiles.size, result.repairs.size, result.wears.size)
+            .all { it <= CsvReport.MAX_ROWS })
+        return result
+    }
     @Query("SELECT * FROM garments ORDER BY name COLLATE NOCASE") fun garments(): Flow<List<Garment>>
     @Query("SELECT * FROM repairs ORDER BY createdAt DESC") fun repairs(): Flow<List<Repair>>
     @Query("SELECT * FROM loads ORDER BY rowid DESC") fun loads(): Flow<List<LaundryLoad>>
@@ -264,6 +276,7 @@ class GarmentViewModel(application: Application) : AndroidViewModel(application)
     val fabricParts = dao.fabricParts().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val wears = dao.wears().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val error = MutableStateFlow(false)
+    internal val reportExporter by lazy { ReportExporter(application, viewModelScope) { dao.reportSnapshot() } }
     private fun action(onResult: (Boolean) -> Unit = {}, reportError: Boolean = true, block: suspend () -> Unit) {
         viewModelScope.launch {
             try { block(); LaundryNotifications.reconcile(getApplication(), database); onResult(true) }
@@ -275,6 +288,7 @@ class GarmentViewModel(application: Application) : AndroidViewModel(application)
     fun archive(id: String, archived: Boolean) = action { dao.archive(id, archived) }
     fun history(id: String) = dao.history(id)
     suspend fun profileDetails(id: String) = dao.profileDetails(id)
+    suspend fun reportSnapshot() = dao.reportSnapshot()
     fun loadGarments(id: String) = dao.loadGarments(id)
     suspend fun plannedLoadSnapshot(id: String) = dao.plannedLoadSnapshot(id)
     fun repair(repair: Repair, onResult: (Boolean) -> Unit = {}) = action(onResult) { dao.recordRepair(repair) }

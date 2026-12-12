@@ -385,6 +385,7 @@ fun parseAmount(text: String, locale: Locale): BigDecimal {
         TextButton(onClick = { tts?.stop() }) { Text(s(R.string.stop_speaking)) }
         TesterSignInPanel()
         PremiumPanel()
+        ReportExportPanel(vm)
         TextButton(onClick = { delete = true }) { Text(s(R.string.delete_data)) }
     }
     if (delete) AlertDialog(onDismissRequest = { delete = false }, text = { Text(s(R.string.delete_confirm)) }, dismissButton = { TextButton(onClick = { delete = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = {

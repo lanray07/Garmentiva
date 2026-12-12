@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">आपके रिकॉर्ड, निर्यात के लिए तैयार</string>
+    <string name="reports_detail">कपड़े, मरम्मत या पहनने के दिनों का निर्यात करें। CSV में तय कॉलम कोड, ISO तारीखें और दशमलव बिंदु होते हैं। राशियाँ दर्ज की गई मुद्रा में रहती हैं। स्प्रेडशीट की सुरक्षा के लिए कुछ टेक्स्ट के आगे टैब जोड़ा जाता है।</string>
+    <string name="reports_privacy">रिपोर्ट में निजी रिकॉर्ड बिना एन्क्रिप्शन के होते हैं। भरोसेमंद स्थान चुनें। फ़ोटो और देखभाल के निर्देश शामिल नहीं हैं। रिपोर्ट बैकअप नहीं हैं।</string>
+    <string name="reports_garments">कपड़ों की रिपोर्ट निर्यात करें</string>
+    <string name="reports_repairs">मरम्मत की रिपोर्ट निर्यात करें</string>
+    <string name="reports_wear">पहनने के दिनों का निर्यात करें</string>
+    <string name="reports_busy">रिपोर्ट सहेजी जा रही है…</string>
+    <string name="reports_saved">CSV रिपोर्ट सहेजी गई।</string>
+    <string name="reports_failed">रिपोर्ट सहेजी नहीं जा सकी। अधूरी फ़ाइल रह सकती है। उसे हटाएँ या नई फ़ाइल में फिर कोशिश करें।</string>
+    <string name="reports_purchase">खरीद की कीमतें शामिल करें</string>
+    <string name="reports_amounts">मरम्मत की राशियाँ और बदलने की अनुमानित लागत शामिल करें</string>
+    <string name="reports_descriptions">मरम्मत के विवरण शामिल करें</string>
+    <string name="reports_confirm">ये निजी रिकॉर्ड निर्यात करें?</string>
+    <string name="reports_choose">सहेजने का स्थान चुनें</string>
+</resources>

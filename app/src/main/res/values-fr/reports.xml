@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">Vos données, prêtes à exporter</string>
+    <string name="reports_detail">Exportez les vêtements, les réparations ou les jours de port. Le CSV utilise des codes de colonnes fixes, des dates ISO et un point décimal. Les montants conservent leur devise enregistrée. Certains textes sont précédés d’une tabulation par précaution pour les tableurs.</string>
+    <string name="reports_privacy">Les rapports contiennent des données personnelles en texte clair. Choisissez un emplacement de confiance. Les photos et les consignes d’entretien sont exclues. Les rapports ne sont pas des sauvegardes.</string>
+    <string name="reports_garments">Exporter les vêtements</string>
+    <string name="reports_repairs">Exporter les réparations</string>
+    <string name="reports_wear">Exporter les jours de port</string>
+    <string name="reports_busy">Enregistrement du rapport…</string>
+    <string name="reports_saved">Rapport CSV enregistré.</string>
+    <string name="reports_failed">Le rapport n’a pas pu être enregistré. Un fichier incomplet peut subsister. Supprimez-le ou réessayez avec un nouveau fichier.</string>
+    <string name="reports_purchase">Inclure les prix d’achat</string>
+    <string name="reports_amounts">Inclure les montants des réparations et les estimations de remplacement</string>
+    <string name="reports_descriptions">Inclure les descriptions des réparations</string>
+    <string name="reports_confirm">Exporter ces données personnelles ?</string>
+    <string name="reports_choose">Choisir l’emplacement</string>
+</resources>

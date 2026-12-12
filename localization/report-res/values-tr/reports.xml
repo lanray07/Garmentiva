@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">Kayıtlarınız dışa aktarılmaya hazır</string>
+    <string name="reports_detail">Giysileri, onarımları veya giyim günlerini dışa aktarın. CSV sabit sütun kodları, ISO tarihleri ve ondalık nokta kullanır. Tutarlar kayıtlı para biriminde kalır. Elektronik tablo güvenliği için bazı metinlerin başına sekme eklenir.</string>
+    <string name="reports_privacy">Raporlar şifrelenmemiş kişisel kayıtlar içerir. Güvendiğiniz bir konum seçin. Fotoğraflar ve bakım talimatları dahil edilmez. Raporlar yedek değildir.</string>
+    <string name="reports_garments">Giysi raporunu dışa aktar</string>
+    <string name="reports_repairs">Onarım raporunu dışa aktar</string>
+    <string name="reports_wear">Giyim günlerini dışa aktar</string>
+    <string name="reports_busy">Rapor kaydediliyor…</string>
+    <string name="reports_saved">CSV raporu kaydedildi.</string>
+    <string name="reports_failed">Rapor kaydedilemedi. Eksik bir dosya kalmış olabilir. Dosyayı silin veya yeni bir dosyayla tekrar deneyin.</string>
+    <string name="reports_purchase">Satın alma fiyatlarını dahil et</string>
+    <string name="reports_amounts">Onarım tutarlarını ve tahmini yenileme maliyetlerini dahil et</string>
+    <string name="reports_descriptions">Onarım açıklamalarını dahil et</string>
+    <string name="reports_confirm">Bu kişisel kayıtlar dışa aktarılsın mı?</string>
+    <string name="reports_choose">Kayıt konumunu seç</string>
+</resources>

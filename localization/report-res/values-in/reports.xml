@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">Catatan Anda siap diekspor</string>
+    <string name="reports_detail">Ekspor pakaian, perbaikan, atau hari pemakaian. CSV memakai kode kolom tetap, tanggal ISO, dan titik desimal. Nilai uang tetap dalam mata uang yang dicatat. Sebagian teks diawali tab sebagai langkah pencegahan untuk lembar kerja.</string>
+    <string name="reports_privacy">Laporan berisi catatan pribadi tanpa enkripsi. Pilih lokasi tepercaya. Foto dan petunjuk perawatan tidak disertakan. Laporan bukan cadangan data.</string>
+    <string name="reports_garments">Ekspor laporan pakaian</string>
+    <string name="reports_repairs">Ekspor laporan perbaikan</string>
+    <string name="reports_wear">Ekspor hari pemakaian</string>
+    <string name="reports_busy">Menyimpan laporan…</string>
+    <string name="reports_saved">Laporan CSV disimpan.</string>
+    <string name="reports_failed">Laporan tidak dapat disimpan. Berkas yang tidak lengkap mungkin tersisa. Hapus atau coba lagi dengan berkas baru.</string>
+    <string name="reports_purchase">Sertakan harga pembelian</string>
+    <string name="reports_amounts">Sertakan biaya perbaikan dan perkiraan biaya penggantian</string>
+    <string name="reports_descriptions">Sertakan deskripsi perbaikan</string>
+    <string name="reports_confirm">Ekspor catatan pribadi ini?</string>
+    <string name="reports_choose">Pilih lokasi penyimpanan</string>
+</resources>

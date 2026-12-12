@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">Your records, ready to export</string>
+    <string name="reports_detail">Export garments, repairs or wear days. CSV uses fixed column codes, ISO dates and decimal points. Amounts keep their recorded currencies. Some text is prefixed with a tab for spreadsheet safety.</string>
+    <string name="reports_privacy">Reports contain personal records in plain text. Choose a location you trust. Photos and care instructions are excluded. Reports are not backups.</string>
+    <string name="reports_garments">Export garment report</string>
+    <string name="reports_repairs">Export repair report</string>
+    <string name="reports_wear">Export wear-day report</string>
+    <string name="reports_busy">Saving report…</string>
+    <string name="reports_saved">CSV report saved.</string>
+    <string name="reports_failed">The report could not be saved. An incomplete file may remain. Remove it or retry with a new file.</string>
+    <string name="reports_purchase">Include purchase prices</string>
+    <string name="reports_amounts">Include repair amounts and replacement estimates</string>
+    <string name="reports_descriptions">Include repair descriptions</string>
+    <string name="reports_confirm">Export these personal records?</string>
+    <string name="reports_choose">Choose save location</string>
+</resources>

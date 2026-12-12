@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">記録をエクスポート</string>
+    <string name="reports_detail">衣類、修理、着用日を出力します。CSVは固定の列コード、ISO形式の日付、小数点を使用します。金額は記録した通貨のままです。 表計算ソフトへの対策として、一部のテキストの先頭にタブが付きます。</string>
+    <string name="reports_privacy">レポートには個人の記録が暗号化されずに含まれます。信頼できる保存先を選んでください。写真とお手入れ指示は含まれません。レポートはバックアップではありません。</string>
+    <string name="reports_garments">衣類レポートを出力</string>
+    <string name="reports_repairs">修理レポートを出力</string>
+    <string name="reports_wear">着用日レポートを出力</string>
+    <string name="reports_busy">レポートを保存中…</string>
+    <string name="reports_saved">CSVレポートを保存しました。</string>
+    <string name="reports_failed">レポートを保存できませんでした。不完全なファイルが残っている可能性があります。削除するか、新しいファイルでやり直してください。</string>
+    <string name="reports_purchase">購入価格を含める</string>
+    <string name="reports_amounts">修理費と推定買い替え費用を含める</string>
+    <string name="reports_descriptions">修理内容を含める</string>
+    <string name="reports_confirm">この個人記録を出力しますか？</string>
+    <string name="reports_choose">保存先を選ぶ</string>
+</resources>

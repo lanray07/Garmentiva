@@ -70,6 +70,7 @@ android {
         require(!storeCapture) { "Translation drafts must not enter store captures" }
         sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/drafts/res"))
         sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/qa-auth-res"))
+        sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/report-res"))
         buildTypes.getByName("qa").resValue("bool", "qa_auth_draft_preview", "true")
         sourceSets.getByName("androidTest").java.srcDir("src/translationPreviewAndroidTest/java")
     }

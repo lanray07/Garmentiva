@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">Je gegevens, klaar voor export</string>
+    <string name="reports_detail">Exporteer kleding, reparaties of draagdagen. CSV gebruikt vaste kolomcodes, ISO-datums en decimale punten. Bedragen behouden hun geregistreerde valuta. Sommige tekst krijgt een tab als voorzorgsmaatregel voor spreadsheets.</string>
+    <string name="reports_privacy">Rapporten bevatten persoonlijke gegevens als onversleutelde tekst. Kies een vertrouwde locatie. Foto’s en wasvoorschriften worden niet opgenomen. Rapporten zijn geen back-ups.</string>
+    <string name="reports_garments">Kledingrapport exporteren</string>
+    <string name="reports_repairs">Reparatierapport exporteren</string>
+    <string name="reports_wear">Draagdagen exporteren</string>
+    <string name="reports_busy">Rapport opslaan…</string>
+    <string name="reports_saved">CSV-rapport opgeslagen.</string>
+    <string name="reports_failed">Het rapport kon niet worden opgeslagen. Er kan een onvolledig bestand achterblijven. Verwijder het of probeer het met een nieuw bestand.</string>
+    <string name="reports_purchase">Aankoopprijzen opnemen</string>
+    <string name="reports_amounts">Reparatiebedragen en geschatte vervangingskosten opnemen</string>
+    <string name="reports_descriptions">Reparatiebeschrijvingen opnemen</string>
+    <string name="reports_confirm">Deze persoonlijke gegevens exporteren?</string>
+    <string name="reports_choose">Opslaglocatie kiezen</string>
+</resources>

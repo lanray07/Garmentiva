@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">导出您的记录</string>
+    <string name="reports_detail">导出衣物、修补或穿着日期。CSV使用固定列代码、ISO日期和小数点。金额保留记录时的货币。 为降低电子表格风险，部分文本前会添加制表符。</string>
+    <string name="reports_privacy">报告包含未加密的个人记录。请选择可信的保存位置。不含照片和护理说明。报告不是备份。</string>
+    <string name="reports_garments">导出衣物报告</string>
+    <string name="reports_repairs">导出修补报告</string>
+    <string name="reports_wear">导出穿着日期报告</string>
+    <string name="reports_busy">正在保存报告…</string>
+    <string name="reports_saved">CSV报告已保存。</string>
+    <string name="reports_failed">无法保存报告。可能留下不完整的文件。请删除该文件，或使用新文件重试。</string>
+    <string name="reports_purchase">包含购买价格</string>
+    <string name="reports_amounts">包含修补金额和估算更换费用</string>
+    <string name="reports_descriptions">包含修补描述</string>
+    <string name="reports_confirm">导出这些个人记录？</string>
+    <string name="reports_choose">选择保存位置</string>
+</resources>

@@ -1,0 +1,124 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "emulator-5562",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 16,
+  "device": {
+    "ro.product.model": "Android SDK built for x86_64",
+    "ro.build.version.sdk": "36",
+    "ro.build.fingerprint": "Android/sdk_phone64_x86_64/emu64x:16/BE2A.250530.026.D1/13818094:userdebug/test-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 16,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "b38fad63d583d5918b0702ab16f744b00e6fe9b0df4ef35ce7c2082ce6650d73",
+  "test_apk_sha256": "c0e60664807cef33d5f6ece0d4b5859591e69c9af4a4d7fd3044ba60351dee24",
+  "animation_scales": {
+    "window_animation_scale": "0",
+    "transition_animation_scale": "0",
+    "animator_duration_scale": "0"
+  },
+  "elapsed_seconds": 210.265,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "japaneseDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "brazilianPortugueseDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "polishDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "traditionalChineseDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "indonesianDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "spanishDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "koreanDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "swedishDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "arabicDraftRtl",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "simplifiedChineseDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "hindiDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "italianDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "germanDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "turkishDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.TranslationDraftTest",
+      "test": "dutchDraft",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.ReportTranslationTest",
+      "test": "allFifteenDraftReportPanelsAndConfirmationsRender",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

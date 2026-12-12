@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">Dina uppgifter, redo att exportera</string>
+    <string name="reports_detail">Exportera plagg, reparationer eller användningsdagar. CSV använder fasta kolumnkoder, ISO-datum och decimalpunkt. Belopp behåller sin registrerade valuta. Viss text får en inledande tabb som försiktighetsåtgärd för kalkylblad.</string>
+    <string name="reports_privacy">Rapporter innehåller personliga uppgifter i klartext. Välj en betrodd plats. Foton och skötselråd ingår inte. Rapporter är inte säkerhetskopior.</string>
+    <string name="reports_garments">Exportera plaggrapport</string>
+    <string name="reports_repairs">Exportera reparationsrapport</string>
+    <string name="reports_wear">Exportera användningsdagar</string>
+    <string name="reports_busy">Sparar rapport…</string>
+    <string name="reports_saved">CSV-rapport sparad.</string>
+    <string name="reports_failed">Rapporten kunde inte sparas. En ofullständig fil kan finnas kvar. Ta bort den eller försök igen med en ny fil.</string>
+    <string name="reports_purchase">Ta med inköpspriser</string>
+    <string name="reports_amounts">Ta med reparationsbelopp och uppskattade ersättningskostnader</string>
+    <string name="reports_descriptions">Ta med reparationsbeskrivningar</string>
+    <string name="reports_confirm">Exportera dessa personliga uppgifter?</string>
+    <string name="reports_choose">Välj lagringsplats</string>
+</resources>

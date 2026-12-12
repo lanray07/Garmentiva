@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">سجلاتك جاهزة للتصدير</string>
+    <string name="reports_detail">صدّر الملابس أو الإصلاحات أو أيام الارتداء. يستخدم CSV رموز أعمدة ثابتة وتواريخ ISO ونقطة عشرية. تحتفظ المبالغ بعملاتها المسجلة. تسبق بعض النصوص علامة جدولة كإجراء احترازي لجداول البيانات.</string>
+    <string name="reports_privacy">تحتوي التقارير على بيانات شخصية بنص غير مشفر. اختر موقعًا موثوقًا. لا تشمل الصور أو تعليمات العناية. التقارير ليست نسخًا احتياطية.</string>
+    <string name="reports_garments">تصدير تقرير الملابس</string>
+    <string name="reports_repairs">تصدير تقرير الإصلاحات</string>
+    <string name="reports_wear">تصدير أيام الارتداء</string>
+    <string name="reports_busy">جارٍ حفظ التقرير…</string>
+    <string name="reports_saved">تم حفظ تقرير CSV.</string>
+    <string name="reports_failed">تعذر حفظ التقرير. قد يبقى ملف غير مكتمل. احذفه أو أعد المحاولة بملف جديد.</string>
+    <string name="reports_purchase">تضمين أسعار الشراء</string>
+    <string name="reports_amounts">تضمين مبالغ الإصلاح وتقديرات تكلفة الاستبدال</string>
+    <string name="reports_descriptions">تضمين أوصاف الإصلاحات</string>
+    <string name="reports_confirm">هل تريد تصدير هذه السجلات الشخصية؟</string>
+    <string name="reports_choose">اختيار موقع الحفظ</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="reports_title">匯出您的記錄</string>
+    <string name="reports_detail">匯出衣物、修補或穿著日期。CSV使用固定欄位代碼、ISO日期和小數點。金額保留記錄時的幣別。 為降低試算表風險，部分文字前會加入定位字元。</string>
+    <string name="reports_privacy">報告包含未加密的個人記錄。請選擇可信的儲存位置。不含照片和護理說明。報告不是備份。</string>
+    <string name="reports_garments">匯出衣物報告</string>
+    <string name="reports_repairs">匯出修補報告</string>
+    <string name="reports_wear">匯出穿著日期報告</string>
+    <string name="reports_busy">正在儲存報告…</string>
+    <string name="reports_saved">CSV報告已儲存。</string>
+    <string name="reports_failed">無法儲存報告。可能留下不完整的檔案。請刪除該檔案，或使用新檔案重試。</string>
+    <string name="reports_purchase">包含購買價格</string>
+    <string name="reports_amounts">包含修補金額與估算替換費用</string>
+    <string name="reports_descriptions">包含修補說明</string>
+    <string name="reports_confirm">匯出這些個人記錄？</string>
+    <string name="reports_choose">選擇儲存位置</string>
+</resources>
