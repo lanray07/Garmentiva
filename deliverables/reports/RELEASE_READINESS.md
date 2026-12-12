@@ -164,3 +164,13 @@ authenticated receipt retries, durable paid delivery/fulfilment, final IAP metad
 remote privacy/deletion, signing and LAT distribution remain blockers. Purchases
 and unvalidated recognition stay disabled. Evidence and exact tested APK/source
 identities are under `validation/cloudflare-hosted-mobile`.
+
+
+Follow-up: all 64 default Fire QA cases passed against the same application/test
+APKs as the focused run. These include the 11 focused cases rather than adding
+11 new unique cases. The runner's initial expected count of 60 omitted four
+existing Premium cases; after correction to 64, a fresh default execution passed
+its count guard. Implementation commit 2d753e3 passed Cloudflare and Android CI
+(including lint, store-capture/draft compilation and disposable-key signing),
+after retry of a KSP plugin-resolution failure. The complete new native results
+are in `validation/cloudflare-hosted-mobile/full-regression`.

@@ -48,3 +48,23 @@ transport, independently reviewed Amazon customer binding, durable benefit
 delivery, verified fulfilment, reviewed privacy/retention, final IAP metadata,
 signing and LAT distribution remain open. Scanner recognition and purchase UI
 remain disabled.
+
+## Full native regression follow-up
+
+The final default QA execution in `full-regression` passed all 64 cases with zero
+failures/skips against the same APK/test APK hashes as the focused run. Its 64
+include the 11 focused cases; these are not 75 different tests. The historical
+53-case primary evidence remains unchanged. The new total includes four existing
+Premium cases plus seven authentication cases.
+
+The first full execution reported all 64 native passes, but the host runner
+correctly rejected its configured expected count of 60. That diagnostic output
+remains locally under `app/build/device-validation/.../cloudflare-mobile-regression`.
+The runner default/documentation were corrected to 64 and a fresh complete native
+execution passed; only that final execution is retained here. No raw statuses
+were edited or counts synthesized.
+
+`ci.json` records successful Cloudflare/Android CI for implementation commit
+2d753e3, after retrying an initial KSP plugin resolution failure. It includes lint,
+store-capture and draft/sandbox compilation, and disposable-key signing checks.
+It does not establish provider sign-in, real RVS verification or LAT distribution.

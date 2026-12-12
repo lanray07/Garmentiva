@@ -12,7 +12,7 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
 parser.add_argument('--class-filter')
-parser.add_argument('--expected-tests', type=int, default=60)
+parser.add_argument('--expected-tests', type=int, default=64)
 parser.add_argument('--reset-qa', action='store_true')
 parser.add_argument('--name', default='primary')
 args = parser.parse_args()

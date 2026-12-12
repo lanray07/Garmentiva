@@ -18,8 +18,12 @@
     "app/build.gradle.kts": "739856ef2e51492051876cdc7859aa01eb03596a0bc9000767fd56151709d4cf",
     "localization/qa-auth-copy.json": "50a55cd92aa8aa36b47a6d2316e8bf799c7c79311404d34317db91e8c2d743ec",
     "app/src/qa/res/values/auth.xml": "3887cca6fa486661c3342759a2e2d185f3c902f5b3135b799f850751edabd958",
-    "app/src/qa/res/values-fr/auth.xml": "5338d24645d9e31066fcb404b76733d45da13c2c102c8dd8a753078923fe51e0"
+    "app/src/qa/res/values-fr/auth.xml": "5338d24645d9e31066fcb404b76733d45da13c2c102c8dd8a753078923fe51e0",
+    "scripts/run_device_validation.py": "09fadde4b76fac2288f99b78c47b96c417e69de1010cf521dffc4dd014a7b042"
   },
   "native_scope": "Seven QA auth/Keystore/SDK/resource cases including actual More-screen navigation and accurate QA privacy disclosure, four Premium cases; default EN/FR QA configuration; no live provider flow",
-  "earlier_successful_execution": "Two earlier 11-case executions passed before the final QA privacy disclosure correction; retained artifacts are the final execution, not an aggregate."
+  "earlier_successful_execution": "Two earlier 11-case executions passed before the final QA privacy disclosure correction; retained artifacts are the final execution, not an aggregate.",
+  "native_regression_tests": 64,
+  "native_regression_result": "full-regression/results.json",
+  "focused_cases_are_included_in_regression": true
 }
