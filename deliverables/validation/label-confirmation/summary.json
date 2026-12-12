@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-12",
+  "focused_distinct_cases_per_device": 10,
+  "new_confirmation_cases_per_device": 2,
+  "existing_regression_cases_per_device": 8,
+  "successful_final_device_executions": 20,
+  "full_default_73_case_suite_freshly_executed": false,
+  "final_runs": [
+    {
+      "device": "fire",
+      "run": "confirmation",
+      "tests": 2,
+      "app_sha256": "ce76f97beeeaf332a8bae89b7079543a4e806b3d353cff3b2a87a038a10f3c91",
+      "test_apk_sha256": "1c54586673da02e15e19d3b346692db07692a07499308a8156fab4f8943fbdb8"
+    },
+    {
+      "device": "fire",
+      "run": "regression",
+      "tests": 8,
+      "app_sha256": "ce76f97beeeaf332a8bae89b7079543a4e806b3d353cff3b2a87a038a10f3c91",
+      "test_apk_sha256": "856ffce425846ac2063bc1730360fd97721e7734e253244f685302aa4a065279"
+    },
+    {
+      "device": "emulator",
+      "run": "confirmation",
+      "tests": 2,
+      "app_sha256": "ce76f97beeeaf332a8bae89b7079543a4e806b3d353cff3b2a87a038a10f3c91",
+      "test_apk_sha256": "1c54586673da02e15e19d3b346692db07692a07499308a8156fab4f8943fbdb8"
+    },
+    {
+      "device": "emulator",
+      "run": "regression",
+      "tests": 8,
+      "app_sha256": "ce76f97beeeaf332a8bae89b7079543a4e806b3d353cff3b2a87a038a10f3c91",
+      "test_apk_sha256": "856ffce425846ac2063bc1730360fd97721e7734e253244f685302aa4a065279"
+    }
+  ],
+  "initial_harness_failure": "English Context override hid ActivityResultRegistryOwner; two setup failures on each device, corrected by preserving actual owner; retained separately",
+  "lint": {
+    "qa": {
+      "Warning": 130
+    },
+    "release": {
+      "Warning": 123
+    }
+  },
+  "normal_release_unsigned": true,
+  "normal_release_has_internet_permission": false,
+  "paddle_experiment_in_android": false,
+  "required_launch_locales": 17,
+  "human_safety_approval_received": false,
+  "recognition_enabled": false,
+  "purchases_enabled": false,
+  "submission_ready": false,
+  "source_lf_sha256": {
+    "app/src/main/java/com/garmentiva/app/MainActivity.kt": "c5f870751b54425c5f6dde6d4dc7617afbce3cd488f66ccdf5339f6a88433332",
+    "app/src/androidTest/java/com/garmentiva/app/LabelConfirmationTest.kt": "51ea6b687d8c1548a1ab9f73252fd49a5349951639652851271c8efc7a1c1070"
+  }
+}

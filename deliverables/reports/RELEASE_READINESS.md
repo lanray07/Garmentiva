@@ -49,6 +49,19 @@ benefit delivery, purchase or fulfilment was performed. See
 `../../docs/RECEIPT_FRESHNESS.md`. All 17 launch languages and other commercial
 gates remain required. No store submission was made.
 
+## Manual label confirmation update - 12 December 2026
+
+Confirmation now applies to the exact current fields and photo. Temperature,
+notes/name edits and real rotation/crop operations require renewed confirmation
+before save. Two new confirmation cases and eight existing regression cases pass
+on each of Fire API 28 and the owned AOSP API 36 emulator. Initial test-harness
+registry failures are retained separately. The full default 73-case suite was
+not freshly executed. QA/release lint remains zero errors, 130/123 warnings;
+ordinary release remains unsigned with no INTERNET permission or Paddle runtime.
+No new wording or locale was enabled. All 17 human safety reviews, recognition
+validation, actual LAT billing and the other commercial gates remain pending.
+See `../../docs/LABEL_CONFIRMATION.md` for scope and evidence.
+
 ## Historical baseline — 11 December 2026
 
 The table and dated updates below preserve earlier evidence; later updates supersede their counts and implementation status.

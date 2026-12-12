@@ -1,0 +1,40 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "serial": "emulator-5562",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 2,
+  "device": {
+    "ro.product.model": "Android SDK built for x86_64",
+    "ro.build.version.sdk": "36",
+    "ro.build.fingerprint": "Android/sdk_phone64_x86_64/emu64x:16/BE2A.250530.026.D1/13818094:userdebug/test-keys"
+  },
+  "emulator_health_ok": true,
+  "tests": 2,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "ce76f97beeeaf332a8bae89b7079543a4e806b3d353cff3b2a87a038a10f3c91",
+  "test_apk_sha256": "1c54586673da02e15e19d3b346692db07692a07499308a8156fab4f8943fbdb8",
+  "animation_scales": {
+    "window_animation_scale": "0",
+    "transition_animation_scale": "0",
+    "animator_duration_scale": "0"
+  },
+  "elapsed_seconds": 27.437,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.LabelConfirmationTest",
+      "test": "editingReviewedInstructionsRequiresConfirmationOfTheCurrentFields",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.LabelConfirmationTest",
+      "test": "rotationAndCropInvalidatePriorPhotoConfirmation",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

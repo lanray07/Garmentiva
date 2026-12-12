@@ -241,8 +241,12 @@ class MainActivity : ComponentActivity() {
     var name by remember { mutableStateOf(initial.name) }; var fabric by remember { mutableStateOf(initial.fabric) }; var colour by remember { mutableStateOf(initial.colour) }
     var wash by remember { mutableStateOf(initial.wash) }; var temperature by remember { mutableStateOf(initial.maxCelsius?.toString().orEmpty()) }; var cycle by remember { mutableStateOf(initial.cycle ?: "UNKNOWN") }
     var bleach by remember { mutableStateOf(initial.bleach) }; var tumble by remember { mutableStateOf(initial.tumble) }; var iron by remember { mutableStateOf(initial.iron) }
-    var notes by remember { mutableStateOf(initial.notes) }; var separate by remember { mutableStateOf(initial.separate) }; var checked by remember { mutableStateOf(false) }
+    var notes by remember { mutableStateOf(initial.notes) }; var separate by remember { mutableStateOf(initial.separate) }
+    var reviewedFields by remember { mutableStateOf<List<Any?>?>(null) }
     var image by remember { mutableStateOf(initial.image?.let(::File)) }; var busy by remember { mutableStateOf(false) }; var failed by remember { mutableStateOf(false) }; var poorLight by remember { mutableStateOf(false) }
+    // Confirmation belongs to the exact current form and photo, never a later edit.
+    fun reviewFields(): List<Any?> = listOf(name, fabric, colour, separate, wash, temperature, cycle, bleach, tumble, iron, notes, image?.path)
+    fun labelChecked() = reviewedFields != null && reviewedFields == reviewFields()
     var cameraFile by remember { mutableStateOf<File?>(null) }
     fun import(uri: android.net.Uri) { scope.launch { busy = true; failed = false; try { val result = withContext(Dispatchers.IO) { LabelImage.import(context, uri) }; image = result; poorLight = withContext(Dispatchers.IO) { LabelImage.poorLighting(result) } } catch (_: Exception) { failed = true }; busy = false } }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { import(it) } }
@@ -275,13 +279,15 @@ class MainActivity : ComponentActivity() {
                     Choice(s(R.string.cycle), listOf("UNKNOWN") + Cycle.entries.map { it.name }, cycle, { enumLabel("cycle", it) }) { cycle = it }
                     listOf(Triple(R.string.bleach, bleach, { value: String -> bleach = value }), Triple(R.string.tumble, tumble, { value: String -> tumble = value }), Triple(R.string.iron, iron, { value: String -> iron = value })).forEach { (label, selected, change) -> Choice(s(label), Restriction.entries.map { it.name }, selected, { enumLabel("restriction", it) }, change) }
                     OutlinedTextField(notes, { notes = it.take(2000) }, label = { Text(s(R.string.notes)) }, modifier = Modifier.fillMaxWidth())
-                    Tick(s(R.string.confirmation), checked) { checked = it }
+                    Tick(s(R.string.confirmation), labelChecked()) { reviewedFields = if (it) reviewFields() else null }
                 }
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
                     TextButton(onClick = onClose) { Text(s(R.string.cancel)) }
-                    Button(enabled = !busy && checked && name.isNotBlank() && (temperature.isBlank() || temperature.toIntOrNull() in 1..95), onClick = {
+                    Button(enabled = !busy && labelChecked() && name.isNotBlank() && (temperature.isBlank() || temperature.toIntOrNull() in 1..95), onClick = {
+                        // Recheck at click time as well as in the rendered enabled state.
+                        if (!labelChecked()) return@Button
                         val selected = Care(Wash.valueOf(wash), temperature.toIntOrNull(), cycle.takeUnless { it == "UNKNOWN" }?.let(Cycle::valueOf), Restriction.valueOf(bleach), Restriction.valueOf(tumble), Restriction.valueOf(iron), specialInstructions = notes)
-                        val confirmed = RecognitionReview.confirm(RecognitionResult(Review.UNSUPPORTED), selected, checked)
+                        val confirmed = RecognitionReview.confirm(RecognitionResult(Review.UNSUPPORTED), selected, labelChecked())
                         busy = true
                         onSave(initial.copy(name = name.trim(), fabric = fabric, colour = colour, separate = separate, wash = wash, maxCelsius = confirmed.maxCelsius, cycle = confirmed.cycle?.name, bleach = bleach, tumble = tumble, iron = iron, notes = notes.trim(), confirmed = true, confirmedAt = System.currentTimeMillis(), image = image?.path)) { success ->
                             busy = false
