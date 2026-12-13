@@ -1,0 +1,12 @@
+Observed in the Amazon LAT dashboard on 13 December 2026 after owner-authorized submission:
+
+Release name: Garmentiva billing validation 2026-12-12
+Device OS: FOS
+Start date: Sun Dec 13 2026
+Status: Test submitted
+
+This confirms submission only. Test activation, invitation delivery, actual
+Appstore installation and live purchase/restore/fulfilment are not confirmed.
+The original personal Fire installation was not cleared, uninstalled or replaced.
+All 17 app locales remain required. Recognition and checkout remain disabled.
+No paid service or overage was enabled.

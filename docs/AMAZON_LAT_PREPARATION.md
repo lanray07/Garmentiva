@@ -1,5 +1,21 @@
 # Amazon LAT preparation — blocked
 
+## Private setup test submitted — 13 December 2026
+
+The owner explicitly authorized accepting Amazon's export-compliance declaration
+and submitting the private setup test. The checkbox was accepted and Submit Test
+completed. The dashboard now shows **Test submitted**, device OS **FOS**, start
+date **Sun Dec 13 2026**, for the existing billing-validation release.
+See `store/lat-submission-2026-12-13.json` and
+[observed console result](../deliverables/validation/original-rollback/lat-submission-observation.txt).
+
+Activation, invitation delivery and actual Appstore installation remain
+unverified. The current setup build keeps checkout disabled; live purchase,
+restore and fulfilment remain pending. No physical Fire clear, uninstall or
+replacement occurred. All 17 languages remain required and recognition stays
+disabled. No paid service was enabled. Earlier draft/certification-pending
+sections below describe the state before this approved submission.
+
 ## Tested APK saved in the private draft — 13 December 2026
 
 The exact current APK passed five guarded emulator cases and is saved in the

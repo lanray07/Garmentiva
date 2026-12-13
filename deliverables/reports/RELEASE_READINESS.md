@@ -1,5 +1,21 @@
 # Garmentiva release readiness — BLOCKED
 
+## Private LAT setup submission confirmed — 13 December 2026
+
+After explicit owner authorization, Amazon's export-compliance checkbox was
+accepted and the private LAT setup test was submitted. The dashboard shows
+**Test submitted** for **Garmentiva billing validation 2026-12-12**, OS **FOS**,
+start date **Sun Dec 13 2026**. See
+[observed submission result](../validation/original-rollback/lat-submission-observation.txt).
+
+This is not commercial release or live billing acceptance. Activation, invitation
+delivery, actual Appstore-signed installation, physical migration approval,
+trusted customer binding and live purchase/restore/fulfilment remain open. The
+setup build keeps checkout and recognition disabled. The personal Fire remains
+installed. All 17 launch languages and human safety review remain required.
+No paid service or overage was enabled. Earlier unsubmitted-draft statements
+below are historical.
+
 ## Original rollback and LAT draft staged — 13 December 2026
 
 An isolated original-installation replay now passes: the recovery matched the
