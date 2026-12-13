@@ -36,11 +36,22 @@ Fire refused force-stop of its protected Appstore service. That attempted pause
 had no effect; the recovery path was corrected to leave the protection intact.
 The store's conflicting signer cannot replace the retained original package.
 
-Validation: four host profile/identity guard cases pass; existing private-archive
+Validation: five host profile/identity/lookup guard cases pass; existing private-archive
 validation (3) and decoded rollback comparison (3) also pass. The Windows helper
 compiled. These are not proof that physical recovery has completed. The actual
 owner phrase entry and physical restore are pending; the original owner app must
 be reopened after successful recovery to inspect data and resume reminders.
+
+The first owner-window attempt did not complete. A read-only reproduction found
+that `pm path` defaults to the now-uninstalled owner profile and returns no APK;
+an explicit retained-profile APK query finds the byte-identical verified original.
+The backend now selects that still-installed profile for APK lookup only, with
+a regression test. Its private failure outcome records fixed stage/type values
+without secret or payload text. The actual phrase-entry retry remains pending.
+
+CI run 49133931875 passed Cloudflare checks and host validation, then failed
+resolving the unchanged KSP Gradle plugin before Android tasks could execute.
+This is not a successful Android build; the correction needs a fresh CI run.
 
 No live Fire sign-in, binding, purchase, restore-entitlement or fulfilment test
 has passed. Checkout and recognition remain disabled, all 17 languages and human

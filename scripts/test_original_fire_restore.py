@@ -1,8 +1,11 @@
 import unittest
-from restore_original_fire import original_owner_state
+from restore_original_fire import original_owner_state,retained_apk_query
 from check_fire_migration_profiles import require_single_owner_profile
 
 class OriginalOwnerRecoveryGuards(unittest.TestCase):
+    def test_apk_lookup_uses_retained_profile_when_owner_uninstalled(self):
+        self.assertEqual(retained_apk_query({'0':'false','10':'true'}),('shell','pm','path','--user','10','com.garmentiva.app'))
+        with self.assertRaises(ValueError):retained_apk_query({'0':'true','10':'false'})
     def test_migration_refuses_active_or_inactive_secondary_profile(self):
         for flag in ('true','false'):
             with self.subTest(flag=flag),self.assertRaises(ValueError):

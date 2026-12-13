@@ -9,11 +9,15 @@ signer and blocks LAT installation. That other profile's private data remains
 untouched. Actual owner recovery is pending through a protected phrase-entry
 window. Do not treat this as successful migration, sign-in or live billing.
 See [the interruption and tested recovery guards](../validation/fire-profile-recovery/README.md).
-Four new profile/identity guard cases pass and the native window compiled;
+Five new profile/identity/lookup guard cases pass and the native window compiled;
 actual restore requires owner entry. A new preflight blocks all secondary-profile
 migration paths until reviewed. All encrypted copies remain intact. Recognition
 and checkout stay off, all 17 languages remain required, and no paid service or
 Premium purchase was used. Earlier original-installed statements are historical.
+The first recovery attempt failed; a reproduced owner-default APK lookup error
+is corrected with an explicit retained-profile lookup, and retry is pending.
+CI run 49133931875 passed host/Cloudflare checks but failed resolving the
+unchanged KSP plugin before Android validation; it is not a passing build.
 
 ## LAT active; Fire test access pending — 13 December 2026
 

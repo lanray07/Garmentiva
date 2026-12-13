@@ -20,6 +20,15 @@ from record_backup_format import decode
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE='com.garmentiva.app'
+STAGE='preflight'
+FOLDER=None
+
+def retained_apk_query(states):
+    others=sorted(int(k) for k,v in states.items() if k!='0' and v=='true')
+    if not others:raise ValueError('Retained original profile required')
+    # pm path defaults to owner 0, where this interrupted uninstall removed the
+    # app. Read only the retained APK location for its still-installed profile.
+    return ('shell','pm','path','--user',str(others[0]),PACKAGE)
 
 def original_owner_state(text):
     if not re.search(r'^\s*versionCode=2\s',text,re.M) or not re.search(r'^\s*versionName=0\.2\.0\s*$',text,re.M):
@@ -30,11 +39,13 @@ def original_owner_state(text):
     return states
 
 def main():
+    global STAGE,FOLDER
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--recovery-directory',required=True,type=Path)
     args=parser.parse_args();folder=args.recovery_directory.resolve()
     allowed=(Path.home()/'.codex/garmentiva-recovery').resolve()
     if folder==allowed or not folder.is_relative_to(allowed) or not folder.is_dir():raise ValueError('Protected recovery directory required')
+    FOLDER=folder
     report=json.loads((folder/'recovery-report.private.json').read_text())
     if not(report.get('owner_reentered_phrase_verification_passed') is True and report.get('independent_offline_copy_verified') is True
         and report.get('fire',{}).get('android_migration_probe_passed') is True
@@ -43,6 +54,7 @@ def main():
     if not isinstance(phrase,str) or not valid_password(phrase):raise ValueError('Valid owner phrase required')
     for name,entry in report['vaults'].items():
         if name not in ('records.garmvault','rollback.garmvault','signing.garmvault') or hashlib.sha256((folder/name).read_bytes()).hexdigest()!=entry['sha256']:raise ValueError('Saved vault changed')
+    STAGE='decrypt-saved-recovery'
     rollback=json.loads(decrypt((folder/'rollback.garmvault').read_bytes(),phrase,b'R'))
     logical=decrypt((folder/'records.garmvault').read_bytes(),phrase,b'D');phrase=None
     cert=json.loads((ROOT/'deliverables/validation/main-package-live-auth/personal-fire-readback.json').read_text())['prototype_certificate_sha256']
@@ -64,8 +76,9 @@ def main():
         if result.returncode:raise ValueError('Original recovery device operation failed')
         return result.stdout if raw else result.stdout.decode('utf-8',errors='strict').strip()
     if operation('shell','getprop','ro.product.manufacturer').lower()!='amazon' or operation('shell','getprop','ro.product.model')!='KFTRWI' or operation('shell','am','get-current-user')!='0':raise ValueError('Only the existing Fire owner profile is permitted')
+    STAGE='verify-retained-original'
     before=original_owner_state(operation('shell','dumpsys','package',PACKAGE))
-    locations=operation('shell','pm','path',PACKAGE).splitlines()
+    locations=operation(*retained_apk_query(before)).splitlines()
     if len(locations)!=1 or not re.fullmatch(r'package:/data/app/[^\s]+/base\.apk',locations[0]):raise ValueError('Unexpected retained APK path')
     with tempfile.TemporaryDirectory(prefix='owner-original-restore-',dir=folder) as temporary:
         original=Path(temporary)/'original.apk';operation('pull',locations[0][8:],str(original))
@@ -79,10 +92,12 @@ def main():
     # conflicting update cannot replace the retained other-profile signer.
     # Never disable that protection or remove another user's package.
     if before['0']=='false':
+        STAGE='reinstate-owner-profile'
         operation('shell','cmd','package','install-existing','--user','0',PACKAGE)
     operation('shell','am','force-stop','--user','0',PACKAGE)
     after=original_owner_state(operation('shell','dumpsys','package',PACKAGE))
     if after['0']!='true' or {k:v for k,v in before.items() if k!='0'}!={k:v for k,v in after.items() if k!='0'}:raise ValueError('Profile state changed unexpectedly')
+    STAGE='check-empty-owner-storage'
     names=set(operation('shell','run-as',PACKAGE,'ls','-A').splitlines())
     if names-ROOTS-CACHE_ROOTS:raise ValueError('Unexpected owner storage')
     # Existing owner data is never silently replaced. Empty directories are OK.
@@ -91,6 +106,7 @@ def main():
     operation('shell','run-as',PACKAGE,'mkdir','-p','cache')
     operation('shell','run-as',PACKAGE,'mkdir','cache/original-recovery-input')
     target='cache/original-recovery-input/original.tar'
+    STAGE='restore-original-files'
     try:
         result=subprocess.run(device+['shell','run-as',PACKAGE,'tee',target+'.b64'],input=base64.b64encode(raw),stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=120)
         if result.returncode:raise ValueError('Original private transfer failed')
@@ -101,6 +117,7 @@ def main():
     finally:
         operation('shell','run-as',PACKAGE,'rm','-f',target,target+'.b64')
         operation('shell','run-as',PACKAGE,'rmdir','cache/original-recovery-input')
+    STAGE='verify-restored-original'
     restored=operation('exec-out','run-as',PACKAGE,'tar','-cf','-',*roots,raw=True)
     if read_private_tar(restored)!=files:raise ValueError('Original private-file verification failed; recovery vaults retained')
     restored_logical,_=logical_from_private(restored,folder)
@@ -113,5 +130,7 @@ def main():
 if __name__=='__main__':
     try:main()
     except Exception as error:
-        print(json.dumps(dict(ok=False,error_type=type(error).__name__,message='Original recovery did not complete. No vault or other-profile data was deleted. Keep the device and protected recovery copies for investigation.')))
+        if FOLDER is not None:
+            (FOLDER/'original-owner-recovery-attempt.private.json').write_text(json.dumps(dict(stage=STAGE,error_type=type(error).__name__,completed=False))+'\n')
+        print(json.dumps(dict(ok=False,stage=STAGE,error_type=type(error).__name__,message='Original recovery did not complete. No vault or other-profile data was deleted. Keep the device and protected recovery copies for investigation.')))
         sys.exit(1)
