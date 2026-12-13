@@ -1,5 +1,22 @@
 # Garmentiva release readiness — BLOCKED
 
+## Code 7 binding-evidence update prepared as an unpublished LAT draft
+
+The final signed code 7 artifact passes 114 unit cases, QA assembly, full LAT
+lint and six signed-emulator checks, including Android evidence encryption and
+all 17 pilot locales. The upcoming version of Test 1 now retains that package,
+version code 7 and the intended tester group after reload. Submit Test remains
+unclicked pending approval of the new export-compliance declaration/submission.
+See [binding-evidence validation](../validation/lat-binding-evidence/README.md).
+
+The physical Fire remains on its restored, signed-in code 6 installation. Code 7
+keeps checkout off while enabling encrypted local collection of fresh SDK/account
+evidence. Actual customer binding, a separately permitted checkout update, owned
+purchase/restore and real fulfilment remain pending. All profiles and recoveries
+are preserved; all 17 launch languages remain required and recognition stays off.
+No new cloud resource, paid service or retail purchase was introduced.
+
+
 ## Owner import and Fire sign-in passed; owned billing remains pending
 
 The final verified records vault was selected through the Fire document picker.

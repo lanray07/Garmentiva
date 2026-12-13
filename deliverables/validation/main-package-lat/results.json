@@ -2,13 +2,17 @@
   "scope": "Signed main-package identity/locale/checkout/report gates; optional hosted negative checks; not live IAP",
   "complete": true,
   "configured": true,
-  "expected_tests": 5,
-  "terminal_successes": 5,
-  "apk_sha256": "bf5eadf785b55854332ad5a03dbda70fc7e76a2d513e31f596b922233b478bbf",
-  "test_apk_sha256": "cdea6e50d3b43eabc7c3ce3ec4232a1260cfd87f2c2da52dba74cf76ff6d34ed",
+  "expected_tests": 6,
+  "terminal_successes": 6,
+  "apk_sha256": "414cef6a809b92f9c52d8f160c1193aba47466dda77cd090980cc3dccb3d1d52",
+  "test_apk_sha256": "5a38bddd958464ccf07b8d075e0c95eead0abad47e58c3b7e27afa70c641de0d",
   "certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
   "device": "emulator-5562",
   "emulator": "GarmentivaRelease_API36",
+  "pinned_packages_inspected": [
+    "com.garmentiva.app",
+    "com.garmentiva.app.test"
+  ],
   "pinned_packages_upgraded": [
     "com.garmentiva.app",
     "com.garmentiva.app.test"
