@@ -1,0 +1,33 @@
+13 December 2026, 15:40 UTC follow-up
+
+Official Amazon LAT dashboard:
+Release: Garmentiva billing validation 2026-12-12
+Device OS: FOS
+Start date: Sun Dec 13 2026
+Status: Test in-progress
+
+Manage testers, expanded selected group:
+Garmentiva Billing LAT (1), 1 total testers
+Test invitation status: Delivered
+Private tester contact details omitted.
+
+The earlier Server Busy observation is historical and does not describe this
+successful follow-up. The device Appstore library opens normally. No actual
+test-access link, invitation acceptance or Appstore-signed installation has yet
+been verified on the existing Fire. No account switch or deregistration occurred.
+
+All three encrypted vaults passed another existing-copy readback. Protected
+recovery report still records successful owner re-entry, actual private importer
+rehearsal, signing recovery and isolated original rollback. The original physical
+app remains 0.2.0/code 2. It was not stopped, cleared, removed or replaced during
+this check. No current-record freshness or physical rollback claim is made.
+
+The owner was asked to open the delivered invitation on the Fire and stop before
+installation. Actual delivery signature/origin, fresh snapshot where necessary
+and explicit reviewed physical migration approval remain gates. Customer binding
+and live purchase/restore/fulfilment are untested. Checkout and recognition stay
+disabled; all 17 languages and independent safety-language review remain required.
+No paid service, overage or retail purchase was enabled.
+
+Latest code CI run 49113395256: completed/success, commit
+53fd2d43b7eb097264601ad7818784279b89f267. This follow-up changes evidence only.

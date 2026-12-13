@@ -1,5 +1,22 @@
 # Garmentiva release readiness — BLOCKED
 
+## LAT active; Fire test access pending — 13 December 2026
+
+Amazon now confirms **Test in-progress** and **Delivered** for the selected
+tester invitation. See [fresh activation evidence](../validation/original-rollback/lat-activation-confirmed.txt).
+The earlier Server Busy and submission-only observations below are historical.
+
+All three encrypted Fire copies passed another readback. Saved recovery,
+signing recovery and isolated original rollback remain verified; the physical
+app remains 0.2.0/code 2. No clear, uninstall, replacement or account switch
+occurred. Invitation acceptance and actual Appstore-signed installation still
+need verification on the Fire. A fresh snapshot where needed and exact reviewed
+migration approval must precede physical replacement. Sign-in, trusted customer
+binding and real LAT purchase/restore/fulfilment remain pending. Checkout and
+recognition remain off, all 17 languages and human safety review remain required,
+and no paid service or overage was enabled. Latest code CI remains successful
+([run 49113395256](https://github.com/lanray07/Garmentiva/actions/runs/49113395256)).
+
 ## Fresh activation status unavailable — 13 December 2026
 
 The Amazon LAT dashboard and console entry returned **Server Busy** in both the

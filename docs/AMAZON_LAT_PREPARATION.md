@@ -1,5 +1,24 @@
 # Amazon LAT preparation — blocked
 
+## LAT active and invitation delivered — 13 December 2026
+
+The recovered official console now shows **Test in-progress** for the existing
+billing-validation release. The selected **Garmentiva Billing LAT** group has
+one tester whose invitation status is **Delivered**. See
+`store/lat-activation-confirmed-2026-12-13.json` and
+[observed activation](../deliverables/validation/original-rollback/lat-activation-confirmed.txt).
+This supersedes the earlier access failure and submission-only status.
+
+The existing Fire Appstore opens, but invitation acceptance and its actual LAT
+installation remain unverified. The owner must open the delivered test link on
+the Fire, stopping before installation; no device account change is authorized.
+All three encrypted copies passed another readback, and saved recovery plus
+isolated rollback remain verified. The personal app remains 0.2.0/code 2.
+Current-record freshness, actual Amazon delivery signature/origin and reviewed
+physical replacement approval remain gates before migration. Trusted binding and
+live billing remain untested. Checkout and recognition stay disabled, all 17
+languages remain required, and no paid service or overage was enabled.
+
 ## Activation check blocked by console availability — 13 December 2026
 
 At 15:30 UTC the official LAT dashboard and normal console entry returned
