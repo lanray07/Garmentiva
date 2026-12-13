@@ -1,0 +1,22 @@
+{
+  "scope": "Observed saved-vault recovery and encrypted Fire-copy results; no personal subjects or hashes exported",
+  "encrypted_vault_count": 3,
+  "owner_fresh_phrase_verification_passed": true,
+  "actual_saved_records_and_photos_android_rehearsal_passed": true,
+  "real_signing_key_recovery_challenge_passed": true,
+  "independent_copy_all_three_vaults_readback_verified": true,
+  "independent_copy_medium": "Existing Fire Downloads; encrypted files only",
+  "owner_recovery_phrase_or_plaintext_copied": false,
+  "personal_app_cleared_uninstalled_or_replaced": false,
+  "personal_app_stopped_for_consistent_capture": true,
+  "owner_must_reopen_personal_app": true,
+  "signing_identity_adopted": false,
+  "isolated_original_rollback_rehearsal_complete": false,
+  "physical_fire_rollback_exercised": false,
+  "live_purchase_restore_fulfilment_tested": false,
+  "launch_languages_required": 17,
+  "human_care_safety_decisions_pending": 357,
+  "recognition_enabled": false,
+  "checkout_enabled": false,
+  "paid_service_used": false
+}

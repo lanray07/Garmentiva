@@ -20,6 +20,17 @@ ROOT=Path(__file__).resolve().parents[1]
 def write_new(path,raw):
     with path.open('xb') as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())
 
+def send_private_file(device,name,data,operation):
+    if name not in ('backup.garmvault','probe.private.json'):raise ValueError('Unexpected private inbox filename')
+    # ASCII transport avoids binary stdin corruption on Windows/Fire ADB paths.
+    target='cache/preservation-input/'+name;armored=target+'.b64'
+    result=subprocess.run(device+['shell','run-as','com.garmentiva.app.qa','tee',armored],input=base64.b64encode(data),stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=120)
+    if result.returncode:raise ValueError('Private probe transfer failed')
+    operation(['shell','run-as','com.garmentiva.app.qa','sh','-c',"'base64 -d "+armored+' > '+target+"'"])
+    received=operation(['shell','run-as','com.garmentiva.app.qa','base64',target])
+    if base64.b64decode(b''.join(received.split()),validate=True)!=data:raise ValueError('Private probe transfer readback failed')
+    operation(['shell','run-as','com.garmentiva.app.qa','rm','-f',armored])
+
 def private_probe(sdk,serial,logical,private_root):
     with qa_lock():return _private_probe(sdk,serial,logical,private_root)
 
@@ -40,9 +51,7 @@ def _private_probe(sdk,serial,logical,private_root):
     # Exclusive directory: do not overwrite a prior inbox or arbitrary existing files.
     operation(['shell','run-as','com.garmentiva.app.qa','mkdir','cache/preservation-input'])
     def send(name,data):
-        # tee output is deliberately discarded: no private bytes enter terminal/log output.
-        result=subprocess.run(device+['shell','run-as','com.garmentiva.app.qa','tee','cache/preservation-input/'+name],input=data,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=120)
-        if result.returncode:raise ValueError('Private probe transfer failed')
+        send_private_file(device,name,data,operation)
     phrase=secrets.token_urlsafe(32)
     sealed=encrypt(logical,phrase)
     try:
@@ -58,7 +67,8 @@ def _private_probe(sdk,serial,logical,private_root):
         return dict(android_migration_probe_passed=True,android_selected_records_and_photo_bytes_verified=True,private_source_has_garments='private_source_has_garments=true' in text,personal_main_database_modified=False,recipient_app_sha256=hashlib.sha256(expected['com.garmentiva.app.qa'].read_bytes()).hexdigest(),recipient_test_sha256=hashlib.sha256(expected['com.garmentiva.app.qa.test'].read_bytes()).hexdigest())
     finally:
         # Only generated copies in the named QA inbox. Never rm -r, pm clear or the personal package.
-        subprocess.run(device+['shell','run-as','com.garmentiva.app.qa','rm','-f','cache/preservation-input/backup.garmvault','cache/preservation-input/probe.private.json'],capture_output=True,timeout=30)
+        subprocess.run(device+['shell','run-as','com.garmentiva.app.qa','rm','-f','cache/preservation-input/backup.garmvault','cache/preservation-input/probe.private.json','cache/preservation-input/backup.garmvault.b64','cache/preservation-input/probe.private.json.b64'],capture_output=True,timeout=30)
+        subprocess.run(device+['shell','run-as','com.garmentiva.app.qa','rmdir','cache/preservation-input'],capture_output=True,timeout=30) # Empty only; unknown files are retained.
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--sdk',required=True,type=Path);parser.add_argument('--action',choices=['protect','verify'],required=True);args=parser.parse_args()

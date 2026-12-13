@@ -1,0 +1,42 @@
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PrivateBackupProbe
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.garmentiva.app.PrivateBackupProbe:
+INSTRUMENTATION_STATUS: test=protectedPrivateRecordsRestoreIntoAnIsolatedDatabaseOnly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: private_probe_failure_location=RecordBackup:159
+INSTRUMENTATION_STATUS: private_probe_failure_stage=prepare-saved-records
+INSTRUMENTATION_STATUS: private_probe_failure_type=AEADBadTagException
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.garmentiva.app.PrivateBackupProbe
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Private restore probe did not pass; original installation and recovery vaults are retained
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.garmentiva.app.PrivateBackupProbe.protectedPrivateRecordsRestoreIntoAnIsolatedDatabaseOnly(PrivateBackupProbe.kt:73)
+
+INSTRUMENTATION_STATUS: stream=
+Error in protectedPrivateRecordsRestoreIntoAnIsolatedDatabaseOnly(com.garmentiva.app.PrivateBackupProbe):
+java.lang.AssertionError: Private restore probe did not pass; original installation and recovery vaults are retained
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.garmentiva.app.PrivateBackupProbe.protectedPrivateRecordsRestoreIntoAnIsolatedDatabaseOnly(PrivateBackupProbe.kt:73)
+
+INSTRUMENTATION_STATUS: test=protectedPrivateRecordsRestoreIntoAnIsolatedDatabaseOnly
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 6.387
+There was 1 failure:
+1) protectedPrivateRecordsRestoreIntoAnIsolatedDatabaseOnly(com.garmentiva.app.PrivateBackupProbe)
+java.lang.AssertionError: Private restore probe did not pass; original installation and recovery vaults are retained
+	at org.junit.Assert.fail(Assert.java:89)
+	at com.garmentiva.app.PrivateBackupProbe.protectedPrivateRecordsRestoreIntoAnIsolatedDatabaseOnly(PrivateBackupProbe.kt:73)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

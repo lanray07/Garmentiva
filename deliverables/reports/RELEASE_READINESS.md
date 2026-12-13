@@ -1,5 +1,23 @@
 # Garmentiva release readiness — BLOCKED
 
+## Saved recovery and encrypted Fire copy verified — 13 December 2026
+
+The owner completed fresh phrase re-entry. Saved record/photo restoration through
+the actual isolated QA importer and real signing-key recovery without DPAPI pass.
+All three encrypted vaults were copied to Fire Downloads and read back with exact
+hashes. No plaintext, key or phrase was sent to shared storage. The earlier
+private rehearsal failed because raw ADB input was truncated; ASCII transfer
+with verified private decoding fixes that transport fault without weakening
+encryption or care restrictions. See [actual recovery evidence](../validation/private-recovery/README.md).
+
+The personal Fire app remains installed; no clear, uninstall or replacement was
+performed. The app was stopped for snapshot consistency and must be reopened by
+the owner to resume reminders. Isolated original rollback, signing adoption,
+physical migration approval, active LAT distribution, trusted customer binding
+and live billing tests remain open. Earlier owner-entry/copy-pending statements
+below are historical. All 17 languages, human safety review and disabled
+recognition/checkout remain required. No paid service was enabled.
+
 ## Encrypted preservation work — 13 December 2026
 
 An encrypted record/photo backup and empty-destination restore are implemented,

@@ -1,0 +1,8 @@
+{
+  "scope": "Actual synthetic bytes(range(256))*32 transfer on physical Fire QA; no household data",
+  "synthetic_bytes_sent": 8192,
+  "raw_adb_shell_remote_bytes": 26,
+  "raw_transfer_byte_exact": false,
+  "ascii_armored_remote_bytes": 8192,
+  "ascii_armored_byte_exact": true
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Synthetic backup tests in QA only; main app APK readback preservation guard",
+  "qa_test_runner_exit": 0,
+  "main_apk_unchanged": true,
+  "main_clear_uninstall_or_replacement": false,
+  "only_matching_certificate_qa_packages_updated": true,
+  "private_personal_data_used": false
+}

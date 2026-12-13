@@ -1,5 +1,14 @@
 # Amazon LAT preparation — blocked
 
+## Saved recovery follow-up — 13 December 2026
+
+Owner fresh-phrase verification, actual saved record/photo restoration, signing
+key recovery without DPAPI and all three encrypted Fire Downloads copy readbacks
+now pass. See [actual recovery evidence](../deliverables/validation/private-recovery/README.md).
+Isolated original rollback, signing adoption, exact physical migration approval,
+active LAT distribution, trusted customer binding and actual billing remain
+open. No physical clear/uninstall/replacement or live purchase has occurred.
+
 ## Preservation follow-up — 13 December 2026
 
 See the [encrypted backup and Fire migration plan](ENCRYPTED_BACKUP_AND_FIRE_MIGRATION.md)

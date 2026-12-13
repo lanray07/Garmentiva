@@ -46,6 +46,7 @@ jobs:
       - run: python3 scripts/test_signing_recovery.py
       - run: python3 scripts/test_fire_preservation.py
       - run: python3 scripts/test_trusted_binding_plan.py
+      - run: python3 scripts/test_private_probe_transport.py
       - run: python3 scripts/test_translation_document.py
       - run: python3 billing/test_amazon_receipts.py
       - run: python3 billing/test_verified_service.py

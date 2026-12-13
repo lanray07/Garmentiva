@@ -1,5 +1,20 @@
 # Encrypted backups and Fire migration
 
+13 December follow-up: actual saved-vault verification and the encrypted Fire
+copy now pass; see [observed recovery evidence](../deliverables/validation/private-recovery/README.md).
+Original rollback and final physical migration approval remain separate gates.
+
+The private QA bridge now uses ASCII armor, private decoding and exact readback.
+A real synthetic transfer reproduced raw ADB stdin truncation before this fix.
+No owner phrase is sent through that bridge; the temporary QA phrase is generated
+only for the selected-record rehearsal and cleaned with its generated files.
+Empty-inbox cleanup never recursively deletes unknown files.
+
+If capture saved all three vaults but the private rehearsal failed, use
+`scripts/Open-RecoverySetup.ps1 -RecoveryDirectory <protected-existing-folder>`
+to resume saved-file verification with the SAME owner phrase. The native utility
+validates the folder and required files and never replaces those vaults.
+
 The personal Fire installation must remain in place until a fresh protected
 snapshot, actual restoration rehearsal, independent recovery copy and final
 migration review pass. Nothing in these tools uninstalls or clears that app.

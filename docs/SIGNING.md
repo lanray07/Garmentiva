@@ -4,8 +4,10 @@
 adds an owner-operated local Windows utility, purpose-bound encrypted portable
 copies and a recovered-key signing challenge. It reuses this existing identity;
 no rotation, store registration or adoption is performed. Synthetic recovery and
-native DPAPI compatibility checks pass. Actual owner passphrase re-entry and
-independent-copy verification must be observed before calling custody complete.
+native DPAPI compatibility checks pass. Actual owner phrase re-entry, saved-key
+signing recovery without DPAPI and the independent encrypted Fire copy now pass;
+see [observed recovery results](../deliverables/validation/private-recovery/README.md).
+The provisional identity has still not been adopted as the release identity.
 
 Normal builds still require no signing secrets and produce an unsigned release APK. Signing is explicitly enabled only with `-PgarmentivaSigning=true`; missing credentials fail rather than using a debug key. QA and preview remain independently debug-signed.
 

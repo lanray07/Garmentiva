@@ -30,7 +30,7 @@ internal static class RecoverySetup {
                 return Unprotect(File.ReadAllText(args[1]).Trim())=="Synthetic recovery setup check" ? 0 : 2;
             Dictionary<string,object> config=Json.Deserialize<Dictionary<string,object>>(File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"launcher-config.json")));
             Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new RecoveryForm((string)config["workspace"],(string)config["python"],(string)config["sdk"]));
+            Application.Run(new RecoveryForm((string)config["workspace"],(string)config["python"],(string)config["sdk"],config.ContainsKey("resume_directory")?(string)config["resume_directory"]:null));
             return 0;
         } catch { MessageBox.Show("Recovery setup could not start. The original installation and signing key are unchanged.","Garmentiva Recovery Setup");return 1; }
     }
@@ -41,10 +41,18 @@ internal static class RecoverySetup {
         private readonly Label status=new Label();
         private string phase="protect";
         private Process child;
-        internal RecoveryForm(string repo,string pythonPath,string sdkPath) {
+        internal RecoveryForm(string repo,string pythonPath,string sdkPath,string resume) {
             workspace=repo;python=pythonPath;sdk=sdkPath;
             if(!File.Exists(Path.Combine(workspace,"scripts","protect_recovery.py")) || !File.Exists(python)) throw new InvalidDataException();
             output=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),".codex","garmentiva-recovery",DateTime.UtcNow.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N").Substring(0,8));
+            if(!String.IsNullOrEmpty(resume)) {
+                string allowed=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),".codex","garmentiva-recovery")+Path.DirectorySeparatorChar;
+                string requested=Path.GetFullPath(resume);
+                if(!requested.StartsWith(allowed,StringComparison.OrdinalIgnoreCase) || !Directory.Exists(requested)) throw new InvalidDataException();
+                foreach(string file in new string[]{"signing.garmvault","records.garmvault","rollback.garmvault","recovery-report.private.json"})
+                    if(!File.Exists(Path.Combine(requested,file))) throw new InvalidDataException();
+                output=requested;phase="verify";
+            }
             DirectoryInfo directory=Directory.CreateDirectory(output);
             SecurityIdentifier owner=WindowsIdentity.GetCurrent().User;
             DirectorySecurity acl=new DirectorySecurity();acl.SetOwner(owner);acl.SetAccessRuleProtection(true,false);
@@ -62,6 +70,7 @@ internal static class RecoverySetup {
             Label warning=new Label();warning.SetBounds(24,314,612,50);warning.Text="Keep the phrase in your own secure offline record. It cannot be recovered. Do not send it in chat. Re-enter it after creation to test saved-file recovery.";
             action.SetBounds(24,373,430,40);action.Text="Create and validate protected copies";action.Click+=OnAction;
             status.SetBounds(24,425,612,125);status.Text="Ready. Original installation and signing identity are retained.";
+            if(phase=="verify") {action.Text="Verify saved copies with a fresh phrase entry";status.Text="Existing encrypted copies retained. Enter the SAME recovery phrase in both fields to verify them with the current restore checks. No new phrase or replacement is needed.";}
             Controls.AddRange(new Control[] {intro,firstLabel,first,secondLabel,second,warning,action,status});
             FormClosing+=delegate { first.Clear();second.Clear();if(child!=null && !child.HasExited) child.Kill(); };
         }

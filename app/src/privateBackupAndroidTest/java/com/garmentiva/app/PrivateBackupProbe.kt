@@ -31,6 +31,7 @@ class PrivateBackupProbe {
         var phrase: CharArray?=null
         var prepared: RecordBackup.Prepared?=null
         var exported: RecordBackup.Prepared?=null
+        var stage="read-input"
         try {
             val request=JSONObject(File(inbox,"probe.private.json").readText())
             val pass=request.getString("ephemeralPhrase").toCharArray();phrase=pass
@@ -41,15 +42,19 @@ class PrivateBackupProbe {
                 override fun deleteDatabase(name:String)=SQLiteDatabase.deleteDatabase(getDatabasePath(name))
                 override fun getSharedPreferences(name:String,mode:Int)=base.getSharedPreferences(root.name+name,mode)
             }
+            stage="create-isolated-database"
             database=Room.databaseBuilder(context,GarmentDatabase::class.java,"isolated.db").addMigrations(*GarmentDatabase.ALL_MIGRATIONS).build()
             val service=RecordBackup(context,database)
             val bytes=File(inbox,"backup.garmvault").inputStream().use { RecordBackup.bounded(it,PortableVault.MAX_PLAIN+PortableVault.OVERHEAD) }
+            stage="prepare-saved-records"
             val current=try { service.prepare(bytes,pass) } finally { bytes.fill(0) };prepared=current
             val expected=canonical(current.tables)
-            service.restore(current)
+            stage="restore-isolated-records";service.restore(current)
             // Export the restored data through the actual production implementation, not a second importer.
-            val sealed=service.export(pass)
+            stage="export-restored-records";val sealed=service.export(pass)
+            stage="prepare-roundtrip-records"
             val restored=try { service.prepare(sealed,pass) } finally { sealed.fill(0) };exported=restored
+            stage="compare-records-and-photos"
             assertTrue("Private record roundtrip mismatch",expected==canonical(restored.tables))
             assertTrue("Private photo roundtrip mismatch",current.images.keys==restored.images.keys && current.images.all { (key,value)->value.contentEquals(restored.images.getValue(key)) })
             instrumentation.sendStatus(2,Bundle().apply {
@@ -58,7 +63,12 @@ class PrivateBackupProbe {
                 putString("private_source_has_garments",(current.garmentCount>0).toString())
                 putString("personal_main_database_modified","false")
             })
-        } catch (_:Throwable) {
+        } catch (error:Throwable) {
+            instrumentation.sendStatus(2,Bundle().apply {
+                putString("private_probe_failure_stage",stage)
+                putString("private_probe_failure_type",error.javaClass.simpleName)
+                putString("private_probe_failure_location",error.stackTrace.firstOrNull { it.className==RecordBackup::class.java.name }?.let { "RecordBackup:${it.lineNumber}" } ?: "outside-record-backup")
+            })
             // Do not put personal row values, file names or SQLite parameter errors in JUnit output.
             fail("Private restore probe did not pass; original installation and recovery vaults are retained")
         } finally {
