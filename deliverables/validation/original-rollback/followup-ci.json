@@ -1,0 +1,21 @@
+{
+  "conclusion": "success",
+  "headSha": "53fd2d43b7eb097264601ad7818784279b89f267",
+  "jobs": [
+    {
+      "name": "cloudflare",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/lanray07/Garmentiva/actions/runs/49113395256/job/151078101019"
+    },
+    {
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/lanray07/Garmentiva/actions/runs/49113395256/job/151078101256"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/lanray07/Garmentiva/actions/runs/49113395256",
+  "scope": "Actual full CI for rollback/operator/preflight/privacy changes; not human review or live IAP acceptance"
+}

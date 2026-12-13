@@ -1,5 +1,10 @@
 # Original rollback and exact LAT candidate checks — 13 December 2026
 
+[Full follow-up CI passed](https://github.com/lanray07/Garmentiva/actions/runs/49113395256)
+on implementation commit `53fd2d43b7eb097264601ad7818784279b89f267`.
+See [recorded job outcomes](followup-ci.json). This is not live billing or human
+translation approval.
+
 The [original rollback rehearsal](rollback-results.json) passed in a new, named
 AOSP API36 emulator. A fresh pinned offline Fire snapshot matched the verified
 saved recovery's APK and private-archive hashes. The original APK was installed
