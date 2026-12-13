@@ -31,9 +31,20 @@
   "owner_profile_installed": true,
   "secondary_profile_installed": false,
   "all_17_locale_configurations_present": true,
-  "owner_records_import_verified": false,
+  "owner_records_import_verified": true,
   "live_purchase_restore_fulfilment_tested": false,
   "recognition_activation_performed": false,
   "checkout_enabled": false,
-  "paid_service_used": false
+  "paid_service_used": false,
+  "owner_import_validation": "App authenticated final records vault, displayed preview, reported Records restored; dashboard, garment restrictions/history and saved laundry records inspected through actual Fire UI",
+  "post_import_full_export_equality_verified": false,
+  "fire_amazon_consent_reached": true,
+  "live_sign_in_tested_on_fire": true,
+  "fire_tester_session_verified": true,
+  "live_product_discovery_observed": true,
+  "authenticated_restore_attempted": true,
+  "restore_attempt_outcome": "Restore check finished. No verified Premium access is available.",
+  "owned_purchase_restore_verified": false,
+  "purchase_attempted": false,
+  "fulfilment_attempted": false
 }

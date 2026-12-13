@@ -1,7 +1,7 @@
 # Approved Fire cutover and actual Amazon delivery
 
-**Owner data import is pending. This is not billing acceptance or completed
-commercial release.**
+**Owner vault import and UI checks passed. Fire sign-in and product discovery passed; billing
+acceptance and commercial release remain pending.**
 
 The correct Windows recovery window actually created the final encrypted vaults.
 The owner re-entered the phrase, saved-file recovery/signing recovery without
@@ -29,18 +29,30 @@ It is distinct from the developer-signed console download. All 17 locale
 configurations, the main-package PKCE callback, expected Amazon public key and
 configured LAT host/client state are present; checkout is false.
 
-The app opened to an empty database. Onboarding was completed, notifications
-were observed off, and More → Encrypted backup → Open backup was opened. The
-Fire is waiting for the owner to enter the final snapshot phrase and open the
-document picker. Only `records.garmvault` from the verified final independent
-copy must be selected; signing/rollback vaults are not app import files.
-Windows recovery was confirmed complete and its window closed to prevent
-confusion between these two local phrase-entry steps.
+The app opened to an empty database with notifications off. The owner entered
+the recovery phrase locally, then the final verified independent records vault
+was selected through the Fire document picker. The app authenticated and parsed
+the vault, displayed the preview and reported **Records restored** after the
+approved import. The dashboard total, garment list, restrictive care instructions,
+confirmed-label history and saved cancelled laundry records were inspected in
+the actual Amazon-delivered app. No records were edited during these checks.
+Private counts, names and screenshots are excluded from this public evidence.
+These are successful importer and UI checks, not a fresh full-export equality
+comparison of every field. All encrypted recovery copies remain retained.
 
-The owner’s records/photos remain preserved in verified encrypted files while
-import is pending. Garmentiva is not installed in the secondary profile; its
-permanent app storage was verified empty before removal. Both profiles and all
-other applications remain intact. No owner receipt, customer binding or live
-purchase/restore/fulfilment result is claimed. Recognition stays disabled, all
-17 languages and human safety review remain required, and no paid service or
-retail purchase was used.
+Amazon sign-in reached the existing account's consent page for **Garmentiva
+Commercial LAT**. The owner completed consent directly. Return to Garmentiva
+completed and the app reported **Tester session verified**. Loading Premium
+options returned the real store price. An authenticated Restore purchases
+attempt finished with **No verified Premium access is available**. No access
+was granted, and no purchase or fulfilment was attempted. This does not establish
+successful restore of an owned entitlement or independently prove customer
+binding. The actual SDK customer and separately authenticated server identity
+still need fresh, private, operator-reviewed evidence before an immutable binding.
+
+The installed build keeps checkout false and has no private binding-evidence
+export workflow. This build cannot complete live purchase testing. A later
+reviewed test update is required; no app reinstall, data removal, account switch
+or checkout activation was performed. Recognition stays off, all 17 languages
+and human safety review remain required, and no paid service or retail purchase
+was used. Both local profiles, restored records and recovery copies are retained.

@@ -1,5 +1,5 @@
 {
-  "scope": "Actual final protected recovery, approved shared-package removal and verified Amazon delivery; owner data import remains pending",
+  "scope": "Approved Fire migration; owner vault import/UI checks, Fire sign-in and product discovery passed; owned billing pending",
   "final_owner_saved_file_verification_passed": true,
   "signing_recovery_without_dpapi_verified": true,
   "final_private_android_restore_rehearsal_passed": true,
@@ -13,13 +13,23 @@
   "profiles_or_other_apps_removed": false,
   "account_registration_changed": false,
   "actual_amazon_lat_installed_and_verified": true,
-  "owner_records_import_verified": false,
-  "live_sign_in_tested_on_fire": false,
+  "owner_records_import_verified": true,
+  "live_sign_in_tested_on_fire": true,
   "trusted_customer_binding_created": false,
   "live_purchase_restore_fulfilment_tested": false,
   "required_launch_languages": 17,
   "recognition_enabled": false,
   "checkout_enabled": false,
   "paid_service_or_overage_enabled": false,
-  "corrected_native_recovery_result_framing_end_to_end_verified": true
+  "corrected_native_recovery_result_framing_end_to_end_verified": true,
+  "owner_import_validation": "App authenticated final records vault, displayed preview, reported Records restored; dashboard, garment restrictions/history and saved laundry records inspected through actual Fire UI",
+  "post_import_full_export_equality_verified": false,
+  "fire_amazon_consent_reached": true,
+  "fire_tester_session_verified": true,
+  "live_product_discovery_observed": true,
+  "authenticated_restore_attempted": true,
+  "restore_attempt_outcome": "Restore check finished. No verified Premium access is available.",
+  "owned_purchase_restore_verified": false,
+  "purchase_attempted": false,
+  "fulfilment_attempted": false
 }

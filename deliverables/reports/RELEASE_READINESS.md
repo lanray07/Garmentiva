@@ -1,5 +1,24 @@
 # Garmentiva release readiness — BLOCKED
 
+## Owner import and Fire sign-in passed; owned billing remains pending
+
+The final verified records vault was selected through the Fire document picker.
+The actual Amazon LAT app authenticated it, displayed the preview and reported
+Records restored. Dashboard totals, garment care restrictions/confirmed history
+and saved laundry records were inspected. A full exported-record equality check
+has not been performed. Recovery copies and all profiles remain preserved.
+
+The owner completed Amazon consent directly; Garmentiva then reported Tester
+session verified. Product discovery returned the real store price. An
+authenticated restore attempt reported no verified Premium access; no access
+was granted. This is not an owned-entitlement restore pass. No purchase or
+fulfilment was attempted. Private fresh binding evidence and a reviewed test
+update are needed: the current installed build has checkout disabled and no
+binding-evidence export workflow. All 17 languages and human safety review remain
+required; recognition stays disabled and only free services are used. Older
+pending-import/sign-in statements below are historical.
+
+
 ## Approved Fire cutover executed; encrypted owner-data import pending
 
 Actual final recovery, saved-file/signing verification, private Android import
