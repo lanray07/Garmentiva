@@ -1,0 +1,19 @@
+{
+  "scope": "Explicit owner approval of the reviewed all-profile Garmentiva replacement and original fallback",
+  "owner_explicitly_approved": true,
+  "target_package": "com.garmentiva.app",
+  "local_profiles_affected": 2,
+  "original_fallback_approved": true,
+  "owner_profile_current_and_unlocked_verified": true,
+  "fresh_final_protected_snapshot_pending": true,
+  "final_snapshot_saved_file_verification_pending": true,
+  "final_snapshot_independent_readback_pending": true,
+  "all_profile_package_removal_executed": false,
+  "lat_installation_verified": false,
+  "profile_or_other_app_deletion_authorized": false,
+  "account_registration_change_authorized": false,
+  "paid_purchase_or_service_authorized": false,
+  "required_launch_languages": 17,
+  "recognition_enabled": false,
+  "checkout_enabled": false
+}

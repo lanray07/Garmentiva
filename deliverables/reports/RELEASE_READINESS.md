@@ -1,5 +1,15 @@
 # Garmentiva release readiness — BLOCKED
 
+Latest decision: the owner explicitly approved the reviewed all-profile package
+replacement and original fallback. Owner profile 0 is current and unlocked.
+The final protected snapshot window is ready for local phrase entry, followed
+by saved-file verification and independent readback. Earlier recovery copies
+remain intact; no shared-package removal or LAT install has occurred. Approval
+will carry forward without asking again for the same reviewed scope.
+CI run 49144326036 has passed the new inventory build/lint and billing-module
+checks; full Android validation is still running. All 17 languages remain
+required, recognition/checkout remain disabled and no paid service is used.
+
 ## All affected profile storage accounted for; replacement review pending
 
 Actual same-signer instrumentation validated the unlocked secondary profile and

@@ -1,6 +1,8 @@
 # Fire all-profile package migration review
 
-Status: **prepared; not approved or executed**. This concerns only the existing
+Status: **explicitly approved by the owner; not executed**. Final fresh protected
+snapshot creation, saved-file verification and independent-copy readback remain
+required before cutover. The owner profile is current and unlocked. This concerns only the existing
 Garmentiva package on the owner's existing Fire. It does not remove a profile,
 change account registration, alter parental controls or clear another app.
 
@@ -21,8 +23,11 @@ change account registration, alter parental controls or clear another app.
   storage is not permission to delete a profile or its other data.
 
 See [actual inventory evidence](../deliverables/validation/profile-inventory/README.md).
-The earlier single-profile replacement approval does not authorize removal of
-the shared package from both profiles.
+The earlier single-profile replacement approval did not authorize removal of
+the shared package from both profiles. The owner has now separately approved
+the exact reviewed all-profile replacement and original fallback. That approval
+remains conditional on the fresh preservation checks; no additional approval is
+needed for the same reviewed operation once they pass.
 
 ## Exact proposed operation
 
