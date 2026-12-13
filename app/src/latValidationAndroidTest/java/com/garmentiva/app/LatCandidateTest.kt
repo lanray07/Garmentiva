@@ -26,6 +26,24 @@ class LatCandidateTest {
         assertEquals(PackageManager.PERMISSION_GRANTED, context.checkSelfPermission("android.permission.INTERNET"))
     }
     @Test fun exactSignedCandidateIsNonDebuggableAndCheckoutDisabled() { candidate() }
+    @Test fun bindingEvidenceUsesAndroidCryptoAndDoesNotTrustSideloadedCandidate() {
+        candidate()
+        assertFalse(LatInstallation.trusted(context))
+        val pair = java.security.KeyPairGenerator.getInstance("RSA").apply { initialize(3072) }.generateKeyPair()
+        val sealed = com.garmentiva.core.BindingEvidenceEnvelope.encrypt("synthetic-only".toByteArray(), pair.public.encoded)
+        val rsa = javax.crypto.Cipher.getInstance("RSA/ECB/OAEPPadding")
+        rsa.init(javax.crypto.Cipher.DECRYPT_MODE, pair.private, javax.crypto.spec.OAEPParameterSpec("SHA-256", "MGF1",
+            java.security.spec.MGF1ParameterSpec.SHA256, javax.crypto.spec.PSource.PSpecified.DEFAULT))
+        val key = javax.crypto.spec.SecretKeySpec(rsa.doFinal(sealed.copyOfRange(10,394)), "AES")
+        val aes = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding")
+        aes.init(javax.crypto.Cipher.DECRYPT_MODE, key, javax.crypto.spec.GCMParameterSpec(128,sealed.copyOfRange(394,406)))
+        aes.updateAAD(sealed.copyOfRange(0,406))
+        assertEquals("synthetic-only", String(aes.doFinal(sealed.copyOfRange(406,sealed.size)), Charsets.UTF_8))
+        // Recipient asset is a bounded PUBLIC X509 key only, never a private key.
+        val publicKey = context.assets.open("binding-evidence-recipient.der").use { it.readBytes() }
+        val recipient = java.security.KeyFactory.getInstance("RSA").generatePublic(java.security.spec.X509EncodedKeySpec(publicKey))
+        assertEquals(3072, (recipient as java.security.interfaces.RSAPublicKey).modulus.bitLength())
+    }
     @Test fun allSeventeenDraftLocalesAreActuallyPackaged() {
         candidate()
         val locales = listOf("en", "fr", "es", "de", "it", "pt-BR", "nl", "pl", "ar", "hi", "ja", "ko", "zh-Hans", "zh-Hant", "tr", "id", "sv")
@@ -41,7 +59,9 @@ class LatCandidateTest {
             notices += localized.getString(R.string.premium_qa_notice)
             deletionTitles += localized.getString(R.string.auth_delete_billing)
             for (key in listOf(R.string.auth_delete_billing_confirm, R.string.auth_deleting_billing,
-                R.string.auth_deleted_billing, R.string.auth_delete_billing_failed)) {
+                R.string.auth_deleted_billing, R.string.auth_delete_billing_failed, R.string.billing_evidence_save,
+                R.string.billing_evidence_notice, R.string.billing_test_detail, R.string.billing_test_buy,
+                R.string.billing_evidence_saved, R.string.billing_evidence_failed)) {
                 assertTrue(localized.getString(key).isNotBlank())
                 if (tag != "en") assertNotEquals("Deletion copy fell back for $tag", english.getString(key), localized.getString(key))
             }

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Verschlüsselte Testnachweise speichern</string>
+    <string name="billing_evidence_notice">Zur Eigentumsprüfung: speichert verschlüsselte Shop- und Anmeldekennungen lokal. Keine Passwörter, Tokens, Belege oder Kleidungsdaten. Das Speichern verknüpft keine Konten und schaltet Premium nicht frei.</string>
+    <string name="billing_test_buy">Testkauf</string>
+    <string name="billing_test_detail">Kontrollierter LAT-Test. Nur der geprüfte Tester kann vor Ablauf der Erlaubnis den Kauf öffnen. Prüfen Sie vor der Bestätigung die Amazon-Testanzeige. Die kommerzielle Premium-Version wird nicht verkauft.</string>
+    <string name="billing_evidence_saved">Verschlüsselte Testnachweise gespeichert.</string>
+    <string name="billing_evidence_failed">Speichern fehlgeschlagen. Melden Sie sich an und laden Sie die Premium-Optionen erneut.</string>
+</resources>

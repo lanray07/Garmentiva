@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Salvar evidências de teste criptografadas</string>
+    <string name="billing_evidence_notice">Para verificar a titularidade: salva localmente identificadores criptografados da loja e de login. Não inclui senhas, tokens, recibos nem registros de roupas. Salvar não vincula contas nem libera o Premium.</string>
+    <string name="billing_test_buy">Compra de teste</string>
+    <string name="billing_test_detail">Teste LAT controlado. Apenas o testador verificado pode abrir a compra antes de a permissão expirar. Confira a tela de teste da Amazon antes de confirmar. O Premium comercial não está à venda.</string>
+    <string name="billing_evidence_saved">Evidências de teste criptografadas salvas.</string>
+    <string name="billing_evidence_failed">Não foi possível salvar. Entre na conta e carregue as opções Premium novamente.</string>
+</resources>

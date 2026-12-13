@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Şifrelenmiş test kanıtını kaydet</string>
+    <string name="billing_evidence_notice">Sahiplik incelemesi için mağaza ve oturum kimliklerini cihazda şifrelenmiş olarak kaydeder. Parola, belirteç, makbuz veya giysi kaydı içermez. Kaydetmek hesapları bağlamaz veya Premium erişimi açmaz.</string>
+    <string name="billing_test_buy">Test satın alımı</string>
+    <string name="billing_test_detail">Kontrollü LAT testi. Yalnızca incelenmiş test kullanıcısı izin süresi dolmadan satın alma ekranını açabilir. Onaylamadan önce Amazon test ekranını kontrol edin. Ticari Premium satışta değildir.</string>
+    <string name="billing_evidence_saved">Şifrelenmiş test kanıtı kaydedildi.</string>
+    <string name="billing_evidence_failed">Kaydedilemedi. Oturum açın ve Premium seçeneklerini yeniden yükleyin.</string>
+</resources>

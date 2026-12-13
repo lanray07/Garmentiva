@@ -1,4 +1,7 @@
 <resources>
     <bool name="commercial_lat">false</bool>
     <bool name="billing_checkout_enabled">false</bool>
+    <string name="billing_pilot_account" translatable="false"></string>
+    <string name="billing_pilot_customer_hash" translatable="false"></string>
+    <string name="billing_pilot_expires" translatable="false">0</string>
 </resources>

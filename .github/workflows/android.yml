@@ -49,6 +49,8 @@ jobs:
       - run: python3 scripts/test_original_fire_restore.py
       - run: python3 scripts/test_profile_inventory.py
       - run: python3 scripts/test_trusted_binding_plan.py
+      - run: python3 scripts/test_binding_evidence.py
+      - run: python3 scripts/prepare_billing_pilot_translations.py --check
       - run: python3 scripts/test_private_probe_transport.py
       - run: python3 scripts/test_rollback_comparison.py
       - run: python3 scripts/test_translation_document.py

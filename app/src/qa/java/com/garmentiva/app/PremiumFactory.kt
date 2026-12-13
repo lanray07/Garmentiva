@@ -3,8 +3,13 @@ package com.garmentiva.app
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.net.Uri
 import androidx.compose.runtime.mutableStateOf
 import com.garmentiva.billing.amazon.*
+import com.garmentiva.core.BindingEvidenceEnvelope
+import com.amazon.device.drm.LicensingService
+import org.json.JSONObject
+import java.util.concurrent.Executors
 
 /** Actual Amazon SDK in the isolated QA app. A missing verifier prevents purchases. */
 fun createPremiumController(context: Context): PremiumController = AmazonPremiumController(context.applicationContext, context is MainActivity)
@@ -13,18 +18,27 @@ private class AmazonPremiumController(private val context: Context, override val
     override val available = true
     override val state = mutableStateOf(PremiumState())
     private val handler = Handler(Looper.getMainLooper())
-    private var active = true
+    @Volatile private var active = true
     private var connected = false
     private var foreground = true
     private var sandbox: Boolean? = null
-    private var customer: String? = null
+    @Volatile private var customer: String? = null
+    private val evidenceExecutor = Executors.newSingleThreadExecutor()
+    private var checkoutOwner: QaReceiptPump.RestoreOwner? = null
+    private var checkoutVerifiedAt = 0L
+    private val checkoutRevision = mutableStateOf(0)
     private var restoreOwner: QaReceiptPump.RestoreOwner? = null
     private var restoreCorrelation: String? = null
     private var purchaseOwner: QaReceiptPump.RestoreOwner? = null
     private val commercial = context.packageName == "com.garmentiva.app" && context.resources.getBoolean(R.bool.commercial_lat)
     private val checkout = commercial && context.resources.getBoolean(R.bool.billing_checkout_enabled)
     override val reportsAllowed: Boolean get() { state.value; return !commercial || (sandbox == false && pump?.reportsAllowed() == true) }
-    override val purchaseAllowed: Boolean get() = checkout && sandbox == false && state.value.status == PremiumStatus.READY
+    private fun permit(owner: QaReceiptPump.RestoreOwner?): Boolean = runCatching { owner != null && owner.credential.current() &&
+        bridge.customerObservation()?.customer == customer &&
+        LatInstallation.permit(context).allows(owner.account, customer, owner.customer,
+            LicensingService.getAppstoreSDKMode(), LatInstallation.trusted(context), System.currentTimeMillis() / 1000) }.getOrDefault(false)
+    override val purchaseAllowed: Boolean get() { checkoutRevision.value; return checkout && sandbox == false && state.value.status == PremiumStatus.READY &&
+        android.os.SystemClock.elapsedRealtime() - checkoutVerifiedAt in 0..60_000 && permit(checkoutOwner) }
     private fun clearRestore() { restoreOwner = null; restoreCorrelation = null }
     private var pump: QaReceiptPump? = null
     private fun verifier() = pump ?: QaReceiptPump(context,
@@ -41,12 +55,20 @@ private class AmazonPremiumController(private val context: Context, override val
                         if (event.enabled) { purchaseOwner = null; clearRestore(); pump?.pause() }
                     }
                     is StoreEvent.CustomerChanged -> {
+                        checkoutOwner = null
                         customer = event.customer; purchaseOwner = null; clearRestore(); pump?.customerChanged(customer)
                         state.value = PremiumState(PremiumStatus.LOADING)
                     }
                     is StoreEvent.ProductAvailable -> {
                         state.value = PremiumState(PremiumStatus.READY, event.localizedPrice)
-                        if (foreground && sandbox == false) verifier().resume(customer)
+                        if (foreground && sandbox == false) {
+                            verifier().resume(customer)
+                            if (checkout) verifier().prepareRestore { owner ->
+                                checkoutOwner = if (active && foreground && permit(owner)) owner else null
+                                checkoutVerifiedAt = android.os.SystemClock.elapsedRealtime()
+                                checkoutRevision.value++
+                            }
+                        }
                     }
                     is StoreEvent.Unavailable -> { clearRestore(); state.value = PremiumState(PremiumStatus.UNAVAILABLE) }
                     is StoreEvent.AwaitingVerification -> {
@@ -74,9 +96,44 @@ private class AmazonPremiumController(private val context: Context, override val
         if (!purchaseAllowed) return
         val expectedCustomer = customer
         verifier().prepareRestore { owner ->
-            if (active && foreground && purchaseAllowed && owner != null && owner.customer == expectedCustomer && customer == expectedCustomer) {
+            if (active && foreground && purchaseAllowed && permit(owner) && owner != null && owner.customer == expectedCustomer && customer == expectedCustomer) {
                 purchaseOwner = owner; bridge.purchase()
             }
+        }
+    }
+    override fun exportBindingEvidence(uri: Uri, completed: (Boolean) -> Unit) {
+        val expectedCustomer = customer
+        if (!active || !commercial || !foreground || expectedCustomer.isNullOrBlank() || uri.scheme != "content") { completed(false); return }
+        bridge.refreshCustomer() // Require a new actual SDK response, not a cached customer.
+        evidenceExecutor.execute {
+            val saved = runCatching {
+                var observed: StoreCustomerObservation? = null
+                for (attempt in 0 until 40) {
+                    check(active && customer == expectedCustomer)
+                    observed = bridge.customerObservation()
+                    if (observed != null) break
+                    Thread.sleep(250)
+                }
+                val observation = checkNotNull(observed)
+                check(observation.customer == expectedCustomer)
+                check(active && customer == expectedCustomer && LicensingService.getAppstoreSDKMode() == "PRODUCTION" && LatInstallation.trusted(context))
+                val credential = checkNotNull(QaBillingCredential.capture(context))
+                val session = checkNotNull(QaBillingTransport().session(credential))
+                val body = JSONObject().put("format", 1).put("environment", "lat").put("package", context.packageName)
+                    .put("account_sha256", session.account).put("sdk_customer", expectedCustomer).put("sdk_mode", "PRODUCTION")
+                    .put("device_certificate_sha256", LatInstallation.certificate(context)).put("installed_from_amazon", true)
+                    .put("observed_at", observation.observedAtSeconds)
+                val plain = body.toString().toByteArray(Charsets.UTF_8)
+                val sealed = try { BindingEvidenceEnvelope.encrypt(plain, context.assets.open("binding-evidence-recipient.der").use { it.readBytes() }) }
+                    finally { plain.fill(0) }
+                try {
+                    check(active && customer == expectedCustomer && credential.current() && LatInstallation.trusted(context) &&
+                        bridge.customerObservation() == observation)
+                    checkNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(sealed); it.flush() }
+                } finally { sealed.fill(0) }
+                true
+            }.getOrDefault(false)
+            handler.post { if (active) completed(saved) }
         }
     }
     private fun bridgeHasPending(): Boolean = bridge.pendingVerification().isNotEmpty()
@@ -121,6 +178,6 @@ private class AmazonPremiumController(private val context: Context, override val
             bridge.refreshCustomer()
         }
     }
-    override fun pause() { foreground = false; clearRestore(); pump?.pause() }
-    override fun close() { active = false; purchaseOwner = null; handler.removeCallbacksAndMessages(null); pump?.close(); pump = null; clearRestore(); state.value = PremiumState() }
+    override fun pause() { foreground = false; checkoutOwner = null; clearRestore(); pump?.pause() }
+    override fun close() { active = false; checkoutOwner = null; evidenceExecutor.shutdownNow(); purchaseOwner = null; handler.removeCallbacksAndMessages(null); pump?.close(); pump = null; clearRestore(); state.value = PremiumState() }
 }

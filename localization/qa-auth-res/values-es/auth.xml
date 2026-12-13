@@ -6,11 +6,11 @@
     <string name="auth_sign_out">Cerrar sesión en este dispositivo</string>
     <string name="auth_unconfigured">El acceso de prueba aún no está configurado.</string>
     <string name="auth_loading">Comprobando el acceso de prueba…</string>
-    <string name="auth_signed_in">Sesión de prueba verificada. Las compras siguen sin estar disponibles.</string>
+    <string name="auth_signed_in">Sesión de prueba verificada.</string>
     <string name="auth_signed_out">Sesión cerrada</string>
     <string name="auth_failed">No se pudo verificar el acceso. Inténtalo de nuevo.</string>
     <string name="auth_sign_out_note">Se elimina la sesión de la aplicación. Tu navegador puede seguir conectado.</string>
-    <string name="auth_privacy_detail">La versión de prueba puede usar los servicios de Amazon y el acceso de Amazon. Las fotos y fichas de cuidado permanecen en este dispositivo. El acceso puede enviar datos de identidad y sesión a los proveedores configurados. Las compras y el reconocimiento automático siguen sin estar disponibles. La restauración autenticada de compras puede enviar identificadores de recibos al servicio de verificación de Cloudflare configurado. Los intentos pendientes se cifran en este dispositivo y se borran al cerrar la sesión local o eliminar los datos locales.</string>
+    <string name="auth_privacy_detail">La versión de prueba puede usar los servicios de Amazon y el acceso de Amazon. Las fotos y fichas de cuidado permanecen en este dispositivo. El acceso puede enviar datos de identidad y sesión a los proveedores configurados. La restauración autenticada de compras puede enviar identificadores de recibos al servicio de verificación de Cloudflare configurado. Los intentos pendientes se cifran en este dispositivo y se borran al cerrar la sesión local o eliminar los datos locales.</string>
     <string name="auth_delete_billing">Eliminar registros de compras de prueba</string>
     <string name="auth_delete_billing_confirm">¿Eliminar los registros de verificación y el vínculo con la tienda de esta cuenta de prueba? No se puede deshacer. Se conservan los metadatos del límite de solicitudes. Tu cuenta de Amazon, tus compras y tus registros locales de prendas no cambian. Para recuperar el acceso de prueba habrá que revisar la titularidad.</string>
     <string name="auth_deleting_billing">Eliminando registros de compras de prueba…</string>

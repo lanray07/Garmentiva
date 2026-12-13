@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">暗号化したテスト証拠を保存</string>
+    <string name="billing_evidence_notice">所有権確認用にストアとサインインの識別子を暗号化して端末内に保存します。パスワード、トークン、領収書、衣類の記録は含みません。保存してもアカウントの連携やPremiumの解除は行いません。</string>
+    <string name="billing_test_buy">テスト購入</string>
+    <string name="billing_test_detail">管理されたLATテストです。確認済みのテスターだけが許可の有効期限内に購入画面を開けます。確定前にAmazonのテスト画面を確認してください。商用Premiumは販売していません。</string>
+    <string name="billing_evidence_saved">暗号化したテスト証拠を保存しました。</string>
+    <string name="billing_evidence_failed">保存できませんでした。サインインし、Premiumのオプションを再読み込みしてください。</string>
+</resources>

@@ -299,11 +299,11 @@
     <string name="auth_sign_out">Wyloguj się na tym urządzeniu</string>
     <string name="auth_unconfigured">Logowanie testowe nie zostało jeszcze skonfigurowane.</string>
     <string name="auth_loading">Sprawdzanie logowania testowego…</string>
-    <string name="auth_signed_in">Sesja testowa zweryfikowana. Zakupy nadal są niedostępne.</string>
+    <string name="auth_signed_in">Sesja testowa zweryfikowana.</string>
     <string name="auth_signed_out">Wylogowano</string>
     <string name="auth_failed">Nie udało się zweryfikować logowania. Spróbuj ponownie.</string>
     <string name="auth_sign_out_note">Sesja aplikacji zostanie usunięta. Przeglądarka może pozostać zalogowana.</string>
-    <string name="auth_privacy_detail">Wersja testowa może korzystać z usług Amazon i logowania Amazon. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu. Logowanie może wysyłać dane tożsamości i sesji do skonfigurowanych dostawców. Zakupy i automatyczne rozpoznawanie nadal są niedostępne. Przywracanie zakupów po uwierzytelnieniu może wysyłać identyfikatory potwierdzeń do skonfigurowanej usługi weryfikacji Cloudflare. Oczekujące próby są szyfrowane na tym urządzeniu i usuwane po lokalnym wylogowaniu lub usunięciu danych lokalnych.</string>
+    <string name="auth_privacy_detail">Wersja testowa może korzystać z usług Amazon i logowania Amazon. Zdjęcia odzieży i informacje o jej pielęgnacji pozostają na tym urządzeniu. Logowanie może wysyłać dane tożsamości i sesji do skonfigurowanych dostawców. Przywracanie zakupów po uwierzytelnieniu może wysyłać identyfikatory potwierdzeń do skonfigurowanej usługi weryfikacji Cloudflare. Oczekujące próby są szyfrowane na tym urządzeniu i usuwane po lokalnym wylogowaniu lub usunięciu danych lokalnych.</string>
     <string name="auth_delete_billing">Usuń dane zakupów testowych</string>
     <string name="auth_delete_billing_confirm">Usunąć dane weryfikacji i powiązanie ze sklepem tego konta testowego? Tej czynności nie można cofnąć. Metadane limitu żądań pozostaną zapisane. Konto Amazon, zakupy i lokalne dane ubrań nie zmienią się. Przywrócenie dostępu testowego będzie wymagało sprawdzenia własności.</string>
     <string name="auth_deleting_billing">Usuwanie danych zakupów testowych…</string>

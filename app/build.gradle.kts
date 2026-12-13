@@ -11,7 +11,7 @@ fun signingEnvironment(name: String): String = providers.environmentVariable(nam
 android {
     namespace = "com.garmentiva.app"
     compileSdk = 35
-    defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; targetSdk = 35; versionCode = 6; versionName = "0.5.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; resValue("string", "launcher_name", "Garmentiva"); resValue("string", "presentation_title", "Garmentiva"); resValue("bool", "store_capture", "false") }
+    defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; targetSdk = 35; versionCode = 7; versionName = "0.5.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; resValue("string", "launcher_name", "Garmentiva"); resValue("string", "presentation_title", "Garmentiva"); resValue("bool", "store_capture", "false") }
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     sourceSets.getByName("androidTest").assets.srcDir(rootProject.file("core/src/test/resources"))
     sourceSets.getByName("main").assets.srcDir("$projectDir/schemas")
@@ -77,13 +77,27 @@ android {
             resValue("string", "qa_lwa_client_id", client)
             resValue("bool", "qa_auth_draft_preview", "false")
             resValue("bool", "commercial_lat", "true")
-            // Purchase activation is intentionally not a Gradle property. Test integration first.
-            resValue("bool", "billing_checkout_enabled", "false")
+            // The default evidence build cannot buy. A separately reviewed, expiring
+            // exact-owner permit is compiled only into the later controlled LAT build.
+            val pilotAccount = providers.gradleProperty("garmentivaLatPilotAccount").orNull ?: ""
+            val pilotCustomer = providers.gradleProperty("garmentivaLatPilotCustomerHash").orNull ?: ""
+            val pilotExpires = providers.gradleProperty("garmentivaLatPilotExpires").orNull ?: "0"
+            val pilot = pilotAccount.isNotEmpty() || pilotCustomer.isNotEmpty() || pilotExpires != "0"
+            if (pilot) {
+                require(base.isNotEmpty() && client.isNotEmpty() && pilotAccount.matches(Regex("[a-f0-9]{64}")) &&
+                    pilotCustomer.matches(Regex("[a-f0-9]{64}"))) { "Complete reviewed LAT owner permit required" }
+                val remaining = (pilotExpires.toLongOrNull() ?: 0) - System.currentTimeMillis() / 1000
+                require(remaining in 1..604800) { "LAT pilot permit must expire within seven days" }
+            }
+            resValue("bool", "billing_checkout_enabled", pilot.toString())
+            resValue("string", "billing_pilot_account", pilotAccount)
+            resValue("string", "billing_pilot_customer_hash", pilotCustomer)
+            resValue("string", "billing_pilot_expires", pilotExpires)
         }
     }
     sourceSets.getByName("lat").apply {
         java.srcDir("src/qa/java")
-        res.setSrcDirs(listOf(rootProject.file("localization/lat-res"), rootProject.file("localization/report-res"), rootProject.file("localization/backup-res")))
+        res.setSrcDirs(listOf(rootProject.file("localization/lat-res"), rootProject.file("localization/report-res"), rootProject.file("localization/backup-res"), rootProject.file("localization/billing-res")))
         assets.srcDir("src/qa/assets")
         // All 17 draft interfaces are included for LAT review, not certified for launch.
     }

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">एन्क्रिप्ट किए गए परीक्षण प्रमाण सहेजें</string>
+    <string name="billing_evidence_notice">स्वामित्व की समीक्षा के लिए स्टोर और साइन-इन पहचानकर्ता डिवाइस पर एन्क्रिप्ट करके सहेजता है। पासवर्ड, टोकन, रसीदें या कपड़ों के रिकॉर्ड शामिल नहीं हैं। सहेजने से खाते नहीं जुड़ते और Premium नहीं खुलता।</string>
+    <string name="billing_test_buy">परीक्षण खरीद</string>
+    <string name="billing_test_detail">नियंत्रित LAT परीक्षण। केवल समीक्षा किया गया परीक्षक अनुमति समाप्त होने से पहले खरीद खोल सकता है। पुष्टि से पहले Amazon की परीक्षण स्क्रीन जाँचें। व्यावसायिक Premium बिक्री के लिए उपलब्ध नहीं है।</string>
+    <string name="billing_evidence_saved">एन्क्रिप्ट किए गए परीक्षण प्रमाण सहेजे गए।</string>
+    <string name="billing_evidence_failed">सहेजा नहीं जा सका। साइन इन करें और Premium विकल्प फिर लोड करें।</string>
+</resources>

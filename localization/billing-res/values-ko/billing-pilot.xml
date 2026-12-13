@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">암호화된 테스트 증거 저장</string>
+    <string name="billing_evidence_notice">소유권 검토를 위해 스토어 및 로그인 식별자를 암호화하여 기기에 저장합니다. 비밀번호, 토큰, 영수증, 의류 기록은 포함하지 않습니다. 저장해도 계정이 연결되거나 Premium이 활성화되지 않습니다.</string>
+    <string name="billing_test_buy">테스트 구매</string>
+    <string name="billing_test_detail">관리되는 LAT 테스트입니다. 검토된 테스터만 허가 만료 전에 구매 화면을 열 수 있습니다. 확정 전에 Amazon 테스트 화면을 확인하세요. 상용 Premium은 판매하지 않습니다.</string>
+    <string name="billing_evidence_saved">암호화된 테스트 증거를 저장했습니다.</string>
+    <string name="billing_evidence_failed">저장하지 못했습니다. 로그인한 후 Premium 옵션을 다시 불러오세요.</string>
+</resources>

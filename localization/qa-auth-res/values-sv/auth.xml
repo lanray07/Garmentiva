@@ -6,11 +6,11 @@
     <string name="auth_sign_out">Logga ut på den här enheten</string>
     <string name="auth_unconfigured">Testinloggningen är inte konfigurerad ännu.</string>
     <string name="auth_loading">Kontrollerar testinloggningen…</string>
-    <string name="auth_signed_in">Testsessionen har verifierats. Köp är fortfarande inte tillgängliga.</string>
+    <string name="auth_signed_in">Testsessionen har verifierats.</string>
     <string name="auth_signed_out">Utloggad</string>
     <string name="auth_failed">Inloggningen kunde inte verifieras. Försök igen.</string>
     <string name="auth_sign_out_note">Appsessionen tas bort. Webbläsaren kan fortfarande vara inloggad.</string>
-    <string name="auth_privacy_detail">Testversionen kan använda Amazons tjänster och Amazons testinloggning. Klädfoton och skötseluppgifter stannar på den här enheten. Vid inloggning kan identitets- och sessionsuppgifter skickas till konfigurerade leverantörer. Köp och automatisk igenkänning är fortfarande inte tillgängliga. När köp återställs efter inloggning kan kvittoidentifierare skickas till den konfigurerade verifieringstjänsten på Cloudflare. Väntande verifieringsförsök krypteras på den här enheten och rensas när du loggar ut lokalt eller tar bort lokala data.</string>
+    <string name="auth_privacy_detail">Testversionen kan använda Amazons tjänster och Amazons testinloggning. Klädfoton och skötseluppgifter stannar på den här enheten. Vid inloggning kan identitets- och sessionsuppgifter skickas till konfigurerade leverantörer. När köp återställs efter inloggning kan kvittoidentifierare skickas till den konfigurerade verifieringstjänsten på Cloudflare. Väntande verifieringsförsök krypteras på den här enheten och rensas när du loggar ut lokalt eller tar bort lokala data.</string>
     <string name="auth_delete_billing">Radera testköpsuppgifter</string>
     <string name="auth_delete_billing_confirm">Radera verifieringsuppgifter och butikskoppling för detta testkonto? Det går inte att ångra. Metadata för begränsning av förfrågningar sparas. Ditt Amazon-konto, dina köp och lokala kläduppgifter ändras inte. För att återställa teståtkomst krävs en granskning av ägarskapet.</string>
     <string name="auth_deleting_billing">Raderar testköpsuppgifter…</string>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">حفظ أدلة الاختبار المشفّرة</string>
+    <string name="billing_evidence_notice">لمراجعة الملكية: يحفظ معرّفات المتجر وتسجيل الدخول مشفّرة محليًا. لا يتضمن كلمات مرور أو رموز دخول أو إيصالات أو سجلات ملابس. الحفظ لا يربط الحسابات ولا يفتح Premium.</string>
+    <string name="billing_test_buy">شراء تجريبي</string>
+    <string name="billing_test_detail">اختبار LAT مضبوط. يمكن للمختبِر الذي تمت مراجعته فقط فتح الشراء قبل انتهاء التصريح. تحقّق من شاشة اختبار Amazon قبل التأكيد. Premium التجاري ليس معروضًا للبيع.</string>
+    <string name="billing_evidence_saved">تم حفظ أدلة الاختبار المشفّرة.</string>
+    <string name="billing_evidence_failed">تعذّر الحفظ. سجّل الدخول وحمّل خيارات Premium مجددًا.</string>
+</resources>

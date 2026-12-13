@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Save encrypted test evidence</string>
+    <string name="billing_evidence_notice">For ownership review: saves encrypted store and sign-in identifiers locally. No passwords, tokens, receipts or clothing records are included. Saving does not link accounts or unlock Premium.</string>
+    <string name="billing_test_buy">Test purchase</string>
+    <string name="billing_test_detail">Controlled LAT test. Only the reviewed tester can open checkout before the test permit expires. Verify the Amazon test screen before confirming. Commercial Premium is not on sale.</string>
+    <string name="billing_evidence_saved">Encrypted test evidence saved.</string>
+    <string name="billing_evidence_failed">Could not save evidence. Sign in and load Premium options again.</string>
+</resources>

@@ -32,6 +32,8 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
     private var connected = false
     private var readyProduct = false
     private var userRequest: String? = null
+    @Volatile private var observation: StoreCustomerObservation? = null
+    fun customerObservation(): StoreCustomerObservation? = observation?.takeIf { it.fresh(android.os.SystemClock.elapsedRealtime()) }
     private data class Request(val operation: String, val customer: String, val restore: ReceiptRestoreBatch? = null)
     private val requests = mutableMapOf<String, Request>()
     private var restoring = false
@@ -64,12 +66,14 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
     }
 
     fun refreshCustomer() {
+        observation = null
         if (!connected) return
         try { userRequest = PurchasingService.getUserData().toString() }
         catch (_: Exception) { clearCustomer(); emit(StoreEvent.Unavailable("CUSTOMER_LOOKUP_FAILED")) }
     }
 
     private fun clearCustomer() {
+        observation = null
         inbox.switchCustomer(null); requests.clear(); readyProduct = false; restoring = false; purchasing = false
         emit(StoreEvent.CustomerChanged(null))
     }
@@ -81,6 +85,7 @@ class AmazonIapBridge(private val product: ApprovedAmazonProduct, private val em
         if (response.requestStatus != UserDataResponse.RequestStatus.SUCCESSFUL || customer.isNullOrBlank()) {
             clearCustomer(); emit(StoreEvent.Unavailable("CUSTOMER_UNAVAILABLE")); return
         }
+        observation = StoreCustomerObservation(customer, System.currentTimeMillis() / 1000, android.os.SystemClock.elapsedRealtime())
         if (customer != inbox.customer) {
             requests.clear(); readyProduct = false; restoring = false; purchasing = false
             inbox.switchCustomer(customer); emit(StoreEvent.CustomerChanged(customer))

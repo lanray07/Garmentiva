@@ -24,3 +24,6 @@ recognition/candidate-assets/
 **/.wrangler/
 **/.dev.vars*
 !**/.dev.vars.example
+
+# Local encrypted billing ownership evidence is never a public deliverable.
+*.garmbinding

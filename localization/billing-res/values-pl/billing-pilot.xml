@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Zapisz zaszyfrowane dowody testowe</string>
+    <string name="billing_evidence_notice">Do weryfikacji własności: zapisuje lokalnie zaszyfrowane identyfikatory sklepu i logowania. Bez haseł, tokenów, paragonów i danych ubrań. Zapis nie łączy kont ani nie odblokowuje Premium.</string>
+    <string name="billing_test_buy">Zakup testowy</string>
+    <string name="billing_test_detail">Kontrolowany test LAT. Tylko zweryfikowany tester może otworzyć zakup przed wygaśnięciem zgody. Sprawdź ekran testowy Amazon przed potwierdzeniem. Komercyjny Premium nie jest sprzedawany.</string>
+    <string name="billing_evidence_saved">Zaszyfrowane dowody testowe zapisane.</string>
+    <string name="billing_evidence_failed">Nie udało się zapisać. Zaloguj się i ponownie wczytaj opcje Premium.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">保存加密测试证据</string>
+    <string name="billing_evidence_notice">用于所有权审核：在本机加密保存商店及登录标识符。不包含密码、令牌、收据或衣物记录。保存不会关联账户或解锁 Premium。</string>
+    <string name="billing_test_buy">测试购买</string>
+    <string name="billing_test_detail">受控 LAT 测试。仅经审核的测试者可在许可到期前打开购买界面。确认前请检查 Amazon 测试页面。商业版 Premium 尚未销售。</string>
+    <string name="billing_evidence_saved">已保存加密测试证据。</string>
+    <string name="billing_evidence_failed">无法保存。请登录并重新加载 Premium 选项。</string>
+</resources>

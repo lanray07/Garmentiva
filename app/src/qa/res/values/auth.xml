@@ -6,11 +6,11 @@
     <string name="auth_sign_out">Sign out on this device</string>
     <string name="auth_unconfigured">Tester sign-in is not configured yet.</string>
     <string name="auth_loading">Checking tester sign-in…</string>
-    <string name="auth_signed_in">Tester session verified. Purchases remain unavailable.</string>
+    <string name="auth_signed_in">Tester session verified.</string>
     <string name="auth_signed_out">Signed out</string>
     <string name="auth_failed">Sign-in could not be verified. Try again.</string>
     <string name="auth_sign_out_note">This removes the app session. Your browser may remain signed in.</string>
-    <string name="auth_privacy_detail">Developer QA can use Amazon services and Amazon tester sign-in. Garment photos and care records stay on this device. Sign-in can send identity and session information to the configured providers. Purchases and automatic recognition remain unavailable. Authenticated purchase restoration can send receipt identifiers to the configured Cloudflare verification service. Retry work is encrypted on this device and cleared when you sign out locally or delete local data.</string>
+    <string name="auth_privacy_detail">Developer QA can use Amazon services and Amazon tester sign-in. Garment photos and care records stay on this device. Sign-in can send identity and session information to the configured providers. Authenticated purchase restoration can send receipt identifiers to the configured Cloudflare verification service. Retry work is encrypted on this device and cleared when you sign out locally or delete local data.</string>
     <string name="auth_delete_billing">Delete test purchase records</string>
     <string name="auth_delete_billing_confirm">Delete this test account’s verification records and store link? This cannot be undone. Rate-limit metadata remains. Your Amazon account, purchases and local clothing records are unchanged. Restoring test access will require ownership review.</string>
     <string name="auth_deleting_billing">Deleting test purchase records…</string>

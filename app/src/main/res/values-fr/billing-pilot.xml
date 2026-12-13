@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Enregistrer les preuves de test chiffrées</string>
+    <string name="billing_evidence_notice">Pour vérifier la propriété : enregistre localement les identifiants chiffrés de la boutique et de connexion. Aucun mot de passe, jeton, reçu ou dossier de vêtement. Cet enregistrement ne lie pas les comptes et ne débloque pas Premium.</string>
+    <string name="billing_test_buy">Achat de test</string>
+    <string name="billing_test_detail">Test LAT contrôlé. Seul le testeur vérifié peut ouvrir le paiement avant expiration de son autorisation. Vérifiez l’écran de test Amazon avant de confirmer. Premium commercial n’est pas en vente.</string>
+    <string name="billing_evidence_saved">Preuves de test chiffrées enregistrées.</string>
+    <string name="billing_evidence_failed">Enregistrement impossible. Connectez-vous et rechargez les options Premium.</string>
+</resources>

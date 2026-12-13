@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Spara krypterade testbevis</string>
+    <string name="billing_evidence_notice">För ägarkontroll: sparar krypterade butiks- och inloggningsidentifierare lokalt. Inga lösenord, token, kvitton eller klädposter ingår. Sparandet kopplar inte konton och låser inte upp Premium.</string>
+    <string name="billing_test_buy">Testköp</string>
+    <string name="billing_test_detail">Kontrollerat LAT-test. Endast den granskade testaren kan öppna köp innan tillståndet löper ut. Kontrollera Amazons testskärm innan du bekräftar. Kommersiell Premium är inte till salu.</string>
+    <string name="billing_evidence_saved">Krypterade testbevis sparade.</string>
+    <string name="billing_evidence_failed">Kunde inte spara. Logga in och läs in Premium-alternativen igen.</string>
+</resources>

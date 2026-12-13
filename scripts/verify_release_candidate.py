@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +21,9 @@ def run_tool(tool, *args):
     return result.stdout
 
 
-def verify(apk, sdk, expected_certificate, *, lat=False):
+def verify(apk, sdk, expected_certificate, *, lat=False, lat_checkout=False):
+    if lat_checkout and not lat:
+        raise ValueError('Checkout verification is LAT-only')
     if not apk.is_file():
         raise ValueError('APK is missing')
     expected_certificate = expected_certificate.lower().replace(':', '')
@@ -60,8 +63,16 @@ def verify(apk, sdk, expected_certificate, *, lat=False):
             lines = found.group(1).strip().splitlines()
             if len(lines) != 1 or not lines[0].startswith('() '): raise ValueError('Unexpected configuration overrides')
             return lines[0][3:]
-        if scalar('bool/commercial_lat') != 'true' or scalar('bool/billing_checkout_enabled') != 'false':
-            raise ValueError('LAT marker required and checkout must stay disabled')
+        if scalar('bool/commercial_lat') != 'true' or scalar('bool/billing_checkout_enabled') != str(lat_checkout).lower():
+            raise ValueError('LAT marker and explicit checkout expectation required')
+        pilot_account=json.loads(scalar('string/billing_pilot_account'))
+        pilot_customer=json.loads(scalar('string/billing_pilot_customer_hash'))
+        pilot_expires=json.loads(scalar('string/billing_pilot_expires'))
+        if lat_checkout:
+            if (not re.fullmatch('[a-f0-9]{64}',pilot_account) or not re.fullmatch('[a-f0-9]{64}',pilot_customer)
+                or not pilot_expires.isdigit() or not 0<int(pilot_expires)-time.time()<=604800):
+                raise ValueError('Complete current exact-owner LAT permit required')
+        elif pilot_account or pilot_customer or pilot_expires!='0':raise ValueError('Disabled LAT must not retain owner permit')
         client = json.loads(scalar('string/qa_lwa_client_id')); host = json.loads(scalar('string/qa_lat_base_uri'))
         qa_client = 'amzn1.application-oa2-client.46e779fca46e4180bdaa07ec110a111f'
         if client == qa_client or bool(client) != bool(host): raise ValueError('Commercial configuration cannot reuse QA or be partial')
@@ -69,7 +80,8 @@ def verify(apk, sdk, expected_certificate, *, lat=False):
         # artifact fingerprints; report only the verified configuration state here.
         lat_configuration = {'public_client_configured': bool(client),
             'public_client_registration': 'store/commercial-lat-client-proposal.json' if client else None,
-            'host': host, 'configured': bool(client and host), 'checkout_enabled': False}
+            'host': host, 'configured': bool(client and host), 'checkout_enabled': lat_checkout}
+        if lat_checkout and not lat_configuration['configured']:raise ValueError('Checkout requires configured host/client')
     if "sdkVersion:'26'" not in badging or "targetSdkVersion:'35'" not in badging:
         raise ValueError('Unexpected minimum/target API values')
     signature = run_tool(apksigner, 'verify', '--verbose', '--print-certs', apk)
@@ -104,9 +116,11 @@ def main():
     parser.add_argument('--expected-certificate', required=True)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--lat', action='store_true', help='Explicit network-enabled main-package LAT checks; never weakens the offline default')
+    parser.add_argument('--lat-checkout', action='store_true', help='Explicit reviewed expiring owner-permit artifact; never the default')
     args = parser.parse_args()
     try:
-        report = verify(args.apk.resolve(), args.sdk.resolve(), args.expected_certificate, lat=args.lat)
+        if args.lat_checkout and not args.lat:raise ValueError('Checkout is LAT-only')
+        report = verify(args.apk.resolve(), args.sdk.resolve(), args.expected_certificate, lat=args.lat, lat_checkout=args.lat_checkout)
     except (OSError, ValueError) as error:
         print(f'REJECTED: {error}', file=sys.stderr)
         return 1

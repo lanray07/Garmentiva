@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Guardar pruebas de test cifradas</string>
+    <string name="billing_evidence_notice">Para revisar la titularidad: guarda localmente identificadores cifrados de la tienda y del inicio de sesión. No incluye contraseñas, tokens, recibos ni registros de ropa. Guardar no vincula cuentas ni desbloquea Premium.</string>
+    <string name="billing_test_buy">Compra de prueba</string>
+    <string name="billing_test_detail">Prueba LAT controlada. Solo el probador verificado puede abrir el pago antes de que caduque su permiso. Comprueba la pantalla de prueba de Amazon antes de confirmar. Premium comercial no está a la venta.</string>
+    <string name="billing_evidence_saved">Pruebas cifradas guardadas.</string>
+    <string name="billing_evidence_failed">No se pudieron guardar. Inicia sesión y carga de nuevo las opciones Premium.</string>
+</resources>

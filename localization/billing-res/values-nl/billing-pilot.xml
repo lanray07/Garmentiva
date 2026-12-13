@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Versleuteld testbewijs opslaan</string>
+    <string name="billing_evidence_notice">Voor eigendomscontrole: slaat versleutelde winkel- en aanmeldingscodes lokaal op. Geen wachtwoorden, tokens, aankoopbewijzen of kledinggegevens. Opslaan koppelt geen accounts en ontgrendelt Premium niet.</string>
+    <string name="billing_test_buy">Testaankoop</string>
+    <string name="billing_test_detail">Gecontroleerde LAT-test. Alleen de gecontroleerde tester kan afrekenen voordat de toestemming verloopt. Controleer het Amazon-testscherm voordat u bevestigt. De commerciële Premium-versie is niet te koop.</string>
+    <string name="billing_evidence_saved">Versleuteld testbewijs opgeslagen.</string>
+    <string name="billing_evidence_failed">Opslaan mislukt. Meld u aan en laad de Premium-opties opnieuw.</string>
+</resources>

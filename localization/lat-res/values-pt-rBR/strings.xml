@@ -297,11 +297,11 @@
     <string name="auth_sign_out">Sair neste dispositivo</string>
     <string name="auth_unconfigured">O acesso de teste ainda não está configurado.</string>
     <string name="auth_loading">Verificando o acesso de teste…</string>
-    <string name="auth_signed_in">Sessão de teste verificada. As compras continuam indisponíveis.</string>
+    <string name="auth_signed_in">Sessão de teste verificada.</string>
     <string name="auth_signed_out">Desconectado</string>
     <string name="auth_failed">Não foi possível verificar o acesso. Tente novamente.</string>
     <string name="auth_sign_out_note">A sessão do aplicativo será removida. O navegador pode continuar conectado.</string>
-    <string name="auth_privacy_detail">A versão de teste pode usar os serviços da Amazon e o acesso de teste da Amazon. As fotos das roupas e os registros de cuidados ficam neste dispositivo. O acesso pode enviar dados de identidade e sessão aos provedores configurados. Compras e reconhecimento automático continuam indisponíveis. A restauração autenticada de compras pode enviar identificadores de recibos ao serviço de verificação da Cloudflare configurado. As tentativas pendentes são criptografadas neste dispositivo e apagadas ao sair da sessão local ou excluir os dados locais.</string>
+    <string name="auth_privacy_detail">A versão de teste pode usar os serviços da Amazon e o acesso de teste da Amazon. As fotos das roupas e os registros de cuidados ficam neste dispositivo. O acesso pode enviar dados de identidade e sessão aos provedores configurados. A restauração autenticada de compras pode enviar identificadores de recibos ao serviço de verificação da Cloudflare configurado. As tentativas pendentes são criptografadas neste dispositivo e apagadas ao sair da sessão local ou excluir os dados locais.</string>
     <string name="auth_delete_billing">Excluir registros de compras de teste</string>
     <string name="auth_delete_billing_confirm">Excluir os registros de verificação e o vínculo com a loja desta conta de teste? Esta ação não pode ser desfeita. Os metadados de limite de solicitações são mantidos. Sua conta Amazon, suas compras e os registros locais de roupas não mudam. Para recuperar o acesso de teste, será necessário verificar a titularidade.</string>
     <string name="auth_deleting_billing">Excluindo registros de compras de teste…</string>

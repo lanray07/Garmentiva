@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Salva prove di test crittografate</string>
+    <string name="billing_evidence_notice">Per verificare la titolarità: salva localmente gli identificativi crittografati del negozio e di accesso. Non include password, token, ricevute o dati dei capi. Il salvataggio non collega account né sblocca Premium.</string>
+    <string name="billing_test_buy">Acquisto di prova</string>
+    <string name="billing_test_detail">Test LAT controllato. Solo il tester verificato può aprire il pagamento prima della scadenza del permesso. Verifica la schermata di test Amazon prima di confermare. Premium commerciale non è in vendita.</string>
+    <string name="billing_evidence_saved">Prove di test crittografate salvate.</string>
+    <string name="billing_evidence_failed">Salvataggio non riuscito. Accedi e ricarica le opzioni Premium.</string>
+</resources>

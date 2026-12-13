@@ -6,11 +6,11 @@
     <string name="auth_sign_out">Se déconnecter sur cet appareil</string>
     <string name="auth_unconfigured">La connexion de test n’est pas encore configurée.</string>
     <string name="auth_loading">Vérification de la connexion de test…</string>
-    <string name="auth_signed_in">Session de test vérifiée. Les achats restent indisponibles.</string>
+    <string name="auth_signed_in">Session de test vérifiée.</string>
     <string name="auth_signed_out">Déconnecté</string>
     <string name="auth_failed">La connexion n’a pas pu être vérifiée. Réessayez.</string>
     <string name="auth_sign_out_note">La session de l’application sera supprimée. Votre navigateur peut rester connecté.</string>
-    <string name="auth_privacy_detail">La version de test peut utiliser les services Amazon et la connexion Amazon. Les photos des vêtements et les fiches d’entretien restent sur cet appareil. La connexion peut transmettre des informations d’identité et de session aux fournisseurs configurés. Les achats et la reconnaissance automatique restent indisponibles. La restauration authentifiée des achats peut transmettre des identifiants de reçus au service de vérification Cloudflare configuré. Les vérifications à réessayer sont chiffrées sur cet appareil et effacées lors de la déconnexion locale ou de la suppression des données locales.</string>
+    <string name="auth_privacy_detail">La version de test peut utiliser les services Amazon et la connexion Amazon. Les photos des vêtements et les fiches d’entretien restent sur cet appareil. La connexion peut transmettre des informations d’identité et de session aux fournisseurs configurés. La restauration authentifiée des achats peut transmettre des identifiants de reçus au service de vérification Cloudflare configuré. Les vérifications à réessayer sont chiffrées sur cet appareil et effacées lors de la déconnexion locale ou de la suppression des données locales.</string>
     <string name="auth_delete_billing">Supprimer les données d’achat de test</string>
     <string name="auth_delete_billing_confirm">Supprimer les données de vérification et le lien avec la boutique de ce compte de test ? Cette action est irréversible. Les métadonnées de limitation des requêtes restent conservées. Votre compte Amazon, vos achats et vos fiches de vêtements locales restent inchangés. Le rétablissement de l’accès de test nécessitera une vérification du titulaire.</string>
     <string name="auth_deleting_billing">Suppression des données d’achat de test…</string>

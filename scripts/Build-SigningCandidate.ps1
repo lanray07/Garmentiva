@@ -4,14 +4,28 @@ param(
     [ValidateSet('Offline','Lat')][string]$Target = 'Offline',
     [string]$CommercialLwaClientId = '',
     [string]$LatBaseUri = '',
-    [switch]$IncludeLatChecks
+    [switch]$IncludeLatChecks,
+    [string]$LatPilotPermitFile = '',
+    [switch]$OfflineDependencies,
+    [switch]$ValidateSources
 )
 $ErrorActionPreference = 'Stop'
 if (-not $IsWindows) { throw 'This local credential workflow requires Windows DPAPI.' }
 if (-not $env:JAVA_HOME) { throw 'Set JAVA_HOME to JDK 17 first.' }
 if ($IncludeLatChecks -and $Target -ne 'Lat') { throw 'Main-package instrumentation requires Target Lat.' }
+if ($LatPilotPermitFile -and ($Target -ne 'Lat' -or $IncludeLatChecks)) { throw 'Pilot checkout requires a separate LAT artifact; default no-checkout instrumentation is separate.' }
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $config = Get-Content -LiteralPath $SigningConfig -Raw | ConvertFrom-Json
+$pilot = $null
+if ($LatPilotPermitFile) {
+    $permitPath = [IO.Path]::GetFullPath($LatPilotPermitFile)
+    if ($permitPath.StartsWith($repo + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Private pilot permit must remain outside Git.' }
+    $pilot = Get-Content -LiteralPath $permitPath -Raw | ConvertFrom-Json
+    $remaining = $pilot.expires_at - [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    if ($pilot.scope -ne 'REVIEWED_BOUND_LAT_CHECKOUT' -or $pilot.account_sha256 -notmatch '^[a-f0-9]{64}$' -or
+        $pilot.sdk_customer_sha256 -notmatch '^[a-f0-9]{64}$' -or $pilot.binding_postread_verified -ne $true -or
+        $remaining -le 0 -or $remaining -gt 604800) { throw 'Complete reviewed and bound expiring pilot permit required.' }
+}
 if ($config.schema -ne 1 -or $config.applicationId -ne 'com.garmentiva.app' -or $config.state -ne 'ready' -or $config.purpose -ne 'LOCAL_CANDIDATE_NOT_REGISTERED_WITH_ANY_STORE') {
     throw 'Not a complete Garmentiva candidate signing configuration.'
 }
@@ -43,10 +57,14 @@ try {
     [Environment]::SetEnvironmentVariable('GARMENTIVA_KEYSTORE_PASSWORD', $password, 'Process')
     [Environment]::SetEnvironmentVariable('GARMENTIVA_KEY_PASSWORD', $password, 'Process')
     # A single-use Gradle process exits after this build, instead of retaining credentials in a shared daemon.
-    $buildArguments = @('-PgarmentivaSigning=true', '-Pkotlin.compiler.execution.strategy=in-process', '--no-daemon', '--max-workers=2', '--console=plain')
+    $buildArguments = @('-PgarmentivaSigning=true', '-Pkotlin.compiler.execution.strategy=in-process', '-Pkotlin.incremental=false', '--no-daemon', '--max-workers=2', '--console=plain')
+    if ($OfflineDependencies) { $buildArguments += '--offline' }
+    if ($ValidateSources) { $buildArguments += @(':core:test', ':amazon-iap:testDebugUnitTest', ':app:assembleQa') }
     if ($Target -eq 'Lat') {
         $buildArguments += @(':app:assembleLat', "-PgarmentivaCommercialLwaClientId=$CommercialLwaClientId", "-PgarmentivaCommercialLatBaseUri=$LatBaseUri")
+        if ($pilot) { $buildArguments += @("-PgarmentivaLatPilotAccount=$($pilot.account_sha256)", "-PgarmentivaLatPilotCustomerHash=$($pilot.sdk_customer_sha256)", "-PgarmentivaLatPilotExpires=$($pilot.expires_at)") }
         if ($IncludeLatChecks) { $buildArguments += @('-PcommercialLatTesting=true', ':app:assembleLatAndroidTest') }
+        if ($ValidateSources) { $buildArguments += ':app:lintLat' }
     } else { $buildArguments += ':app:assembleRelease' }
     & ./gradlew.bat @buildArguments *> (Join-Path $logDir 'build.log')
     if ($LASTEXITCODE -ne 0) { throw "Signed candidate build failed. Inspect $logDir/build.log." }
@@ -56,6 +74,7 @@ try {
     $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } elseif ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { Join-Path $env:LOCALAPPDATA 'Android/Sdk' }
     $verifyArguments = @((Join-Path $PSScriptRoot 'verify_release_candidate.py'), '--apk', $apk, '--sdk', $sdk, '--expected-certificate', $config.certificateSha256, '--output', (Join-Path $out 'candidate-verification.json'))
     if ($Target -eq 'Lat') { $verifyArguments += '--lat' }
+    if ($pilot) { $verifyArguments += '--lat-checkout' }
     & python @verifyArguments
     if ($LASTEXITCODE -ne 0) { throw 'Candidate artifact verification failed; no candidate was delivered.' }
     Copy-Item -LiteralPath $apk -Destination (Join-Path $out $artifactName)

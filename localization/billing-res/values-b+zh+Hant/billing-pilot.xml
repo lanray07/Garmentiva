@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">儲存加密測試證據</string>
+    <string name="billing_evidence_notice">用於所有權審核：在本機加密儲存商店及登入識別碼。不包含密碼、權杖、收據或衣物記錄。儲存不會連結帳戶或解鎖 Premium。</string>
+    <string name="billing_test_buy">測試購買</string>
+    <string name="billing_test_detail">受控 LAT 測試。僅經審核的測試者可在許可到期前開啟購買畫面。確認前請檢查 Amazon 測試頁面。商業版 Premium 尚未銷售。</string>
+    <string name="billing_evidence_saved">已儲存加密測試證據。</string>
+    <string name="billing_evidence_failed">無法儲存。請登入並重新載入 Premium 選項。</string>
+</resources>

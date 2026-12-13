@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="billing_evidence_save">Simpan bukti uji terenkripsi</string>
+    <string name="billing_evidence_notice">Untuk peninjauan kepemilikan: menyimpan pengenal toko dan masuk secara terenkripsi di perangkat. Tidak berisi kata sandi, token, tanda terima, atau catatan pakaian. Penyimpanan tidak menautkan akun atau membuka Premium.</string>
+    <string name="billing_test_buy">Pembelian uji</string>
+    <string name="billing_test_detail">Uji LAT terkontrol. Hanya penguji yang ditinjau dapat membuka pembelian sebelum izin kedaluwarsa. Periksa layar uji Amazon sebelum mengonfirmasi. Premium komersial belum dijual.</string>
+    <string name="billing_evidence_saved">Bukti uji terenkripsi disimpan.</string>
+    <string name="billing_evidence_failed">Tidak dapat menyimpan. Masuk dan muat ulang opsi Premium.</string>
+</resources>

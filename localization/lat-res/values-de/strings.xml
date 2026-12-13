@@ -295,11 +295,11 @@
     <string name="auth_sign_out">Auf diesem Gerät abmelden</string>
     <string name="auth_unconfigured">Die Testanmeldung ist noch nicht eingerichtet.</string>
     <string name="auth_loading">Testanmeldung wird geprüft…</string>
-    <string name="auth_signed_in">Testsitzung bestätigt. Käufe bleiben nicht verfügbar.</string>
+    <string name="auth_signed_in">Testsitzung bestätigt.</string>
     <string name="auth_signed_out">Abgemeldet</string>
     <string name="auth_failed">Die Anmeldung konnte nicht bestätigt werden. Versuche es erneut.</string>
     <string name="auth_sign_out_note">Die App-Sitzung wird entfernt. Dein Browser bleibt möglicherweise angemeldet.</string>
-    <string name="auth_privacy_detail">Die Testversion kann Amazon-Dienste und die Amazon-Testanmeldung nutzen. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät. Bei der Anmeldung können Identitäts- und Sitzungsdaten an konfigurierte Anbieter gesendet werden. Käufe und automatische Erkennung bleiben nicht verfügbar. Die authentifizierte Wiederherstellung von Käufen kann Belegkennungen an den eingerichteten Cloudflare-Prüfdienst senden. Ausstehende Prüfungen werden auf diesem Gerät verschlüsselt und beim lokalen Abmelden oder Löschen lokaler Daten entfernt.</string>
+    <string name="auth_privacy_detail">Die Testversion kann Amazon-Dienste und die Amazon-Testanmeldung nutzen. Kleidungsfotos und Pflegeeinträge bleiben auf diesem Gerät. Bei der Anmeldung können Identitäts- und Sitzungsdaten an konfigurierte Anbieter gesendet werden. Die authentifizierte Wiederherstellung von Käufen kann Belegkennungen an den eingerichteten Cloudflare-Prüfdienst senden. Ausstehende Prüfungen werden auf diesem Gerät verschlüsselt und beim lokalen Abmelden oder Löschen lokaler Daten entfernt.</string>
     <string name="auth_delete_billing">Testkaufdaten löschen</string>
     <string name="auth_delete_billing_confirm">Verifizierungsdaten und Shop-Verknüpfung dieses Testkontos löschen? Dies kann nicht rückgängig gemacht werden. Metadaten zur Anfragenbegrenzung bleiben gespeichert. Dein Amazon-Konto, deine Käufe und lokale Kleidungsdaten bleiben unverändert. Für erneuten Testzugriff muss die Inhaberschaft geprüft werden.</string>
     <string name="auth_deleting_billing">Testkaufdaten werden gelöscht…</string>
