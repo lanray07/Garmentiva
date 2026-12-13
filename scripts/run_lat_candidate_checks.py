@@ -14,13 +14,29 @@ import xml.etree.ElementTree as ET
 from verify_release_candidate import ROOT, verify, run_tool
 
 
+def safe_health_xml(raw):
+    """Keep diagnostic structure/ANR IDs; never publish screen text or input values."""
+    root = ET.fromstring(raw)
+    allowed = {'resource-id', 'class', 'package', 'bounds', 'enabled', 'checked', 'clickable', 'focused', 'password'}
+    for node in root.iter():
+        values = {key: value for key, value in node.attrib.items() if key in allowed}
+        node.attrib.clear(); node.attrib.update(values)
+        node.text = None; node.tail = None
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk', type=Path, required=True)
     parser.add_argument('--certificate', required=True)
     parser.add_argument('--serial', default='emulator-5562')
     parser.add_argument('--configured', action='store_true', help='Also exercise the configured live rejection/relay endpoint')
+    parser.add_argument('--live-session', action='store_true', help='Observe an already signed-in real owner; never start or simulate authentication')
+    parser.add_argument('--cancel-signin', action='store_true', help='Three anonymous browser cancellation/return cycles; refuses saved owner tokens')
     args = parser.parse_args()
+    if args.live_session and args.cancel_signin: parser.error('Choose either existing-session observation or anonymous cancellation')
+    if (args.live_session or args.cancel_signin) and not args.configured: parser.error('Authentication checks require --configured')
+    installed_target = args.live_session or args.cancel_signin
     if not re.fullmatch(r'emulator-[0-9]+', args.serial): parser.error('Only an explicit emulator is permitted')
     args.certificate = args.certificate.lower().replace(':', '')
     if not re.fullmatch('[0-9a-f]{64}', args.certificate): parser.error('Pinned certificate required')
@@ -60,19 +76,34 @@ def main():
             local = private / (package + '-before.apk')
             command('pull', lines[0].removeprefix('package:'), str(local))
             certificate(local); preserved.append(package)
-    out = ROOT / 'deliverables/validation/main-package-lat'; out.mkdir(parents=True, exist_ok=True)
+            if installed_target and package == 'com.garmentiva.app':
+                verification = verify(local, args.sdk, args.certificate, lat=True)
+                if not verification['lat_configuration']['configured']:
+                    raise ValueError('The installed real-session target must be configured')
+    if installed_target and 'com.garmentiva.app' not in preserved:
+        raise ValueError('Observe an existing signed-in installation; no target installation attempted')
+    output_name = 'main-package-live-auth' if args.live_session else 'main-package-auth-cancel' if args.cancel_signin else 'main-package-lat'
+    out = ROOT / 'deliverables/validation' / output_name
+    out.mkdir(parents=True, exist_ok=True)
     def health(name):
         command('shell', 'uiautomator', 'dump', '/sdcard/garmentiva-lat-health.xml')
         raw = command('shell', 'cat', '/sdcard/garmentiva-lat-health.xml')
-        (out / (name + '.xml')).write_bytes((raw + '\n').encode())
+        (private / (output_name + '-' + name + '-private.xml')).write_bytes((raw + '\n').encode())
+        (out / (name + '.xml')).write_bytes(safe_health_xml(raw))
         if any(n.get('resource-id', '').endswith(('/aerr_wait', '/aerr_close', '/aerr_restart')) for n in ET.fromstring(raw).iter('node')):
             raise ValueError('Emulator ANR; inspect retained health snapshot')
     health('health-before')
-    for path in [apk, tests]:
+    for path in ([tests] if installed_target else [apk, tests]):
         if 'Success' not in command('install', '-r', str(path.resolve())): raise ValueError('Installation did not succeed')
     classes = 'com.garmentiva.app.LatCandidateTest'
     if args.configured: classes += ',com.garmentiva.app.LatConfiguredEndpointTest'
     expected = 5 if args.configured else 4
+    if args.live_session:
+        classes = 'com.garmentiva.app.LatExistingSessionTest'
+        expected = 1
+    elif args.cancel_signin:
+        classes = 'com.garmentiva.app.LatAuthorizationCancelTest'
+        expected = 1
     with (out / 'instrumentation.txt').open('wb') as stream:
         status = subprocess.run(device + ['shell', 'am', 'instrument', '-w', '-r', '-e', 'class',
             classes, 'com.garmentiva.app.test/androidx.test.runner.AndroidJUnitRunner'],
@@ -80,13 +111,21 @@ def main():
     raw = (out / 'instrumentation.txt').read_text(encoding='utf-8', errors='replace')
     passed = len(re.findall('^INSTRUMENTATION_STATUS_CODE: 0$', raw, re.M))
     health('health-after')
-    complete = status.returncode == 0 and passed == expected and f'OK ({expected} tests)' in raw
+    terminal = 'OK (1 test)' if expected == 1 else f'OK ({expected} tests)'
+    complete = status.returncode == 0 and passed == expected and terminal in raw
     report = dict(scope='Signed main-package identity/locale/checkout/report gates; optional hosted negative checks; not live IAP',
         complete=complete, configured=args.configured, expected_tests=expected, terminal_successes=passed, apk_sha256=verification['apk_sha256'],
         test_apk_sha256=hashlib.sha256(tests.read_bytes()).hexdigest(), certificate_sha256=args.certificate,
-        device=args.serial, emulator='GarmentivaRelease_API36', pinned_packages_upgraded=preserved,
+        device=args.serial, emulator='GarmentivaRelease_API36', pinned_packages_inspected=preserved,
+        pinned_packages_upgraded=[package for package in preserved if not (installed_target and package == 'com.garmentiva.app')],
         clear_or_uninstall_commands_used=False, physical_fire_modified=False, live_purchase_tested=False,
         live_restore_tested=False, live_fulfilment_tested=False, submission_ready=False)
+    if args.live_session:
+        report.update(scope='Existing real encrypted main-package session and hosted unbound-access checks only; not live IAP',
+            real_authenticated_session_observed=complete, target_apk_installed_by_runner=False)
+    elif args.cancel_signin:
+        report.update(scope='Anonymous real-browser cancel/return responsiveness; no owner login or live IAP',
+            anonymous_cancellation_loop_passed=complete, target_apk_installed_by_runner=False)
     (out / 'results.json').write_bytes((json.dumps(report, indent=2) + '\n').encode())
     print(json.dumps(report)); return 0 if complete else 1
 

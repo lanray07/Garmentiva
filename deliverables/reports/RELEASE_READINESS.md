@@ -1,5 +1,27 @@
 # Garmentiva release readiness — BLOCKED
 
+## Tester selection and sign-in follow-up — 13 December 2026
+
+The initial LAT draft retains **Garmentiva Billing LAT** selected after a full
+reload, with all other groups unchecked. Draft selection is now verified; active
+enrollment, invitation and test activation are not. Earlier reports of a generic
+error refer to the separate enrollment screen. The entitlement remains **Ready
+to Submit**, with no test publication, binary upload or Submit Test completed.
+
+The signed main app reached Amazon's real login form. Owner login/consent and
+positive hosted session verification remain pending. An opt-in observer compiled
+but has not run against an authenticated owner; it cannot create a binding.
+Six anonymous browser cancellation cycles passed in two actual emulator runs.
+An earlier focus/input ANR was observed once and remains unresolved: the loop did
+not reproduce it, no runtime fix was made, and authenticated return is untested.
+See [sign-in scope and evidence](../../docs/MAIN_PACKAGE_LIVE_SIGN_IN.md).
+
+The personal Fire app was preserved. An AOSP emulator cannot establish actual
+Amazon LAT purchase/restore/fulfilment. Trusted customer binding, safe Fire LAT
+distribution, Premium delivery and signing custody remain blocked. All 17
+languages and 357 human safety decisions remain required. Recognition and
+checkout remain disabled; no paid service or overage was enabled.
+
 ## Test billing deletion follow-up — 13 December 2026
 
 Commercial release remains **BLOCKED**. Authenticated, explicitly confirmed

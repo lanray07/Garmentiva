@@ -1,0 +1,10 @@
+{
+  "scope": "Signed instrumentation artifact checks; real-session observer compiled but not run",
+  "apk_sha256": "a2bdf0c67a4361bcbcc590248b61e3a97d0ed1a6bdb67a14e63e6bf12aaea8ed",
+  "package": "com.garmentiva.app.test",
+  "target": "com.garmentiva.app",
+  "signature_verified": true,
+  "pinned_certificate_match": true,
+  "real_session_test_run": false,
+  "installed_on_owned_emulator_for_anonymous_cancel_checks": true
+}

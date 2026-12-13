@@ -1,0 +1,16 @@
+{
+  "observed_on": "2026-12-13",
+  "observed_at_device": "04:57:52",
+  "component": "com.garmentiva.app/.MainActivity",
+  "reason": "Input dispatching timed out; FocusEvent(hasFocus=true); waited 5010ms",
+  "circumstance": "Return from expired anonymous authorization request",
+  "wait_recovered": false,
+  "test_process_closed_via_android_dialog": true,
+  "data_cleared_or_uninstalled": false,
+  "root_cause_known": false,
+  "runtime_fix_made": false,
+  "subsequent_corrected_loop_runs_passed": 2,
+  "subsequent_anonymous_cycles_passed": 6,
+  "last_anr_timestamp_unchanged_after_loops": true,
+  "authenticated_return_validated": false
+}

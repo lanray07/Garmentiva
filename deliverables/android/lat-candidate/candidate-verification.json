@@ -1,11 +1,11 @@
 {
-  "verified_at_utc": "2026-12-13T04:20:22.470755+00:00",
+  "verified_at_utc": "2026-12-13T05:09:13.080014+00:00",
   "app_version": "0.5.0-lat",
   "version_code": 6,
   "package": "com.garmentiva.app",
   "artifact": "Garmentiva-lat-candidate.apk",
   "bytes": 13028371,
-  "apk_sha256": "bf5eadf785b55854332ad5a03dbda70fc7e76a2d513e31f596b922233b478bbf",
+  "apk_sha256": "13c2eb4e8f51ae6cf9976039bfbb66acabfcfba88d2b5bff7c339ef607f32410",
   "certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
   "signature_verified": true,
   "debuggable": false,

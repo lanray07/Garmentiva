@@ -1,0 +1,26 @@
+{
+  "base_commit": "5bf85cd3dfa06c2a78992366463ea6c5c9c88bed",
+  "hash_convention": "LF-normalized source bytes",
+  "files": [
+    {
+      "path": "app/src/latValidationAndroidTest/java/com/garmentiva/app/LatExistingSessionTest.kt",
+      "sha256_lf": "3f88f5c970875fd36a9ed236a4d145942e521a59be38852dd170da37b6b7fa98"
+    },
+    {
+      "path": "app/src/latValidationAndroidTest/java/com/garmentiva/app/LatAuthorizationCancelTest.kt",
+      "sha256_lf": "f3ad8cafc39348bb97454914acbcd10b991f6d72fa76efe011102b4c31886d21"
+    },
+    {
+      "path": "scripts/run_lat_candidate_checks.py",
+      "sha256_lf": "2b0629712f35b891fcca183882eb878c114799ffde50f84420f0abaac1eee63b"
+    },
+    {
+      "path": "scripts/test_lat_check_privacy.py",
+      "sha256_lf": "1686329b0b19be1b6c531e05253b000ed202191596cb2d124b288055de8e7bd5"
+    },
+    {
+      "path": ".github/workflows/android.yml",
+      "sha256_lf": "1908c61b7587256ca4efd983cad83ddfdf0bcab3a8c1eb074e9f7873d6f458ab"
+    }
+  ]
+}

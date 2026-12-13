@@ -1,0 +1,12 @@
+{
+  "scope": "Actual APK entry comparison; provenance metadata distinguished from runtime content",
+  "previously_device_tested_apk": "bf5eadf785b55854332ad5a03dbda70fc7e76a2d513e31f596b922233b478bbf",
+  "rebuilt_apk": "13c2eb4e8f51ae6cf9976039bfbb66acabfcfba88d2b5bff7c339ef607f32410",
+  "same_names": true,
+  "changed_entries": [
+    "META-INF/version-control-info.textproto"
+  ],
+  "runtime_entry_contents_equal": true,
+  "all_archive_entry_contents_equal": false,
+  "device_install_clear_stop_performed_for_comparison": false
+}

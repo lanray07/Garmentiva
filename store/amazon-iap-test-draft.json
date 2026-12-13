@@ -39,5 +39,7 @@
   ],
   "persisted_after_reload": true,
   "purchase_ui_enabled": false,
-  "scanner_recognition_enabled": false
+  "scanner_recognition_enabled": false,
+  "status_rechecked_on": "2026-12-13",
+  "status_rechecked": "Ready to Submit"
 }

@@ -1,0 +1,4 @@
+usage: run_lat_candidate_checks.py [-h] --sdk SDK --certificate CERTIFICATE
+                                   [--serial SERIAL] [--configured]
+                                   [--live-session] [--cancel-signin]
+run_lat_candidate_checks.py: error: Authentication checks require --configured

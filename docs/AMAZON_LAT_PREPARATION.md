@@ -1,5 +1,36 @@
 # Amazon LAT preparation — blocked
 
+## Current tester-selection check — 13 December 2026
+
+A full reload of the initial LAT submission form now retains **Garmentiva
+Billing LAT** as selected, with every other group unchecked. The draft selection
+is therefore saved; the earlier non-persistence observation is historical.
+Active test enrollment and invitation delivery are still unverified. The separate
+enrollment screen's prior generic error has not been diagnosed or treated as a
+successful enrollment. Do not keep retrying that endpoint as a substitute for
+completing the initial test setup.
+
+Amazon's [current setup workflow](https://developer.amazon.com/docs/app-testing/live-app-testing-getting-started)
+selects existing groups on the initial form and activates the test through Submit
+Test after all required details are complete. The current draft still has no
+uploaded binary or export certification. No test was submitted.
+
+The existing Premium entitlement was rechecked on 13 December: **Ready to
+Submit**, no published test item. Amazon's [LAT IAP instructions](https://developer.amazon.com/docs/in-app-purchasing/iap-lat)
+offer **Submit to Test** separately from **Submit to Test and Live**. The owner's
+earlier approval created an unpublished test product; this is not recorded as
+test publication or commercial publication. LAT IAP must be available in the
+correct test state before actual purchase testing. No paid transaction is allowed.
+
+The signed main-package app has opened Amazon's actual login form on the
+disposable emulator. Owner credential entry/consent remains pending; reaching the
+login page is not authenticated-session evidence. The observer described in
+[main-package sign-in validation](MAIN_PACKAGE_LIVE_SIGN_IN.md) is compiled but
+has not yet passed a real signed-in run. The emulator is for sign-in/guard
+validation; [Amazon's LAT FAQ](https://developer.amazon.com/docs/app-testing/live-app-testing-faq)
+identifies Fire devices for LAT. Do not claim emulator authentication proves
+Amazon store purchase support.
+
 On 12 December 2026 the unsubmitted draft **Garmentiva billing validation 2026-12-12** was created. [Public draft state](../store/amazon-lat-draft.json) records its IDs and console URL. English/French metadata was copied. No binary was uploaded, export certification was not checked and Submit Test was not clicked.
 
 The owner explicitly confirmed adult status, communications consent and rights to share the intended tester details. The **Garmentiva Billing LAT** global group was created with one verified intended tester. Contact details remain private. Amazon rejected association with Test1 with **An error occurred in adding requested tester(s)**. A draft checkbox selection also failed to persist after reload. Association, invitation delivery and test activation have not succeeded; the cause has not been established.

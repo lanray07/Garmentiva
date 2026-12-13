@@ -1,0 +1,153 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :amazon-iap:preBuild UP-TO-DATE
+> Task :amazon-iap:preReleaseBuild UP-TO-DATE
+> Task :amazon-iap:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :amazon-iap:mergeReleaseNativeLibs NO-SOURCE
+> Task :amazon-iap:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preLatBuild UP-TO-DATE
+> Task :app:mergeLatJniLibFolders UP-TO-DATE
+> Task :app:mergeLatNativeLibs UP-TO-DATE
+> Task :app:stripLatDebugSymbols UP-TO-DATE
+> Task :app:extractLatNativeSymbolTables UP-TO-DATE
+> Task :app:mergeLatNativeDebugMetadata NO-SOURCE
+> Task :amazon-iap:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:generateReleaseResValues UP-TO-DATE
+> Task :amazon-iap:generateReleaseResources UP-TO-DATE
+> Task :amazon-iap:packageReleaseResources UP-TO-DATE
+> Task :amazon-iap:parseReleaseLocalResources UP-TO-DATE
+> Task :amazon-iap:generateReleaseRFile UP-TO-DATE
+> Task :amazon-iap:compileReleaseKotlin UP-TO-DATE
+> Task :amazon-iap:javaPreCompileRelease UP-TO-DATE
+> Task :amazon-iap:compileReleaseJavaWithJavac NO-SOURCE
+> Task :amazon-iap:bundleLibRuntimeToDirRelease UP-TO-DATE
+> Task :app:checkLatDuplicateClasses UP-TO-DATE
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :amazon-iap:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :amazon-iap:compileReleaseLibraryResources UP-TO-DATE
+> Task :amazon-iap:writeReleaseAarMetadata UP-TO-DATE
+> Task :app:checkLatAarMetadata UP-TO-DATE
+> Task :app:generateLatResValues UP-TO-DATE
+> Task :app:mapLatSourceSetPaths UP-TO-DATE
+> Task :app:generateLatResources UP-TO-DATE
+> Task :app:mergeLatResources UP-TO-DATE
+> Task :app:packageLatResources UP-TO-DATE
+> Task :app:parseLatLocalResources UP-TO-DATE
+> Task :app:createLatCompatibleScreenManifests UP-TO-DATE
+> Task :amazon-iap:extractDeepLinksRelease UP-TO-DATE
+> Task :amazon-iap:processReleaseManifest UP-TO-DATE
+> Task :app:extractDeepLinksLat UP-TO-DATE
+> Task :app:processLatMainManifest UP-TO-DATE
+> Task :app:processLatManifest UP-TO-DATE
+> Task :app:processLatManifestForPackage UP-TO-DATE
+> Task :app:processLatResources UP-TO-DATE
+> Task :app:kspLatKotlin UP-TO-DATE
+> Task :app:compileLatKotlin UP-TO-DATE
+> Task :app:javaPreCompileLat UP-TO-DATE
+> Task :app:compileLatJavaWithJavac UP-TO-DATE
+> Task :app:dexBuilderLat UP-TO-DATE
+> Task :app:desugarLatFileDependencies UP-TO-DATE
+> Task :app:mergeLatStartupProfile UP-TO-DATE
+> Task :app:mergeExtDexLat UP-TO-DATE
+> Task :app:mergeDexLat UP-TO-DATE
+> Task :amazon-iap:prepareReleaseArtProfile UP-TO-DATE
+> Task :app:mergeLatArtProfile UP-TO-DATE
+> Task :amazon-iap:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :amazon-iap:mergeReleaseShaders UP-TO-DATE
+> Task :amazon-iap:compileReleaseShaders NO-SOURCE
+> Task :amazon-iap:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeLatGlobalSynthetics UP-TO-DATE
+> Task :app:compileLatArtProfile UP-TO-DATE
+> Task :amazon-iap:mergeReleaseAssets UP-TO-DATE
+> Task :app:mergeLatShaders UP-TO-DATE
+> Task :app:compileLatShaders NO-SOURCE
+> Task :app:generateLatAssets UP-TO-DATE
+> Task :app:mergeLatAssets UP-TO-DATE
+> Task :app:compressLatAssets UP-TO-DATE
+> Task :app:extractLatVersionControlInfo UP-TO-DATE
+> Task :amazon-iap:extractProguardFiles UP-TO-DATE
+> Task :amazon-iap:generateReleaseLintVitalModel UP-TO-DATE
+> Task :amazon-iap:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :amazon-iap:prepareLintJarForPublish UP-TO-DATE
+> Task :amazon-iap:processReleaseJavaRes UP-TO-DATE
+> Task :amazon-iap:createFullJarRelease UP-TO-DATE
+> Task :amazon-iap:generateReleaseLintModel UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:generateLatLintVitalReportModel UP-TO-DATE
+> Task :amazon-iap:stripReleaseDebugSymbols NO-SOURCE
+> Task :amazon-iap:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :amazon-iap:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :amazon-iap:extractReleaseAnnotations UP-TO-DATE
+> Task :amazon-iap:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :amazon-iap:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :amazon-iap:mergeReleaseJavaResource UP-TO-DATE
+> Task :amazon-iap:syncReleaseLibJars UP-TO-DATE
+> Task :amazon-iap:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :amazon-iap:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :app:lintVitalAnalyzeLat UP-TO-DATE
+> Task :app:lintVitalReportLat UP-TO-DATE
+> Task :app:lintVitalLat
+> Task :app:processLatJavaRes UP-TO-DATE
+> Task :app:mergeLatJavaResource UP-TO-DATE
+> Task :app:optimizeLatResources UP-TO-DATE
+> Task :app:collectLatDependencies UP-TO-DATE
+> Task :app:sdkLatDependencyData UP-TO-DATE
+> Task :app:validateSigningLat UP-TO-DATE
+> Task :app:writeLatAppMetadata UP-TO-DATE
+> Task :app:writeLatSigningConfigVersions UP-TO-DATE
+> Task :app:packageLat UP-TO-DATE
+> Task :app:createLatApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleLat UP-TO-DATE
+> Task :app:bundleLatClassesToCompileJar UP-TO-DATE
+> Task :app:preLatAndroidTestBuild SKIPPED
+> Task :app:checkLatAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateLatAndroidTestResValues UP-TO-DATE
+> Task :app:mapLatAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateLatAndroidTestResources UP-TO-DATE
+> Task :app:mergeLatAndroidTestResources UP-TO-DATE
+> Task :app:processLatAndroidTestManifest UP-TO-DATE
+> Task :app:processLatAndroidTestResources UP-TO-DATE
+> Task :app:javaPreCompileLatAndroidTest UP-TO-DATE
+> Task :app:mergeLatAndroidTestShaders UP-TO-DATE
+> Task :app:compileLatAndroidTestShaders NO-SOURCE
+> Task :app:generateLatAndroidTestAssets UP-TO-DATE
+> Task :app:mergeLatAndroidTestAssets UP-TO-DATE
+> Task :app:compressLatAndroidTestAssets UP-TO-DATE
+> Task :app:checkLatAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:desugarLatAndroidTestFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexLatAndroidTest UP-TO-DATE
+> Task :app:mergeLatAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeLatAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripLatAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningLatAndroidTest UP-TO-DATE
+> Task :app:writeLatAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:kspLatAndroidTestKotlin
+> Task :app:compileLatAndroidTestKotlin
+> Task :app:compileLatAndroidTestJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderLatAndroidTest
+> Task :app:mergeLatAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:processLatAndroidTestJavaRes UP-TO-DATE
+> Task :app:mergeLatAndroidTestJavaResource UP-TO-DATE
+> Task :app:mergeDexLatAndroidTest
+> Task :app:packageLatAndroidTest
+> Task :app:createLatAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleLatAndroidTest
+
+[Incubating] Problems report is available at: file:///D:/App%20Projects/Garmentiva/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 27s
+114 actionable tasks: 6 executed, 108 up-to-date

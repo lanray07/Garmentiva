@@ -6,7 +6,7 @@
   "release_name": "Garmentiva billing validation 2026-12-12",
   "console_url": "https://developer.amazon.com/apps-and-games/console/app/amzn1.devportal.mobileapp.950ac92706c74770bb7b825e41db33e1/beta-release/amzn1.devportal.apprelease.38aff913326146a48f12adf66c73660e/submit",
   "binary_uploaded": false,
-  "tester_groups_selected": false,
+  "tester_groups_selected": true,
   "tester_invitation_sent": false,
   "owner_provided_tester_details_held_privately": true,
   "export_certification_checked": false,
@@ -28,7 +28,10 @@
   "intended_tester_verified": true,
   "test_specific_enrolment_succeeded": false,
   "enrolment_error_observed": "An error occurred in adding requested tester(s)",
-  "group_checkbox_persisted_after_reload": false,
+  "group_checkbox_persisted_after_reload": true,
   "association_retry_observed_on": "2026-12-13",
-  "association_retry_result": "An error occurred in adding requested tester(s)"
+  "association_retry_result": "An error occurred in adding requested tester(s)",
+  "draft_group_selection_verified_on": "2026-12-13",
+  "draft_group_selection_verified_by": "Full browser reload; Garmentiva Billing LAT checked, all other groups unchecked",
+  "association_status": "DRAFT_SELECTION_PERSISTED_ACTIVE_ENROLMENT_NOT_VERIFIED"
 }

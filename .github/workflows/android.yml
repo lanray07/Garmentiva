@@ -38,6 +38,7 @@ jobs:
       - run: python3 scripts/test_recognition_evidence.py
       - run: python3 scripts/test_recognition_evaluation.py
       - run: python3 scripts/test_localization_validation.py
+      - run: python3 scripts/test_lat_check_privacy.py
       - run: python3 scripts/test_translation_document.py
       - run: python3 billing/test_amazon_receipts.py
       - run: python3 billing/test_verified_service.py
