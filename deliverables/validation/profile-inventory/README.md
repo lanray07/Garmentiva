@@ -1,5 +1,12 @@
 # Actual secondary-profile inventory — 13 December 2026
 
+CI now passes for commit `9c8d1ed`:
+[run 49144326036](https://github.com/lanray07/Garmentiva/actions/runs/49144326036).
+The inspected final snapshot folders have no vault or report files. Only the
+earlier verified recovery report exists. The final window was closed, so it was
+reopened at Ready and the exact completion message/folder requested. Approval
+is retained, but no shared-package removal or LAT installation has occurred.
+
 Latest follow-up: the owner approved the exact all-profile replacement and
 original fallback. The owner profile is unlocked; final fresh protected snapshot
 creation/verification and independent readback remain gates before removal.

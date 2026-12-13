@@ -1,0 +1,17 @@
+{
+  "repository": "lanray07/Garmentiva",
+  "commit": "9c8d1edf2e4e4be5ab28258341ba2376abd9854b",
+  "run_id": 49144326036,
+  "url": "https://github.com/lanray07/Garmentiva/actions/runs/49144326036",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": { "build": "success", "cloudflare": "success" },
+  "scope": "CI validation of inventory, recovery guards and existing Android/Cloudflare workflow; not physical final-snapshot completion or LAT billing",
+  "subsequent_native_result_framing_change_validation": "Both Windows helpers compile locally; Recovery Setup synthetic DPAPI self-test passes; owner entry end-to-end pending",
+  "final_fresh_snapshot_report_found": false,
+  "earlier_verified_recovery_report_found": true,
+  "all_profile_migration_approval_retained": true,
+  "shared_package_removal_executed": false,
+  "lat_installation_verified": false,
+  "live_purchase_restore_fulfilment_tested": false
+}

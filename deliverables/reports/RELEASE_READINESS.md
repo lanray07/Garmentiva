@@ -1,5 +1,15 @@
 # Garmentiva release readiness — BLOCKED
 
+Current follow-up: [CI run 49144326036](https://github.com/lanray07/Garmentiva/actions/runs/49144326036)
+passed Android/build and Cloudflare validation at inventory/recovery-guard commit
+`9c8d1ed`. Later Windows result framing compiles locally. The final snapshot
+folders inspected contain no vault/report files; only the earlier verified
+recovery report is present. The final recovery window was closed and has been
+reopened at Ready; its exact completion message/folder is requested to reconcile
+the reported result. No final fresh snapshot is certified by this observation.
+Both original installations remain intact and the explicit all-profile approval
+is retained. Cutover remains conditional on actual fresh recovery evidence.
+
 Latest decision: the owner explicitly approved the reviewed all-profile package
 replacement and original fallback. Owner profile 0 is current and unlocked.
 The final protected snapshot window is ready for local phrase entry, followed
