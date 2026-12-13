@@ -1,5 +1,35 @@
 # Amazon LAT preparation — blocked
 
+## Main sign-in and test entitlement follow-up — 13 December 2026
+
+Main-package Amazon login/two-step verification and callback return succeeded.
+The actual encrypted-session observer passed against the hosted verifier after a
+process restart. The account is unbound and Premium inactive; no store customer
+was claimed. See [exact sign-in scope](MAIN_PACKAGE_LIVE_SIGN_IN.md).
+
+The existing `garmentiva_premium_lifetime` entitlement was submitted using
+**Submit to Test**. The dashboard now shows **TEST — Approved**, with the last
+submitted date 13 December 2026. **Submit to Test and Live** was not selected.
+Pricing was unchanged and no transaction occurred. This clears the test-item
+publication prerequisite, not app distribution or billing validation.
+
+The initial LAT draft still has no binary or export certification and has not
+been submitted; no invitation was sent. A safe existing Fire test device and
+recoverable signing custody are still needed. The personal Fire's differently
+signed installation remains preserved. The AOSP sign-in pass is not a LAT store
+purchase/restore/fulfilment pass. Checkout and recognition stay disabled and all
+17 commercial launch languages remain required. Earlier observations below are
+historical where superseded by this follow-up.
+
+The owner confirmed only the current personal Fire is available. A read-only
+package/certificate check verified its main app is still debuggable 0.2.0/code 2
+and its signer differs from the LAT candidate. No installation, uninstall, clear,
+signing change or user-data export was attempted. A safe LAT installation path
+requires either another available Fire or a separately validated, reviewed
+backup/restore and migration plan; a same-package signing mismatch must not be
+bypassed by deleting the personal installation. See the sanitized
+`personal-fire-readback.json` in the actual session evidence.
+
 ## Current tester-selection check — 13 December 2026
 
 A full reload of the initial LAT submission form now retains **Garmentiva
@@ -43,7 +73,7 @@ association, invitation or activation was observed; the cause remains unknown.
 
 - Complete production non-beta identity and the full Premium benefit set. Main-package LAT now has a separately registered client, configured signed candidate and durable CSV test-capability adapter; this does not complete commercial Premium or trusted ownership. See [the implemented path](PRODUCTION_AMAZON_BILLING.md).
 - Establish authenticated trusted Amazon customer binding, durable entitlement storage/recovery, genuine Premium benefit delivery, verified fulfilment outbox, SDK FULFILLED and server acknowledgement. The protocol code alone does not deliver the commercial benefit.
-- Validate live LAT purchase, restore, cancellation/retry and fulfilment end to end. App Tester with Cloud Sandbox is separate evidence and does not pass these gates. The test entitlement remains unpublished/Ready to Submit.
+- Validate live LAT purchase, restore, cancellation/retry and fulfilment end to end. App Tester with Cloud Sandbox is separate evidence and does not pass these gates. The entitlement is now TEST — Approved; active LAT app distribution and actual transactions remain unvalidated.
 - Resolve signing identity/custody and a recoverable backup. Preserve the physical Fire's existing `com.garmentiva.app` 0.2.0/code2 debuggable installation and data; do not uninstall it to bypass a signing mismatch.
 - Produce and verify an exact production-package LAT binary; resolve tester association and complete accurate export/declaration fields before any test submission. No fabricated values or inactive-binary submission.
 - Complete all 17 human safety-language reviews (357 pending decisions), localized assets and remaining master-brief features. The commercial release must retain all 17 languages; naming an English reviewer is not approval.

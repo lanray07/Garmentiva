@@ -1,0 +1,14 @@
+{
+  "source_commit": "7b509bca43a079aa9b79e28c918ebeb0cfd69d28",
+  "hash_convention": "LF-normalized source bytes",
+  "files": [
+    {
+      "path": "app/src/latValidationAndroidTest/java/com/garmentiva/app/LatExistingSessionTest.kt",
+      "sha256_lf": "3f88f5c970875fd36a9ed236a4d145942e521a59be38852dd170da37b6b7fa98"
+    },
+    {
+      "path": "scripts/run_lat_candidate_checks.py",
+      "sha256_lf": "2b0629712f35b891fcca183882eb878c114799ffde50f84420f0abaac1eee63b"
+    }
+  ]
+}

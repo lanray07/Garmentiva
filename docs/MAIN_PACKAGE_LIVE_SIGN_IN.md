@@ -1,11 +1,22 @@
 # Main-package live sign-in validation
 
-Status: real Amazon login page reached; owner login/consent and positive hosted
-verification are still pending. No purchase, customer binding, fulfilment,
-deletion, invitation or LAT submission follows from opening this page.
+Status, 13 December 2026: **positive main-package sign-in and hosted verification
+passed** on the owned emulator. The owner completed Amazon login/two-step
+verification. The real HTTPS callback returned to the app, which displayed
+"Tester session verified". The existing-session observer then passed one actual
+test (2.174 seconds) after instrumentation restarted the target process.
 
-The mirror is currently back at the signed-out Tester sign-in control. Start a
-fresh request there when ready; the earlier request expired without credentials.
+The observer validated the saved encrypted credential, registered client,
+`profile:user_id` scope, S256 request, and real authenticated session/entitlement
+responses. The account remains independently unbound, with no active entitlement.
+See `deliverables/validation/main-package-live-auth/`. Only the signed test APK
+was installed; the existing main APK and personal Fire were preserved. Public
+health snapshots omit screen text and input values. Tokens, authorization codes,
+account handles and provider bodies are not part of the evidence.
+
+No live LAT purchase, restore, fulfilment, customer binding, deletion, invitation
+or app submission follows from this pass. One successful authenticated return
+also does not establish that the earlier ANR is fixed.
 
 The existing free scrcpy mirror targets only the owned `GarmentivaRelease_API36`
 emulator (`emulator-5562`), with the visible title **Garmentiva-LAT-Sign-In**.
@@ -16,12 +27,12 @@ security barrier was bypassed.
 
 The app's actual More → Tester sign-in → Sign in with Amazon control opened the
 Amazon login form in the emulator's existing WebView Browser Tester. The fresh
-emulator has no saved Amazon account. Enter credentials directly in that window;
+emulator initially had no saved Amazon account. Enter credentials directly in that window;
 never send them through chat or save them in the repository. The app's S256
 request expires after five minutes. If the return is rejected because it expired,
 return to the app and start a fresh sign-in; do not loosen state/expiry checks.
 
-After the owner finishes real consent and the app shows a verified session, run:
+To repeat observation while the real session remains valid, run:
 
 ```powershell
 $certificate = (Get-FileHash deliverables/android/lat-candidate/candidate-public-certificate.der -Algorithm SHA256).Hash
@@ -74,7 +85,8 @@ metadata; an entry comparison found no other runtime-content change. This is not
 a claim that the rebuilt byte-for-byte APK has itself completed new device tests.
 The installed app was left untouched while owner sign-in was pending.
 
-Positive sign-in does not prove IAP ownership. Keep the reviewed binding rule,
-unpublished test IAP/distribution, safe Fire-device/signing custody and genuine
-Premium delivery gates. Recognition and checkout remain disabled. All 17 launch
+Positive sign-in does not prove IAP ownership. Amazon's entitlement was submitted
+using **Submit to Test** and now shows **TEST — Approved**; it was not submitted
+to Live. LAT app distribution, safe Fire-device/signing custody, reviewed customer
+binding and genuine Premium delivery remain gates. Recognition and checkout remain disabled. All 17 launch
 languages and human safety review remain required; no paid service is authorized.

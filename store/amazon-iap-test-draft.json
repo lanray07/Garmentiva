@@ -1,14 +1,14 @@
 {
   "date": "2026-12-12",
-  "status_observed": "Ready to Submit",
-  "scope": "Unpublished test-item metadata only; no commercial benefit validation or LAT submission",
+  "status_observed": "Approved",
+  "scope": "Amazon TEST-only entitlement; no commercial Live submission or transaction",
   "sku": "garmentiva_premium_lifetime",
   "product_id": "amzn1.dex.title.452b7de12ac443edbb1c5c886f9046eb",
   "base_price_gbp": "4.99",
   "price_changed": false,
-  "submit_iap_clicked": false,
-  "published": false,
-  "test_publication_state_verified": false,
+  "submit_iap_clicked": true,
+  "published": true,
+  "test_publication_state_verified": true,
   "locale_drafts": {
     "en-US": {
       "title": "Garmentiva Premium",
@@ -41,5 +41,12 @@
   "purchase_ui_enabled": false,
   "scanner_recognition_enabled": false,
   "status_rechecked_on": "2026-12-13",
-  "status_rechecked": "Ready to Submit"
+  "status_rechecked": "TEST — Approved",
+  "publication_scope": "TEST_ONLY",
+  "commercial_live_published": false,
+  "test_submitted_on": "2026-12-13",
+  "submission_action": "Submit to Test",
+  "submit_to_test_and_live_selected": false,
+  "last_submitted_date_observed": "Dec 13, 2026",
+  "purchase_performed": false
 }

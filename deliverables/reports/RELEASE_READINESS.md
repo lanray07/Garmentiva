@@ -1,5 +1,32 @@
 # Garmentiva release readiness — BLOCKED
 
+## Positive sign-in and test entitlement — 13 December 2026
+
+The main-package app completed Amazon login/two-step verification and callback
+return. One actual existing-session test passed against the hosted session and
+entitlement endpoints after a target-process restart. The account has no trusted
+store-customer binding and no active entitlement. No credential, account handle,
+authorization code or provider body was exported into the public evidence.
+
+Amazon now shows the existing entitlement **TEST — Approved** after **Submit to
+Test**, with no Live submission or transaction. The LAT app draft is still
+unsubmitted, with no uploaded binary/export certification, activation or
+invitation. Purchase, restore and live SDK fulfilment remain untested. A safe Fire
+test installation, recoverable signing custody, independently reviewed customer
+binding and complete Premium delivery remain required.
+
+The owner has only the existing personal Fire. Read-only inspection confirmed
+its 0.2.0/code 2 debug main app has a different certificate from the LAT candidate.
+No data-preserving update with that candidate was attempted; no uninstall, clear
+or replacement occurred. Device installation remains blocked pending a validated
+preservation/migration path or another existing test device.
+
+See [actual session evidence](../validation/main-package-live-auth/README.md).
+The previous ANR remains unresolved despite a successful authenticated return.
+All 17 languages and 357 human safety decisions remain required. Recognition and
+checkout remain disabled. No paid service or overage was enabled. Earlier
+sign-in-pending and unpublished-IAP statements below are historical.
+
 ## Tester selection and sign-in follow-up — 13 December 2026
 
 The initial LAT draft retains **Garmentiva Billing LAT** selected after a full

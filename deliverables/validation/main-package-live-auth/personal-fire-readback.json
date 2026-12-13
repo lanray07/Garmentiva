@@ -1,0 +1,21 @@
+{
+  "observed_on": "2026-12-13",
+  "scope": "Read-only existing Fire package/signature comparison; no user data read",
+  "connected_physical_fire_count": 1,
+  "package": "com.garmentiva.app",
+  "version_code": 2,
+  "version_name": "0.2.0",
+  "debuggable": true,
+  "prototype_certificate_sha256": "244bac5b8be909f92d6254219f1cb4c0a9ddc79151f313f784e6e3712063de5e",
+  "lat_candidate_certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
+  "same_signing_identity": false,
+  "installation_attempted": false,
+  "uninstall_or_clear_attempted": false,
+  "device_user_data_read_or_exported": false,
+  "physical_fire_modified": false,
+  "only_existing_personal_fire_available_owner_confirmed": true,
+  "signing_identity_changed": false,
+  "lat_purchase_tested": false,
+  "lat_restore_tested": false,
+  "lat_fulfilment_tested": false
+}

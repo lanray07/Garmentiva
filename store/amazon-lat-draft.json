@@ -33,5 +33,15 @@
   "association_retry_result": "An error occurred in adding requested tester(s)",
   "draft_group_selection_verified_on": "2026-12-13",
   "draft_group_selection_verified_by": "Full browser reload; Garmentiva Billing LAT checked, all other groups unchecked",
-  "association_status": "DRAFT_SELECTION_PERSISTED_ACTIVE_ENROLMENT_NOT_VERIFIED"
+  "association_status": "DRAFT_SELECTION_PERSISTED_ACTIVE_ENROLMENT_NOT_VERIFIED",
+  "main_package_signin_verified_on": "2026-12-13",
+  "main_package_hosted_session_verified": true,
+  "main_package_store_customer_bound": false,
+  "test_iap_status": "TEST_APPROVED",
+  "test_iap_submitted_on": "2026-12-13",
+  "only_personal_fire_available": true,
+  "personal_fire_version_readback": "0.2.0/code2",
+  "personal_fire_signer_matches_lat_candidate": false,
+  "physical_fire_modified": false,
+  "lat_device_installation_blocked": true
 }
