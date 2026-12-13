@@ -1,0 +1,39 @@
+{
+  "verified_at_utc": "2026-12-13T20:14:50.091299+00:00",
+  "app_version": "0.5.0-lat",
+  "version_code": 6,
+  "package": "com.garmentiva.app",
+  "bytes": 13505410,
+  "apk_sha256": "0b93048d5f34729aa10429473038e9ef8b589b3bf8cc4d4ba6aa414f4ce047f3",
+  "certificate_sha256": "8e35b165d5a1dc14c10820cee25ed2c24e9c543ceb2f059b9f5bc93baa672297",
+  "signature_verified": true,
+  "debuggable": false,
+  "internet_permission": true,
+  "min_api": 26,
+  "target_api": 35,
+  "lat_configuration": {
+    "public_client_configured": true,
+    "public_client_registration": "store/commercial-lat-client-proposal.json",
+    "host": "https://garmentiva-billing-lat.lanraybanks.workers.dev",
+    "configured": true,
+    "checkout_enabled": false
+  },
+  "signature_schemes": [
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): false",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false"
+  ],
+  "scope": "Actual acquired TEST 1 Amazon Appstore delivery on existing physical Fire",
+  "installer": "com.amazon.venezia",
+  "actual_store_certificate_matches_console": true,
+  "owner_profile_installed": true,
+  "secondary_profile_installed": false,
+  "all_17_locale_configurations_present": true,
+  "owner_records_import_verified": false,
+  "live_purchase_restore_fulfilment_tested": false,
+  "recognition_activation_performed": false,
+  "checkout_enabled": false,
+  "paid_service_used": false
+}

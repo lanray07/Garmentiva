@@ -1,8 +1,10 @@
 # Fire all-profile package migration review
 
-Status: **explicitly approved by the owner; not executed**. Final fresh protected
-snapshot creation, saved-file verification and independent-copy readback remain
-required before cutover. The owner profile is current and unlocked. This concerns only the existing
+Status: **approved shared-package removal executed; Amazon delivery verified;
+owner record/photo import pending**. Final protected snapshot creation,
+saved-file verification, independent readback and isolated original replay passed.
+See [actual execution evidence](../deliverables/validation/final-fire-migration/README.md).
+The owner profile is current and unlocked. This concerns only the existing
 Garmentiva package on the owner's existing Fire. It does not remove a profile,
 change account registration, alter parental controls or clear another app.
 

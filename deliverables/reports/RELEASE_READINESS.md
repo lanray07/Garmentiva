@@ -1,5 +1,22 @@
 # Garmentiva release readiness — BLOCKED
 
+## Approved Fire cutover executed; encrypted owner-data import pending
+
+Actual final recovery, saved-file/signing verification, private Android import
+rehearsal, encrypted-copy readback and isolated original replay passed. The final
+source matched saved recovery before the specifically approved shared-package
+removal. Only Garmentiva was removed; both profiles and other apps remain intact.
+Amazon TEST 1 installed in the adult owner profile, and its actual APK/certificate,
+Appstore installer, package/version, 17 locale configurations and disabled
+checkout passed readback checks. See [execution and delivery evidence](../validation/final-fire-migration/README.md).
+
+The app's database is empty and its Open backup dialog is prepared. Owner phrase
+entry, source-vault selection, preview/import and post-import validation remain
+pending. Preserved encrypted data has not yet been imported into LAT. Fire LWA,
+trusted binding and live purchase/restore/fulfilment remain untested. All 17
+languages remain required; recognition/checkout stay off and only free services
+are used. Earlier final-snapshot/cutover-pending statements are historical.
+
 Current follow-up: [CI run 49144326036](https://github.com/lanray07/Garmentiva/actions/runs/49144326036)
 passed Android/build and Cloudflare validation at inventory/recovery-guard commit
 `9c8d1ed`. Later Windows result framing compiles locally. The final snapshot

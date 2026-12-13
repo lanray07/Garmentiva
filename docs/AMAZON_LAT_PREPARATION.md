@@ -1,5 +1,18 @@
 # Amazon LAT preparation — blocked
 
+## Actual Appstore-signed delivery verified; owner import pending
+
+The final recovery gates passed and the owner-approved shared Garmentiva package
+removal was executed. No profile or other app was removed. Free TEST 1 installed
+through Amazon in the adult owner profile; actual 0.5.0-lat/code 6 readback is
+signed by the pinned Amazon account certificate, installed by
+`com.amazon.venezia`, non-debuggable and configured with all 17 locales and
+checkout disabled. See [actual execution evidence](../deliverables/validation/final-fire-migration/README.md).
+The app's Open backup dialog is waiting for local phrase entry before selecting
+the verified final `records.garmvault`. Owner data is preserved in encrypted
+copies but import is not complete. Fire sign-in, trusted customer binding and
+live billing remain pending. Recognition stays disabled; no paid service is used.
+
 ## Secondary inventory passes; all-profile replacement still unapproved
 
 The secondary profile was reached through Fire's normal profile chooser. Actual
