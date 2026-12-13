@@ -46,6 +46,7 @@ jobs:
       - run: python3 scripts/test_record_backup_format.py
       - run: python3 scripts/test_signing_recovery.py
       - run: python3 scripts/test_fire_preservation.py
+      - run: python3 scripts/test_original_fire_restore.py
       - run: python3 scripts/test_trusted_binding_plan.py
       - run: python3 scripts/test_private_probe_transport.py
       - run: python3 scripts/test_rollback_comparison.py

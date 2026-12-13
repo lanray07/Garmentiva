@@ -1,5 +1,25 @@
 # Amazon LAT preparation — blocked
 
+## Fire multi-profile blocker and original recovery — 13 December 2026
+
+The owner-approved £0 TEST 1 acquisition succeeded on the correct existing Fire;
+Amazon confirmed tester enrollment and the test app appeared in its library.
+A fresh source snapshot matched verified recovery exactly, and encrypted Fire
+copy readbacks passed. The owner then approved the Appstore's uninstall/reinstall
+flow. It removed the original from owner profile 0, but another existing profile
+retains the original signer, blocking LAT installation. That other profile has
+not been cleared, removed or read for private data. No LAT installation or live
+identity/billing result is claimed.
+
+The immediate priority is original owner-profile recovery through the new
+phrase-entry window. A conservative all-profile preflight gate now blocks this
+migration before replacement. Actual owner recovery is pending, not complete;
+see [the interruption and recovery scope](../deliverables/validation/fire-profile-recovery/README.md).
+Retain all recovery copies. Never uninstall globally or change the Fire account
+to bypass this blocker. All 17 languages remain required; checkout and recognition
+remain disabled, and no paid service is enabled. Earlier original-installed
+statements below describe checks made before this approved attempt.
+
 ## LAT active and invitation delivered — 13 December 2026
 
 The recovered official console now shows **Test in-progress** for the existing

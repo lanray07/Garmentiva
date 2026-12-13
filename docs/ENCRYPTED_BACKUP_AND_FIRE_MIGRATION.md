@@ -1,5 +1,28 @@
 # Encrypted backups and Fire migration
 
+## Multi-profile interruption — 13 December 2026
+
+The approved Appstore replacement removed the old app from owner profile 0 but
+could not replace the old signer retained by another Fire profile. Other-profile
+private data is untouched. Return to the original owner installation is now the
+priority; actual owner phrase entry and restore verification remain pending.
+See [the precise scope and evidence](../deliverables/validation/fire-profile-recovery/README.md).
+
+Before any future signing-key migration, run the read-only
+`scripts/check_fire_migration_profiles.py --serial <explicit-existing-device>`.
+It conservatively refuses secondary-profile state, including inactive state.
+Do not uninstall globally or remove another profile to bypass that gate.
+
+For this interrupted attempt, build `scripts/Build-OriginalRecovery.ps1` with
+the protected recovery directory and explicit `-DeviceSerial`. The separate
+Garmentiva Original Recovery window asks the owner for the existing phrase in
+both fields. It sends the phrase only to the local recovery backend's stdin.
+The backend checks the original APK/signature and vaults, reinstates only owner
+profile 0 and refuses to overwrite nonempty owner storage. It verifies original
+file bytes and decoded records/photos before reporting success. The original
+app must then be reopened for data review and reminders. This is not LAT
+migration or a claim that other-profile recovery has been validated.
+
 13 December follow-up: actual saved-vault verification and the encrypted Fire
 copy now pass; see [observed recovery evidence](../deliverables/validation/private-recovery/README.md).
 An [isolated original rollback](../deliverables/validation/original-rollback/README.md)
