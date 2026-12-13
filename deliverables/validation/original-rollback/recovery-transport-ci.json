@@ -1,0 +1,21 @@
+{
+  "conclusion": "success",
+  "headSha": "eaaa4c8d3220540b4652e91fc5f5901e2d8b0179",
+  "jobs": [
+    {
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/lanray07/Garmentiva/actions/runs/49110769249/job/151069764400"
+    },
+    {
+      "name": "cloudflare",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/lanray07/Garmentiva/actions/runs/49110769249/job/151069764688"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/lanray07/Garmentiva/actions/runs/49110769249",
+  "scope": "Actual full CI for recovery transport commit; later rollback/operator follow-up awaits its own CI"
+}

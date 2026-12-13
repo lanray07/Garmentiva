@@ -1,0 +1,9 @@
+{
+  "scope": "Initial current-candidate attempt only; historical instrumentation excluded",
+  "instrumentation_started": false,
+  "candidate_installed": false,
+  "preflight_blocked_by_system_ui_not_responding": true,
+  "manual_wait_selected_in_system_dialog": true,
+  "retry_preflight_and_postflight_healthy": true,
+  "prior_separate_0457_main_app_anr_resolved": false
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Actual source/isolated-original comparison after first replay, before ZIP comparison correction",
+  "zip_container_bytes_equal": false,
+  "all_decoded_record_fields_equal": true,
+  "all_referenced_photo_bytes_equal": true,
+  "differing_tables": [],
+  "subsequent_full_isolated_replay_passed": true,
+  "only_generated_emulator_test_copies_reset_between_attempts": true,
+  "physical_fire_cleared_uninstalled_or_replaced": false
+}

@@ -39,6 +39,7 @@ jobs:
       - run: python3 scripts/test_recognition_evaluation.py
       - run: python3 scripts/test_localization_validation.py
       - run: python3 scripts/test_lat_check_privacy.py
+      - run: python3 scripts/test_lat_candidate_preflight.py
       - name: Install free offline-recovery tooling dependency
         run: python3 -m pip install --no-cache-dir -r scripts/requirements-preservation.txt
       - run: python3 scripts/test_portable_vault.py
@@ -47,6 +48,7 @@ jobs:
       - run: python3 scripts/test_fire_preservation.py
       - run: python3 scripts/test_trusted_binding_plan.py
       - run: python3 scripts/test_private_probe_transport.py
+      - run: python3 scripts/test_rollback_comparison.py
       - run: python3 scripts/test_translation_document.py
       - run: python3 billing/test_amazon_receipts.py
       - run: python3 billing/test_verified_service.py

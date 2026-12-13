@@ -1,0 +1,17 @@
+{
+  "scope": "Exact original APK/private-file replay on separate AOSP API36 emulator; not a physical Fire rollback or billing test",
+  "isolated_original_rollback_rehearsal_passed": true,
+  "snapshot_matches_verified_saved_recovery": true,
+  "all_selected_private_file_bytes_restored": true,
+  "original_records_and_referenced_photos_after_launch_verified": true,
+  "original_offline_apk_signature_checked": true,
+  "physical_fire_installation_replaced": false,
+  "physical_fire_clear_or_uninstall_used": false,
+  "physical_fire_rollback_exercised": false,
+  "hardware_keystore_restoration_certified": false,
+  "launch_languages_required": 17,
+  "recognition_enabled": false,
+  "live_purchase_restore_fulfilment_tested": false,
+  "paid_service_used": false,
+  "migration_authorized": false
+}

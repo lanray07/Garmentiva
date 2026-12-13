@@ -30,6 +30,7 @@ def main():
     parser.add_argument('--sdk', type=Path, required=True)
     parser.add_argument('--certificate', required=True)
     parser.add_argument('--serial', default='emulator-5562')
+    parser.add_argument('--avd', choices=['GarmentivaRelease_API36','GarmentivaRollback_API36'],default='GarmentivaRelease_API36')
     parser.add_argument('--configured', action='store_true', help='Also exercise the configured live rejection/relay endpoint')
     parser.add_argument('--live-session', action='store_true', help='Observe an already signed-in real owner; never start or simulate authentication')
     parser.add_argument('--cancel-signin', action='store_true', help='Three anonymous browser cancellation/return cycles; refuses saved owner tokens')
@@ -40,6 +41,12 @@ def main():
     if not re.fullmatch(r'emulator-[0-9]+', args.serial): parser.error('Only an explicit emulator is permitted')
     args.certificate = args.certificate.lower().replace(':', '')
     if not re.fullmatch('[0-9a-f]{64}', args.certificate): parser.error('Pinned certificate required')
+    output_name = 'main-package-live-auth' if args.live_session else 'main-package-auth-cancel' if args.cancel_signin else 'main-package-lat'
+    out = ROOT / 'deliverables/validation' / output_name
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'results.json').write_text(json.dumps(dict(scope='Current signed LAT check preflight',complete=False,
+        failure='PREFLIGHT_OR_RUN_INCOMPLETE',emulator=args.avd,submission_ready=False),indent=2)+'\n',encoding='utf-8')
+    (out / 'instrumentation.txt').write_text('Current invocation: instrumentation has not started.\n',encoding='utf-8')
     adb = args.sdk / 'platform-tools' / ('adb.exe' if os.name == 'nt' else 'adb')
     tools = args.sdk / 'build-tools/35.0.0'
     aapt = tools / ('aapt.exe' if os.name == 'nt' else 'aapt')
@@ -47,7 +54,7 @@ def main():
     device = [str(adb), '-s', args.serial]
     def command(*parts):
         return subprocess.check_output(device + list(parts), text=True, encoding='utf-8', errors='replace', timeout=60).strip()
-    if command('emu', 'avd', 'name').splitlines()[0] != 'GarmentivaRelease_API36' or command('shell', 'getprop', 'ro.kernel.qemu') != '1':
+    if command('emu', 'avd', 'name').splitlines()[0] != args.avd or command('shell', 'getprop', 'ro.kernel.qemu') != '1':
         raise ValueError('Unexpected device; no installation attempted')
     folder = ROOT / 'deliverables/android/lat-candidate'
     apk = folder / 'Garmentiva-lat-candidate.apk'; tests = folder / 'Garmentiva-lat-checks.apk'
@@ -82,16 +89,19 @@ def main():
                     raise ValueError('The installed real-session target must be configured')
     if installed_target and 'com.garmentiva.app' not in preserved:
         raise ValueError('Observe an existing signed-in installation; no target installation attempted')
-    output_name = 'main-package-live-auth' if args.live_session else 'main-package-auth-cancel' if args.cancel_signin else 'main-package-lat'
-    out = ROOT / 'deliverables/validation' / output_name
-    out.mkdir(parents=True, exist_ok=True)
+    # Fail closed before any health check: a failed preflight must never leave
+    # a prior run's successful results.json looking like the current outcome.
+    (out / 'results.json').write_text(json.dumps(dict(scope='Current signed LAT check preflight',complete=False,
+        failure='PREFLIGHT_OR_RUN_INCOMPLETE',apk_sha256=verification['apk_sha256'],
+        test_apk_sha256=hashlib.sha256(tests.read_bytes()).hexdigest(),emulator=args.avd,submission_ready=False),indent=2)+'\n',encoding='utf-8')
+    (out / 'instrumentation.txt').write_text('Current invocation: instrumentation has not started.\n',encoding='utf-8')
     def health(name):
         command('shell', 'uiautomator', 'dump', '/sdcard/garmentiva-lat-health.xml')
         raw = command('shell', 'cat', '/sdcard/garmentiva-lat-health.xml')
         (private / (output_name + '-' + name + '-private.xml')).write_bytes((raw + '\n').encode())
         (out / (name + '.xml')).write_bytes(safe_health_xml(raw))
         if any(n.get('resource-id', '').endswith(('/aerr_wait', '/aerr_close', '/aerr_restart')) for n in ET.fromstring(raw).iter('node')):
-            raise ValueError('Emulator ANR; inspect retained health snapshot')
+            raise ValueError('Emulator error/ANR dialog; inspect retained health snapshot')
     health('health-before')
     for path in ([tests] if installed_target else [apk, tests]):
         if 'Success' not in command('install', '-r', str(path.resolve())): raise ValueError('Installation did not succeed')
@@ -116,7 +126,7 @@ def main():
     report = dict(scope='Signed main-package identity/locale/checkout/report gates; optional hosted negative checks; not live IAP',
         complete=complete, configured=args.configured, expected_tests=expected, terminal_successes=passed, apk_sha256=verification['apk_sha256'],
         test_apk_sha256=hashlib.sha256(tests.read_bytes()).hexdigest(), certificate_sha256=args.certificate,
-        device=args.serial, emulator='GarmentivaRelease_API36', pinned_packages_inspected=preserved,
+        device=args.serial, emulator=args.avd, pinned_packages_inspected=preserved,
         pinned_packages_upgraded=[package for package in preserved if not (installed_target and package == 'com.garmentiva.app')],
         clear_or_uninstall_commands_used=False, physical_fire_modified=False, live_purchase_tested=False,
         live_restore_tested=False, live_fulfilment_tested=False, submission_ready=False)

@@ -1,6 +1,6 @@
 # Garmentiva privacy policy
 
-Last updated: 12 December 2026. Applies to the offline Garmentiva 0.5.0 development build and the separate 0.5.0-lat test candidate, as distinguished below. The project is maintained at [lanray07/Garmentiva](https://github.com/lanray07/Garmentiva). Contact: [banksmi@mail.com](mailto:banksmi@mail.com).
+Last updated: 13 December 2026. Applies to the offline Garmentiva 0.5.0 development build and the separate 0.5.0-lat test candidate, as distinguished below. The project is maintained at [lanray07/Garmentiva](https://github.com/lanray07/Garmentiva). Contact: [banksmi@mail.com](mailto:banksmi@mail.com).
 
 ## Your clothing records
 
@@ -122,6 +122,27 @@ directly. No report is sent by email automatically.
 Deleting app records, clearing storage or uninstalling Garmentiva does not delete
 reports you exported. Manage those files through your chosen document provider.
 Cancelled or interrupted writes may leave an incomplete file there.
+
+## Encrypted backups you choose to save
+
+The encrypted backup controls save clothing records, care history, profiles,
+repairs, wear days, laundry records and referenced label images through the system
+document picker. Images retain their original bytes, which can include embedded
+image metadata. Backups exclude sign-in credentials, purchase receipts, Premium
+grants, signing keys, device permissions and app preferences.
+
+Garmentiva encrypts the selected records and images with your recovery phrase
+before giving the file to your chosen document provider. Your phrase is not sent
+to Garmentiva's hosted verifier or Amazon. The provider receives the encrypted
+file and may store or synchronize it under its own settings and privacy practices.
+Choose a location you trust and keep the phrase separately. We cannot recover a
+lost phrase or recover your local clothing records from a server copy.
+
+Restoration requires an empty destination database and disabled laundry
+notifications. It does not restore account access or confer Premium ownership.
+Deleting records, clearing app storage or uninstalling Garmentiva does not delete
+saved backup files. Manage those copies through the document provider. Interrupted
+writes can leave an incomplete file; verify a saved copy before relying on it.
 
 ## Support and external links
 

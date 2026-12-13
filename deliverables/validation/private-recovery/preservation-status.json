@@ -11,7 +11,7 @@
   "personal_app_stopped_for_consistent_capture": true,
   "owner_must_reopen_personal_app": true,
   "signing_identity_adopted": false,
-  "isolated_original_rollback_rehearsal_complete": false,
+  "isolated_original_rollback_rehearsal_complete": true,
   "physical_fire_rollback_exercised": false,
   "live_purchase_restore_fulfilment_tested": false,
   "launch_languages_required": 17,

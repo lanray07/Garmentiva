@@ -1,0 +1,8 @@
+{
+  "observed_on": "2026-12-13",
+  "source": "Amazon LAT draft Appstore Certificate Hashes dialog",
+  "package": "com.garmentiva.app",
+  "amazon_appstore_certificate_sha256": "8e35b165d5a1dc14c10820cee25ed2c24e9c543ceb2f059b9f5bc93baa672297",
+  "actual_lat_delivered_apk_certificate_verified": false,
+  "note": "Public console observation only. Verify the real LAT-delivered APK and installation origin before trusted customer binding. The draft Download button returned the original developer-signed upload, not an Appstore-signed delivery."
+}

@@ -1,5 +1,14 @@
 # Main-package Amazon LAT billing candidate
 
+13 December preservation follow-up: actual saved recovery, encrypted Fire copy
+readback and isolated original rollback now pass. The exact signed setup APK
+passed five guarded emulator cases and is uploaded to the unsubmitted LAT draft.
+See [submission scope and remaining owner certification](LAT_SUBMISSION_REVIEW.md).
+Checkout remains disabled pending the controlled billing phase; no new purchase,
+live restore, real SDK fulfilment or trusted customer binding was established.
+Earlier sign-in/upload/custody-pending statements below are historical where
+superseded by the current evidence and release-readiness report.
+
 13 December follow-up: [authenticated test-record deletion](TEST_BILLING_DELETION.md)
 adds an explicit QA/LAT account action; production rejects it. The current
 Worker version is `cd226c4c-977f-42b0-98c8-9b8bee2e6cf7`. The earlier cutover

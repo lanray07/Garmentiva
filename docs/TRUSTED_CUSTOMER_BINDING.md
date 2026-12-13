@@ -1,5 +1,12 @@
 # Trusted customer binding — controlled LAT pilot
 
+The public certificate observed in Amazon's LAT console is recorded in
+`store/amazon-appstore-signing.json`. The draft Download returned the original
+developer-signed APK; it is not actual store-delivery proof. Independently check
+the real LAT-delivered signature and origin before using the account's Amazon
+certificate in an operator-reviewed binding plan. No real binding is created by
+the saved draft, console certificate observation or local recovery tests.
+
 No public binding endpoint, first-claim ownership rule or email match is added.
 The current hosted main-package session pass established an authenticated but
 unbound owner, without Premium access. No real customer binding has been created

@@ -1,5 +1,26 @@
 # Garmentiva release readiness — BLOCKED
 
+## Original rollback and LAT draft staged — 13 December 2026
+
+An isolated original-installation replay now passes: the recovery matched the
+source snapshot, private files restored byte-exactly, the original APK launched,
+and decoded records/photos matched afterwards. The exact signed LAT candidate
+also passed 5/5 cases with healthy pre/post checks. See
+[actual rollback and candidate evidence](../validation/original-rollback/README.md).
+
+Amazon retained that APK in the private LAT draft after upload and reload. The
+personal Fire HD 10 (2021) model is selected, as are all offered corresponding
+language choices. All 17 app locales remain required. The console download is
+the original developer-signed upload; Appstore-signed LAT delivery is unverified.
+Export certification is unchecked, Submit Test has not occurred and no invitation
+was sent. No physical Fire clear, uninstall or replacement occurred.
+
+Signing adoption, export certification, test activation, exact physical migration
+approval, trusted binding and live billing remain open. The current setup build
+keeps checkout disabled. Human care review is pending and recognition stays off.
+No paid service was enabled. Earlier rollback/upload-pending sections below are
+historical.
+
 ## Saved recovery and encrypted Fire copy verified — 13 December 2026
 
 The owner completed fresh phrase re-entry. Saved record/photo restoration through

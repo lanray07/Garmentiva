@@ -2,7 +2,9 @@
 
 13 December follow-up: actual saved-vault verification and the encrypted Fire
 copy now pass; see [observed recovery evidence](../deliverables/validation/private-recovery/README.md).
-Original rollback and final physical migration approval remain separate gates.
+An [isolated original rollback](../deliverables/validation/original-rollback/README.md)
+now also passes. Final physical migration approval remains a separate gate;
+physical Fire rollback and hardware Keystore restoration are not certified.
 
 The private QA bridge now uses ASCII armor, private decoding and exact readback.
 A real synthetic transfer reproduced raw ADB stdin truncation before this fix.

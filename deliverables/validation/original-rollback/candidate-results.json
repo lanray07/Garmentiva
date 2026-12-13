@@ -1,0 +1,20 @@
+{
+  "scope": "Signed main-package identity/locale/checkout/report gates; optional hosted negative checks; not live IAP",
+  "complete": true,
+  "configured": true,
+  "expected_tests": 5,
+  "terminal_successes": 5,
+  "apk_sha256": "c298f54e497295c974176cb00f5f99dd95d6cc4688868d85406648afac9ea4c1",
+  "test_apk_sha256": "d9525dacbc8a71eabcea00aa0e47aa8e7cc05bf0b5a80f6d8d2842080cfded21",
+  "certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
+  "device": "emulator-5564",
+  "emulator": "GarmentivaRollback_API36",
+  "pinned_packages_inspected": [],
+  "pinned_packages_upgraded": [],
+  "clear_or_uninstall_commands_used": false,
+  "physical_fire_modified": false,
+  "live_purchase_tested": false,
+  "live_restore_tested": false,
+  "live_fulfilment_tested": false,
+  "submission_ready": false
+}

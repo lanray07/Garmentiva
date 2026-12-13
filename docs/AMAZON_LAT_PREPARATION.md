@@ -1,5 +1,16 @@
 # Amazon LAT preparation — blocked
 
+## Tested APK saved in the private draft — 13 December 2026
+
+The exact current APK passed five guarded emulator cases and is saved in the
+existing LAT draft. Reload preserved the upload, selected tester group and all
+offered corresponding language flags. All 17 app locales remain required. The
+existing KFTRWI is selected as compatible. Export certification is unchecked and
+Submit Test has not occurred. See [the concrete submission review](LAT_SUBMISSION_REVIEW.md).
+Actual saved-vault recovery, encrypted Fire readbacks and isolated original
+rollback now pass. Physical replacement, customer binding and live billing do
+not. The current build is for setup and keeps checkout disabled.
+
 ## Saved recovery follow-up — 13 December 2026
 
 Owner fresh-phrase verification, actual saved record/photo restoration, signing

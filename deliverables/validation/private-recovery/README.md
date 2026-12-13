@@ -27,8 +27,8 @@ The [main APK preservation guard](main-installation-guard.json) remained green.
 The resume option reuses the original encrypted vaults and phrase; no new key or
 phrase is required after a private-test failure.
 
-An isolated original-installation rollback rehearsal is still pending at this
-checkpoint. No personal Fire clear, uninstall, replacement or physical rollback
+The [later isolated original rollback rehearsal](../original-rollback/README.md)
+also passed. No personal Fire clear, uninstall, replacement or physical rollback
 occurred. Signing identity adoption and exact physical migration approval remain
 separate decisions. A saved record/photo backup does not transfer Android
 Keystore keys, credentials, Premium grants or account/store bindings.

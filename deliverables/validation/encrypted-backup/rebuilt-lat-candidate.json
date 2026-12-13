@@ -37,9 +37,11 @@
   "source_commit": "df9db161abc777ee89cddc5e4e7e043b8cf32553",
   "test_apk_sha256": "d9525dacbc8a71eabcea00aa0e47aa8e7cc05bf0b5a80f6d8d2842080cfded21",
   "test_apk_signature_and_target_verified": true,
-  "exact_rebuilt_lat_apk_device_tested": false,
+  "exact_rebuilt_lat_apk_device_tested": true,
   "main_emulator_updated": false,
   "personal_fire_updated": false,
-  "store_uploaded": false,
-  "real_key_recovery_verified": false
+  "store_uploaded": true,
+  "real_key_recovery_verified": true,
+  "device_test_scope": "AOSP API36: five identity/locale/checkout/report/negative-endpoint guards; not physical Fire billing",
+  "store_submission_scope": "Unsubmitted LAT draft only"
 }

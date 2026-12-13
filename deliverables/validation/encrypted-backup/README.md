@@ -32,9 +32,10 @@ The earlier 04:57 sign-in focus ANR and subsequent QA startup timeout/ANR remain
 unresolved. Physical Fire backup passes do not close these emulator issues.
 The document-picker UI journey has not yet been manually validated end to end.
 The [refreshed signed LAT candidate](rebuilt-lat-candidate.json) includes these
-source changes. Signature, manifest and checkout guards were verified locally;
-this exact signed APK has not been device-tested. The 12 Fire backup cases used
-the independently signed QA build, not that LAT artifact. No APK was uploaded.
+source changes. A later [exact-candidate run](../original-rollback/README.md)
+passed five AOSP emulator guards, and the APK is now in the unsubmitted LAT draft.
+The 12 Fire backup cases used the independently signed QA build, not that LAT
+artifact. Actual physical Fire LAT delivery and billing remain untested.
 
 The owner authorized only encrypted recovery copies in the existing Fire's
 Downloads after fresh phrase verification. A native local recovery window is
