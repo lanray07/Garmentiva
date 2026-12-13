@@ -18,6 +18,11 @@ byte-for-byte live private-database comparison.
 - [Core JUnit attributes](core-results.json): 84 tests, zero failures/errors.
 - [Actual host test output](host-tests.txt): 23 synthetic recovery/binding cases.
 - [Actual QA lint totals](lint-results.json): no errors; warnings remain.
+- [GitHub CI result](ci-results.json): both jobs passed on implementation commit
+  `df9db161abc777ee89cddc5e4e7e043b8cf32553` in
+  [attempt 2](https://github.com/lanray07/Garmentiva/actions/runs/49097645331/attempts/2).
+  Attempt 1 stopped at existing KSP plugin resolution before Android compilation;
+  the retry passed without a dependency/source change.
 - [Owner recovery status](recovery-status.json): owner phrase entry and actual
   private-data rehearsal remain pending; no vaults or Fire recovery copy yet.
 - [Emulator startup failure](emulator-startup-failure.txt): process crashed before
@@ -26,8 +31,10 @@ byte-for-byte live private-database comparison.
 The earlier 04:57 sign-in focus ANR and subsequent QA startup timeout/ANR remain
 unresolved. Physical Fire backup passes do not close these emulator issues.
 The document-picker UI journey has not yet been manually validated end to end.
-The previous signed LAT candidate predates these source changes and must not be
-represented as the tested backup build or uploaded as such.
+The [refreshed signed LAT candidate](rebuilt-lat-candidate.json) includes these
+source changes. Signature, manifest and checkout guards were verified locally;
+this exact signed APK has not been device-tested. The 12 Fire backup cases used
+the independently signed QA build, not that LAT artifact. No APK was uploaded.
 
 The owner authorized only encrypted recovery copies in the existing Fire's
 Downloads after fresh phrase verification. A native local recovery window is

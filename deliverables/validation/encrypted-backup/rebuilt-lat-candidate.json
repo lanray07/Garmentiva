@@ -1,0 +1,45 @@
+{
+  "verified_at_utc": "2026-12-13T10:28:25.483534+00:00",
+  "app_version": "0.5.0-lat",
+  "version_code": 6,
+  "package": "com.garmentiva.app",
+  "artifact": "Garmentiva-lat-candidate.apk",
+  "bytes": 13100681,
+  "apk_sha256": "c298f54e497295c974176cb00f5f99dd95d6cc4688868d85406648afac9ea4c1",
+  "certificate_sha256": "1ba79f73db72a9b62a2678b335df9dd12d834af678c009bca3cfad3c4ca2e1b9",
+  "signature_verified": true,
+  "debuggable": false,
+  "internet_permission": true,
+  "min_api": 26,
+  "target_api": 35,
+  "variant": "main-package-lat",
+  "lat_configuration": {
+    "public_client_configured": true,
+    "public_client_registration": "store/commercial-lat-client-proposal.json",
+    "host": "https://garmentiva-billing-lat.lanraybanks.workers.dev",
+    "configured": true,
+    "checkout_enabled": false
+  },
+  "signature_schemes": [
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): false",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false"
+  ],
+  "submission_ready": false,
+  "certificate_registered_with_store": false,
+  "limitations": [
+    "Local candidate key only; owner review and recoverable backup required before adopting it",
+    "Product, recognition, licensing, localization and other documented release gates remain open",
+    "Signature verification is not device testing, export certification or store approval"
+  ],
+  "source_commit": "df9db161abc777ee89cddc5e4e7e043b8cf32553",
+  "test_apk_sha256": "d9525dacbc8a71eabcea00aa0e47aa8e7cc05bf0b5a80f6d8d2842080cfded21",
+  "test_apk_signature_and_target_verified": true,
+  "exact_rebuilt_lat_apk_device_tested": false,
+  "main_emulator_updated": false,
+  "personal_fire_updated": false,
+  "store_uploaded": false,
+  "real_key_recovery_verified": false
+}

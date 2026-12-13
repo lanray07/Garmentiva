@@ -9,7 +9,9 @@ recovery, independent encrypted-copy readback, isolated rollback and exact
 replacement approval remain gates before personal Fire migration. The owner
 has authorized an encrypted copy in Fire Downloads once recovery verification
 passes. No personal-app replacement or live LAT billing test has occurred.
-The previous signed LAT candidate does not include the new backup source.
+A refreshed signed LAT candidate includes the backup source, with local
+signature/manifest verification only. Device checks of earlier signed candidates
+must not be attributed to this exact new APK; no upload has occurred.
 
 ## Main sign-in and test entitlement follow-up — 13 December 2026
 

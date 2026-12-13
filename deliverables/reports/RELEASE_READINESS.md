@@ -17,8 +17,9 @@ approval are still required before changing the personal installation.
 The [migration plan](../../docs/ENCRYPTED_BACKUP_AND_FIRE_MIGRATION.md) and
 [trusted binding plan](../../docs/TRUSTED_CUSTOMER_BINDING.md) do not authorize
 uninstall or create a customer binding. Live purchase, restore and fulfilment
-remain untested. The earlier signed LAT artifact predates this backup work;
-this checkpoint is not an uploaded or submitted store build. Emulator QA
+remain untested. A refreshed local signed LAT candidate now includes the backup
+source; its manifest/signature were verified, but this exact APK has not run on
+a device. This checkpoint is not an uploaded or submitted store build. Emulator QA
 startup failures remain unresolved.
 
 All 17 launch languages remain required. The 323 new backup strings are drafts,

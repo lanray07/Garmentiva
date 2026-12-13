@@ -1,0 +1,23 @@
+{
+  "attempt": 2,
+  "conclusion": "success",
+  "headSha": "df9db161abc777ee89cddc5e4e7e043b8cf32553",
+  "jobs": [
+    {
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/lanray07/Garmentiva/actions/runs/49097645331/job/151028825473"
+    },
+    {
+      "name": "cloudflare",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/lanray07/Garmentiva/actions/runs/49097645331/job/151028827026"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/lanray07/Garmentiva/actions/runs/49097645331",
+  "scope": "Actual GitHub CI result for implementation commit; not device billing or human translation approval",
+  "initial_attempt": "Failed to resolve existing KSP plugin before compilation; retry passed with no dependency/source change"
+}
