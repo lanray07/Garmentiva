@@ -27,13 +27,14 @@ internal static class OriginalRecovery {
             Text="Garmentiva Original Recovery";ClientSize=new Size(680,495);StartPosition=FormStartPosition.CenterScreen;
             FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;Font=new Font("Segoe UI",10);
             Label intro=new Label();intro.SetBounds(24,18,632,127);
-            intro.Text="The LAT replacement was blocked because another Fire profile retains the original package. Restore the original offline app and its verified records/photos into owner profile 0 only.\r\n\r\nNo other profile is read or changed. No uninstall, account change, purchase or paid service. Existing owner records will never be overwritten.";
+            bool absent=config.ContainsKey("allow_absent_original") && (bool)config["allow_absent_original"];
+            intro.Text=absent ? "Approved fallback only: if Garmentiva is absent from all profiles, reinstall the verified original APK, reinstate the verified-empty secondary installation and restore owner records/photos. Any installed or retained target blocks this path.\r\n\r\nNo uninstall, account change, purchase or paid service. Existing owner records will never be overwritten." : "The LAT replacement was blocked because another Fire profile retains the original package. Restore the original offline app and its verified records/photos into owner profile 0 only.\r\n\r\nNo other profile is read or changed. No uninstall, account change, purchase or paid service. Existing owner records will never be overwritten.";
             Label label=new Label();label.SetBounds(24,152,632,25);label.Text="Enter your EXISTING recovery phrase (do not send it in chat)";
             phrase.SetBounds(24,184,632,30);phrase.UseSystemPasswordChar=true;phrase.MaxLength=128;
             Label label2=new Label();label2.SetBounds(24,226,632,25);label2.Text="Repeat the same recovery phrase";
             repeat.SetBounds(24,257,632,30);repeat.UseSystemPasswordChar=true;repeat.MaxLength=128;
             action.SetBounds(24,310,500,40);action.Text="Restore and verify original owner profile";action.Click+=Restore;
-            status.SetBounds(24,370,632,100);status.Text="Keep the Fire connected. Saved encrypted vaults remain intact. The conflicting store update cannot replace the retained original signer. Open the original app afterwards to review data and resume reminders.";
+            status.SetBounds(24,370,632,100);status.Text=absent ? "Keep the Fire connected. Saved encrypted vaults remain intact. Only an absent target with the specific recorded fallback approval may be reinstalled. Existing owner records are never overwritten." : "Keep the Fire connected. Saved encrypted vaults remain intact. The conflicting store update cannot replace the retained original signer. Open the original app afterwards to review data and resume reminders.";
             Controls.AddRange(new Control[]{intro,label,phrase,label2,repeat,action,status});
             FormClosing+=delegate(object sender,FormClosingEventArgs e) { if(child!=null && !child.HasExited) {e.Cancel=true;return;} phrase.Clear();repeat.Clear(); };
         }
@@ -45,6 +46,7 @@ internal static class OriginalRecovery {
                 var request=new Dictionary<string,object>();request["recoveryPhrase"]=phrase.Text;
                 var start=new ProcessStartInfo((string)config["python"]);
                 start.Arguments=Quote(Path.Combine((string)config["workspace"],"scripts","restore_original_fire.py"))+" --recovery-directory "+Quote((string)config["recovery_directory"]);
+                if(config.ContainsKey("allow_absent_original") && (bool)config["allow_absent_original"])start.Arguments+=" --allow-absent-original";
                 start.WorkingDirectory=(string)config["workspace"];start.UseShellExecute=false;start.CreateNoWindow=true;start.RedirectStandardInput=true;start.RedirectStandardOutput=true;start.RedirectStandardError=true;start.StandardOutputEncoding=Encoding.UTF8;
                 child=new Process();child.StartInfo=start;child.Start();
                 Task<string> stdout=child.StandardOutput.ReadToEndAsync(),stderr=child.StandardError.ReadToEndAsync();

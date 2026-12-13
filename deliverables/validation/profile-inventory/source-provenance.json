@@ -1,0 +1,62 @@
+{
+  "scope": "Staged source provenance for local inventory/guard/build evidence; not physical absent-original fallback or LAT billing certification",
+  "base_commit": "ca87f13aeee7c52890332d0c27f34f18a4e8763b",
+  "files": {
+    ".github/workflows/android.yml": {
+      "bytes": 5039,
+      "sha256": "aa2689a39f37ba4c2e41dc7ebe40d11758fa150ea492f6e05a242138427d7167"
+    },
+    "docs/AMAZON_LAT_PREPARATION.md": {
+      "bytes": 15872,
+      "sha256": "18c711ed180bdc7206e74fc76343d9611ba5fe4312bf3c797bfdc4aa23065771"
+    },
+    "docs/FIRE_ALL_PROFILE_MIGRATION_REVIEW.md": {
+      "bytes": 4465,
+      "sha256": "846e63a41705b7413442e5ea64247f52f603ef3f05683e4041ed694caef79f55"
+    },
+    "preservation-probe/README.md": {
+      "bytes": 2561,
+      "sha256": "12ff70f2623042442c870b317b75236c2f312ba4ff50a8685ecf7f270aa3df45"
+    },
+    "preservation-probe/build.gradle.kts": {
+      "bytes": 430,
+      "sha256": "092209e21cda8026b22061c0ee174f47a8d73efddcd5ded51ef1e1d913be298a"
+    },
+    "preservation-probe/src/main/AndroidManifest.xml": {
+      "bytes": 397,
+      "sha256": "dcf2abf9c60246e05906a4f3923e09b7d36ad895fa236d903f20273bda218cee"
+    },
+    "preservation-probe/src/main/java/com/garmentiva/preservation/ProfileInventory.java": {
+      "bytes": 6621,
+      "sha256": "ccc1a9f11b8eca398d49cc26e99d0d53a3be66bbc0e0f31c24985e0d563795cd"
+    },
+    "scripts/Build-OriginalRecovery.ps1": {
+      "bytes": 1176,
+      "sha256": "62cdbe9206b1d5f09e366a93b94f6019bd6f44f09a528c789481020cf473c15c"
+    },
+    "scripts/restore_original_fire.py": {
+      "bytes": 13318,
+      "sha256": "7d456b320ee87131557913aca084d7fcc8f48b953cdd83acb2f4aaf0cb200fa2"
+    },
+    "scripts/run_profile_inventory.py": {
+      "bytes": 8605,
+      "sha256": "e3060041b7f9cc12b9a156d725576429ab1d39fabf4ce80ae8fe6cc1b29fdd74"
+    },
+    "scripts/test_original_fire_restore.py": {
+      "bytes": 3291,
+      "sha256": "acdb23b35f8e31fbd5db0ffc7a0875d6979aab3c5e4fc8d8c83e667ac19adc9c"
+    },
+    "scripts/test_profile_inventory.py": {
+      "bytes": 2371,
+      "sha256": "b28c44488c6f9c63927736cb7b07d1a5acd4cdbea2e0068ae8ecca6700da185c"
+    },
+    "settings.gradle.kts": {
+      "bytes": 652,
+      "sha256": "4b0c313f38b478d422a957cba9576baddc63105ddbb509272c0643adadc82698"
+    },
+    "tools/OriginalRecovery.cs": {
+      "bytes": 6286,
+      "sha256": "ba15427684743f84d9bd22577d5257a74b3f9a48d74ba6279cc15a476693b53d"
+    }
+  }
+}

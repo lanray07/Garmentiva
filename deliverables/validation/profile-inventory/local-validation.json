@@ -1,0 +1,11 @@
+{
+  "assemble_debug": "success",
+  "lint_debug": "success",
+  "lint_errors": 0,
+  "lint_warnings": 4,
+  "gradle_observation": "BUILD SUCCESSFUL in 2m 37s; 43 actionable tasks: 43 executed",
+  "original_recovery_host_guard_tests": 6,
+  "inventory_host_guard_tests": 4,
+  "native_recovery_window_compile": "success",
+  "physical_globally_absent_original_fallback_tested": false
+}

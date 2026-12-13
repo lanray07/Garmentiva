@@ -1,5 +1,22 @@
 # Amazon LAT preparation — blocked
 
+## Secondary inventory passes; all-profile replacement still unapproved
+
+The secondary profile was reached through Fire's normal profile chooser. Actual
+read-only same-signer instrumentation verified its target UID, original APK and
+both private storage roots; its permanent Garmentiva file inventory is empty.
+The original APK/profile installation flags and owner records/photos remain
+unchanged. Encrypted-copy readbacks pass. See
+[actual inventory evidence](../deliverables/validation/profile-inventory/README.md).
+
+The owner lock screen is prepared. After local unlock, the separate
+[all-profile migration plan](FIRE_ALL_PROFILE_MIGRATION_REVIEW.md) requires an
+explicit decision covering shared-package removal and the original fallback.
+Earlier owner-only approval is insufficient for removal across both profiles.
+No global uninstall, LAT install or billing test occurred. No profile or other
+app may be removed to clear the signer conflict. All 17 languages remain required,
+recognition/checkout stay off, and only free services are authorized.
+
 ## Owner restored; preserve the remaining profile before LAT migration
 
 Actual owner recovery and original-app launch now pass. All selected private

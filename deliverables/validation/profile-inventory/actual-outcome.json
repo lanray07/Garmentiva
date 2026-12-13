@@ -1,0 +1,23 @@
+{
+  "observed_at_utc": "2026-12-13T17:59:27.903278+00:00",
+  "helper_apk_sha256": "a8a5f7d68a2f5093154856ca51f6fe120f953cd4edaaf0404edf88414d7fae73",
+  "actual_secondary_profile_confirmed": true,
+  "credential_and_device_storage_readable": true,
+  "permanent_files_stable_during_inventory": true,
+  "secondary_permanent_app_files_empty": true,
+  "original_apk_unchanged": true,
+  "all_original_profile_installation_flags_unchanged": true,
+  "private_file_contents_exported": false,
+  "private_files_written_or_deleted_by_probe": false,
+  "target_uninstall_clear_or_update_used": false,
+  "recognition_enabled": false,
+  "checkout_enabled": false,
+  "paid_service_used": false,
+  "all_profile_migration_authorized": false,
+  "scope": "Actual read-only instrumentation of original prototype in unlocked secondary Fire profile; not LAT or billing",
+  "local_profiles_accounted_for": 2,
+  "owner_records_and_photos_still_match_verified_post_recovery_baseline": true,
+  "encrypted_independent_copies_readback_verified": true,
+  "lat_installed": false,
+  "required_launch_languages": 17
+}

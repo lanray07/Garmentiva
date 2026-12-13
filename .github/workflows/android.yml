@@ -47,6 +47,7 @@ jobs:
       - run: python3 scripts/test_signing_recovery.py
       - run: python3 scripts/test_fire_preservation.py
       - run: python3 scripts/test_original_fire_restore.py
+      - run: python3 scripts/test_profile_inventory.py
       - run: python3 scripts/test_trusted_binding_plan.py
       - run: python3 scripts/test_private_probe_transport.py
       - run: python3 scripts/test_rollback_comparison.py
@@ -63,6 +64,8 @@ jobs:
       - run: ./gradlew :amazon-iap:testDebugUnitTest :amazon-iap:assembleDebug :amazon-iap:lintDebug --console=plain --max-workers=2
       - name: Compile isolated offline OCR probe (no model assets or device inference in CI)
         run: ./gradlew -PocrProbe=true :ocr-probe:assembleDebug :ocr-probe:assembleDebugAndroidTest --console=plain --max-workers=2
+      - name: Compile and lint read-only opt-in profile preservation inventory
+        run: ./gradlew -PprofilePreservationProbe=true :preservation-probe:assembleDebug :preservation-probe:lintDebug --console=plain --max-workers=2
       - run: ./gradlew :core:test :app:assembleDebug :app:assembleRelease :app:assembleQa :app:assembleQaAndroidTest :app:assembleStorePreview :app:lintDebug :app:lintQa :app:lintStorePreview --console=plain --max-workers=2
       - name: Compile and lint main-package LAT candidate without enabling checkout
         run: ./gradlew -PcommercialLatTesting=true :app:assembleLat :app:assembleLatAndroidTest :app:lintLat --console=plain --max-workers=2

@@ -1,8 +1,16 @@
 import unittest
-from restore_original_fire import original_owner_state,retained_apk_query
+from restore_original_fire import original_owner_state,retained_apk_query,require_absent_original_review
 from check_fire_migration_profiles import require_single_owner_profile
 
 class OriginalOwnerRecoveryGuards(unittest.TestCase):
+    def test_absent_fallback_requires_specific_review_and_empty_secondary(self):
+        review=dict(scope='APPROVED_ALL_PROFILE_LAT_MIGRATION_WITH_ORIGINAL_FALLBACK',device_serial='TESTFIRE0001',original_apk_sha256='a'*64,all_profile_package_replacement_approved=True,original_fallback_approved=True)
+        secondary=dict(secondary_permanent_app_files_empty=True,actual_secondary_profile_confirmed=True,credential_and_device_storage_readable=True)
+        require_absent_original_review(review,'TESTFIRE0001','a'*64,secondary,{'0','10'})
+        for changed in ({**review,'original_fallback_approved':False},{**review,'device_serial':'TESTFIRE0002'},{**review,'scope':'OTHER'}):
+            with self.subTest(changed=changed),self.assertRaises(ValueError):require_absent_original_review(changed,'TESTFIRE0001','a'*64,secondary,{'0','10'})
+        for changed,profiles in (({**secondary,'secondary_permanent_app_files_empty':False},{'0','10'}),(secondary,{'0','10','11'})):
+            with self.subTest(changed=changed,profiles=profiles),self.assertRaises(ValueError):require_absent_original_review(review,'TESTFIRE0001','a'*64,changed,profiles)
     def test_apk_lookup_uses_retained_profile_when_owner_uninstalled(self):
         self.assertEqual(retained_apk_query({'0':'false','10':'true'}),('shell','pm','path','--user','10','com.garmentiva.app'))
         with self.assertRaises(ValueError):retained_apk_query({'0':'true','10':'false'})

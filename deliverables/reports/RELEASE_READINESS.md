@@ -1,5 +1,24 @@
 # Garmentiva release readiness — BLOCKED
 
+## All affected profile storage accounted for; replacement review pending
+
+Actual same-signer instrumentation validated the unlocked secondary profile and
+both private storage areas. Its permanent Garmentiva file inventory is empty;
+the original APK and both profile installation flags remain unchanged. Owner
+records/photos still match the verified post-recovery baseline, and all encrypted
+copies pass readback. See [actual profile inventory](../validation/profile-inventory/README.md).
+
+The Fire has returned to the owner lock screen. Owner unlock and an explicit
+all-profile package-replacement/fallback decision are pending. No global target
+uninstall, LAT install, customer binding or live billing test occurred. The
+read-only helper builds/lints successfully (0 errors, 4 warnings), ten host guard
+tests pass, and the recovery window compiles. The globally-absent original
+fallback is implemented with approval/identity/empty-storage guards but is not
+physically tested. [Review the concrete plan](../../docs/FIRE_ALL_PROFILE_MIGRATION_REVIEW.md).
+All 17 languages remain required, recognition and checkout stay off, and no
+paid service or overage is enabled. Earlier secondary-access blockers below
+are historical; global replacement remains unapproved.
+
 ## Owner recovery verified; secondary-profile preservation pending
 
 The physical owner-profile original installation and selected private files are

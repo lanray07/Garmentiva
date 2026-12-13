@@ -38,10 +38,23 @@ def original_owner_state(text):
         raise ValueError('Expected retained original in another profile')
     return states
 
+def require_absent_original_review(review,serial,apk_hash,secondary,profiles):
+    # A local operator record of explicit approval, not a remote authorization
+    # endpoint or permission to remove an installed LAT application.
+    if (not isinstance(review,dict) or review.get('scope')!='APPROVED_ALL_PROFILE_LAT_MIGRATION_WITH_ORIGINAL_FALLBACK'
+        or review.get('device_serial')!=serial or review.get('original_apk_sha256')!=apk_hash
+        or review.get('all_profile_package_replacement_approved') is not True
+        or review.get('original_fallback_approved') is not True or profiles!={'0','10'}
+        or secondary.get('secondary_permanent_app_files_empty') is not True
+        or secondary.get('actual_secondary_profile_confirmed') is not True
+        or secondary.get('credential_and_device_storage_readable') is not True):
+        raise ValueError('Reviewed all-profile fallback and verified empty secondary storage required')
+
 def main():
     global STAGE,FOLDER
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--recovery-directory',required=True,type=Path)
+    parser.add_argument('--allow-absent-original',action='store_true')
     args=parser.parse_args();folder=args.recovery_directory.resolve()
     allowed=(Path.home()/'.codex/garmentiva-recovery').resolve()
     if folder==allowed or not folder.is_relative_to(allowed) or not folder.is_dir():raise ValueError('Protected recovery directory required')
@@ -77,26 +90,51 @@ def main():
         return result.stdout if raw else result.stdout.decode('utf-8',errors='strict').strip()
     if operation('shell','getprop','ro.product.manufacturer').lower()!='amazon' or operation('shell','getprop','ro.product.model')!='KFTRWI' or operation('shell','am','get-current-user')!='0':raise ValueError('Only the existing Fire owner profile is permitted')
     STAGE='verify-retained-original'
-    before=original_owner_state(operation('shell','dumpsys','package',PACKAGE))
-    locations=operation(*retained_apk_query(before)).splitlines()
-    if len(locations)!=1 or not re.fullmatch(r'package:/data/app/[^\s]+/base\.apk',locations[0]):raise ValueError('Unexpected retained APK path')
+    listed=set(operation('shell','pm','list','packages','-u',PACKAGE).splitlines())
+    absent=('package:'+PACKAGE) not in listed
+    if absent:
+        if not args.allow_absent_original:raise ValueError('Retained original required unless separately approved absent-original fallback')
+        profiles=set(re.findall(r'UserInfo\{(\d+):',operation('shell','pm','list','users')))
+        review=json.loads((folder/'all-profile-migration-approval.private.json').read_text())
+        secondary=json.loads((folder/'secondary-profile-inventory.private.json').read_text())
+        require_absent_original_review(review,serial,report['fire']['original_apk_sha256'],secondary,profiles)
+        before={}
+    else:
+        before=original_owner_state(operation('shell','dumpsys','package',PACKAGE))
+        locations=operation(*retained_apk_query(before)).splitlines()
+        if len(locations)!=1 or not re.fullmatch(r'package:/data/app/[^\s]+/base\.apk',locations[0]):raise ValueError('Unexpected retained APK path')
     with tempfile.TemporaryDirectory(prefix='owner-original-restore-',dir=folder) as temporary:
-        original=Path(temporary)/'original.apk';operation('pull',locations[0][8:],str(original))
+        original=Path(temporary)/'original.apk'
+        if absent:original.write_bytes(apk)
+        else:operation('pull',locations[0][8:],str(original))
         if original.read_bytes()!=apk:raise ValueError('Retained APK differs from verified original')
         from verify_release_candidate import run_tool
         java=json.loads((ROOT/'app/build/recovery-tools/launcher-config.json').read_text(encoding='utf-8-sig')).get('java_home')
         if java:os.environ['JAVA_HOME']=java
         signature=run_tool(sdk/'build-tools/35.0.0/apksigner.bat','verify','--print-certs',original)
         if re.findall(r'^Signer #\d+ certificate SHA-256 digest: ([0-9a-f]+)$',signature,re.M)!=[cert]:raise ValueError('Original signing identity mismatch')
+        if absent:
+            # Refuse races or any retained installed/kept-data package. No
+            # uninstall, downgrade, verifier bypass or data clear is performed.
+            if ('package:'+PACKAGE) in operation('shell','pm','list','packages','-u',PACKAGE).splitlines():raise ValueError('Target appeared; retain it for review')
+            import uuid
+            remote='/data/local/tmp/garmentiva-original-recovery-'+uuid.uuid4().hex+'.apk'
+            STAGE='reinstall-absent-original'
+            try:
+                operation('push',str(original),remote)
+                if operation('shell','pm','install','--user','0',remote)!='Success':raise ValueError('Original fallback install failed')
+            finally:operation('shell','rm','-f',remote) # Generated APK only.
+            operation('shell','cmd','package','install-existing','--user','10',PACKAGE)
     # The store is a protected Fire service and cannot be force-stopped. Its
     # conflicting update cannot replace the retained other-profile signer.
     # Never disable that protection or remove another user's package.
-    if before['0']=='false':
+    if not absent and before['0']=='false':
         STAGE='reinstate-owner-profile'
         operation('shell','cmd','package','install-existing','--user','0',PACKAGE)
     operation('shell','am','force-stop','--user','0',PACKAGE)
     after=original_owner_state(operation('shell','dumpsys','package',PACKAGE))
-    if after['0']!='true' or {k:v for k,v in before.items() if k!='0'}!={k:v for k,v in after.items() if k!='0'}:raise ValueError('Profile state changed unexpectedly')
+    if (after['0']!='true' or (absent and after!={'0':'true','10':'true'})
+        or (not absent and {k:v for k,v in before.items() if k!='0'}!={k:v for k,v in after.items() if k!='0'})):raise ValueError('Profile state changed unexpectedly')
     STAGE='check-empty-owner-storage'
     names=set(operation('shell','run-as',PACKAGE,'ls','-A').splitlines())
     if names-ROOTS-CACHE_ROOTS:raise ValueError('Unexpected owner storage')
@@ -123,9 +161,12 @@ def main():
     restored_logical,_=logical_from_private(restored,folder)
     if decode(restored_logical)!=decode(logical):raise ValueError('Original records/photos did not verify')
     proof=dict(original_owner_profile_restored=True,all_selected_private_files_match_verified_recovery=True,records_and_referenced_photos_verified=True,
-        other_profile_installation_flags_unchanged=True,other_profile_data_read_or_modified=False,lat_installed=False,recognition_enabled=False,checkout_enabled=False,paid_service_used=False)
+        other_profile_installation_flags_unchanged=not absent,verified_empty_secondary_original_installation_reinstated=absent,
+        other_profile_user_files_restored_or_overwritten=False,lat_installed=False,recognition_enabled=False,checkout_enabled=False,paid_service_used=False)
     (folder/'physical-owner-rollback.private.json').write_text(json.dumps(proof,indent=2)+'\n')
-    print(json.dumps(dict(ok=True,message='Original owner-profile files and records/photos restored and verified. Other profile untouched. Open the original Fire app to review your data and resume reminders.',proof=proof)))
+    message='Original owner-profile files and records/photos restored and verified. '
+    message+=('Verified-empty secondary installation reinstated; no secondary user files restored or overwritten. ' if absent else 'Other profile untouched. ')
+    print(json.dumps(dict(ok=True,message=message+'Open the original Fire app to review your data and resume reminders.',proof=proof)))
 
 if __name__=='__main__':
     try:main()
