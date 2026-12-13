@@ -1,5 +1,21 @@
 # Amazon LAT preparation — blocked
 
+## Owner restored; preserve the remaining profile before LAT migration
+
+Actual owner recovery and original-app launch now pass. All selected private
+files matched the verified recovery, decoded records/photos are unchanged after
+launch, and all three encrypted Fire copies pass readback. The original owner
+installation is 0.2.0/code 2 again. See
+[redacted recovery evidence](../deliverables/validation/fire-profile-recovery/owner-restored-2026-12-13.json).
+
+The secondary profile is not started and its app storage cannot yet be verified.
+Do not infer empty storage from the corrupt-installation message or uninstall
+globally to remove the signer conflict. The owner must first open/unlock that
+existing profile locally, without launching Garmentiva, for preservation review.
+Any replacement affecting multiple profiles needs their validated recoveries and
+an exact reviewed migration decision. LAT billing remains untested. All 17
+languages remain required; recognition and checkout stay off; no paid services.
+
 ## Fire multi-profile blocker and original recovery — 13 December 2026
 
 The owner-approved £0 TEST 1 acquisition succeeded on the correct existing Fire;

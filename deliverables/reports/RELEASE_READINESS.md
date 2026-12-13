@@ -1,5 +1,21 @@
 # Garmentiva release readiness — BLOCKED
 
+## Owner recovery verified; secondary-profile preservation pending
+
+The physical owner-profile original installation and selected private files are
+restored and verified. Original 0.2.0/code 2 opens; decoded records and referenced
+photo bytes are unchanged after launch, and all three encrypted copies pass
+readback. See [actual recovery outcomes](../validation/fire-profile-recovery/owner-restored-2026-12-13.json).
+The app was stopped for the final consistent read; reopen it to resume reminders.
+
+The secondary profile is not started and its app storage is unverified; a
+`run-as` corrupt-installation error is not evidence of empty data. Migration
+remains blocked until every affected profile has a validated preservation path.
+No secondary profile was cleared or removed. LAT installation, Fire sign-in,
+customer binding and real purchase/restore/fulfilment remain pending. All 17
+languages remain required, recognition and checkout remain disabled, and no
+paid service is used. Earlier pending-owner-recovery statements are historical.
+
 Latest follow-up: corrected recovery commit `4d62267` passed Android/build and
 Cloudflare CI ([run 49134161678](https://github.com/lanray07/Garmentiva/actions/runs/49134161678)).
 Actual owner-profile restoration remains pending local phrase entry; the current

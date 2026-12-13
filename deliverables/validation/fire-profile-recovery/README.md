@@ -1,5 +1,30 @@
 # Fire multi-profile migration interruption — 13 December 2026
 
+Latest observation at 17:40 UTC: **actual owner recovery now passes**. The
+protected physical recovery report confirms every selected private file matched
+the verified original and records/photos validated. Android shows the original
+0.2.0/code 2 installed in owner profile 0 again. The original app opened and
+rendered its restored dashboard. Decoded records and all referenced photo bytes
+were identical before and after launch; the installed APK matches recovery.
+All three encrypted Fire copies passed another readback. See
+[redacted actual outcomes](owner-restored-2026-12-13.json).
+
+The outer TAR hash differs from the earlier archive; filesystem/container
+metadata is not equivalent to individual file-byte or decoded-record equality.
+The actual restoration comparison checked individual files, and the launch
+follow-up compared every decoded record and photo byte. No mismatch was ignored
+in those comparisons. Post-launch validation stopped the original for a
+consistent read; reopen it to resume reminders.
+
+Migration remains blocked for all-profile preservation: the secondary profile
+is not started, and its `run-as` inspection reports a corrupt installation.
+Neither condition proves empty data. Its private storage has not been backed up,
+cleared, removed or bypassed. The owner was asked to open/unlock that existing
+profile locally without launching Garmentiva, so its storage can be inspected
+before preparing encrypted recovery. No global package uninstall is authorized
+by the earlier owner-only replacement approval. Earlier pending-owner-recovery
+statements below are historical.
+
 Follow-up: corrected commit `4d62267` passed both Android/build and Cloudflare
 jobs in [CI run 49134161678](https://github.com/lanray07/Garmentiva/actions/runs/49134161678).
 The physical owner restore is still unverified: Android reports owner profile 0
