@@ -11,4 +11,9 @@
     <string name="auth_failed">Impossibile verificare l’accesso. Riprova.</string>
     <string name="auth_sign_out_note">La sessione dell’app viene rimossa. Il browser potrebbe restare connesso.</string>
     <string name="auth_privacy_detail">La versione di prova può usare i servizi Amazon e l’accesso Amazon. Le foto dei capi e le schede di cura restano su questo dispositivo. L’accesso può inviare dati di identità e sessione ai fornitori configurati. Gli acquisti e il riconoscimento automatico restano non disponibili. Il ripristino autenticato degli acquisti può inviare gli identificativi delle ricevute al servizio di verifica Cloudflare configurato. I tentativi in sospeso sono cifrati su questo dispositivo e cancellati quando esci localmente o elimini i dati locali.</string>
+    <string name="auth_delete_billing">Elimina i dati degli acquisti di prova</string>
+    <string name="auth_delete_billing_confirm">Eliminare i dati di verifica e il collegamento allo store di questo account di prova? L’azione è irreversibile. I metadati sui limiti delle richieste restano conservati. L’account Amazon, gli acquisti e i dati locali dei capi non cambiano. Per ripristinare l’accesso di prova servirà una verifica della titolarità.</string>
+    <string name="auth_deleting_billing">Eliminazione dei dati degli acquisti di prova…</string>
+    <string name="auth_deleted_billing">Dati degli acquisti di prova eliminati. Disconnessione da questo dispositivo completata.</string>
+    <string name="auth_delete_billing_failed">Impossibile confermare l’eliminazione. Accedi e riprova.</string>
 </resources>

@@ -1,0 +1,21 @@
+{
+  "scope": "Unauthenticated hosted refusal only; no real user deletion attempted",
+  "checks": [
+    {
+      "case": "missing-bearer",
+      "status": 401,
+      "cache_control": "no-store",
+      "body": {
+        "state": "AUTHENTICATION_REQUIRED"
+      }
+    },
+    {
+      "case": "invalid-bearer",
+      "status": 401,
+      "cache_control": "no-store",
+      "body": {
+        "state": "AUTHENTICATION_REQUIRED"
+      }
+    }
+  ]
+}

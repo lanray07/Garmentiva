@@ -307,3 +307,57 @@ test('malformed dates, product identities and missing cancellation state fail cl
   delete valid.cancelDate;
   assert.equal(receiptDecision(200, valid, 'r', 'lat', NOW), 'REJECTED');
 });
+
+test('confirmed test deletion is atomic, idempotent and isolates other owners and environments', async t => {
+  const f = await fixture(t); await f.send();
+  f.bind('other', 'other-customer');
+  f.sqlite.prepare('INSERT INTO customer_bindings VALUES (?,?,?)').run('production', principal('account'), 'production-customer');
+  f.sqlite.prepare('INSERT INTO verified_grants VALUES (?,?,?,?,?,?,?,?)')
+    .run('lat', 'foreign', principal('other'), 'other-customer', SKU, 'ACTIVE', NOW, 'PENDING');
+  const body = { confirmation: 'DELETE_TEST_BILLING_DATA' };
+  for (let i = 0; i < 2; i++) assert.deepEqual(await f.send('/v1/test-account/delete', body),
+    { status: 200, body: { state: 'DELETED', environment: 'lat' } });
+  assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM verified_grants WHERE account=?').get(principal('account')).n, 0);
+  assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM verified_grants').get().n, 1);
+  assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM customer_bindings').get().n, 2);
+  assert.equal(f.sqlite.prepare('SELECT count FROM request_limits WHERE environment=? AND account=?').get('lat', principal('account')).count, 3);
+  assert.equal((await f.send('/v1/entitlement', {})).body.active, false);
+  assert.equal((await f.send('/v1/session', {})).body.customer, null);
+  assert.equal((await f.send()).status, 403);
+  assert.equal(f.calls.length, 1);
+});
+
+test('test deletion requires authentication and exact confirmation; production is refused', async t => {
+  const f = await fixture(t);
+  const path = '/v1/test-account/delete';
+  assert.equal((await f.send(path, { confirmation: 'DELETE_TEST_BILLING_DATA' }, { token: 'forged' })).status, 401);
+  for (const body of [{}, [], null, { confirmation: true }, { confirmation: 'DELETE_TEST_BILLING_DATA', account: principal('other') }])
+    assert.equal((await f.send(path, body)).status, 400);
+  assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM customer_bindings').get().n, 1);
+  f.env.BILLING_ENVIRONMENT = 'production';
+  assert.deepEqual(await f.send(path, { confirmation: 'DELETE_TEST_BILLING_DATA' }),
+    { status: 403, body: { state: 'TEST_ONLY' } });
+  assert.equal(f.calls.length, 0);
+});
+
+test('failed test deletion rolls back grants and binding together', async t => {
+  const f = await fixture(t); await f.send();
+  f.sqlite.exec("CREATE TRIGGER fail_delete BEFORE DELETE ON customer_bindings BEGIN SELECT RAISE(ABORT,'synthetic'); END");
+  assert.equal((await f.send('/v1/test-account/delete', { confirmation: 'DELETE_TEST_BILLING_DATA' })).status, 503);
+  assert.equal((await f.send('/v1/entitlement', {})).body.active, true);
+  assert.equal((await f.send('/v1/fulfilments', {})).body.receipts.length, 1);
+});
+
+test('late RVS success cannot resurrect a deleted test account or grant', async t => {
+  const f = await fixture(t);
+  let release, observed;
+  const started = new Promise(resolve => { observed = resolve; });
+  const original = structuredClone(f.body);
+  f.response = () => { observed(); return new Promise(resolve => { release = resolve; }); };
+  const delayed = f.send(); await started;
+  assert.equal((await f.send('/v1/test-account/delete', { confirmation: 'DELETE_TEST_BILLING_DATA' })).status, 200);
+  release(Response.json(original));
+  assert.equal((await delayed).status, 409);
+  assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM verified_grants').get().n, 0);
+  assert.equal(f.sqlite.prepare('SELECT count(*) AS n FROM customer_bindings').get().n, 0);
+});

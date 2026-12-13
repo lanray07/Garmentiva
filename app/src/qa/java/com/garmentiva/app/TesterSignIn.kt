@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -25,6 +27,7 @@ import java.net.HttpURLConnection
 import java.util.concurrent.Executors
 
 internal enum class TesterSession { UNCONFIGURED, SIGNED_OUT, BUSY, VERIFIED, FAILED }
+internal enum class TestDeletion { IDLE, BUSY, DELETED, FAILED }
 @Composable fun PrivacyDetailText() { Text(stringResource(R.string.auth_privacy_detail)) }
 private val testerControllers = mutableSetOf<TesterSignInController>() // UI-thread lifecycle ownership.
 
@@ -48,6 +51,7 @@ internal class PinnedOAuthConnection(private val policy: AmazonOAuthPolicy) : Co
  * A verified sign-in is never a billing entitlement. */
 internal class TesterSignInController(private val context: Context) {
     val state = mutableStateOf(TesterSession.SIGNED_OUT)
+    val deletion = mutableStateOf(TestDeletion.IDLE)
     private val handler = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
     private val vault = OAuthVault(context)
@@ -107,7 +111,8 @@ internal class TesterSignInController(private val context: Context) {
         } finally { conn.disconnect() }
     }
     fun signIn(launch: (Intent) -> Unit) {
-        if (closed || policy == null || state.value == TesterSession.BUSY) return
+        if (closed || policy == null || state.value == TesterSession.BUSY || QaReceiptPump.deletionInProgress()) return
+        deletion.value = TestDeletion.IDLE
         val run = ++generation
         state.value = TesterSession.BUSY
         val previous = auth
@@ -125,7 +130,7 @@ internal class TesterSignInController(private val context: Context) {
     }
 
     fun complete(data: Intent?) {
-        if (closed || policy == null) return
+        if (closed || policy == null || QaReceiptPump.deletionInProgress()) return
         val run = ++generation
         try {
             val pending = vault.read()?.optJSONObject("pending")
@@ -165,6 +170,27 @@ internal class TesterSignInController(private val context: Context) {
         try { vault.clear(); QaReceiptPump.signedOut(context); state.value = if (policy == null) TesterSession.UNCONFIGURED else TesterSession.SIGNED_OUT }
         catch (_: Exception) { state.value = TesterSession.FAILED }
     }
+    fun deleteTestBilling() {
+        if (closed || state.value != TesterSession.VERIFIED || deletion.value == TestDeletion.BUSY) return
+        val credential = QaBillingCredential.capture(context)
+        if (credential == null || !QaReceiptPump.beginDeletion(context)) { deletion.value = TestDeletion.FAILED; return }
+        val run = ++generation
+        deletion.value = TestDeletion.BUSY
+        // Completion must outlive this panel/Activity. Its handler is deliberately
+        // separate from the controller's cancellable lifecycle callbacks.
+        val completion = Handler(Looper.getMainLooper())
+        executor.execute {
+            val deleted = try { QaBillingTransport().deleteTestRecords(credential) } catch (_: Exception) { false }
+            completion.post {
+                val owned = current(run)
+                try {
+                    // A later/other account must never be cleared by this result.
+                    val cleared = deleted && credential.current() && clearTesterSessions(context)
+                    if (owned && !closed) deletion.value = if (cleared) TestDeletion.DELETED else TestDeletion.FAILED
+                } finally { QaReceiptPump.endDeletion() }
+            }
+        }
+    }
     fun resumeStoredSession() {
         val previous = auth ?: return
         if (closed || !previous.isAuthorized) return
@@ -179,7 +205,11 @@ internal class TesterSignInController(private val context: Context) {
         // Public PKCE clients receive no refresh token. Expiry requires an explicit new browser sign-in.
         signIn { failed(generation) }
     }
-    fun close() { closed = true; generation++; testerControllers -= this; handler.removeCallbacksAndMessages(null); executor.shutdownNow(); service?.dispose() }
+    fun close() {
+        closed = true; generation++; testerControllers -= this; handler.removeCallbacksAndMessages(null)
+        if (deletion.value == TestDeletion.BUSY) executor.shutdown() else executor.shutdownNow()
+        service?.dispose()
+    }
 }
 
 @Composable fun TesterSignInPanel() {
@@ -189,6 +219,8 @@ internal class TesterSignInController(private val context: Context) {
     DisposableEffect(controller) { onDispose { controller.close() } }
     LaunchedEffect(controller) { controller.resumeStoredSession() }
     val status by controller.state
+    val deletion by controller.deletion
+    var confirmDeletion by remember { mutableStateOf(false) }
     Column(Modifier.testTag("tester-sign-in"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Heading(stringResource(R.string.auth_title))
         Text(stringResource(R.string.auth_detail))
@@ -200,9 +232,25 @@ internal class TesterSignInController(private val context: Context) {
             TesterSession.FAILED -> R.string.auth_failed
         }), Modifier.testTag("tester-sign-in-status"))
         OutlinedButton(onClick = { controller.signIn { launcher.launch(it) } },
-            enabled = status !in setOf(TesterSession.UNCONFIGURED, TesterSession.BUSY, TesterSession.VERIFIED),
+            enabled = deletion != TestDeletion.BUSY && status !in setOf(TesterSession.UNCONFIGURED, TesterSession.BUSY, TesterSession.VERIFIED),
             modifier = Modifier.testTag("tester-sign-in-start")) { Text(stringResource(R.string.auth_sign_in)) }
-        OutlinedButton(onClick = controller::signOut, modifier = Modifier.testTag("tester-sign-out")) { Text(stringResource(R.string.auth_sign_out)) }
+        OutlinedButton(onClick = controller::signOut, enabled = deletion != TestDeletion.BUSY, modifier = Modifier.testTag("tester-sign-out")) { Text(stringResource(R.string.auth_sign_out)) }
         Text(stringResource(R.string.auth_sign_out_note))
+        OutlinedButton(onClick = { confirmDeletion = true }, enabled = status == TesterSession.VERIFIED && deletion != TestDeletion.BUSY,
+            modifier = Modifier.testTag("test-billing-delete")) { Text(stringResource(R.string.auth_delete_billing)) }
+        when (deletion) {
+            TestDeletion.IDLE -> Unit
+            else -> Text(stringResource(when (deletion) {
+                TestDeletion.BUSY -> R.string.auth_deleting_billing
+                TestDeletion.DELETED -> R.string.auth_deleted_billing
+                else -> R.string.auth_delete_billing_failed
+            }), Modifier.testTag("test-billing-delete-status"))
+        }
     }
+    if (confirmDeletion) AlertDialog(onDismissRequest = { confirmDeletion = false },
+        title = { Text(stringResource(R.string.auth_delete_billing)) },
+        text = { Text(stringResource(R.string.auth_delete_billing_confirm)) },
+        dismissButton = { TextButton(onClick = { confirmDeletion = false }) { Text(stringResource(R.string.cancel)) } },
+        confirmButton = { TextButton(onClick = { confirmDeletion = false; controller.deleteTestBilling() },
+            modifier = Modifier.testTag("test-billing-delete-confirm")) { Text(stringResource(R.string.delete)) } })
 }

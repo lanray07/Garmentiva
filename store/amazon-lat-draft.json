@@ -28,5 +28,7 @@
   "intended_tester_verified": true,
   "test_specific_enrolment_succeeded": false,
   "enrolment_error_observed": "An error occurred in adding requested tester(s)",
-  "group_checkbox_persisted_after_reload": false
+  "group_checkbox_persisted_after_reload": false,
+  "association_retry_observed_on": "2026-12-13",
+  "association_retry_result": "An error occurred in adding requested tester(s)"
 }

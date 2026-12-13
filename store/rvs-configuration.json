@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "worker": "garmentiva-billing-lat",
   "name": "RVS_SECRET",
   "type": "secret_text",
@@ -10,7 +10,7 @@
   "value_copied_only_between_authorized_browser_fields": true,
   "value_in_chat_git_or_apk": false,
   "source_key_regenerated": false,
-  "worker_version": "3f8608df-7645-4d0b-9b54-3b5f612de551",
+  "worker_version": "cd226c4c-977f-42b0-98c8-9b8bee2e6cf7",
   "cloudflare_free_plan_preserved": true,
   "paid_plan_or_overage_authorized": false,
   "purchase_enabled": false,
@@ -18,9 +18,10 @@
   "trusted_customer_binding_created": false,
   "initial_configuration_worker_version": "ec1c23a8-714a-4862-b5ca-4c192eb6f103",
   "cli_presence_confirmed_after_outbox_deployment": true,
-  "previous_worker_version": "7b46e0ea-b8e9-47e8-bad0-9b04210ace6e",
+  "previous_worker_version": "3f8608df-7645-4d0b-9b54-3b5f612de551",
   "receipt_freshness_update_evidence": "deliverables/validation/receipt-freshness",
   "cli_presence_confirmed_after_freshness_deployment": true,
   "cli_presence_confirmed_after_commercial_deployment": true,
-  "secret_value_read_or_transferred_for_commercial_cutover": false
+  "secret_value_read_or_transferred_for_commercial_cutover": false,
+  "cli_presence_confirmed_after_test_deletion_deployment": true
 }

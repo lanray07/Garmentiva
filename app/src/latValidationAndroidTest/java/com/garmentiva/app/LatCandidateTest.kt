@@ -32,18 +32,26 @@ class LatCandidateTest {
         val english = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.ENGLISH) })
         val baseline = english.getString(R.string.premium_reports_locked)
         val notices = mutableSetOf<String>()
+        val deletionTitles = mutableSetOf<String>()
         for (tag in locales) {
             val locale = Locale.forLanguageTag(tag)
             val localized = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
                 setLocale(locale); setLayoutDirection(locale)
             })
             notices += localized.getString(R.string.premium_qa_notice)
+            deletionTitles += localized.getString(R.string.auth_delete_billing)
+            for (key in listOf(R.string.auth_delete_billing_confirm, R.string.auth_deleting_billing,
+                R.string.auth_deleted_billing, R.string.auth_delete_billing_failed)) {
+                assertTrue(localized.getString(key).isNotBlank())
+                if (tag != "en") assertNotEquals("Deletion copy fell back for $tag", english.getString(key), localized.getString(key))
+            }
             val text = localized.getString(R.string.premium_reports_locked)
             assertTrue(text.isNotBlank())
             if (tag != "en") assertNotEquals("Unexpected English fallback for $tag", baseline, text)
             if (tag == "ar") assertEquals(1, localized.resources.configuration.layoutDirection)
         }
         assertEquals(17, notices.size) // Resource presence only, never semantic approval.
+        assertEquals(17, deletionTitles.size)
     }
     @Test fun commercialRegistrationCannotReuseQaIdentity() {
         candidate()
@@ -75,6 +83,7 @@ class LatCandidateTest {
                 compose.onNodeWithText("More").performClick()
                 val signIn = compose.onNodeWithTag("tester-sign-in-start").performScrollTo()
                 if (context.getString(R.string.qa_lwa_client_id).isEmpty()) signIn.assertIsNotEnabled() else signIn.assertIsEnabled()
+                compose.onNodeWithTag("test-billing-delete").performScrollTo().assertIsNotEnabled()
                 compose.onNodeWithTag("premium-buy").performScrollTo().assertIsNotEnabled()
                 for (kind in listOf("garments", "repairs", "wear"))
                     compose.onNodeWithTag("export-$kind").performScrollTo().assertIsNotEnabled()

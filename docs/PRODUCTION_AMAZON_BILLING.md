@@ -1,5 +1,11 @@
 # Main-package Amazon LAT billing candidate
 
+13 December follow-up: [authenticated test-record deletion](TEST_BILLING_DELETION.md)
+adds an explicit QA/LAT account action; production rejects it. The current
+Worker version is `cd226c4c-977f-42b0-98c8-9b8bee2e6cf7`. The earlier cutover
+version below is historical. No positive main-package sign-in or live LAT
+purchase/restore/fulfilment is established by this follow-up.
+
 The opt-in `lat` build type uses `com.garmentiva.app`, a non-debuggable manifest,
 Amazon Appstore SDK3.0.9 and public-client PKCE. The normal offline release and
 store preview still exclude both SDKs and Internet permission. QA remains a

@@ -84,6 +84,21 @@ async function dispatch(path, body, account, env, now, transport) {
     stmt('SELECT count FROM request_limits WHERE environment=? AND account=?', mode, account),
   ]);
   if (limits[1].results[0].count > 30) return reply(429, { state: 'RETRY' });
+  if (path === '/v1/test-account/delete') {
+    // Test data only. A production retention/deletion policy is not approved.
+    if (!['lat', 'sandbox'].includes(mode)) return reply(403, { state: 'TEST_ONLY' });
+    if (!body || Array.isArray(body) || Object.keys(body).length !== 1 ||
+        body.confirmation !== 'DELETE_TEST_BILLING_DATA') return reply(400, { state: 'CONFIRMATION_REQUIRED' });
+    // One primary-session transaction: grant/outbox deletion cannot succeed while
+    // leaving ownership intact. In-flight RVS inserts still require this binding.
+    await db.batch([
+      stmt('DELETE FROM verified_grants WHERE environment=? AND account=?', mode, account),
+      stmt('DELETE FROM customer_bindings WHERE environment=? AND account=?', mode, account),
+    ]);
+    // Keep the minimal rate-limit row so deletion cannot reset the request quota.
+    // Its retention cleanup still requires release review; do not promise erasure.
+    return reply(200, { state: 'DELETED', environment: mode });
+  }
   const binding = await stmt('SELECT customer FROM customer_bindings WHERE environment=? AND account=?', mode, account).first();
   const customer = binding?.customer ?? '';
   // A client may correlate its own authenticated work without receiving the LWA subject.

@@ -1,6 +1,29 @@
 # Garmentiva release readiness — BLOCKED
 
-## Current main-package LAT milestone — 12 December 2026
+## Test billing deletion follow-up — 13 December 2026
+
+Commercial release remains **BLOCKED**. Authenticated, explicitly confirmed
+test-record deletion is implemented for QA/LAT only. It atomically removes the
+current test account's grants/outbox and store link; request-limit metadata remains
+and production mode refuses the route. The mobile flow pauses billing work and
+accepts only an exact authenticated deletion response. See
+[scope and limitations](../../docs/TEST_BILLING_DELETION.md).
+
+The existing Free LAT Worker version is now
+`cd226c4c-977f-42b0-98c8-9b8bee2e6cf7`. All 54 local Worker cases and 15 Fire QA
+cases pass; two hosted unauthenticated deletion-refusal checks pass. These are
+not successful live signed-in deletion, main-package login or LAT purchases.
+Remote readback still shows zero bindings and grants. No paid resource or
+secret transfer was introduced. All 17 language drafts include the new copy;
+357 human safety decisions remain pending. Tester association was retried and
+Amazon again returned its generic error; no invitation or submission succeeded.
+
+The signed-candidate/device follow-up is recorded in
+`deliverables/validation/test-billing-deletion/`. Recognition and checkout remain
+disabled. Full Premium benefits, positive authentication/billing and remaining
+privacy, language, signing and device gates still apply.
+
+## Prior main-package LAT milestone — 12 December 2026
 
 Commercial release remains **BLOCKED**. A separately approved free Amazon client is
 registered. The existing Free LAT Worker now runs commercial LAT identity mode

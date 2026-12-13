@@ -11,4 +11,9 @@
     <string name="auth_failed">로그인을 확인하지 못했습니다. 다시 시도하세요.</string>
     <string name="auth_sign_out_note">앱 세션이 삭제됩니다. 브라우저는 로그인 상태로 남아 있을 수 있습니다.</string>
     <string name="auth_privacy_detail">테스트 버전은 Amazon 서비스와 Amazon 테스트 로그인을 사용할 수 있습니다. 의류 사진과 관리 기록은 이 기기에 보관됩니다. 로그인 시 설정된 제공업체에 신원 및 세션 정보가 전송될 수 있습니다. 구매와 자동 인식은 계속 이용할 수 없습니다. 로그인 후 구매를 복원하면 설정된 Cloudflare 검증 서비스로 영수증 식별자가 전송될 수 있습니다. 재시도 대기 중인 검증 데이터는 이 기기에 암호화되어 저장되며 기기에서 로그아웃하거나 로컬 데이터를 삭제하면 지워집니다.</string>
+    <string name="auth_delete_billing">테스트 구매 기록 삭제</string>
+    <string name="auth_delete_billing_confirm">이 테스트 계정의 검증 기록과 스토어 연결을 삭제할까요? 이 작업은 되돌릴 수 없습니다. 요청 제한 메타데이터는 유지됩니다. Amazon 계정, 구매 내역 및 기기의 의류 기록은 변경되지 않습니다. 테스트 이용 권한을 복원하려면 소유권 검토가 필요합니다.</string>
+    <string name="auth_deleting_billing">테스트 구매 기록 삭제 중…</string>
+    <string name="auth_deleted_billing">테스트 구매 기록을 삭제하고 이 기기에서 로그아웃했습니다.</string>
+    <string name="auth_delete_billing_failed">삭제를 확인할 수 없습니다. 로그인한 후 다시 시도하세요.</string>
 </resources>

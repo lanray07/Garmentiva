@@ -14,7 +14,7 @@ def main():
     args = parser.parse_args()
     source = read_json(ROOT / 'localization/qa-auth-copy.json')
     keys, locales = source['keys'], source['locales']
-    if (source['status'] != 'QA_ONLY_UNREVIEWED' or len(keys) != 11 or len(set(keys)) != len(keys)
+    if (source['status'] != 'QA_ONLY_UNREVIEWED' or len(keys) != 16 or len(set(keys)) != len(keys)
             or set(locales) != set(LOCALES)):
         raise ValueError('Expected exact 17-locale QA-only copy set')
     for locale, strings in locales.items():
@@ -32,7 +32,7 @@ def main():
                 raise ValueError('Stale QA auth resource: ' + locale)
         else:
             target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(content)
-    print('17 QA auth locales / 187 strings current; independent review remains required.')
+    print('17 QA auth locales / 272 strings current; independent review remains required.')
 
 if __name__ == '__main__':
     main()

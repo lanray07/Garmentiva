@@ -1,0 +1,70 @@
+
+> garmentiva-billing-worker@0.1.0 test
+> node --test test/*.test.js
+
+(node:20216) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ LWA identity requires exact audience and grants no Premium without reviewed binding (87.9664ms)
+✔ LWA test deletion uses the authenticated namespace without accepting client-selected ownership (13.5148ms)
+✔ default runtime transport preserves the global fetch receiver (5.1759ms)
+✔ client account handle is stable, issuer-bound and changes with authenticated owner (17.0207ms)
+✔ LWA rejects audience (5.4144ms)
+✔ LWA rejects issuer (3.4379ms)
+✔ LWA rejects expired (3.0594ms)
+✔ LWA rejects string expiry (3.0201ms)
+✔ LWA rejects unbounded expiry (2.5024ms)
+✔ LWA rejects subject (5.1065ms)
+✔ LWA rejects provider error (4.1877ms)
+✔ LWA transport errors, redirects, oversized bodies and forged bearer fail closed (7.2327ms)
+✔ provider outage is retryable without leaking response bodies or credential URLs (5.4997ms)
+✔ LWA provider/configuration/production switch cannot bypass validation (5.6037ms)
+✔ production LWA requires distinct client, explicit activation and matching host (50.8108ms)
+✔ LWA rejects a request on a foreign host before identity-provider work (11.7782ms)
+✔ production LWA cannot grant from LAT or App Tester receipt markers (22.6017ms)
+✔ commercial LAT uses main package callback while retaining strict LAT receipt rules (17.9695ms)
+✔ LWA pre-provider pilot throttle stops calls even for otherwise valid tokens (10.755ms)
+✔ reviewed LWA account still needs RVS verification before durable grant and acknowledgement (28.7357ms)
+✔ malformed JSON is rejected before spending provider work (3.6444ms)
+✔ HTTPS relay contains only fixed app link, localized text and no external content (4.4026ms)
+✔ HTTPS relay rejects duplicate, injected, unsolicited and open-redirect parameters (7.2692ms)
+✔ relay return/error copy covers 17 locales with RTL and reliable fallback (26.8692ms)
+(node:1084) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified LAT grant, persistent pending outbox and idempotent client acknowledgement (169.4788ms)
+✔ rejects invalid issuer before RVS (11.9541ms)
+✔ rejects invalid audience before RVS (8.8534ms)
+✔ rejects invalid expiry before RVS (9.3026ms)
+✔ rejects invalid not-before before RVS (11.2108ms)
+✔ rejects invalid service identity before RVS (9.9015ms)
+✔ requires runtime Access context and cryptographically valid JWT (9.7862ms)
+✔ unbound account and client-selected customer cannot claim (16.8868ms)
+✔ receipt cannot move to a second reviewed account (36.8841ms)
+✔ revocation tombstone cancels outbox and survives delayed success (21.9679ms)
+✔ stale grants cannot authorize access or fulfilment (22.5381ms)
+✔ future-dated stored grants cannot authorize access or acknowledgement (24.7691ms)
+✔ an in-flight successful RVS response cannot undo a newer revocation (16.635ms)
+✔ outbox recovery is bounded, ordered and isolated by account and cursor (26.8615ms)
+✔ outbox rejects malformed cursors and hides revoked or acknowledged work (31.0672ms)
+✔ maximum escaped identifiers fit the bounded outbox response budget (6.0242ms)
+✔ corrupt outbox identifiers fail without exporting malformed recovery work (5.1885ms)
+✔ outbox enforces its encoded byte budget for unusual stored Unicode (11.8599ms)
+✔ failed storage commit never grants access (9.7171ms)
+✔ binding removed during verification cannot receive a late grant (7.5986ms)
+✔ rate limit is persisted and bindings immutable (68.9516ms)
+✔ sandbox uses sandbox endpoint; production and LAT test markers isolated (11.3851ms)
+✔ transport errors are redacted and never grant (7.6359ms)
+✔ unconfigured Worker and oversized requests fail closed (4.9304ms)
+✔ authenticated session is separate from purchases and does not need an RVS secret (9.1387ms)
+✔ malformed dates, product identities and missing cancellation state fail closed (0.4216ms)
+✔ confirmed test deletion is atomic, idempotent and isolates other owners and environments (20.2536ms)
+✔ test deletion requires authentication and exact confirmation; production is refused (27.2867ms)
+✔ failed test deletion rolls back grants and binding together (12.2986ms)
+✔ late RVS success cannot resurrect a deleted test account or grant (24.0655ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1072.5771

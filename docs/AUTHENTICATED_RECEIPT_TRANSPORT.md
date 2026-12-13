@@ -1,5 +1,11 @@
 # Authenticated Android receipt transport and retry journal
 
+Historical QA implementation notes follow. The shared main-package LAT adapter
+and its limited CSV test capability are described in
+[current integration](PRODUCTION_AMAZON_BILLING.md). The subsequent
+[test-record deletion path](TEST_BILLING_DELETION.md) does not authorize sales or
+replace the remaining commercial release gates.
+
 Developer QA only. Purchases, benefit unlock and fulfilment remain disabled.
 The ordinary debug, store preview and release variants exclude this implementation.
 

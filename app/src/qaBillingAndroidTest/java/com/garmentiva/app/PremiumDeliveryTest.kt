@@ -13,6 +13,17 @@ class PremiumDeliveryTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val proof = VerifiedDelivery("synthetic-not-a-store-receipt", QaBillingTransport.SKU,
         "a".repeat(64), "synthetic-customer", "lat")
+    @Test fun testDeletionRequiresExactAuthenticatedProtocolReply() {
+        val transport = QaBillingTransport()
+        fun reply(status: Int = 200, state: Any = "DELETED", environment: Any = "lat") =
+            QaBillingTransport.Reply(status, JSONObject().put("state", state).put("environment", environment))
+        assertTrue(transport.deletionConfirmed(reply()))
+        for (status in listOf(202, 204, 302, 401, 403, 429, 503)) assertFalse(transport.deletionConfirmed(reply(status)))
+        for (state in listOf("PENDING", "deleted", true)) assertFalse(transport.deletionConfirmed(reply(state = state)))
+        for (environment in listOf("production", "sandbox", true)) assertFalse(transport.deletionConfirmed(reply(environment = environment)))
+        assertFalse(transport.deletionConfirmed(QaBillingTransport.Reply(200, JSONObject().put("state", "DELETED"))))
+        assertFalse(transport.deletionConfirmed(reply().also { it.body.put("account", "unexpected") }))
+    }
     private fun <T> store(action: (PremiumDeliveryStore, String) -> T): T {
         check(context.packageName == "com.garmentiva.app.qa")
         val namespace = "premium_delivery_test"

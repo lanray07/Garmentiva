@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "account_id": "97dc8a0148e05bf06f5a68b99618001a",
   "workers_plan_observed": "Free",
   "plan_upgraded": false,
@@ -25,8 +25,8 @@
   "public_origin": "https://garmentiva-billing-lat.lanraybanks.workers.dev",
   "authentication_provider": "amazon-lwa",
   "status": "MAIN_PACKAGE_LAT_CONFIGURED_NO_LIVE_BILLING",
-  "uploaded_version_id": "3f8608df-7645-4d0b-9b54-3b5f612de551",
-  "previous_worker_version": "7b46e0ea-b8e9-47e8-bad0-9b04210ace6e",
+  "uploaded_version_id": "cd226c4c-977f-42b0-98c8-9b8bee2e6cf7",
+  "previous_worker_version": "3f8608df-7645-4d0b-9b54-3b5f612de551",
   "worker_targets_deployed": true,
   "app_variant": "commercial",
   "billing_environment": "lat",
@@ -52,5 +52,11 @@
   "signed_emulator_checks": 5,
   "signed_emulator_checks_passed": true,
   "qa_history": "store/history/qa-hosting-before-commercial-lat.json",
-  "submission_ready": false
+  "submission_ready": false,
+  "workers_plan_observation_date": "2026-12-13",
+  "test_record_deletion_endpoint_deployed": true,
+  "real_signed_in_deletion_validated": false,
+  "test_deletion_unauthenticated_refusal_checks": 2,
+  "remote_counts_rechecked_on": "2026-12-13",
+  "signed_emulator_checks_observed_on": "2026-12-13"
 }

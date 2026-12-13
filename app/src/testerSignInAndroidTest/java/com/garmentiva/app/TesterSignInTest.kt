@@ -48,6 +48,7 @@ class TesterSignInTest {
                 compose.onNodeWithText("This build has no network permission", substring = true).assertDoesNotExist()
                 compose.onNodeWithText("Developer QA can use Amazon services and Amazon tester sign-in.", substring = true).assertExists()
                 compose.onNodeWithTag("tester-sign-in-start").performScrollTo().assertIsNotEnabled()
+                compose.onNodeWithTag("test-billing-delete").performScrollTo().assertIsNotEnabled()
                 compose.onNodeWithTag("tester-sign-out").performScrollTo().performClick()
                 compose.onNodeWithTag("tester-sign-in-start").assertIsNotEnabled()
                 captureQa("qa-sign-in-unconfigured.png")

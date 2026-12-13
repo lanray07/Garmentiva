@@ -6,6 +6,10 @@ The owner explicitly confirmed adult status, communications consent and rights t
 
 ## Remaining prerequisites
 
+On 13 December the already-approved tester-group association was retried through
+Amazon's existing Save form. The same generic error appeared. No successful
+association, invitation or activation was observed; the cause remains unknown.
+
 - Complete production non-beta identity and the full Premium benefit set. Main-package LAT now has a separately registered client, configured signed candidate and durable CSV test-capability adapter; this does not complete commercial Premium or trusted ownership. See [the implemented path](PRODUCTION_AMAZON_BILLING.md).
 - Establish authenticated trusted Amazon customer binding, durable entitlement storage/recovery, genuine Premium benefit delivery, verified fulfilment outbox, SDK FULFILLED and server acknowledgement. The protocol code alone does not deliver the commercial benefit.
 - Validate live LAT purchase, restore, cancellation/retry and fulfilment end to end. App Tester with Cloud Sandbox is separate evidence and does not pass these gates. The test entitlement remains unpublished/Ready to Submit.

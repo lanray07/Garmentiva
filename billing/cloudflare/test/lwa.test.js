@@ -55,6 +55,24 @@ test('LWA identity requires exact audience and grants no Premium without reviewe
   assert.equal(f.sql.prepare('SELECT count(*) AS n FROM verified_grants').get().n, 0);
 });
 
+test('LWA test deletion uses the authenticated namespace without accepting client-selected ownership', async t => {
+  const f = fixture(t);
+  const account = `https://www.amazon.com|${client}|${f.body.user_id}`;
+  // Derive the exact storage namespace through existing session behavior rather
+  // than treating a client-provided account handle as an ownership assertion.
+  await f.send();
+  const stored = f.sql.prepare("SELECT account FROM request_limits WHERE account<>'$lwa-preauth'").get().account;
+  assert.equal(stored, account);
+  f.sql.prepare('INSERT INTO customer_bindings VALUES (?,?,?)').run('lat', stored, 'synthetic-customer');
+  assert.equal((await f.send('/v1/test-account/delete', { confirmation: 'DELETE_TEST_BILLING_DATA', account })).status, 400);
+  assert.equal((await f.send('/v1/test-account/delete', { confirmation: 'DELETE_TEST_BILLING_DATA' }, 'forged')).status, 401);
+  assert.equal(f.sql.prepare('SELECT count(*) AS n FROM customer_bindings').get().n, 1);
+  assert.deepEqual(await f.send('/v1/test-account/delete', { confirmation: 'DELETE_TEST_BILLING_DATA' }),
+    { status: 200, body: { state: 'DELETED', environment: 'lat' } });
+  assert.equal(f.sql.prepare('SELECT count(*) AS n FROM customer_bindings').get().n, 0);
+  assert.ok(f.calls.every(call => new URL(call.url).origin === 'https://api.amazon.com'));
+});
+
 test('default runtime transport preserves the global fetch receiver', async t => {
   const f = fixture(t); const original = globalThis.fetch;
   try {

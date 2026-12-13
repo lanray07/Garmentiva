@@ -26,7 +26,7 @@ internal class QaReceiptPump(private val context: Context, private val store: Qa
     @Volatile private var accessCredential: QaBillingCredential? = null
     private val commercial = context.packageName == "com.garmentiva.app" && context.resources.getBoolean(R.bool.commercial_lat)
     private fun clearAccess() { lease.clear(); accessOwner = null; accessCredential = null; handler.post { accessChanged(false) } }
-    fun reportsAllowed(): Boolean = accessCredential?.current() == true && accessOwner?.let { lease.active(it.first, it.second) } == true
+    fun reportsAllowed(): Boolean = !deleting.get() && accessCredential?.current() == true && accessOwner?.let { lease.active(it.first, it.second) } == true
     private fun notifyOnMain(proof: VerifiedDelivery, allowed: () -> Boolean) {
         val done = CountDownLatch(1); val success = AtomicBoolean(); val expired = AtomicBoolean()
         val task = Runnable {
@@ -57,7 +57,7 @@ internal class QaReceiptPump(private val context: Context, private val store: Qa
     // lease so the system document picker can return without losing CSV access.
     // Logout, credential expiry and customer changes still invalidate immediately.
     fun pause() { foreground = false; generation++ }
-    private fun current(run: Int, credential: QaBillingCredential) = !closed && run == generation && credential.current()
+    private fun current(run: Int, credential: QaBillingCredential) = !closed && !deleting.get() && run == generation && credential.current()
 
     /** Obtain a server-authenticated owner before asking the SDK to restore receipts. */
     fun prepareRestore(callback: (RestoreOwner?) -> Unit) {
@@ -83,7 +83,7 @@ internal class QaReceiptPump(private val context: Context, private val store: Qa
         }
     }
     fun wake() {
-        if (closed || !foreground || customer == null || !queued.compareAndSet(false, true)) return
+        if (closed || deleting.get() || !foreground || customer == null || !queued.compareAndSet(false, true)) return
         executor.execute {
             try {
                 if (closed || !foreground) return@execute
@@ -159,6 +159,14 @@ internal class QaReceiptPump(private val context: Context, private val store: Qa
     }
     companion object {
         private val pumps = mutableSetOf<QaReceiptPump>()
+        private val deleting = AtomicBoolean()
+        fun deletionInProgress(): Boolean = deleting.get()
+        fun beginDeletion(context: Context): Boolean {
+            if (!deleting.compareAndSet(false, true)) return false
+            try { signedOut(context); return true }
+            catch (_: Exception) { deleting.set(false); return false }
+        }
+        fun endDeletion() { deleting.set(false) }
         fun signedOut(context: Context) {
             synchronized(pumps) { pumps.forEach { it.generation++; it.customer = null; it.clearAccess() } }
             QaReceiptStore(context).clear()

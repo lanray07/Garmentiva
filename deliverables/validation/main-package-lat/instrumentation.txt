@@ -72,7 +72,7 @@ INSTRUMENTATION_STATUS: test=commercialLatEndpointRequiresAuthenticationAndRetur
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 10.945
+Time: 12.553
 
 OK (5 tests)
 

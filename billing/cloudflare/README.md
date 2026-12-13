@@ -1,6 +1,16 @@
 # Cloudflare billing backend — free LAT pilot
 
-## Current main-package LAT deployment — 12 December 2026
+## Test-record deletion follow-up — 13 December 2026
+
+Current Worker version: `cd226c4c-977f-42b0-98c8-9b8bee2e6cf7`.
+The authenticated test-only deletion route is implemented; production refuses it.
+All 54 local synthetic Worker tests and two hosted unauthenticated deletion
+refusals pass. No live signed-in deletion or purchase was performed. Remote
+bindings/grants remain zero and Workers Free was rechecked. Request-limit
+metadata is retained; production retention/deletion still needs review. See
+[the endpoint and mobile contract](../../docs/TEST_BILLING_DELETION.md).
+
+## Prior main-package LAT deployment — 12 December 2026
 
 Worker version `3f8608df-7645-4d0b-9b54-3b5f612de551` uses the separately approved commercial LAT public client with APP_VARIANT=commercial and LAT receipt rules. The QA profile remains intact, but its audience is no longer accepted by this endpoint. Workers Free was rechecked; previews/observability remain disabled. The existing encrypted RVS_SECRET binding is still present; no value was read or transferred. All 49 local synthetic backend cases and three hosted rejection/relay checks pass. Remote readback shows zero bindings and zero grants. Main-package positive sign-in, beta receipt verification, purchase, restore and actual SDK fulfilment remain unvalidated. Earlier QA-active statements below retain their historical scope. See [current Android integration](../../docs/PRODUCTION_AMAZON_BILLING.md).
 

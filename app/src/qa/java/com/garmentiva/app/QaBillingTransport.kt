@@ -47,7 +47,7 @@ internal class QaBillingTransport {
 
     /** Only these fixed paths accept a credential. Redirects are never followed. */
     private fun post(credential: QaBillingCredential, path: String, body: JSONObject): Reply? = try {
-        require(path in setOf("/v1/session", "/v1/receipts/verify", "/v1/entitlement", "/v1/fulfilments", "/v1/fulfilments/ack"))
+        require(path in setOf("/v1/session", "/v1/receipts/verify", "/v1/entitlement", "/v1/fulfilments", "/v1/fulfilments/ack", "/v1/test-account/delete"))
         check(credential.current())
         val bytes = body.toString().toByteArray(Charsets.UTF_8); require(bytes.size <= 8192)
         val conn = URL(credential.policy.resource + path).openConnection() as HttpURLConnection
@@ -122,5 +122,13 @@ internal class QaBillingTransport {
         val response = checkNotNull(post(credential, "/v1/fulfilments/ack", JSONObject().put("receipt", delivery.receipt)))
         check(response.status == 200 && response.body.opt("state") == "CLIENT_REPORTED" && credential.current())
     }
+    fun deleteTestRecords(credential: QaBillingCredential): Boolean {
+        val response = post(credential, "/v1/test-account/delete",
+            JSONObject().put("confirmation", "DELETE_TEST_BILLING_DATA")) ?: return false
+        return deletionConfirmed(response) && credential.current()
+    }
+    internal fun deletionConfirmed(response: Reply): Boolean = response.status == 200 &&
+        response.body.length() == 2 && response.body.opt("state") == "DELETED" &&
+        response.body.opt("environment") == "lat"
     companion object { const val SKU = "garmentiva_premium_lifetime" }
 }

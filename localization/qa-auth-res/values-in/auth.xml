@@ -11,4 +11,9 @@
     <string name="auth_failed">Proses masuk tidak dapat diverifikasi. Coba lagi.</string>
     <string name="auth_sign_out_note">Sesi aplikasi akan dihapus. Browser mungkin tetap dalam keadaan masuk.</string>
     <string name="auth_privacy_detail">Versi pengujian dapat menggunakan layanan Amazon dan proses masuk pengujian Amazon. Foto pakaian dan catatan perawatan tetap di perangkat ini. Proses masuk dapat mengirim informasi identitas dan sesi ke penyedia yang dikonfigurasi. Pembelian dan pengenalan otomatis tetap tidak tersedia. Pemulihan pembelian setelah masuk dapat mengirim pengenal tanda terima ke layanan verifikasi Cloudflare yang dikonfigurasi. Percobaan verifikasi tertunda dienkripsi di perangkat ini dan dihapus saat Anda keluar secara lokal atau menghapus data lokal.</string>
+    <string name="auth_delete_billing">Hapus catatan pembelian uji</string>
+    <string name="auth_delete_billing_confirm">Hapus catatan verifikasi dan tautan toko akun uji ini? Tindakan ini tidak dapat dibatalkan. Metadata pembatasan permintaan tetap disimpan. Akun Amazon, pembelian, dan catatan pakaian lokal Anda tidak berubah. Pemulihan akses uji memerlukan peninjauan kepemilikan.</string>
+    <string name="auth_deleting_billing">Menghapus catatan pembelian uji…</string>
+    <string name="auth_deleted_billing">Catatan pembelian uji dihapus. Anda keluar di perangkat ini.</string>
+    <string name="auth_delete_billing_failed">Penghapusan tidak dapat dikonfirmasi. Masuk dan coba lagi.</string>
 </resources>

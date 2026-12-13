@@ -68,20 +68,36 @@ the verification service. That client report is not an acknowledgement from
 Amazon. Raw receipts and stored delivery records alone cannot enable exports.
 Local sign-out/data deletion also clears encrypted test delivery records.
 
-This candidate has checkout disabled. Its separate commercial Amazon client and
-trusted customer binding are not configured yet; no live LAT purchase or
+This candidate has checkout disabled. Its separate commercial Amazon client is
+registered; no trusted customer binding exists and no live LAT purchase or
 fulfilment has been validated. It contains 17 draft interfaces for testing, not
 human-approved safety translations. It is not offered as the full commercial
 Premium product. Remote retention/deletion and provider handling still need
 review before activation. Garment photos and care records stay on the device.
 
+The updated QA/LAT revision adds **Delete test purchase records** after verified
+sign-in. Following an explicit confirmation, it requests deletion of that
+authenticated test account's verification grants, fulfilment outbox and store
+customer link in the configured test environment. This is irreversible. It
+does not delete or refund Amazon purchases, close an Amazon account, or remove
+local clothing records. Successful confirmation clears this app's local session
+and encrypted test billing work. Re-establishing test access needs a new ownership
+review. A network failure can leave the result unconfirmed; signing in and
+retrying is safe. This is not a production account-deletion or retention policy.
+
+The service retains the account's minimal request-limit metadata (authenticated
+identity namespace, time bucket and request count), and a shared provider throttle.
+Deletion does not reset these limits. A reviewed retention/cleanup process for
+that metadata and provider-operated logs/backups remains a release requirement.
+This change does not erase Amazon or Cloudflare's separately controlled records.
+
 ## Photos and camera
 
-Importing a photo uses your chosen document provider. Taking a photo opens an available camera application. Garmentiva makes a bounded, re-encoded copy in private app storage without preserving the original photo’s EXIF metadata. The original file in your gallery or document provider remains under your control. The camera/document provider has its own privacy practices. Cancelled or replaced private photo copies can remain until local-data deletion or uninstall.
+Importing a photo uses your chosen document provider. Taking a photo opens an available camera application. Garmentiva makes a bounded, re-encoded copy in private app storage without preserving the original photoâ€™s EXIF metadata. The original file in your gallery or document provider remains under your control. The camera/document provider has its own privacy practices. Cancelled or replaced private photo copies can remain until local-data deletion or uninstall.
 
 ## Optional speech and spoken output
 
-Voice navigation is optional. After an explanation in Garmentiva, it opens the device’s speech-recognition service. That provider may process audio online under its own terms and settings. Garmentiva receives recognized text to match a small set of navigation commands; it does not store an audio recording. You can use touch controls instead.
+Voice navigation is optional. After an explanation in Garmentiva, it opens the deviceâ€™s speech-recognition service. That provider may process audio online under its own terms and settings. Garmentiva receives recognized text to match a small set of navigation commands; it does not store an audio recording. You can use touch controls instead.
 
 Optional spoken safety information uses an available device text-to-speech engine. Language and offline availability depend on that engine. You can stop spoken output. Garmentiva does not operate its own speech service. Review your device/provider settings before choosing these features.
 
@@ -115,12 +131,12 @@ Choosing email support opens your email application; it does not send a message 
 
 ## Retention and deletion
 
-Your clothing records remain on your device until you remove them, use **More → Delete all local data**, clear the app’s storage in device settings, or uninstall it. In-app deletion removes garment, care-history, wear, repair and laundry records and private label/camera copies. Preferences such as language can remain. Original gallery/document-provider files are not deleted by Garmentiva. Automatic Android app backup is disabled; persistence on a device is not a backup service.
+Your clothing records remain on your device until you remove them, use **More â†’ Delete all local data**, clear the appâ€™s storage in device settings, or uninstall it. In-app deletion removes garment, care-history, wear, repair and laundry records and private label/camera copies. Preferences such as language can remain. Original gallery/document-provider files are not deleted by Garmentiva. Automatic Android app backup is disabled; persistence on a device is not a backup service.
 
-We have no server copy from which we can recover or remotely delete your local clothing records. Public GitHub posts and messages sent through external email services are separate from local app-data deletion and are subject to those services’ controls.
+We have no server copy from which we can recover or remotely delete your local clothing records. Public GitHub posts and messages sent through external email services are separate from local app-data deletion and are subject to those servicesâ€™ controls.
 
 ## Device security and changes
 
-Private storage relies on Android and your device’s security configuration. This build does not add a separate biometric lock or its own storage-encryption layer. Protect access to your device. We do not claim that a compromised or rooted device is secure.
+Private storage relies on Android and your deviceâ€™s security configuration. This build does not add a separate biometric lock or its own storage-encryption layer. Protect access to your device. We do not claim that a compromised or rooted device is secure.
 
-We will update this document if app data practices change. The publisher’s final legal identity, jurisdiction-specific disclosures, support-correspondence retention process and store privacy questionnaire still require owner/legal review before a commercial release. This document describes implemented development behavior and does not certify legal compliance.
+We will update this document if app data practices change. The publisherâ€™s final legal identity, jurisdiction-specific disclosures, support-correspondence retention process and store privacy questionnaire still require owner/legal review before a commercial release. This document describes implemented development behavior and does not certify legal compliance.

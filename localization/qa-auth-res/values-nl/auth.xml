@@ -11,4 +11,9 @@
     <string name="auth_failed">De aanmelding kon niet worden geverifieerd. Probeer het opnieuw.</string>
     <string name="auth_sign_out_note">De app-sessie wordt verwijderd. Je browser kan aangemeld blijven.</string>
     <string name="auth_privacy_detail">De testversie kan Amazon-diensten en Amazon-testaanmelding gebruiken. Kledingfoto’s en verzorgingsgegevens blijven op dit apparaat. Bij aanmelden kunnen identiteits- en sessiegegevens naar de ingestelde aanbieders worden verzonden. Aankopen en automatische herkenning blijven niet beschikbaar. Bij het herstellen van aankopen na aanmelding kunnen ontvangstbewijs-ID’s naar de ingestelde Cloudflare-verificatiedienst worden gestuurd. Openstaande controles worden op dit apparaat versleuteld en gewist als je lokaal uitlogt of lokale gegevens verwijdert.</string>
+    <string name="auth_delete_billing">Testaankoopgegevens verwijderen</string>
+    <string name="auth_delete_billing_confirm">De verificatiegegevens en winkelkoppeling van dit testaccount verwijderen? Dit kan niet ongedaan worden gemaakt. Metagegevens voor aanvraaglimieten blijven bewaard. Je Amazon-account, aankopen en lokale kledinggegevens veranderen niet. Voor herstel van testtoegang is een controle van eigendom nodig.</string>
+    <string name="auth_deleting_billing">Testaankoopgegevens verwijderen…</string>
+    <string name="auth_deleted_billing">Testaankoopgegevens verwijderd. Uitgelogd op dit apparaat.</string>
+    <string name="auth_delete_billing_failed">Verwijdering kon niet worden bevestigd. Log in en probeer het opnieuw.</string>
 </resources>

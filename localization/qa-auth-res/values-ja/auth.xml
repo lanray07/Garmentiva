@@ -11,4 +11,9 @@
     <string name="auth_failed">サインインを確認できませんでした。もう一度お試しください。</string>
     <string name="auth_sign_out_note">アプリのセッションを削除します。ブラウザではログイン状態が続く場合があります。</string>
     <string name="auth_privacy_detail">テスト版ではAmazonのサービスとAmazonのテスト用サインインを利用できます。衣類の写真とお手入れ記録はこの端末に保存されます。サインイン時には、設定されたサービス提供元に本人情報やセッション情報が送信される場合があります。購入と自動認識は引き続き利用できません。 認証後の購入の復元では、設定済みのCloudflare検証サービスにレシート識別子を送信する場合があります。再試行待ちの検証データはこの端末で暗号化され、端末上でのサインアウトまたはローカルデータの削除時に消去されます。</string>
+    <string name="auth_delete_billing">テスト購入記録を削除</string>
+    <string name="auth_delete_billing_confirm">このテストアカウントの検証記録とストア連携を削除しますか？この操作は取り消せません。リクエスト制限のメタデータは保持されます。Amazonアカウント、購入内容、端末内の衣類記録は変更されません。テストアクセスの復元には所有者の確認が必要です。</string>
+    <string name="auth_deleting_billing">テスト購入記録を削除中…</string>
+    <string name="auth_deleted_billing">テスト購入記録を削除し、この端末でサインアウトしました。</string>
+    <string name="auth_delete_billing_failed">削除を確認できませんでした。サインインして再試行してください。</string>
 </resources>
