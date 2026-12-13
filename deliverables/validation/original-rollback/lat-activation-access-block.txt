@@ -1,0 +1,17 @@
+Fresh activation check: 13 December 2026, 15:30:58 UTC.
+
+Amazon's LAT dashboard and normal console entry returned the page title
+"Server Busy" and the instruction "Click the button below to continue shopping".
+The same official LAT URL returned Server Busy in Chrome and the in-app browser.
+This prevents verification of the current activation state; it does not prove
+that the test is inactive or that the earlier submission failed.
+
+Last previously confirmed status: Test submitted.
+All three encrypted recovery copies on the existing Fire passed another pull
+and SHA-256 comparison. The personal app remains version 0.2.0/code 2. No stop,
+clear, uninstall, replacement or current-record snapshot was performed in this
+check. A fresh snapshot is still needed if records changed before any migration.
+
+No new sign-in, customer binding or live purchase/restore/fulfilment was attempted.
+All 17 languages remain required. Recognition and checkout remain disabled.
+No paid service, overage, retail purchase or new external submission was enabled.

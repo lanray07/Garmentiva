@@ -1,5 +1,19 @@
 # Garmentiva release readiness — BLOCKED
 
+## Fresh activation status unavailable — 13 December 2026
+
+The Amazon LAT dashboard and console entry returned **Server Busy** in both the
+in-app browser and Chrome at 15:30 UTC. Fresh activation is unverified, rather
+than confirmed inactive or failed. The last confirmed submission remains
+**Test submitted**. See [actual access-check evidence](../validation/original-rollback/lat-activation-access-block.txt).
+
+The three encrypted Fire copies passed another readback/hash comparison. The
+personal app remains 0.2.0/code 2; no physical stop, clear, uninstall or replacement
+occurred in this check. Current record freshness still needs validation before
+migration. Sign-in, binding and live billing could not proceed without verified
+LAT availability. All 17 languages remain required. Recognition and checkout
+remain disabled, and no paid service or overage was enabled.
+
 ## Private LAT setup submission confirmed — 13 December 2026
 
 After explicit owner authorization, Amazon's export-compliance checkbox was

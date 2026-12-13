@@ -1,5 +1,20 @@
 # Amazon LAT preparation — blocked
 
+## Activation check blocked by console availability — 13 December 2026
+
+At 15:30 UTC the official LAT dashboard and normal console entry returned
+**Server Busy**, including a normal Chrome attempt. Current activation could
+not be verified. The last confirmed **Test submitted** state remains historical;
+this access error does not establish that the test is inactive or failed.
+See `store/lat-activation-check-2026-12-13.json` and
+[the access-check evidence](../deliverables/validation/original-rollback/lat-activation-access-block.txt).
+
+All three encrypted Fire copies passed fresh readback checks. The original
+0.2.0/code 2 app remains installed and was not stopped, cleared or replaced in
+this check. No current-record snapshot freshness claim is made. Actual LAT
+availability must be verified before the migration, sign-in, binding and billing
+sequence can proceed. All 17 languages remain required; recognition stays off.
+
 ## Private setup test submitted — 13 December 2026
 
 The owner explicitly authorized accepting Amazon's export-compliance declaration
