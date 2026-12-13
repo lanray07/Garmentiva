@@ -91,11 +91,15 @@ internal static class RecoverySetup {
                 start.Arguments=Quote(Path.Combine(workspace,"scripts","protect_recovery.py"))+" --output "+Quote(output)+" --sdk "+Quote(sdk)+" --action "+phase;
                 start.WorkingDirectory=workspace;start.UseShellExecute=false;start.CreateNoWindow=true;start.RedirectStandardInput=true;start.RedirectStandardOutput=true;start.RedirectStandardError=true;start.StandardOutputEncoding=Encoding.UTF8;
                 child=new Process();child.StartInfo=start;child.Start();
-                Task<string> stdout=child.StandardOutput.ReadToEndAsync();Task<string> stderr=child.StandardError.ReadToEndAsync();
+                // Consume the single framed result rather than waiting for EOF
+                // from pipe handles that adb descendants may keep open.
+                Task<string> stdout=child.StandardOutput.ReadLineAsync();Task<string> stderr=child.StandardError.ReadToEndAsync();
+                Task ignoredErrors=stderr.ContinueWith(t=>{var ignored=t.Exception;},TaskContinuationOptions.OnlyOnFaulted);
                 byte[] bytes=Encoding.UTF8.GetBytes(Json.Serialize(request));request.Clear();first.Clear();second.Clear();
                 child.StandardInput.BaseStream.Write(bytes,0,bytes.Length);child.StandardInput.BaseStream.Flush();child.StandardInput.Close();Array.Clear(bytes,0,bytes.Length);
-                await Task.Run((Action)delegate {child.WaitForExit();});
-                string response=await stdout;await stderr;
+                await Task.Run((Action)delegate {while(!child.WaitForExit(250)) {} });
+                if(await Task.WhenAny(stdout,Task.Delay(3000))!=stdout)throw new InvalidDataException();
+                string response=await stdout;
                 Dictionary<string,object> result=Json.Deserialize<Dictionary<string,object>>(response);
                 status.Text=(string)result["message"]+"\r\nProtected folder: "+output;
                 if(child.ExitCode!=0 || !(bool)result["ok"]) return;

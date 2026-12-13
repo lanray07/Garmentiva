@@ -1,5 +1,16 @@
 # Actual secondary-profile inventory — 13 December 2026
 
+Latest follow-up: the owner approved the exact all-profile replacement and
+original fallback. The owner profile is unlocked; final fresh protected snapshot
+creation/verification and independent readback remain gates before removal.
+The old Original Recovery window still displayed Working although its backend
+had finished and no direct child remained. Both native helpers now consume one
+JSON result line and require process exit/code/success, rather than waiting for
+pipe EOF that descendant processes may retain. They compile, and Recovery
+Setup's synthetic DPAPI check passes. End-to-end owner entry in the corrected
+snapshot window remains pending. Earlier unapproved/locked statements below
+describe the prior state.
+
 The first fresh device check still showed owner profile 0 current and the
 secondary profile stopped. The operator navigated the normal Fire profile
 chooser and selected the existing secondary profile; Android then confirmed

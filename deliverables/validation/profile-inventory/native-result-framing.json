@@ -1,0 +1,15 @@
+{
+  "scope": "Local Windows recovery result handling; not a new physical recovery result",
+  "observed_old_window_showed_working_after_backend_finished": true,
+  "completed_backend_report_existed": true,
+  "old_window_had_no_running_direct_child_process": true,
+  "new_transport": "Read one JSON result line after process exit, without awaiting inherited pipe EOF",
+  "missing_result_line_timeout_ms": 3000,
+  "exit_code_and_json_success_still_required": true,
+  "both_windows_helpers_compile": true,
+  "recovery_setup_synthetic_dpapi_self_test": "passed",
+  "corrected_snapshot_window_opened": true,
+  "corrected_owner_entry_end_to_end_verification": "pending",
+  "profile_data_cleared_or_uninstalled": false,
+  "owner_phrase_read_or_stored_by_agent": false
+}

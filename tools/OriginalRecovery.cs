@@ -49,11 +49,16 @@ internal static class OriginalRecovery {
                 if(config.ContainsKey("allow_absent_original") && (bool)config["allow_absent_original"])start.Arguments+=" --allow-absent-original";
                 start.WorkingDirectory=(string)config["workspace"];start.UseShellExecute=false;start.CreateNoWindow=true;start.RedirectStandardInput=true;start.RedirectStandardOutput=true;start.RedirectStandardError=true;start.StandardOutputEncoding=Encoding.UTF8;
                 child=new Process();child.StartInfo=start;child.Start();
-                Task<string> stdout=child.StandardOutput.ReadToEndAsync(),stderr=child.StandardError.ReadToEndAsync();
+                // The backend emits exactly one JSON line. Descendant adb
+                // processes may retain inherited pipe handles after it exits;
+                // do not wait for pipe EOF to recognize that completed result.
+                Task<string> stdout=child.StandardOutput.ReadLineAsync(),stderr=child.StandardError.ReadToEndAsync();
+                Task ignoredErrors=stderr.ContinueWith(t=>{var ignored=t.Exception;},TaskContinuationOptions.OnlyOnFaulted);
                 byte[] bytes=Encoding.UTF8.GetBytes(json.Serialize(request));request.Clear();phrase.Clear();repeat.Clear();
                 child.StandardInput.BaseStream.Write(bytes,0,bytes.Length);child.StandardInput.BaseStream.Flush();child.StandardInput.Close();Array.Clear(bytes,0,bytes.Length);
-                await Task.Run((Action)delegate {child.WaitForExit();});
-                string response=await stdout;await stderr;
+                await Task.Run((Action)delegate {while(!child.WaitForExit(250)) {} });
+                if(await Task.WhenAny(stdout,Task.Delay(3000))!=stdout)throw new InvalidDataException();
+                string response=await stdout;
                 var result=json.Deserialize<Dictionary<string,object>>(response);status.Text=(string)result["message"];
                 if(child.ExitCode==0 && (bool)result["ok"]) {action.Text="Original recovery verified";return;}
             } catch {status.Text="Recovery did not complete. Keep the protected vaults and Fire connected for investigation. No other profile is intentionally modified.";}
