@@ -1,5 +1,12 @@
 # Fire multi-profile migration interruption — 13 December 2026
 
+Follow-up: corrected commit `4d62267` passed both Android/build and Cloudflare
+jobs in [CI run 49134161678](https://github.com/lanray07/Garmentiva/actions/runs/49134161678).
+The physical owner restore is still unverified: Android reports owner profile 0
+as uninstalled, and no successful recovery report exists. The corrected owner
+window has been reopened for local entry of the existing phrase. Do not confuse
+CI or saved-vault verification with actual owner restoration.
+
 The supplied invitation opened the TEST 1 listing on the existing Fire. The
 listing was free. Its initial target was a different registered device; the
 operator matched the actual Device Options name and selected the existing Fire.

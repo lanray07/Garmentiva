@@ -1,5 +1,11 @@
 # Garmentiva release readiness — BLOCKED
 
+Latest follow-up: corrected recovery commit `4d62267` passed Android/build and
+Cloudflare CI ([run 49134161678](https://github.com/lanray07/Garmentiva/actions/runs/49134161678)).
+Actual owner-profile restoration remains pending local phrase entry; the current
+device still reports the owner installation removed. No LAT migration or billing
+acceptance is claimed. The corrected Original Recovery window has been reopened.
+
 ## Fire multi-profile migration blocked; original recovery pending
 
 The approved free TEST 1 acquisition and tester enrollment succeeded. A fresh

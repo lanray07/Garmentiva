@@ -1,0 +1,12 @@
+{
+  "repository": "lanray07/Garmentiva",
+  "commit": "4d62267b279c7335a1980da7c012402c98868165",
+  "run_id": 49134161678,
+  "url": "https://github.com/lanray07/Garmentiva/actions/runs/49134161678",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": { "build": "success", "cloudflare": "success" },
+  "scope": "CI validation of corrected recovery lookup and existing build/test workflow; not physical owner recovery or live LAT billing",
+  "physical_owner_restore_verified": false,
+  "live_purchase_restore_fulfilment_tested": false
+}
