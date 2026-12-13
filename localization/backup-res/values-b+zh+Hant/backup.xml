@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">加密備份</string>
+    <string name="backup_detail">儲存記錄和標籤照片，以便更換裝置。</string>
+    <string name="backup_privacy">檔案包含私人備註和照片。請妥善保管檔案和密碼片語。不包含登入或購買資訊。</string>
+    <string name="backup_create">建立備份</string>
+    <string name="backup_restore">開啟備份</string>
+    <string name="backup_password">復原密碼片語</string>
+    <string name="backup_repeat">再次輸入密碼片語</string>
+    <string name="backup_password_rule">請使用20–128個字元。此密碼片語無法找回。請勿使用Amazon密碼。</string>
+    <string name="backup_choose_save">選擇儲存位置</string>
+    <string name="backup_choose_open">選擇備份檔案</string>
+    <string name="backup_busy">正在處理備份…</string>
+    <string name="backup_saved">加密備份已儲存。取代原安裝前，請先驗證復原功能。</string>
+    <string name="backup_restored">記錄已復原。請檢查護理記錄和提醒。</string>
+    <string name="backup_failed">無法完成。請檢查密碼片語和檔案。復原需要空資料庫並關閉洗衣通知。</string>
+    <string name="backup_preview">檢查備份</string>
+    <string name="backup_counts">衣物：%1$s · 修補：%2$s · 洗衣批次：%3$s · 照片：%4$s</string>
+    <string name="backup_empty_only">僅可復原至空資料庫，並須關閉洗衣通知。不會覆寫現有記錄。請另外重新登入並恢復購買。</string>
+    <string name="backup_confirm_restore">復原這些記錄</string>
+    <string name="backup_device_limit">裝置上限：%1$s MiB。可用記憶體可能使上限降低。</string>
+</resources>

@@ -1,0 +1,94 @@
+{
+  "app_version": "0.5.0",
+  "submission_ready": false,
+  "scope": "Automated QA cases; not full product or store acceptance",
+  "runner": "AndroidJUnitRunner raw status adapter",
+  "expected_tests": 12,
+  "emulator_health_ok": true,
+  "tests": 12,
+  "failures": 0,
+  "skipped": 0,
+  "complete": true,
+  "app_sha256": "e0a31e1f8e7bb479ad4b7082e15735691979a91d300e8c4242283b3a01aeaa0b",
+  "test_apk_sha256": "d6397164167fd61349b1e3309a6e4009cf401d44670999a2e583a39536ffa771",
+  "animation_scales": {
+    "window_animation_scale": "1.0",
+    "transition_animation_scale": "1.0",
+    "animator_duration_scale": "1.0"
+  },
+  "elapsed_seconds": 180.546,
+  "cases": [
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "versionTwoBackupKeepsOriginalHistory",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "allEightTablesAndPhotosRoundTripWithRestrictiveCareIntact",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "oversizedCareIntegersCannotWrapIntoValidValues",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "wrongPassphraseAndTamperingDoNotWriteRecords",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "replacedLabelDirectoryCannotEscapePrivatePhotoStorage",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "notificationsMustBeOffBeforeRestore",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "nonemptyDestinationIsNotOverwritten",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "futureSchemaAndForeignKeysAreRejected",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "traversalAndUnexpectedEntriesAreRejected",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "externalPhotoReferencesCannotBeExported",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "versionOneBackupMigratesWithoutInventingConfirmationDates",
+      "status_code": 0,
+      "stack": null
+    },
+    {
+      "class": "com.garmentiva.app.RecordBackupTest",
+      "test": "pythonUnicodeEnvelopeIsCompatibleOnAndroid",
+      "status_code": 0,
+      "stack": null
+    }
+  ]
+}

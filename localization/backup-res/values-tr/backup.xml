@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Şifreli yedek</string>
+    <string name="backup_detail">Cihaz değişimi için kayıtlarınızı ve etiket fotoğraflarını saklayın.</string>
+    <string name="backup_privacy">Dosya özel notlar ve fotoğraflar içerir. Dosyayı ve parolasını güvenle saklayın. Oturum ve satın alımlar dahil değildir.</string>
+    <string name="backup_create">Yedek oluştur</string>
+    <string name="backup_restore">Yedek aç</string>
+    <string name="backup_password">Kurtarma parolası</string>
+    <string name="backup_repeat">Parolayı tekrarla</string>
+    <string name="backup_password_rule">20–128 karakter kullanın. Bu parola kurtarılamaz. Amazon parolanızı kullanmayın.</string>
+    <string name="backup_choose_save">Kayıt yerini seç</string>
+    <string name="backup_choose_open">Yedek dosyasını seç</string>
+    <string name="backup_busy">Yedek işleniyor…</string>
+    <string name="backup_saved">Şifreli yedek kaydedildi. İlk kurulumu değiştirmeden önce geri yüklemeyi doğrulayın.</string>
+    <string name="backup_restored">Kayıtlar geri yüklendi. Bakım bilgilerini ve hatırlatıcıları inceleyin.</string>
+    <string name="backup_failed">Tamamlanamadı. Parolayı ve dosyayı kontrol edin. Geri yükleme için boş veritabanı ve kapalı çamaşır bildirimleri gerekir.</string>
+    <string name="backup_preview">Yedeği incele</string>
+    <string name="backup_counts">Giysiler: %1$s · Onarımlar: %2$s · Çamaşırlar: %3$s · Fotoğraflar: %4$s</string>
+    <string name="backup_empty_only">Yalnızca boş veritabanına, çamaşır bildirimleri kapalıyken geri yükleyin. Mevcut kayıtlar değiştirilmez. Oturumu ve satın alımları ayrı olarak geri yükleyin.</string>
+    <string name="backup_confirm_restore">Bu kayıtları geri yükle</string>
+    <string name="backup_device_limit">Cihaz sınırı: %1$s MiB. Kullanılabilir bellek bu sınırı azaltabilir.</string>
+</resources>

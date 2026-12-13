@@ -1,0 +1,19 @@
+{
+  "owner_phrase_entered": false,
+  "encrypted_vaults_created": false,
+  "actual_private_data_rehearsal_passed": false,
+  "independent_copy_destination_authorized": "Existing Fire Downloads, encrypted vaults only",
+  "independent_copy_verified": false,
+  "physical_original_rollback_rehearsed": false,
+  "personal_app_replacement_authorized": false,
+  "personal_app_replaced": false,
+  "signing_identity_adopted": false,
+  "trusted_customer_binding_created": false,
+  "live_purchase_restore_fulfilment_tested": false,
+  "recognition_enabled": false,
+  "checkout_enabled": false,
+  "launch_languages_required": 17,
+  "human_safety_decisions_pending": 357,
+  "new_backup_translation_draft_strings": 323,
+  "paid_services_enabled": false
+}

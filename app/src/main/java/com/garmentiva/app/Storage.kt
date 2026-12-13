@@ -277,6 +277,7 @@ class GarmentViewModel(application: Application) : AndroidViewModel(application)
     val wears = dao.wears().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val error = MutableStateFlow(false)
     internal val reportExporter by lazy { ReportExporter(application, viewModelScope) { dao.reportSnapshot() } }
+    internal val backupManager by lazy { BackupManager(application, database, viewModelScope) }
     private fun action(onResult: (Boolean) -> Unit = {}, reportError: Boolean = true, block: suspend () -> Unit) {
         viewModelScope.launch {
             try { block(); LaundryNotifications.reconcile(getApplication(), database); onResult(true) }

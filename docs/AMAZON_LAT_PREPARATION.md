@@ -1,5 +1,16 @@
 # Amazon LAT preparation — blocked
 
+## Preservation follow-up — 13 December 2026
+
+See the [encrypted backup and Fire migration plan](ENCRYPTED_BACKUP_AND_FIRE_MIGRATION.md)
+and [trusted customer binding requirements](TRUSTED_CUSTOMER_BINDING.md).
+Synthetic backup tests exercise the separate QA installation; actual owner-data
+recovery, independent encrypted-copy readback, isolated rollback and exact
+replacement approval remain gates before personal Fire migration. The owner
+has authorized an encrypted copy in Fire Downloads once recovery verification
+passes. No personal-app replacement or live LAT billing test has occurred.
+The previous signed LAT candidate does not include the new backup source.
+
 ## Main sign-in and test entitlement follow-up — 13 December 2026
 
 Main-package Amazon login/two-step verification and callback return succeeded.

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">نسخة احتياطية مشفّرة</string>
+    <string name="backup_detail">احفظ سجلاتك وصور الملصقات لنقلها إلى جهاز آخر.</string>
+    <string name="backup_privacy">يحتوي الملف على ملاحظات وصور خاصة. احفظه مع عبارة المرور بأمان. لا يشمل تسجيل الدخول أو المشتريات.</string>
+    <string name="backup_create">إنشاء نسخة احتياطية</string>
+    <string name="backup_restore">فتح نسخة احتياطية</string>
+    <string name="backup_password">عبارة مرور الاسترداد</string>
+    <string name="backup_repeat">تكرار عبارة المرور</string>
+    <string name="backup_password_rule">استخدم من 20 إلى 128 محرفًا. لا يمكن استرداد هذه العبارة. لا تستخدم كلمة مرور Amazon.</string>
+    <string name="backup_choose_save">اختيار مكان الحفظ</string>
+    <string name="backup_choose_open">اختيار ملف النسخة</string>
+    <string name="backup_busy">جارٍ معالجة النسخة…</string>
+    <string name="backup_saved">حُفظت النسخة المشفّرة. تحقّق من الاستعادة قبل استبدال التثبيت الأصلي.</string>
+    <string name="backup_restored">تمت استعادة السجلات. راجع تعليمات العناية والتذكيرات.</string>
+    <string name="backup_failed">تعذّر الإكمال. تحقّق من العبارة والملف. تتطلب الاستعادة قاعدة بيانات فارغة وإيقاف إشعارات الغسيل.</string>
+    <string name="backup_preview">مراجعة النسخة</string>
+    <string name="backup_counts">الملابس: %1$s · الإصلاحات: %2$s · دفعات الغسيل: %3$s · الصور: %4$s</string>
+    <string name="backup_empty_only">استعد فقط إلى قاعدة فارغة مع إيقاف إشعارات الغسيل. لن تُستبدل السجلات الحالية. أعد تسجيل الدخول واستعادة المشتريات بشكل منفصل.</string>
+    <string name="backup_confirm_restore">استعادة هذه السجلات</string>
+    <string name="backup_device_limit">حد الجهاز: %1$s ميبيبايت. قد تقلل الذاكرة المتاحة هذا الحد.</string>
+</resources>

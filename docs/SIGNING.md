@@ -1,5 +1,12 @@
 # Local signing candidates
 
+13 December follow-up: the [protected recovery and Fire migration workflow](ENCRYPTED_BACKUP_AND_FIRE_MIGRATION.md)
+adds an owner-operated local Windows utility, purpose-bound encrypted portable
+copies and a recovered-key signing challenge. It reuses this existing identity;
+no rotation, store registration or adoption is performed. Synthetic recovery and
+native DPAPI compatibility checks pass. Actual owner passphrase re-entry and
+independent-copy verification must be observed before calling custody complete.
+
 Normal builds still require no signing secrets and produce an unsigned release APK. Signing is explicitly enabled only with `-PgarmentivaSigning=true`; missing credentials fail rather than using a debug key. QA and preview remain independently debug-signed.
 
 On Windows with JDK 17 and Python available:

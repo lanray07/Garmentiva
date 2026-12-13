@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Backup criptografado</string>
+    <string name="backup_detail">Salve seus dados e fotos das etiquetas para trocar de aparelho.</string>
+    <string name="backup_privacy">O arquivo contém notas e fotos privadas. Proteja o arquivo e sua frase secreta. Login e compras não são incluídos.</string>
+    <string name="backup_create">Criar backup</string>
+    <string name="backup_restore">Abrir backup</string>
+    <string name="backup_password">Frase secreta de recuperação</string>
+    <string name="backup_repeat">Repetir frase secreta</string>
+    <string name="backup_password_rule">Use de 20 a 128 caracteres. Esta frase não pode ser recuperada. Não use sua senha da Amazon.</string>
+    <string name="backup_choose_save">Escolher onde salvar</string>
+    <string name="backup_choose_open">Escolher arquivo</string>
+    <string name="backup_busy">Processando backup…</string>
+    <string name="backup_saved">Backup criptografado salvo. Teste a restauração antes de substituir a instalação original.</string>
+    <string name="backup_restored">Dados restaurados. Confira as instruções de cuidado e os lembretes.</string>
+    <string name="backup_failed">Não foi possível concluir. Confira a frase e o arquivo. A restauração exige banco vazio e notificações de lavagem desativadas.</string>
+    <string name="backup_preview">Revisar backup</string>
+    <string name="backup_counts">Roupas: %1$s · Reparos: %2$s · Lavagens: %3$s · Fotos: %4$s</string>
+    <string name="backup_empty_only">Restaure apenas em um banco vazio, com notificações de lavagem desativadas. Os dados existentes nunca são sobrescritos. Restaure login e compras separadamente.</string>
+    <string name="backup_confirm_restore">Restaurar estes dados</string>
+    <string name="backup_device_limit">Limite do aparelho: %1$s MiB. A memória disponível pode reduzir esse limite.</string>
+</resources>

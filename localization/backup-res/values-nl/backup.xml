@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Versleutelde back-up</string>
+    <string name="backup_detail">Bewaar je gegevens en etiketfoto’s voor een ander apparaat.</string>
+    <string name="backup_privacy">Het bestand bevat privénotities en foto’s. Bewaar het en de wachtzin veilig. Aanmelding en aankopen zijn uitgesloten.</string>
+    <string name="backup_create">Back-up maken</string>
+    <string name="backup_restore">Back-up openen</string>
+    <string name="backup_password">Herstelwachtzin</string>
+    <string name="backup_repeat">Wachtzin herhalen</string>
+    <string name="backup_password_rule">Gebruik 20–128 tekens. Deze wachtzin kan niet worden hersteld. Gebruik niet je Amazon-wachtwoord.</string>
+    <string name="backup_choose_save">Opslaglocatie kiezen</string>
+    <string name="backup_choose_open">Bestand kiezen</string>
+    <string name="backup_busy">Back-up wordt verwerkt…</string>
+    <string name="backup_saved">Versleutelde back-up opgeslagen. Test het herstel voordat je de oorspronkelijke installatie vervangt.</string>
+    <string name="backup_restored">Gegevens hersteld. Controleer onderhoudsinstructies en herinneringen.</string>
+    <string name="backup_failed">Voltooien mislukt. Controleer de wachtzin en het bestand. Herstel vereist een lege database en uitgeschakelde wasmeldingen.</string>
+    <string name="backup_preview">Back-up controleren</string>
+    <string name="backup_counts">Kledingstukken: %1$s · Reparaties: %2$s · Wasladingen: %3$s · Foto’s: %4$s</string>
+    <string name="backup_empty_only">Herstel alleen in een lege database met uitgeschakelde wasmeldingen. Bestaande gegevens worden nooit overschreven. Herstel aanmelding en aankopen apart.</string>
+    <string name="backup_confirm_restore">Deze gegevens herstellen</string>
+    <string name="backup_device_limit">Apparaatlimiet: %1$s MiB. Beschikbaar geheugen kan deze limiet verlagen.</string>
+</resources>

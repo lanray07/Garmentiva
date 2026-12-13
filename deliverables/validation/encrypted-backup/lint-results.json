@@ -1,0 +1,7 @@
+{
+  "scope": "Actual QA lint XML severity totals; file paths and code snippets omitted",
+  "severities": {
+    "Warning": 131
+  },
+  "errors": 0
+}

@@ -13,6 +13,8 @@ android {
     compileSdk = 35
     defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; targetSdk = 35; versionCode = 6; versionName = "0.5.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; resValue("string", "launcher_name", "Garmentiva"); resValue("string", "presentation_title", "Garmentiva"); resValue("bool", "store_capture", "false") }
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
+    sourceSets.getByName("androidTest").assets.srcDir(rootProject.file("core/src/test/resources"))
+    sourceSets.getByName("main").assets.srcDir("$projectDir/schemas")
     buildFeatures { compose = true }
     bundle { language { enableSplit = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
@@ -81,7 +83,7 @@ android {
     }
     sourceSets.getByName("lat").apply {
         java.srcDir("src/qa/java")
-        res.setSrcDirs(listOf(rootProject.file("localization/lat-res"), rootProject.file("localization/report-res")))
+        res.setSrcDirs(listOf(rootProject.file("localization/lat-res"), rootProject.file("localization/report-res"), rootProject.file("localization/backup-res")))
         assets.srcDir("src/qa/assets")
         // All 17 draft interfaces are included for LAT review, not certified for launch.
     }
@@ -96,6 +98,12 @@ android {
     }
     testBuildType = if (latTesting) "lat" else if (storeCapture) "storePreview" else "qa"
     if (latTesting) sourceSets.getByName("androidTest").java.srcDir("src/latValidationAndroidTest/java")
+    if (providers.gradleProperty("privateBackupValidation").orNull == "true") {
+        require(!latTesting && !storeCapture && providers.gradleProperty("amazonSandboxTesting").orNull != "true" && providers.gradleProperty("amazonLiveAuthTesting").orNull != "true") {
+            "Private backup rehearsal requires the isolated QA target without authentication or checkout fixtures"
+        }
+        sourceSets.getByName("androidTest").java.srcDir("src/privateBackupAndroidTest/java")
+    }
     if (!storeCapture && !latTesting) sourceSets.getByName("androidTest").java.srcDir("src/qaBillingAndroidTest/java")
     if (!storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/testerSignInAndroidTest/java")
     if (storeCapture) sourceSets.getByName("androidTest").java.srcDir("src/storeCaptureAndroidTest/java")
@@ -109,6 +117,7 @@ android {
         sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/drafts/res"))
         sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/qa-auth-res"))
         sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/report-res"))
+        sourceSets.getByName("qa").res.srcDir(rootProject.file("localization/backup-res"))
         buildTypes.getByName("qa").resValue("bool", "qa_auth_draft_preview", "true")
         sourceSets.getByName("androidTest").java.srcDir("src/translationPreviewAndroidTest/java")
     }

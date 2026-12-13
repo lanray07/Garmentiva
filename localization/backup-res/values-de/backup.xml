@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Verschlüsselte Sicherung</string>
+    <string name="backup_detail">Sichere deine Daten und Etikettenfotos für einen Gerätewechsel.</string>
+    <string name="backup_privacy">Die Datei enthält private Notizen und Fotos. Bewahre sie und ihre Passphrase sicher auf. Anmeldung und Käufe sind ausgeschlossen.</string>
+    <string name="backup_create">Sicherung erstellen</string>
+    <string name="backup_restore">Sicherung öffnen</string>
+    <string name="backup_password">Wiederherstellungs-Passphrase</string>
+    <string name="backup_repeat">Passphrase wiederholen</string>
+    <string name="backup_password_rule">Verwende 20–128 Zeichen. Die Passphrase kann nicht wiederhergestellt werden. Verwende nicht dein Amazon-Passwort.</string>
+    <string name="backup_choose_save">Speicherort wählen</string>
+    <string name="backup_choose_open">Sicherungsdatei wählen</string>
+    <string name="backup_busy">Sicherung wird verarbeitet…</string>
+    <string name="backup_saved">Verschlüsselte Sicherung gespeichert. Prüfe die Wiederherstellung, bevor du die ursprüngliche Installation ersetzt.</string>
+    <string name="backup_restored">Daten wiederhergestellt. Prüfe Pflegehinweise und Erinnerungen.</string>
+    <string name="backup_failed">Vorgang fehlgeschlagen. Prüfe Passphrase und Datei. Die Datenbank muss leer und Wäschebenachrichtigungen müssen ausgeschaltet sein.</string>
+    <string name="backup_preview">Sicherung prüfen</string>
+    <string name="backup_counts">Kleidungsstücke: %1$s · Reparaturen: %2$s · Waschladungen: %3$s · Fotos: %4$s</string>
+    <string name="backup_empty_only">Nur in einer leeren Datenbank mit ausgeschalteten Wäschebenachrichtigungen wiederherstellen. Vorhandene Daten werden nie überschrieben. Anmeldung und Käufe separat wiederherstellen.</string>
+    <string name="backup_confirm_restore">Diese Daten wiederherstellen</string>
+    <string name="backup_device_limit">Gerätegrenze: %1$s MiB. Der verfügbare Speicher kann diese Grenze verringern.</string>
+</resources>

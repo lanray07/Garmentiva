@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Backup cifrato</string>
+    <string name="backup_detail">Salva dati e foto delle etichette per cambiare dispositivo.</string>
+    <string name="backup_privacy">Il file contiene note e foto private. Conserva al sicuro file e passphrase. Accesso e acquisti sono esclusi.</string>
+    <string name="backup_create">Crea backup</string>
+    <string name="backup_restore">Apri backup</string>
+    <string name="backup_password">Passphrase di recupero</string>
+    <string name="backup_repeat">Ripeti passphrase</string>
+    <string name="backup_password_rule">Usa da 20 a 128 caratteri. Questa passphrase non può essere recuperata. Non usare la password Amazon.</string>
+    <string name="backup_choose_save">Scegli dove salvare</string>
+    <string name="backup_choose_open">Scegli il file</string>
+    <string name="backup_busy">Elaborazione del backup…</string>
+    <string name="backup_saved">Backup cifrato salvato. Verifica il ripristino prima di sostituire l’installazione originale.</string>
+    <string name="backup_restored">Dati ripristinati. Controlla le istruzioni di cura e i promemoria.</string>
+    <string name="backup_failed">Impossibile completare. Controlla passphrase e file. Servono un database vuoto e le notifiche del bucato disattivate.</string>
+    <string name="backup_preview">Controlla backup</string>
+    <string name="backup_counts">Capi: %1$s · Riparazioni: %2$s · Carichi: %3$s · Foto: %4$s</string>
+    <string name="backup_empty_only">Ripristina solo in un database vuoto, con notifiche del bucato disattivate. I dati esistenti non vengono sovrascritti. Ripristina accesso e acquisti separatamente.</string>
+    <string name="backup_confirm_restore">Ripristina questi dati</string>
+    <string name="backup_device_limit">Limite del dispositivo: %1$s MiB. La memoria disponibile può ridurlo.</string>
+</resources>

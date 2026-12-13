@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Cadangan terenkripsi</string>
+    <string name="backup_detail">Simpan catatan dan foto label untuk pindah perangkat.</string>
+    <string name="backup_privacy">File berisi catatan dan foto pribadi. Simpan file dan frasa sandinya dengan aman. Login dan pembelian tidak disertakan.</string>
+    <string name="backup_create">Buat cadangan</string>
+    <string name="backup_restore">Buka cadangan</string>
+    <string name="backup_password">Frasa sandi pemulihan</string>
+    <string name="backup_repeat">Ulangi frasa sandi</string>
+    <string name="backup_password_rule">Gunakan 20–128 karakter. Frasa ini tidak dapat dipulihkan. Jangan gunakan kata sandi Amazon.</string>
+    <string name="backup_choose_save">Pilih lokasi simpan</string>
+    <string name="backup_choose_open">Pilih file cadangan</string>
+    <string name="backup_busy">Memproses cadangan…</string>
+    <string name="backup_saved">Cadangan terenkripsi disimpan. Uji pemulihan sebelum mengganti instalasi asli.</string>
+    <string name="backup_restored">Catatan dipulihkan. Tinjau petunjuk perawatan dan pengingat.</string>
+    <string name="backup_failed">Tidak dapat menyelesaikan. Periksa frasa sandi dan file. Pemulihan memerlukan basis data kosong dan notifikasi cucian nonaktif.</string>
+    <string name="backup_preview">Tinjau cadangan</string>
+    <string name="backup_counts">Pakaian: %1$s · Perbaikan: %2$s · Cucian: %3$s · Foto: %4$s</string>
+    <string name="backup_empty_only">Pulihkan hanya ke basis data kosong dengan notifikasi cucian nonaktif. Catatan yang ada tidak ditimpa. Pulihkan login dan pembelian secara terpisah.</string>
+    <string name="backup_confirm_restore">Pulihkan catatan ini</string>
+    <string name="backup_device_limit">Batas perangkat: %1$s MiB. Memori yang tersedia dapat mengurangi batas ini.</string>
+</resources>

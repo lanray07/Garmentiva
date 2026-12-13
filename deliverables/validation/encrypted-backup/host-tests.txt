@@ -1,0 +1,30 @@
+python scripts/test_portable_vault.py
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 4.976s
+
+OK
+python scripts/test_record_backup_format.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.687s
+
+OK
+python scripts/test_signing_recovery.py
+..
+----------------------------------------------------------------------
+Ran 2 tests in 1.352s
+
+OK
+python scripts/test_fire_preservation.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.656s
+
+OK
+python scripts/test_trusted_binding_plan.py
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK

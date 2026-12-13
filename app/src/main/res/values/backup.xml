@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Encrypted backup</string>
+    <string name="backup_detail">Save your records and label photos for a device transfer.</string>
+    <string name="backup_privacy">The file contains private notes and photos. Keep it and its passphrase safe. Sign-in and purchases are excluded.</string>
+    <string name="backup_create">Create backup</string>
+    <string name="backup_restore">Open backup</string>
+    <string name="backup_password">Recovery passphrase</string>
+    <string name="backup_repeat">Repeat passphrase</string>
+    <string name="backup_password_rule">Use 20–128 characters. This passphrase cannot be recovered. Do not use your Amazon password.</string>
+    <string name="backup_choose_save">Choose where to save</string>
+    <string name="backup_choose_open">Choose backup file</string>
+    <string name="backup_busy">Working on your backup…</string>
+    <string name="backup_saved">Encrypted backup saved. Verify restoration before replacing your original installation.</string>
+    <string name="backup_restored">Records restored. Review your care records and reminders.</string>
+    <string name="backup_failed">Unable to complete. Check the passphrase and file. Restore needs an empty database and laundry notifications turned off.</string>
+    <string name="backup_preview">Review backup</string>
+    <string name="backup_counts">Garments: %1$s · Repairs: %2$s · Loads: %3$s · Photos: %4$s</string>
+    <string name="backup_empty_only">Restore only into an empty database, with laundry notifications off. Existing records are never overwritten. Sign-in and purchases must be restored separately.</string>
+    <string name="backup_confirm_restore">Restore these records</string>
+    <string name="backup_device_limit">Device limit: %1$s MiB. Available memory can reduce this limit.</string>
+</resources>

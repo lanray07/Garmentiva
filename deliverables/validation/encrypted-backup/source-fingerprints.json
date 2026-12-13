@@ -1,0 +1,201 @@
+{
+  "scope": "Staged Git blobs for backup implementation, fixtures, translations and checks",
+  "files": {
+    ".github/workflows/android.yml": {
+      "bytes": 4516,
+      "sha256": "8ae4c0ba6265491537906359ad100e98969a6390e9767dd4b919bc980f9200b6"
+    },
+    "app/build.gradle.kts": {
+      "bytes": 10535,
+      "sha256": "5b155f98b3dd8c98b6d955ac8031883ebb3d6cc716fb3b7cf0d1ee5f94ad60c0"
+    },
+    "app/src/androidTest/java/com/garmentiva/app/RecordBackupTest.kt": {
+      "bytes": 13277,
+      "sha256": "32198eeb1178ef3493d20b816cf24abcbd298d238831539f081e07efd9fe5389"
+    },
+    "app/src/main/java/com/garmentiva/app/BackupManager.kt": {
+      "bytes": 2964,
+      "sha256": "38b218cdac2022ff2e35b829ac8b5e40b5f8c4a662d5f39499a42ddb565fcc8f"
+    },
+    "app/src/main/java/com/garmentiva/app/BackupPanel.kt": {
+      "bytes": 6186,
+      "sha256": "2bc13056e89fd695ed7f367921334f604125ceb511872adcacb6e69e227699e1"
+    },
+    "app/src/main/java/com/garmentiva/app/MainActivity.kt": {
+      "bytes": 34458,
+      "sha256": "382f4aff631da4abd2b14d135df30c5c769fd202dd44ec9699fc0b582efbc759"
+    },
+    "app/src/main/java/com/garmentiva/app/RecordBackup.kt": {
+      "bytes": 19837,
+      "sha256": "3f703c51270f63c5363dda180cfe9a3d1d9ff930300f714a2520d5108da863f4"
+    },
+    "app/src/main/java/com/garmentiva/app/Storage.kt": {
+      "bytes": 24328,
+      "sha256": "293ee5530d3d44fe94cbe25b7ba6da9c8e2a77acbcae1d0c5759920ab53d1fc8"
+    },
+    "app/src/main/res/values-fr/backup.xml": {
+      "bytes": 2143,
+      "sha256": "d11072368591113684503a740bdb9bad590838ace6628d4b6d3792a7dd38b54b"
+    },
+    "app/src/main/res/values/backup.xml": {
+      "bytes": 1904,
+      "sha256": "7ac0c41327f4e77a382fe2a1088e2dfdd98696bfdd3e806fc392bb9a16506b35"
+    },
+    "app/src/privateBackupAndroidTest/java/com/garmentiva/app/PrivateBackupProbe.kt": {
+      "bytes": 4293,
+      "sha256": "96724f4e23dbcfe59c96e3c9272c8dd04d81712b31c65f65478d4356644ca462"
+    },
+    "core/src/main/kotlin/com/garmentiva/core/PortableVault.kt": {
+      "bytes": 2775,
+      "sha256": "576a1dcfb38b7f78a2ec535db67e747ed30bca51454ef8284f75126120e7764d"
+    },
+    "core/src/test/kotlin/com/garmentiva/core/PortableVaultTest.kt": {
+      "bytes": 2810,
+      "sha256": "d8447445f9eb23d25ecb12c54692bc34bc204a940df6aedd93021853302a506a"
+    },
+    "core/src/test/resources/portable-vault-fixture.properties": {
+      "bytes": 433,
+      "sha256": "f768cdd81cae39be47dc2a8d622184348a193b08620a9f9bdadfd1713c3208dc"
+    },
+    "localization/backup-copy.json": {
+      "bytes": 24206,
+      "sha256": "3b41a1262d5dc5e7b87e81d7d6613dfa58dd3acd6116868626d0e75ac69c3f95"
+    },
+    "localization/backup-res/values-ar/backup.xml": {
+      "bytes": 2498,
+      "sha256": "b2e14e442542ab95fc91e39d05422e82c01ec85cc8509b2c1c1d30353ead850b"
+    },
+    "localization/backup-res/values-b+zh+Hans/backup.xml": {
+      "bytes": 1804,
+      "sha256": "36f3667701d3a23edd3593a71103ed84038733133acc34256f732dd294bb8651"
+    },
+    "localization/backup-res/values-b+zh+Hant/backup.xml": {
+      "bytes": 1807,
+      "sha256": "bfb93e561c05128161411e82c493e7f5ea121fa84249c7eb27c4bc6a4fda7759"
+    },
+    "localization/backup-res/values-de/backup.xml": {
+      "bytes": 2119,
+      "sha256": "319f39fb9129f8757a6101db7b42c27e26f4bb07393b6cf7daf2474c7ad1624d"
+    },
+    "localization/backup-res/values-es/backup.xml": {
+      "bytes": 1963,
+      "sha256": "7a8e6c8d946abae973d21a5577e66373e7c320a80118872edc9428327d862892"
+    },
+    "localization/backup-res/values-hi/backup.xml": {
+      "bytes": 3336,
+      "sha256": "1d5cb32797d8a3cca9efe1859fd56b289032b6dbf6f95b103d3bf17c9606b2c3"
+    },
+    "localization/backup-res/values-in/backup.xml": {
+      "bytes": 1915,
+      "sha256": "11fc22908b4ed1b4576ca2f311d175e7ae76c2cee5158c6c83bc3b2681bada09"
+    },
+    "localization/backup-res/values-it/backup.xml": {
+      "bytes": 1934,
+      "sha256": "2533f0304a90d0f8d8ed26774945928757dd7b4e2c9537df32e668013dcda463"
+    },
+    "localization/backup-res/values-ja/backup.xml": {
+      "bytes": 2344,
+      "sha256": "3496703b433efde895b0986bc890f9fcc0b8e948557632f942352689ed83eadb"
+    },
+    "localization/backup-res/values-ko/backup.xml": {
+      "bytes": 2113,
+      "sha256": "a99097aaaacb9319ba74a7dde2d40e549378096b6f02b2f301a72805a0c2eeab"
+    },
+    "localization/backup-res/values-nl/backup.xml": {
+      "bytes": 1977,
+      "sha256": "446dc5ae3a36c2afa4ba5bdd0132ebbcb74d76a851f4f01525b47c6a8f106c04"
+    },
+    "localization/backup-res/values-pl/backup.xml": {
+      "bytes": 1900,
+      "sha256": "e99d5c101030f8a56fc1147e580b5019583e22b63563069441086eaffcb5b3d6"
+    },
+    "localization/backup-res/values-pt-rBR/backup.xml": {
+      "bytes": 1979,
+      "sha256": "f68c70746a7bc1a6d6164bd6b1cf502ae29540986adbd45f725fa1625e6bcca3"
+    },
+    "localization/backup-res/values-sv/backup.xml": {
+      "bytes": 2034,
+      "sha256": "917adcdecaa8cc15921823584d8aa8c3251f0122c45a3973823f7f08d16b36bb"
+    },
+    "localization/backup-res/values-tr/backup.xml": {
+      "bytes": 2018,
+      "sha256": "e191e71d89402405448e7bad97671ceee9fee3b25a50d0130a809ed88a9ec091"
+    },
+    "scripts/Build-RecoverySetup.ps1": {
+      "bytes": 1625,
+      "sha256": "45fcc31bbb8c597d1e9b699b1726f205a4557dbf168c362833ac040b704f89b7"
+    },
+    "scripts/Open-RecoverySetup.ps1": {
+      "bytes": 367,
+      "sha256": "592b888c82c6ffa7d26eefb87be0c99b32986fb26ca75c847d0a181a344f21dd"
+    },
+    "scripts/copy_recovery_to_fire.py": {
+      "bytes": 3306,
+      "sha256": "bd3937e6d56382cfa9aacd8b79afedc7bb1fb6ee7bdc571b6024921728bb8790"
+    },
+    "scripts/fire_preservation.py": {
+      "bytes": 8926,
+      "sha256": "d30fdd8851b08d79034d01461bf33e58319c2c50dc4cae58c6470e07ffea1a41"
+    },
+    "scripts/portable_vault.py": {
+      "bytes": 1610,
+      "sha256": "b3df7c6fed83c4ba7df2ead42955b66198409f2861cd3e80047346466d2c7c09"
+    },
+    "scripts/prepare_backup_translations.py": {
+      "bytes": 1904,
+      "sha256": "773af704b0a14905d5f6a123db2d252dddca665454f57b9cfddcb962ca4744d1"
+    },
+    "scripts/preservation_lock.py": {
+      "bytes": 1235,
+      "sha256": "56183892e805075cffa5d601fe26f0fbbf248277de8855eb4ed9ffb22f547127"
+    },
+    "scripts/protect_recovery.py": {
+      "bytes": 9500,
+      "sha256": "b30c544da19f21f7b11f1bc8869508ee691cca4f098401e36d5f49c34aed65bf"
+    },
+    "scripts/record_backup_format.py": {
+      "bytes": 7178,
+      "sha256": "8c93ae02ed30136d3967dfe96c0b04f3b345246d4a4a26ffc9fcc5bf967625b0"
+    },
+    "scripts/requirements-preservation.txt": {
+      "bytes": 21,
+      "sha256": "c954d83fdeeeb9c0982a56c4aea3fc0fd3ab0f225e2c3e707c8fa4eff82ffa54"
+    },
+    "scripts/run_backup_validation.py": {
+      "bytes": 4342,
+      "sha256": "9091adb5618a9b46537a9938cfeaeb7e61082d010ae9d8fac0092ce44b5efb6d"
+    },
+    "scripts/signing_recovery.py": {
+      "bytes": 2474,
+      "sha256": "1d8648c4a8672de40b23b72a78af3621854a47f005a15207abb774c3ab85628d"
+    },
+    "scripts/test_fire_preservation.py": {
+      "bytes": 2508,
+      "sha256": "5702baced3928ed0645bf93f6aa7b8cf7dcfaa78cc7d4fee31e569513611f484"
+    },
+    "scripts/test_portable_vault.py": {
+      "bytes": 1747,
+      "sha256": "0e53d2865ab09c4b3f446760356ec084921086ecb4a32d71b147533abc4c1237"
+    },
+    "scripts/test_record_backup_format.py": {
+      "bytes": 3530,
+      "sha256": "847e61c2c74c29b4efe55ec7b40643588cb2400df7fcb8df05623ce0908dc583"
+    },
+    "scripts/test_signing_recovery.py": {
+      "bytes": 2042,
+      "sha256": "9b02a3751b5b9f5e1f7707767af3b465a7b6d621c770bf5e8b68634443e8c2f8"
+    },
+    "scripts/test_trusted_binding_plan.py": {
+      "bytes": 3602,
+      "sha256": "374c2c2ead9c3afff01893c3ff536e426c7f8122876a377d74153a692d8b7932"
+    },
+    "scripts/trusted_binding_plan.py": {
+      "bytes": 4478,
+      "sha256": "008f946093353a6f37e4cfa55224bc3f720a6be2c836e5f72174808a4cc3df46"
+    },
+    "tools/RecoverySetup.cs": {
+      "bytes": 8662,
+      "sha256": "92320d5471d8aacb2b48b79ceb932a53225d741fe3a86a9778609ea5ea23e8bc"
+    }
+  }
+}

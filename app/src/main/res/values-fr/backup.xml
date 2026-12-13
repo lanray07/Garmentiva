@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Sauvegarde chiffrée</string>
+    <string name="backup_detail">Conservez vos données et photos d’étiquettes pour changer d’appareil.</string>
+    <string name="backup_privacy">Le fichier contient des notes et photos privées. Protégez-le ainsi que sa phrase secrète. Connexion et achats exclus.</string>
+    <string name="backup_create">Créer une sauvegarde</string>
+    <string name="backup_restore">Ouvrir une sauvegarde</string>
+    <string name="backup_password">Phrase secrète de récupération</string>
+    <string name="backup_repeat">Répéter la phrase secrète</string>
+    <string name="backup_password_rule">Utilisez 20 à 128 caractères. Cette phrase ne peut pas être récupérée. N’utilisez pas votre mot de passe Amazon.</string>
+    <string name="backup_choose_save">Choisir où enregistrer</string>
+    <string name="backup_choose_open">Choisir le fichier</string>
+    <string name="backup_busy">Traitement de la sauvegarde…</string>
+    <string name="backup_saved">Sauvegarde chiffrée enregistrée. Vérifiez la restauration avant de remplacer l’installation d’origine.</string>
+    <string name="backup_restored">Données restaurées. Vérifiez vos consignes d’entretien et rappels.</string>
+    <string name="backup_failed">Impossible de terminer. Vérifiez la phrase secrète et le fichier. La restauration exige une base vide et les notifications de lessive désactivées.</string>
+    <string name="backup_preview">Vérifier la sauvegarde</string>
+    <string name="backup_counts">Vêtements : %1$s · Réparations : %2$s · Lessives : %3$s · Photos : %4$s</string>
+    <string name="backup_empty_only">Restaurez uniquement dans une base vide, notifications de lessive désactivées. Aucune donnée existante n’est écrasée. Rétablissez séparément la connexion et les achats.</string>
+    <string name="backup_confirm_restore">Restaurer ces données</string>
+    <string name="backup_device_limit">Limite de l’appareil : %1$s Mio. La mémoire disponible peut réduire cette limite.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">एन्क्रिप्ट किया गया बैकअप</string>
+    <string name="backup_detail">डिवाइस बदलने के लिए रिकॉर्ड और लेबल की फ़ोटो सहेजें।</string>
+    <string name="backup_privacy">फ़ाइल में निजी नोट और फ़ोटो हैं। इसे और इसके पासफ़्रेज़ को सुरक्षित रखें। साइन-इन और खरीद शामिल नहीं हैं।</string>
+    <string name="backup_create">बैकअप बनाएँ</string>
+    <string name="backup_restore">बैकअप खोलें</string>
+    <string name="backup_password">रिकवरी पासफ़्रेज़</string>
+    <string name="backup_repeat">पासफ़्रेज़ दोहराएँ</string>
+    <string name="backup_password_rule">20–128 अक्षर इस्तेमाल करें। यह पासफ़्रेज़ वापस नहीं पाया जा सकता। अपना Amazon पासवर्ड इस्तेमाल न करें।</string>
+    <string name="backup_choose_save">सहेजने की जगह चुनें</string>
+    <string name="backup_choose_open">बैकअप फ़ाइल चुनें</string>
+    <string name="backup_busy">बैकअप पर काम हो रहा है…</string>
+    <string name="backup_saved">एन्क्रिप्ट किया गया बैकअप सहेजा गया। पुराना इंस्टॉलेशन बदलने से पहले बहाली जाँचें।</string>
+    <string name="backup_restored">रिकॉर्ड बहाल हुए। देखभाल के निर्देश और रिमाइंडर जाँचें।</string>
+    <string name="backup_failed">पूरा नहीं हो सका। पासफ़्रेज़ और फ़ाइल जाँचें। बहाली के लिए खाली डेटाबेस और बंद लॉन्ड्री सूचनाएँ ज़रूरी हैं।</string>
+    <string name="backup_preview">बैकअप की समीक्षा</string>
+    <string name="backup_counts">कपड़े: %1$s · मरम्मत: %2$s · लॉन्ड्री लोड: %3$s · फ़ोटो: %4$s</string>
+    <string name="backup_empty_only">सिर्फ़ खाली डेटाबेस में बहाल करें और लॉन्ड्री सूचनाएँ बंद रखें। मौजूदा रिकॉर्ड नहीं बदले जाते। साइन-इन और खरीद अलग से बहाल करें।</string>
+    <string name="backup_confirm_restore">ये रिकॉर्ड बहाल करें</string>
+    <string name="backup_device_limit">डिवाइस सीमा: %1$s MiB। उपलब्ध मेमोरी के कारण सीमा कम हो सकती है।</string>
+</resources>

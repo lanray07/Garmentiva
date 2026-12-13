@@ -397,6 +397,7 @@ fun parseAmount(text: String, locale: Locale): BigDecimal {
         TesterSignInPanel()
         PremiumPanel()
         ReportExportPanel(vm)
+        BackupPanel(vm)
         TextButton(onClick = { delete = true }) { Text(s(R.string.delete_data)) }
     }
     if (delete) AlertDialog(onDismissRequest = { delete = false }, text = { Text(s(R.string.delete_confirm)) }, dismissButton = { TextButton(onClick = { delete = false }) { Text(s(R.string.cancel)) } }, confirmButton = { TextButton(onClick = {

@@ -1,5 +1,30 @@
 # Garmentiva release readiness — BLOCKED
 
+## Encrypted preservation work — 13 December 2026
+
+An encrypted record/photo backup and empty-destination restore are implemented,
+with current and legacy Room schema validation, authenticated encryption,
+strict care-value checks and device-specific memory limits. Synthetic physical
+Fire tests use only the separate QA package; the personal main installation
+remains intact. See [preservation evidence](../validation/encrypted-backup/README.md).
+
+Owner recovery phrase entry, saved-file re-verification, actual private-data
+rehearsal and independent encrypted-copy readback remain pending. The owner
+authorized the existing Fire Downloads folder for that encrypted copy. No copy
+has yet been made. An isolated rollback rehearsal and final replacement
+approval are still required before changing the personal installation.
+
+The [migration plan](../../docs/ENCRYPTED_BACKUP_AND_FIRE_MIGRATION.md) and
+[trusted binding plan](../../docs/TRUSTED_CUSTOMER_BINDING.md) do not authorize
+uninstall or create a customer binding. Live purchase, restore and fulfilment
+remain untested. The earlier signed LAT artifact predates this backup work;
+this checkpoint is not an uploaded or submitted store build. Emulator QA
+startup failures remain unresolved.
+
+All 17 launch languages remain required. The 323 new backup strings are drafts,
+and all 357 care-safety human decisions remain pending. Recognition and
+checkout stay disabled. No paid service or overage was enabled.
+
 ## Positive sign-in and test entitlement — 13 December 2026
 
 The main-package app completed Amazon login/two-step verification and callback

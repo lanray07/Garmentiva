@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Zaszyfrowana kopia</string>
+    <string name="backup_detail">Zapisz dane i zdjęcia metek przed zmianą urządzenia.</string>
+    <string name="backup_privacy">Plik zawiera prywatne notatki i zdjęcia. Chroń go oraz jego hasło. Logowanie i zakupy nie są dołączane.</string>
+    <string name="backup_create">Utwórz kopię</string>
+    <string name="backup_restore">Otwórz kopię</string>
+    <string name="backup_password">Hasło odzyskiwania</string>
+    <string name="backup_repeat">Powtórz hasło</string>
+    <string name="backup_password_rule">Użyj 20–128 znaków. Tego hasła nie można odzyskać. Nie używaj hasła do Amazon.</string>
+    <string name="backup_choose_save">Wybierz miejsce zapisu</string>
+    <string name="backup_choose_open">Wybierz plik</string>
+    <string name="backup_busy">Przetwarzanie kopii…</string>
+    <string name="backup_saved">Zaszyfrowana kopia zapisana. Sprawdź odtwarzanie przed zastąpieniem pierwotnej instalacji.</string>
+    <string name="backup_restored">Dane odtworzone. Sprawdź zalecenia pielęgnacji i przypomnienia.</string>
+    <string name="backup_failed">Nie udało się ukończyć. Sprawdź hasło i plik. Odtwarzanie wymaga pustej bazy i wyłączonych powiadomień o praniu.</string>
+    <string name="backup_preview">Sprawdź kopię</string>
+    <string name="backup_counts">Ubrania: %1$s · Naprawy: %2$s · Prania: %3$s · Zdjęcia: %4$s</string>
+    <string name="backup_empty_only">Odtwarzaj tylko w pustej bazie przy wyłączonych powiadomieniach o praniu. Istniejące dane nie są nadpisywane. Logowanie i zakupy przywróć osobno.</string>
+    <string name="backup_confirm_restore">Odtwórz te dane</string>
+    <string name="backup_device_limit">Limit urządzenia: %1$s MiB. Dostępna pamięć może go zmniejszyć.</string>
+</resources>

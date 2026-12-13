@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Krypterad säkerhetskopia</string>
+    <string name="backup_detail">Spara dina uppgifter och etikettfoton inför ett enhetsbyte.</string>
+    <string name="backup_privacy">Filen innehåller privata anteckningar och foton. Förvara filen och lösenfrasen säkert. Inloggning och köp ingår inte.</string>
+    <string name="backup_create">Skapa säkerhetskopia</string>
+    <string name="backup_restore">Öppna säkerhetskopia</string>
+    <string name="backup_password">Lösenfras för återställning</string>
+    <string name="backup_repeat">Upprepa lösenfras</string>
+    <string name="backup_password_rule">Använd 20–128 tecken. Lösenfrasen kan inte återställas. Använd inte ditt Amazon-lösenord.</string>
+    <string name="backup_choose_save">Välj var filen ska sparas</string>
+    <string name="backup_choose_open">Välj säkerhetskopia</string>
+    <string name="backup_busy">Bearbetar säkerhetskopian…</string>
+    <string name="backup_saved">Krypterad säkerhetskopia sparad. Testa återställning innan du ersätter den ursprungliga installationen.</string>
+    <string name="backup_restored">Uppgifterna har återställts. Kontrollera skötselråd och påminnelser.</string>
+    <string name="backup_failed">Kunde inte slutföra. Kontrollera lösenfras och fil. Återställning kräver en tom databas och avstängda tvättaviseringar.</string>
+    <string name="backup_preview">Granska säkerhetskopia</string>
+    <string name="backup_counts">Plagg: %1$s · Reparationer: %2$s · Tvättar: %3$s · Foton: %4$s</string>
+    <string name="backup_empty_only">Återställ endast till en tom databas med tvättaviseringar avstängda. Befintliga uppgifter skrivs aldrig över. Återställ inloggning och köp separat.</string>
+    <string name="backup_confirm_restore">Återställ dessa uppgifter</string>
+    <string name="backup_device_limit">Enhetsgräns: %1$s MiB. Tillgängligt minne kan sänka gränsen.</string>
+</resources>

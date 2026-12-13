@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="backup_title">Copia cifrada</string>
+    <string name="backup_detail">Guarda tus datos y fotos de etiquetas para cambiar de dispositivo.</string>
+    <string name="backup_privacy">El archivo contiene notas y fotos privadas. Protege el archivo y su frase de acceso. No incluye sesión ni compras.</string>
+    <string name="backup_create">Crear copia</string>
+    <string name="backup_restore">Abrir copia</string>
+    <string name="backup_password">Frase de recuperación</string>
+    <string name="backup_repeat">Repetir frase</string>
+    <string name="backup_password_rule">Usa entre 20 y 128 caracteres. Esta frase no se puede recuperar. No uses tu contraseña de Amazon.</string>
+    <string name="backup_choose_save">Elegir dónde guardar</string>
+    <string name="backup_choose_open">Elegir archivo</string>
+    <string name="backup_busy">Procesando la copia…</string>
+    <string name="backup_saved">Copia cifrada guardada. Comprueba la restauración antes de sustituir la instalación original.</string>
+    <string name="backup_restored">Datos restaurados. Revisa las instrucciones de cuidado y los recordatorios.</string>
+    <string name="backup_failed">No se pudo completar. Revisa la frase y el archivo. Se requiere una base vacía y las notificaciones de colada desactivadas.</string>
+    <string name="backup_preview">Revisar copia</string>
+    <string name="backup_counts">Prendas: %1$s · Reparaciones: %2$s · Coladas: %3$s · Fotos: %4$s</string>
+    <string name="backup_empty_only">Restaura solo en una base vacía, con las notificaciones de colada desactivadas. No se sobrescriben datos existentes. Inicia sesión y restaura las compras por separado.</string>
+    <string name="backup_confirm_restore">Restaurar estos datos</string>
+    <string name="backup_device_limit">Límite del dispositivo: %1$s MiB. La memoria disponible puede reducirlo.</string>
+</resources>

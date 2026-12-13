@@ -7,6 +7,8 @@ local.properties
 *.pfx
 *.dpapi
 signing.local.json
+*.garmvault
+*.private.json
 .idea/
 .kotlin/
 *.log
