@@ -43,3 +43,15 @@ No valid provider token, origin or entitlement is fabricated.
 Code 8 remains an evidence-only update, with checkout and recognition disabled.
 All 17 locale drafts remain required. Physical export/decryption, independent
 ownership review, binding, permitted checkout and live fulfilment are pending.
+
+## Validation on 14 December 2026
+
+The final code 8 candidate passed all seven signed-emulator cases, including the
+new deferred-callback regression, plus 114 unit cases, QA assembly, full LAT lint
+and signature/configuration verification. Both source CI jobs passed at `764da1b`.
+An emulator System UI startup ANR was recovered using Wait before the successful
+guarded run; no wipe, clear or uninstall was used. The physical Fire was unchanged.
+The saved private Amazon draft retains code 8 and the intended tester group after
+reload, awaiting export-declaration/submission approval. See
+[redacted evidence](../deliverables/validation/lat-binding-evidence/code8-picker-fix.json).
+These checks do not certify actual Fire export, customer binding or live billing.

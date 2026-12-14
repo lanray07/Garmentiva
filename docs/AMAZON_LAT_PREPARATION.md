@@ -1,5 +1,28 @@
 # Amazon LAT preparation â€” blocked
 
+## Code 8 picker fix validated; private submission pending
+
+On 14 December 2026 renewed code 7 sign-in succeeded on the Fire. The first
+encrypted evidence export failed immediately, leaving only a new zero-byte file;
+the existing recovery vaults were not replaced. No customer binding or purchase
+was created. The picker result can precede Activity resume, causing the old
+foreground guard to reject it. Code 8 defers collection until resume and retains
+the fresh SDK, signer, installer, authenticated-session and final-write checks.
+
+The signed code 8 APK passed 114 unit cases, QA assembly, full LAT lint without
+errors, signature/configuration checks and seven emulator cases, including the
+new lifecycle regression. Both CI jobs passed at `764da1b`. Amazon retained code 8,
+the existing Garmentiva Billing LAT group and 12 Fire tablets after reload.
+The private draft is saved; Submit Test has not been clicked. A new action-time
+export-declaration/submission approval is required for this exact update.
+
+The physical Fire remains on Amazon-signed code 7 with preserved records and
+profiles. Code 8 physical export/decryption, independent ownership review, binding,
+a separately permitted checkout update, owned purchase/restore and real fulfilment
+remain pending. Checkout and recognition remain off; all 17 launch languages and
+human safety review remain required. Only free services were used. Older sections
+below record historical states, not the current submission state.
+
 ## Code 7 LAT active and normally updated on Fire
 
 The owner-approved export declaration/submission completed on 14 December 2026;

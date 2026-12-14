@@ -54,5 +54,12 @@
   "actual_fire_code7_signature_origin_and_recipient_verified": true,
   "owner_records_post_update_ui_checked": true,
   "owner_records_validation_scope": "Expected dashboard total, garment restrictions and confirmed history retained; no full exported-record equality claim",
-  "fresh_code7_authentication": "Amazon consent reached; owner completion pending"
+  "fresh_code7_authentication": "Tester session verified on actual Fire after renewed consent",
+  "actual_fire_encrypted_evidence_attempted": true,
+  "actual_fire_encrypted_evidence_saved": false,
+  "actual_fire_failed_evidence_file_bytes": 0,
+  "picker_lifecycle_bug_identified": true,
+  "fix_source_commit": "764da1b11d08cf9c3fb6095c1ca14b141529fb11",
+  "binding_created": false,
+  "fix_version_code": 8
 }
