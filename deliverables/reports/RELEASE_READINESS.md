@@ -1,6 +1,6 @@
 # Garmentiva release readiness â€” BLOCKED
 
-## Code 8 picker fix validated; private submission pending
+## Code 8 private LAT submitted; activation pending
 
 On 14 December 2026 renewed code 7 sign-in succeeded on the Fire. The first
 encrypted evidence export failed immediately, leaving only a new zero-byte file;
@@ -13,8 +13,8 @@ The signed code 8 APK passed 114 unit cases, QA assembly, full LAT lint without
 errors, signature/configuration checks and seven emulator cases, including the
 new lifecycle regression. Both CI jobs passed at `764da1b`. Amazon retained code 8,
 the existing Garmentiva Billing LAT group and 12 Fire tablets after reload.
-The private draft is saved; Submit Test has not been clicked. A new action-time
-export-declaration/submission approval is required for this exact update.
+Following the owner's action-time approval, Submit Test completed and Amazon shows
+Test submitted for code 8. Code 7 remains Test in-progress while activation is pending.
 
 The physical Fire remains on Amazon-signed code 7 with preserved records and
 profiles. Code 8 physical export/decryption, independent ownership review, binding,

@@ -34,8 +34,11 @@
     "selected_fire_tablets": 12,
     "selected_fire_tv": 0,
     "selected_automotive": 0,
-    "submitted": false,
-    "export_declaration_action_time_approval_pending": true
+    "submitted": true,
+    "export_declaration_action_time_approval_pending": false,
+    "owner_export_declaration_approved": true,
+    "active_state": "Test submitted",
+    "submission_date": "2026-12-14"
   },
   "ci": {
     "url": "https://github.com/lanray07/Garmentiva/actions/runs/49229286415",
@@ -43,5 +46,8 @@
     "cloudflare": "success"
   },
   "emulator_startup": "System UI startup ANR recovered using Wait before successful guarded test run",
-  "full_commercial_release_ready": false
+  "full_commercial_release_ready": false,
+  "pre_update_code7_exact_retained_apk_verified": true,
+  "all_profiles_installation_flags_preserved": true,
+  "all_three_encrypted_fire_recovery_copies_reverified": true
 }
