@@ -107,7 +107,7 @@ def main():
         if 'Success' not in command('install', '-r', str(path.resolve())): raise ValueError('Installation did not succeed')
     classes = 'com.garmentiva.app.LatCandidateTest'
     if args.configured: classes += ',com.garmentiva.app.LatConfiguredEndpointTest'
-    expected = 6 if args.configured else 5
+    expected = 7 if args.configured else 6
     if args.live_session:
         classes = 'com.garmentiva.app.LatExistingSessionTest'
         expected = 1

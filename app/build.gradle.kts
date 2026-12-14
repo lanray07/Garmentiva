@@ -11,7 +11,7 @@ fun signingEnvironment(name: String): String = providers.environmentVariable(nam
 android {
     namespace = "com.garmentiva.app"
     compileSdk = 35
-    defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; targetSdk = 35; versionCode = 7; versionName = "0.5.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; resValue("string", "launcher_name", "Garmentiva"); resValue("string", "presentation_title", "Garmentiva"); resValue("bool", "store_capture", "false") }
+    defaultConfig { applicationId = "com.garmentiva.app"; minSdk = 26; targetSdk = 35; versionCode = 8; versionName = "0.5.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; resValue("string", "launcher_name", "Garmentiva"); resValue("string", "presentation_title", "Garmentiva"); resValue("bool", "store_capture", "false") }
     sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     sourceSets.getByName("androidTest").assets.srcDir(rootProject.file("core/src/test/resources"))
     sourceSets.getByName("main").assets.srcDir("$projectDir/schemas")

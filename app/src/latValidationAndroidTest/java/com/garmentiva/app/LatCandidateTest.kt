@@ -26,6 +26,32 @@ class LatCandidateTest {
         assertEquals(PackageManager.PERMISSION_GRANTED, context.checkSelfPermission("android.permission.INTERNET"))
     }
     @Test fun exactSignedCandidateIsNonDebuggableAndCheckoutDisabled() { candidate() }
+    @Test fun evidencePickerReturnWaitsForResumeAndStillRejectsUntrustedOrigin() {
+        candidate()
+        assertFalse(LatInstallation.trusted(context))
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val result = java.util.concurrent.CountDownLatch(1)
+        var saved = true
+        lateinit var controller: PremiumController
+        instrumentation.runOnMainSync {
+            controller = createPremiumController(context)
+            // Isolated synthetic SDK field only. No token, entitlement or store
+            // origin is forged; the real origin gate must still reject this APK.
+            controller.javaClass.getDeclaredField("customer").apply { isAccessible = true }.set(controller, "synthetic-lifecycle-owner")
+            controller.pause()
+            controller.exportBindingEvidence(android.net.Uri.parse("content://com.garmentiva.synthetic/evidence")) {
+                saved = it; result.countDown()
+            }
+        }
+        try {
+            assertFalse("Picker result must not be rejected before resume", result.await(300, java.util.concurrent.TimeUnit.MILLISECONDS))
+            instrumentation.runOnMainSync { controller.resume() }
+            assertTrue(result.await(15, java.util.concurrent.TimeUnit.SECONDS))
+            assertFalse(saved)
+            assertTrue(controller.evidenceFailureCode in setOf("GVE-03", "GVE-04"))
+            assertFalse(controller.reportsAllowed); assertFalse(controller.purchaseAllowed)
+        } finally { instrumentation.runOnMainSync { controller.close() } }
+    }
     @Test fun bindingEvidenceUsesAndroidCryptoAndDoesNotTrustSideloadedCandidate() {
         candidate()
         assertFalse(LatInstallation.trusted(context))

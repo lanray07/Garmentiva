@@ -20,10 +20,12 @@ private class AmazonPremiumController(private val context: Context, override val
     private val handler = Handler(Looper.getMainLooper())
     @Volatile private var active = true
     private var connected = false
-    private var foreground = true
+    @Volatile private var foreground = true
     private var sandbox: Boolean? = null
     @Volatile private var customer: String? = null
     private val evidenceExecutor = Executors.newSingleThreadExecutor()
+    @Volatile private var evidenceStage = "GVE-01"
+    override val evidenceFailureCode: String get() = evidenceStage
     private var checkoutOwner: QaReceiptPump.RestoreOwner? = null
     private var checkoutVerifiedAt = 0L
     private val checkoutRevision = mutableStateOf(0)
@@ -103,20 +105,40 @@ private class AmazonPremiumController(private val context: Context, override val
     }
     override fun exportBindingEvidence(uri: Uri, completed: (Boolean) -> Unit) {
         val expectedCustomer = customer
-        if (!active || !commercial || !foreground || expectedCustomer.isNullOrBlank() || uri.scheme != "content") { completed(false); return }
+        evidenceStage = "GVE-01"
+        if (!active || !commercial || expectedCustomer.isNullOrBlank() || uri.scheme != "content") { completed(false); return }
+        val resumeDeadline = android.os.SystemClock.elapsedRealtime() + 10_000
+        // SAF results may precede onResume. Defer store work until the Activity
+        // resumes; never remove the foreground requirement or reuse a stale ID.
+        fun afterResume() {
+            evidenceStage = "GVE-02"
+            if (!active || customer != expectedCustomer) { completed(false); return }
+            if (!foreground) {
+                if (android.os.SystemClock.elapsedRealtime() < resumeDeadline) handler.postDelayed(::afterResume, 100)
+                else completed(false)
+                return
+            }
+            collectBindingEvidence(uri, expectedCustomer, completed)
+        }
+        handler.post(::afterResume)
+    }
+    private fun collectBindingEvidence(uri: Uri, expectedCustomer: String, completed: (Boolean) -> Unit) {
         bridge.refreshCustomer() // Require a new actual SDK response, not a cached customer.
         evidenceExecutor.execute {
             val saved = runCatching {
+                evidenceStage = "GVE-03"
                 var observed: StoreCustomerObservation? = null
                 for (attempt in 0 until 40) {
-                    check(active && customer == expectedCustomer)
+                    check(active && foreground && customer == expectedCustomer)
                     observed = bridge.customerObservation()
                     if (observed != null) break
                     Thread.sleep(250)
                 }
                 val observation = checkNotNull(observed)
                 check(observation.customer == expectedCustomer)
-                check(active && customer == expectedCustomer && LicensingService.getAppstoreSDKMode() == "PRODUCTION" && LatInstallation.trusted(context))
+                evidenceStage = "GVE-04"
+                check(active && foreground && customer == expectedCustomer && LicensingService.getAppstoreSDKMode() == "PRODUCTION" && LatInstallation.trusted(context))
+                evidenceStage = "GVE-05"
                 val credential = checkNotNull(QaBillingCredential.capture(context))
                 val session = checkNotNull(QaBillingTransport().session(credential))
                 val body = JSONObject().put("format", 1).put("environment", "lat").put("package", context.packageName)
@@ -124,11 +146,14 @@ private class AmazonPremiumController(private val context: Context, override val
                     .put("device_certificate_sha256", LatInstallation.certificate(context)).put("installed_from_amazon", true)
                     .put("observed_at", observation.observedAtSeconds)
                 val plain = body.toString().toByteArray(Charsets.UTF_8)
+                evidenceStage = "GVE-06"
                 val sealed = try { BindingEvidenceEnvelope.encrypt(plain, context.assets.open("binding-evidence-recipient.der").use { it.readBytes() }) }
                     finally { plain.fill(0) }
                 try {
-                    check(active && customer == expectedCustomer && credential.current() && LatInstallation.trusted(context) &&
+                    evidenceStage = "GVE-07"
+                    check(active && foreground && customer == expectedCustomer && credential.current() && LatInstallation.trusted(context) &&
                         bridge.customerObservation() == observation)
+                    evidenceStage = "GVE-08"
                     checkNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(sealed); it.flush() }
                 } finally { sealed.fill(0) }
                 true

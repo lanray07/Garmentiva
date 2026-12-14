@@ -26,6 +26,7 @@ interface PremiumController {
     val reportsAllowed: Boolean get() = true
     val purchaseAllowed: Boolean get() = false
     fun purchase() = Unit
+    val evidenceFailureCode: String? get() = null
     fun exportBindingEvidence(uri: android.net.Uri, completed: (Boolean) -> Unit) { completed(false) }
 }
 
@@ -38,8 +39,10 @@ interface PremiumController {
     if (!controller.available) return
     val state by controller.state
     var evidenceResult by remember { mutableStateOf<Boolean?>(null) }
+    var evidenceBusy by remember { mutableStateOf(false) }
     val evidenceSave = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        if (uri != null) controller.exportBindingEvidence(uri) { evidenceResult = it }
+        if (uri != null) controller.exportBindingEvidence(uri) { evidenceResult = it; evidenceBusy = false }
+        else evidenceBusy = false
     }
     DisposableEffect(controller) { onDispose { if (!controller.activityOwned) controller.close() } }
     Column(Modifier.testTag("premium-panel"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -67,9 +70,16 @@ interface PremiumController {
         }
         if (context.resources.getBoolean(R.bool.commercial_lat)) {
             Text(s(R.string.billing_evidence_notice))
-            OutlinedButton(onClick = { evidenceResult = null; evidenceSave.launch("Garmentiva-binding-evidence.garmbinding") },
-                enabled = state.status != PremiumStatus.LOADING, modifier = Modifier.testTag("billing-evidence-save")) { Text(s(R.string.billing_evidence_save)) }
-            evidenceResult?.let { Text(s(if (it) R.string.billing_evidence_saved else R.string.billing_evidence_failed)) }
+            OutlinedButton(onClick = {
+                evidenceResult = null; evidenceBusy = true
+                try { evidenceSave.launch("Garmentiva-binding-evidence.garmbinding") }
+                catch (_: Exception) { evidenceBusy = false; evidenceResult = false }
+            },
+                enabled = !evidenceBusy && state.status != PremiumStatus.LOADING, modifier = Modifier.testTag("billing-evidence-save")) { Text(s(R.string.billing_evidence_save)) }
+            evidenceResult?.let {
+                Text(s(if (it) R.string.billing_evidence_saved else R.string.billing_evidence_failed))
+                if (!it) controller.evidenceFailureCode?.let { code -> Text(code) }
+            }
         }
     }
 }
