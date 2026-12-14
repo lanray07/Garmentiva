@@ -1,4 +1,22 @@
-# Garmentiva release readiness — BLOCKED
+# Garmentiva release readiness â€” BLOCKED
+
+## Code 7 LAT active and normally updated on Fire
+
+The owner-approved export declaration/submission completed on 14 December 2026;
+code 7 is Test in-progress. Both source CI jobs passed. The actual Amazon-signed
+code 7 was delivered through the acquired app's normal Update action, with no
+uninstall, reset, profile deletion or account switch. Version, signer, installer,
+all 17 locales and public evidence recipient passed package readback checks.
+The dashboard total and sample garment restrictions/confirmed history remain
+accessible; a full exported-record equality check has not been performed.
+
+The expired tester session is now at Amazon consent on the Fire, awaiting direct
+owner completion. Fresh code 7 authentication, encrypted evidence collection,
+trusted binding and a separate checkout build remain pending. No live purchase,
+owned-entitlement restore or fulfilment pass is claimed. Recognition and checkout
+stay off, all 17 languages remain required, and only free services were used.
+Earlier draft/submission-pending sections below are historical.
+
 
 ## Code 7 binding-evidence update prepared as an unpublished LAT draft
 
@@ -133,7 +151,7 @@ is corrected with an explicit retained-profile lookup, and retry is pending.
 CI run 49133931875 passed host/Cloudflare checks but failed resolving the
 unchanged KSP plugin before Android validation; it is not a passing build.
 
-## LAT active; Fire test access pending — 13 December 2026
+## LAT active; Fire test access pending â€” 13 December 2026
 
 Amazon now confirms **Test in-progress** and **Delivered** for the selected
 tester invitation. See [fresh activation evidence](../validation/original-rollback/lat-activation-confirmed.txt).
@@ -150,7 +168,7 @@ recognition remain off, all 17 languages and human safety review remain required
 and no paid service or overage was enabled. Latest code CI remains successful
 ([run 49113395256](https://github.com/lanray07/Garmentiva/actions/runs/49113395256)).
 
-## Fresh activation status unavailable — 13 December 2026
+## Fresh activation status unavailable â€” 13 December 2026
 
 The Amazon LAT dashboard and console entry returned **Server Busy** in both the
 in-app browser and Chrome at 15:30 UTC. Fresh activation is unverified, rather
@@ -164,7 +182,7 @@ migration. Sign-in, binding and live billing could not proceed without verified
 LAT availability. All 17 languages remain required. Recognition and checkout
 remain disabled, and no paid service or overage was enabled.
 
-## Private LAT setup submission confirmed — 13 December 2026
+## Private LAT setup submission confirmed â€” 13 December 2026
 
 After explicit owner authorization, Amazon's export-compliance checkbox was
 accepted and the private LAT setup test was submitted. The dashboard shows
@@ -180,7 +198,7 @@ installed. All 17 launch languages and human safety review remain required.
 No paid service or overage was enabled. Earlier unsubmitted-draft statements
 below are historical.
 
-## Original rollback and LAT draft staged — 13 December 2026
+## Original rollback and LAT draft staged â€” 13 December 2026
 
 An isolated original-installation replay now passes: the recovery matched the
 source snapshot, private files restored byte-exactly, the original APK launched,
@@ -201,7 +219,7 @@ keeps checkout disabled. Human care review is pending and recognition stays off.
 No paid service was enabled. Earlier rollback/upload-pending sections below are
 historical.
 
-## Saved recovery and encrypted Fire copy verified — 13 December 2026
+## Saved recovery and encrypted Fire copy verified â€” 13 December 2026
 
 The owner completed fresh phrase re-entry. Saved record/photo restoration through
 the actual isolated QA importer and real signing-key recovery without DPAPI pass.
@@ -219,7 +237,7 @@ and live billing tests remain open. Earlier owner-entry/copy-pending statements
 below are historical. All 17 languages, human safety review and disabled
 recognition/checkout remain required. No paid service was enabled.
 
-## Encrypted preservation work — 13 December 2026
+## Encrypted preservation work â€” 13 December 2026
 
 An encrypted record/photo backup and empty-destination restore are implemented,
 with current and legacy Room schema validation, authenticated encryption,
@@ -245,7 +263,7 @@ All 17 launch languages remain required. The 323 new backup strings are drafts,
 and all 357 care-safety human decisions remain pending. Recognition and
 checkout stay disabled. No paid service or overage was enabled.
 
-## Positive sign-in and test entitlement — 13 December 2026
+## Positive sign-in and test entitlement â€” 13 December 2026
 
 The main-package app completed Amazon login/two-step verification and callback
 return. One actual existing-session test passed against the hosted session and
@@ -253,7 +271,7 @@ entitlement endpoints after a target-process restart. The account has no trusted
 store-customer binding and no active entitlement. No credential, account handle,
 authorization code or provider body was exported into the public evidence.
 
-Amazon now shows the existing entitlement **TEST — Approved** after **Submit to
+Amazon now shows the existing entitlement **TEST â€” Approved** after **Submit to
 Test**, with no Live submission or transaction. The LAT app draft is still
 unsubmitted, with no uploaded binary/export certification, activation or
 invitation. Purchase, restore and live SDK fulfilment remain untested. A safe Fire
@@ -272,7 +290,7 @@ All 17 languages and 357 human safety decisions remain required. Recognition and
 checkout remain disabled. No paid service or overage was enabled. Earlier
 sign-in-pending and unpublished-IAP statements below are historical.
 
-## Tester selection and sign-in follow-up — 13 December 2026
+## Tester selection and sign-in follow-up â€” 13 December 2026
 
 The initial LAT draft retains **Garmentiva Billing LAT** selected after a full
 reload, with all other groups unchecked. Draft selection is now verified; active
@@ -294,7 +312,7 @@ distribution, Premium delivery and signing custody remain blocked. All 17
 languages and 357 human safety decisions remain required. Recognition and
 checkout remain disabled; no paid service or overage was enabled.
 
-## Test billing deletion follow-up — 13 December 2026
+## Test billing deletion follow-up â€” 13 December 2026
 
 Commercial release remains **BLOCKED**. Authenticated, explicitly confirmed
 test-record deletion is implemented for QA/LAT only. It atomically removes the
@@ -317,7 +335,7 @@ The signed-candidate/device follow-up is recorded in
 disabled. Full Premium benefits, positive authentication/billing and remaining
 privacy, language, signing and device gates still apply.
 
-## Prior main-package LAT milestone — 12 December 2026
+## Prior main-package LAT milestone â€” 12 December 2026
 
 Commercial release remains **BLOCKED**. A separately approved free Amazon client is
 registered. The existing Free LAT Worker now runs commercial LAT identity mode
@@ -345,7 +363,7 @@ signing custody and all 357 human safety decisions across 17 languages remain
 required. Recognition and checkout remain disabled. See [integration and exact
 validation scope](../../docs/PRODUCTION_AMAZON_BILLING.md).
 
-## Latest scanner / billing evidence — 12 December 2026
+## Latest scanner / billing evidence â€” 12 December 2026
 
 Commercial release remains **BLOCKED**. Offline generic OCR now passes one JUnit probe containing eight synthetic tensors on each of the physical Fire and emulator. This proves conversion/runtime conformance only; authorized garment holdout data, care-symbol validation and restriction safety thresholds remain missing. Recognition stays disabled. See [Fire probe](../../docs/OCR_FIRE_PROBE.md).
 
@@ -355,7 +373,7 @@ An unsubmitted LAT draft and approved global tester group exist. Amazon rejected
 
 The sections below retain earlier observations; references to missing Fire inference mean the earlier state, not the new isolated text-runtime probe. No production recognition validation follows from the probe.
 
-## Current release decision — 12 December 2026
+## Current release decision â€” 12 December 2026
 
 **BLOCKED.** The owner requires the full commercial feature set and all 17
 languages at first launch. English-only launch is not authorized. O. Bankole is
@@ -417,7 +435,7 @@ No new wording or locale was enabled. All 17 human safety reviews, recognition
 validation, actual LAT billing and the other commercial gates remain pending.
 See `../../docs/LABEL_CONFIRMATION.md` for scope and evidence.
 
-## Historical baseline — 11 December 2026
+## Historical baseline â€” 11 December 2026
 
 The table and dated updates below preserve earlier evidence; later updates supersede their counts and implementation status.
 
@@ -444,7 +462,7 @@ Amazon's unpublished draft now contains both descriptions, sixteen screenshots, 
 | 15. Laundry compatibility | PASS | JVM tests verify restrictive/unknown cases, lowest maximum, strictest cycle and saved-plan settings. Android tests verify start/resume revalidation, archived/unknown exclusion, planned-load editing, stale metadata/membership rejection and rollback after a forced database write failure. Editors read fresh snapshots on opening and revalidate current care/composition on saving. Current load cards suppress outdated settings. This is conservative candidate planning, not an appliance programme recommendation. |
 | 16. Chemical safety rules | PASS | Tests reject all proposed product mixtures, including bleach/ammonia and bleach/acid; unknown fabric/care and previous treatments defer. Independent textile review of release content remains outstanding. |
 | 17. Stain source coverage | BLOCKED | CDC/UKHSA mixture-safety references checked. No stain-specific treatment library or product recipes validated. |
-| 18. Financial calculations | PASS | Decimal arithmetic covers £80−£15=£65 estimate; £60/30=£2.00; (£60+£15)/30=£2.50; zero/unknown inputs; separate currencies; duplicate expenses; precision/value limits. Actual purchase/wear and repair-edit UI journeys pass. Unknown repair costs remain distinct from free repairs, and estimated avoided replacement costs are limited to completed repairs. Energy estimation remains domain-only. |
+| 18. Financial calculations | PASS | Decimal arithmetic covers Â£80âˆ’Â£15=Â£65 estimate; Â£60/30=Â£2.00; (Â£60+Â£15)/30=Â£2.50; zero/unknown inputs; separate currencies; duplicate expenses; precision/value limits. Actual purchase/wear and repair-edit UI journeys pass. Unknown repair costs remain distinct from free repairs, and estimated avoided replacement costs are limited to completed repairs. Energy estimation remains domain-only. |
 | 19. Backup/restore | NOT TESTED | Not implemented. Automatic platform backup disabled. Room persistence is not backup/restore. |
 | 20. Voice by device/locale | NOT TESTED | Optional delegated English/French exact-command navigation and TTS integration implemented. No real microphone, TTS voice, speech accuracy, accent or Fire-device certification. Touch alternatives provided. |
 | 21. Localization | PASS | English/French each have 270/270 current text entries, including plural forms, with valid placeholders. Literal percentage validation text is declared non-formatting. Fifteen other requested languages remain absent. Resource coverage is not semantic review or full release support. Planned-load editing and support controls have English/French UI tests. Current native screenshot navigation covers detailed profile/repair/history displays in both locales; primary editing journeys remain tested in English. |
@@ -460,7 +478,7 @@ Amazon's unpublished draft now contains both descriptions, sixteen screenshots, 
 
 Household profiles; complete garment lifecycle actions and richer maintenance history; manufacturer/fabric reference library; washing-machine profiles; drying workflows; long-Doze/reboot notification certification and recurring schedules; stain-specific reviewed content; laundry expense management; seasonal storage; secure documents; transactional backup/restore; PDF reports (local CSV exports now implemented); complete onboarding region/currency/temperature preferences; DataStore preferences; complete 17-locale resources, RTL and long-text/accessibility tests; complete original creative package; approved localized store metadata and screenshots; Amazon IAP; final release signing and exact-artifact device validation.
 
-Confirmed manual care revisions, read-only history, stale-edit rejection and the schema 1→2 migration are implemented. Reminders support custom names/durations, pause/resume, a 15-minute extension, cancellation and explicit completion; optional local background notifications are implemented. Inexact delivery, battery restrictions and force-stop limits are displayed. Notifications never complete a load. No historical record can be selected to bypass current restrictions.
+Confirmed manual care revisions, read-only history, stale-edit rejection and the schema 1â†’2 migration are implemented. Reminders support custom names/durations, pause/resume, a 15-minute extension, cancellation and explicit completion; optional local background notifications are implemented. Inexact delivery, battery restrictions and force-stop limits are displayed. Notifications never complete a load. No historical record can be selected to bypass current restrictions.
 
 Schema 3 adds optional brand/size/category/purchase date and price, composition with provenance and nullable percentages, unique recorded wear days, and explicit repair states/cost-known flags. Migrations from both earlier schemas preserve care history/repair amounts without inventing purchase prices, wear counts or fibre percentages. Different recorded compositions restrict shared-load candidates. Financial views use recorded wear days and actual spending only; currencies are never converted. QA tests run under a distinct package/UID and cannot access the personal product database.
 
@@ -470,11 +488,11 @@ Version 0.4 changed planned loads; 0.4.1 adds support links and isolated screens
 
 Lint warnings include target SDK currency, newer dependency versions, dynamic resource lookups, potential plurals, backup rules, unused resources and Kotlin convenience APIs. They are retained in the report, not silently suppressed. Dependencies are pinned; future upgrades require compatibility tests. A system-level emulator ANR was captured as a diagnostic, not a store screenshot. Failed and successful environment runs must be distinguished in the validation record.
 
-## Amazon setup update — 11 December 2026
+## Amazon setup update â€” 11 December 2026
 
 The owner-approved adults 18+ audience and Yes privacy disclosure are saved. The content questionnaire shows Complete; the detailed voice-audio collection/transfer questionnaire shows Saved for review, with App functionality as both purposes. No-account and data-deletion URL answers persisted. Continue reaches Release Tracks without an incomplete-setup warning. The release form requires a production binary before supported-device selection. Reviewer instructions did not persist after reload and remain retained locally; export certification is unchecked, no publishing date is set and Submit for Review was not clicked. Exact provider practices and all existing product/signing/rights/translation release gates remain outstanding. This does not change the BLOCKED release assessment.
 
-## Local signing-candidate update — 11 December 2026
+## Local signing-candidate update â€” 11 December 2026
 
 A dedicated provisional Garmentiva key and a signed, non-debuggable 0.4.1 APK now exist. The key/password stay outside Git; only the public certificate and hashes are delivered. Actual-APK checks accepted the pinned product candidate and rejected debug, QA, preview, unsigned, wrong-certificate and tampered files (seven cases). A fresh dedicated AOSP API 36 emulator installed that exact hash, completed onboarding and showed the empty home state; native screenshots/XML were inspected. This is a first-launch smoke, not full release acceptance or Fire certification. The physical Fire product remained version 0.2.0/code 2/UID 10826. No app was uploaded to Amazon.
 
@@ -482,7 +500,7 @@ The key remains a local candidate, not an adopted store identity. Owner review a
 
 Signing-only regression: the 64 JVM cases were rerun successfully on 11 December. Normal debug/unsigned release/QA target/test/preview assemblies passed, and release lint has zero errors/114 warnings. Existing debug/QA/preview lint reports have zero errors/116 warnings. Normal release output is verified unsigned and default instrumentation still targets `.qa`. The primary Android UI cases remain the retained 10 December runs. No private key or password/ciphertext was found in delivered source/logs/artifacts by the scoped custody checks.
 
-## Current 0.5.0 validation — 11 December 2026
+## Current 0.5.0 validation â€” 11 December 2026
 
 The current Compose 1.8.3 QA APK passed 53 cases on the physical Fire HD 10/API 28 and 53 on the owned Android 36 AVD. Fire system animations remained enabled; the AVD used the standard disabled-system-animation instrumentation environment. Repeating the 11 affected modal/timer cases passed, and an actual POST_NOTIFICATIONS denial preserved the saved reminder and suppressed delivery. Primary cases include real inexact-alarm/manifest-receiver delivery with no open activity, stale/current-state suppression, persisted duplicate receipts, multiple French notifications, deletion cleanup and EN/FR opt-in recreation. No hardware reboot or long-Doze notification certification is claimed.
 
@@ -492,19 +510,19 @@ Scanner procurement/research was refreshed against primary sources. Printed-text
 
 Current signed 0.5.0 candidate: seven real-APK checks passed, followed by a same-certificate owned-AVD update from the pinned 0.4.1 fixture. UID was preserved, no clear/uninstall occurred, and the new settings rendered. Physical-device and unexpected-installed-hash guards rejected. This is limited smoke evidence, not whole-product release acceptance. Earlier signing-only 0.4.1 results above remain historical. See validation/SIGNING_CANDIDATE.md.
 
-## Scanner preparation and Amazon assets — 11 December 2026
+## Scanner preparation and Amazon assets â€” 11 December 2026
 
 All sixteen prepared 0.5.0 screenshots replaced the previous draft references with explicit owner approval and persisted in order after reload. Both locale asset sections show Complete. No binary or release submission was sent. Release Tracks shows no created release; the existing draft still requires a binary before device selection.
 
 An offline scanner evidence intake checker now validates required local artifact hashes and rejects runtime enablement. Eight synthetic guard cases pass separately from product test counts. The checked-in packet is deliberately BLOCKED with no model/classes/evidence; even complete file intake does not certify accuracy, rights, safety or submission readiness. See docs/SCANNER_EVIDENCE_INTAKE.md.
 
-## Scanner, localisation and billing preparation — 11 December 2026
+## Scanner, localisation and billing preparation â€” 11 December 2026
 
 Added a held-out scanner evaluator with 17 synthetic regression cases, stronger localisation validation with 10 fixture cases, and a server-only Amazon ENTITLED RVS/ledger foundation with 14 synthetic transport/ledger cases. Together with the existing 8 intake guards, 49 Python checks pass separately from the retained 170 primary app executions. No runtime app source, supported locale, SDK, permission, purchase UI or signed artifact changed. No actual scanner accuracy or live Amazon sandbox purchase is claimed.
 
 The evaluator pins weights/corpus/outputs, rejects exact-image and garment split leakage and missing predictions, preserves abstentions and reports per-field errors and dangerous permissive substitutions. Every result remains non-authorizing. Current intake now requires nine evidence artifacts and still reports missing model/data/evaluation evidence. EN/FR remain 270/270 structurally; 15 priority languages and independent meaning review remain incomplete. The receipt helper separates sandbox/production, binds receipts, handles revocation/idempotency and requires an approved freshness cutoff; identity/auth, service deployment, SDK/restore/purchase UI and real Fire sandbox tests remain outstanding. Read-only Amazon inventory shows zero in-app items, so no existing Premium SKU is available. See docs/SCANNER_EVALUATION.md, docs/LOCALIZATION_VALIDATION.md and docs/AMAZON_BILLING_FOUNDATION.md.
 
-## Commercial candidates, ES/DE drafts and Amazon SDK — 11 December 2026
+## Commercial candidates, ES/DE drafts and Amazon SDK â€” 11 December 2026
 
 Concrete commercially permissible model/data options are now documented in docs/COMMERCIAL_SCANNER_CANDIDATES.md. Pinned public PP-OCRv5 mobile detector/recognizer artifacts were acquired and their published identities checked; no inference or care-symbol accuracy is claimed. Roboflow CC BY/MIT dataset candidates still need provenance/rights and garment split audits; existing detector weight/runtime terms are separate. The app recognizer remains disabled.
 
@@ -514,7 +532,7 @@ The isolated :amazon-iap SDK3.0.9 adapter passed seven JVM inbox/configuration c
 
 The original 170 app executions remain retained historical 0.5.0 primary evidence, separate from these seven component and two draft smoke cases. Repackaged default QA has identical ZIP entry contents to the retained EN/FR QA but a different whole-file hash; it is not substituted for the tested primary artifact. Exact draft APK/test APK hashes match the supplementary native run. Existing signed candidate and store captures were not replaced. All original model/safety/translation/billing/signing/export release gates remain open.
 
-## 11 December follow-up — language drafts and QA billing
+## 11 December follow-up â€” language drafts and QA billing
 
 All 15 additional locales now have 283-entry machine drafts and deterministic QA-only XML. Structural coverage is complete; independent safety/linguistic approval and localized store assets remain blocked. Drafts are not advertised or packaged in release.
 
@@ -541,7 +559,7 @@ store assets. `docs/LIVE_APP_TESTING.md` and
 `store/live-app-testing-readiness.json` record the concrete LAT handoff and blockers.
 No LAT distribution, production billing enablement or scanner activation occurred.
 
-## 12 December — selected Cloudflare backend
+## 12 December â€” selected Cloudflare backend
 
 The owner replaced the Supabase proposal with Cloudflare. The selected server
 entry point is now `billing/cloudflare/src/worker.js`, with D1 grants/outbox,
@@ -556,7 +574,7 @@ mobile sign-in/token handling and independent Amazon ownership linking remain
 unimplemented, and purchase/recognition gates remain disabled. See
 `billing/cloudflare/README.md` for the current setup and test boundaries.
 
-## 12 December — private hosting and QA mobile sign-in
+## 12 December â€” private hosting and QA mobile sign-in
 
 The dedicated EU D1 database is created, migrated and remotely read back. A Worker
 version is uploaded without targets; no public route or RVS secret is configured.
@@ -597,7 +615,7 @@ after retry of a KSP plugin-resolution failure. The complete new native results
 are in `validation/cloudflare-hosted-mobile/full-regression`.
 
 
-## 12 December — free-only infrastructure restriction
+## 12 December â€” free-only infrastructure restriction
 
 The owner specified only free services. The Zero Trust checkout was exited
 without activation, terms acceptance or future overage authorization. Workers/D1
@@ -609,7 +627,7 @@ no public route or bypass was enabled. Recognition and purchases remain disabled
 This follow-up changes documentation/state only; app and Worker source are
 unchanged. Prior follow-up implementation CI for 8ce0c1e completed successfully.
 
-## 12 December — implemented free Login with Amazon alternative
+## 12 December â€” implemented free Login with Amazon alternative
 
 Amazon documents LWA as a free service. QA now uses public-client S256 PKCE,
 an exact HTTPS Worker callback with a fixed QA app return link, pinned endpoints,
@@ -641,7 +659,7 @@ approved signing and LAT distribution remain blockers. Scanner recognition and
 purchases remain disabled. No draft locale was promoted into release.
 
 
-## 12 December — signed-in console and bilingual IAP test draft
+## 12 December â€” signed-in console and bilingual IAP test draft
 
 The actual in-app browser is signed into Amazon. Its LWA overview reports no setup;
 the Garmentiva QA profile form is filled but unsaved pending creation confirmation.
@@ -657,7 +675,7 @@ Final commercial benefit copy/review and authorized test publication remain gate
 See validation/amazon-client-registration and store/amazon-iap-test-draft.json.
 
 
-## 12 December — saved free Amazon QA registration and hosted setup checks
+## 12 December â€” saved free Amazon QA registration and hosted setup checks
 
 The owner authorized Save. Amazon confirmed the dedicated Garmentiva QA profile;
 public client and exact origin/HTTPS callback were saved and read back. No client
@@ -674,7 +692,7 @@ Worker regression tests: 35 passed; deployment dry-run passed. Supplemental evid
 and configured APK hashes: validation/registered-amazon-client. Historical primary
 and prior authentication artifacts are preserved.
 
-Successful owner Fire sign-in remains a manual gate: Garmentiva QA → More → Sign
+Successful owner Fire sign-in remains a manual gate: Garmentiva QA â†’ More â†’ Sign
 in with Amazon, authenticate/allow, then Return to Garmentiva. The optional
 existing-session observer is prepared but has not run. Restart/expiry/account
 switching, Free CPU/quota checks, independent customer binding, RVS secret/live
@@ -683,7 +701,7 @@ reviewed translations, signing and authorized LAT distribution remain open.
 Purchases and unvalidated scanner recognition remain disabled; LAT is not ready.
 
 
-## Submission request preflight — 12 December
+## Submission request preflight â€” 12 December
 
 Owner requested finish and submit. Android/Worker CI for de9ad37 passed in run
 48974594929. Fresh console inspection shows Garmentiva Incomplete/Not Submitted,
@@ -698,7 +716,7 @@ implementation/live verification, independent safety review and signing/candidat
 requirements still prevent a finished submission. Purchases/recognition remain off.
 
 
-## Real Fire sign-in completed autonomously — 12 December
+## Real Fire sign-in completed autonomously â€” 12 December
 
 CUA operated an official, digest-verified free scrcpy mirror of the connected Fire.
 Amazon consent, HTTPS callback and native PKCE exchange worked without password or
@@ -727,7 +745,7 @@ LAT invitations, paid service, overage authorization or charge occurred. Purchas
 and unvalidated recognition remain disabled.
 
 
-## Authenticated receipt transport and approved RVS configuration — 12 December
+## Authenticated receipt transport and approved RVS configuration â€” 12 December
 
 QA restoration now preflights the authenticated app owner before accepting SDK
 receipts, stores retry work under account/customer in a separate Keystore-backed
@@ -769,7 +787,7 @@ personal app. All six passed. Earlier five-case/UI-three-case hashes and reports
 remain available; the latest configured APK/hash is retained separately.
 
 
-## RVS Cloud Sandbox receipt check — 12 December
+## RVS Cloud Sandbox receipt check â€” 12 December
 
 Three physical Fire App Tester cases passed. The store callback returned
 ALREADY_PURCHASED; restore recovered the existing transaction. Amazon Cloud
@@ -785,7 +803,7 @@ recognition remain disabled. The owner has requested submission; unresolved
 product, safety, identity and signing gates still prevent a truthful submission.
 
 
-## Authenticated outbox recovery staging — 12 December
+## Authenticated outbox recovery staging â€” 12 December
 
 The Free Worker provides pending receipt hints through bounded cursor pages.
 Stale pending work remains discoverable, while access and acknowledgement still

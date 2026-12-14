@@ -1,4 +1,22 @@
-# Amazon LAT preparation — blocked
+# Amazon LAT preparation â€” blocked
+
+## Code 7 LAT active and normally updated on Fire
+
+The owner-approved export declaration/submission completed on 14 December 2026;
+code 7 is Test in-progress. Both source CI jobs passed. The actual Amazon-signed
+code 7 was delivered through the acquired app's normal Update action, with no
+uninstall, reset, profile deletion or account switch. Version, signer, installer,
+all 17 locales and public evidence recipient passed package readback checks.
+The dashboard total and sample garment restrictions/confirmed history remain
+accessible; a full exported-record equality check has not been performed.
+
+The expired tester session is now at Amazon consent on the Fire, awaiting direct
+owner completion. Fresh code 7 authentication, encrypted evidence collection,
+trusted binding and a separate checkout build remain pending. No live purchase,
+owned-entitlement restore or fulfilment pass is claimed. Recognition and checkout
+stay off, all 17 languages remain required, and only free services were used.
+Earlier draft/submission-pending sections below are historical.
+
 
 ## Code 7 binding-evidence update prepared as an unpublished LAT draft
 
@@ -82,9 +100,9 @@ Any replacement affecting multiple profiles needs their validated recoveries and
 an exact reviewed migration decision. LAT billing remains untested. All 17
 languages remain required; recognition and checkout stay off; no paid services.
 
-## Fire multi-profile blocker and original recovery — 13 December 2026
+## Fire multi-profile blocker and original recovery â€” 13 December 2026
 
-The owner-approved £0 TEST 1 acquisition succeeded on the correct existing Fire;
+The owner-approved Â£0 TEST 1 acquisition succeeded on the correct existing Fire;
 Amazon confirmed tester enrollment and the test app appeared in its library.
 A fresh source snapshot matched verified recovery exactly, and encrypted Fire
 copy readbacks passed. The owner then approved the Appstore's uninstall/reinstall
@@ -102,7 +120,7 @@ to bypass this blocker. All 17 languages remain required; checkout and recogniti
 remain disabled, and no paid service is enabled. Earlier original-installed
 statements below describe checks made before this approved attempt.
 
-## LAT active and invitation delivered — 13 December 2026
+## LAT active and invitation delivered â€” 13 December 2026
 
 The recovered official console now shows **Test in-progress** for the existing
 billing-validation release. The selected **Garmentiva Billing LAT** group has
@@ -121,7 +139,7 @@ physical replacement approval remain gates before migration. Trusted binding and
 live billing remain untested. Checkout and recognition stay disabled, all 17
 languages remain required, and no paid service or overage was enabled.
 
-## Activation check blocked by console availability — 13 December 2026
+## Activation check blocked by console availability â€” 13 December 2026
 
 At 15:30 UTC the official LAT dashboard and normal console entry returned
 **Server Busy**, including a normal Chrome attempt. Current activation could
@@ -136,7 +154,7 @@ this check. No current-record snapshot freshness claim is made. Actual LAT
 availability must be verified before the migration, sign-in, binding and billing
 sequence can proceed. All 17 languages remain required; recognition stays off.
 
-## Private setup test submitted — 13 December 2026
+## Private setup test submitted â€” 13 December 2026
 
 The owner explicitly authorized accepting Amazon's export-compliance declaration
 and submitting the private setup test. The checkbox was accepted and Submit Test
@@ -152,7 +170,7 @@ replacement occurred. All 17 languages remain required and recognition stays
 disabled. No paid service was enabled. Earlier draft/certification-pending
 sections below describe the state before this approved submission.
 
-## Tested APK saved in the private draft — 13 December 2026
+## Tested APK saved in the private draft â€” 13 December 2026
 
 The exact current APK passed five guarded emulator cases and is saved in the
 existing LAT draft. Reload preserved the upload, selected tester group and all
@@ -163,7 +181,7 @@ Actual saved-vault recovery, encrypted Fire readbacks and isolated original
 rollback now pass. Physical replacement, customer binding and live billing do
 not. The current build is for setup and keeps checkout disabled.
 
-## Saved recovery follow-up — 13 December 2026
+## Saved recovery follow-up â€” 13 December 2026
 
 Owner fresh-phrase verification, actual saved record/photo restoration, signing
 key recovery without DPAPI and all three encrypted Fire Downloads copy readbacks
@@ -172,7 +190,7 @@ Isolated original rollback, signing adoption, exact physical migration approval,
 active LAT distribution, trusted customer binding and actual billing remain
 open. No physical clear/uninstall/replacement or live purchase has occurred.
 
-## Preservation follow-up — 13 December 2026
+## Preservation follow-up â€” 13 December 2026
 
 See the [encrypted backup and Fire migration plan](ENCRYPTED_BACKUP_AND_FIRE_MIGRATION.md)
 and [trusted customer binding requirements](TRUSTED_CUSTOMER_BINDING.md).
@@ -185,7 +203,7 @@ A refreshed signed LAT candidate includes the backup source, with local
 signature/manifest verification only. Device checks of earlier signed candidates
 must not be attributed to this exact new APK; no upload has occurred.
 
-## Main sign-in and test entitlement follow-up — 13 December 2026
+## Main sign-in and test entitlement follow-up â€” 13 December 2026
 
 Main-package Amazon login/two-step verification and callback return succeeded.
 The actual encrypted-session observer passed against the hosted verifier after a
@@ -193,7 +211,7 @@ process restart. The account is unbound and Premium inactive; no store customer
 was claimed. See [exact sign-in scope](MAIN_PACKAGE_LIVE_SIGN_IN.md).
 
 The existing `garmentiva_premium_lifetime` entitlement was submitted using
-**Submit to Test**. The dashboard now shows **TEST — Approved**, with the last
+**Submit to Test**. The dashboard now shows **TEST â€” Approved**, with the last
 submitted date 13 December 2026. **Submit to Test and Live** was not selected.
 Pricing was unchanged and no transaction occurred. This clears the test-item
 publication prerequisite, not app distribution or billing validation.
@@ -215,7 +233,7 @@ backup/restore and migration plan; a same-package signing mismatch must not be
 bypassed by deleting the personal installation. See the sanitized
 `personal-fire-readback.json` in the actual session evidence.
 
-## Current tester-selection check — 13 December 2026
+## Current tester-selection check â€” 13 December 2026
 
 A full reload of the initial LAT submission form now retains **Garmentiva
 Billing LAT** as selected, with every other group unchecked. The draft selection
@@ -258,7 +276,7 @@ association, invitation or activation was observed; the cause remains unknown.
 
 - Complete production non-beta identity and the full Premium benefit set. Main-package LAT now has a separately registered client, configured signed candidate and durable CSV test-capability adapter; this does not complete commercial Premium or trusted ownership. See [the implemented path](PRODUCTION_AMAZON_BILLING.md).
 - Establish authenticated trusted Amazon customer binding, durable entitlement storage/recovery, genuine Premium benefit delivery, verified fulfilment outbox, SDK FULFILLED and server acknowledgement. The protocol code alone does not deliver the commercial benefit.
-- Validate live LAT purchase, restore, cancellation/retry and fulfilment end to end. App Tester with Cloud Sandbox is separate evidence and does not pass these gates. The entitlement is now TEST — Approved; active LAT app distribution and actual transactions remain unvalidated.
+- Validate live LAT purchase, restore, cancellation/retry and fulfilment end to end. App Tester with Cloud Sandbox is separate evidence and does not pass these gates. The entitlement is now TEST â€” Approved; active LAT app distribution and actual transactions remain unvalidated.
 - Resolve signing identity/custody and a recoverable backup. Preserve the physical Fire's existing `com.garmentiva.app` 0.2.0/code2 debuggable installation and data; do not uninstall it to bypass a signing mismatch.
 - Produce and verify an exact production-package LAT binary; resolve tester association and complete accurate export/declaration fields before any test submission. No fabricated values or inactive-binary submission.
 - Complete all 17 human safety-language reviews (357 pending decisions), localized assets and remaining master-brief features. The commercial release must retain all 17 languages; naming an English reviewer is not approval.

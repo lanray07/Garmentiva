@@ -1,4 +1,4 @@
-# Encrypted binding evidence update — private LAT draft
+# Encrypted binding evidence update â€” private LAT draft
 
 The exact **0.5.0-lat / code 7** APK passed signature/configuration verification,
 88 core cases, 26 billing cases, QA assembly and full LAT lint with no errors.
@@ -16,21 +16,29 @@ Passwords, tokens, receipts, garment records and private keys are excluded.
 The private recipient key and future real observations stay outside Git.
 See [rollout and guard details](../../../docs/LAT_BINDING_CHECKOUT_REVIEW.md).
 
-The upcoming version of the existing Test 1 was created from its active release.
-Its sole package file was replaced through Amazon's Replace flow, retaining
-12 selected Fire tablets and no TV/automotive targets. After reload the console
-shows code 7, DRM applied and the intended Garmentiva Billing LAT group selected.
-No new tester or invitation was added manually. **Submit Test has not been clicked.**
-The copied export declaration remains selected; approving the final submission
-of this new encrypted update is still required. The existing code 6 test remains
-in progress, and the physical Fire installation, records and other profiles
-were not modified by this update preparation.
+On 14 December 2026 the owner explicitly approved Amazon's export declaration
+and submission of this exact private update. Submit Test completed; the console
+then changed from Test submitted to **Test in-progress** for code 7. The existing
+Garmentiva Billing LAT group and device selections were retained. Both Android
+and Cloudflare CI passed at source commit `189e1d1`.
 
-Code 7 keeps checkout and unvalidated recognition disabled. After delivery,
-collect fresh private evidence and obtain independent same-account review before
-creating an immutable binding. The separate owner-permitted checkout artifact
-requires a newer version code, an expiring exact-owner permit, a fresh server
-binding and Amazon-delivered origin. No real binding, purchase, owned restore,
-durable live test benefit or SDK fulfilment is claimed. All 17 launch languages
-and human safety review remain required; no paid service or retail purchase was
-used. See results.json for exact artifact identity and actual check scope.
+The Fire offered its acquired TEST app's normal Update action. Before update,
+the exact retained code 6 APK, owner-only installation flags, both profile IDs
+and all encrypted recovery readbacks passed. Amazon updated the app without an
+uninstall, data reset or account switch. Actual code 7 readback is signed by the
+pinned Amazon account certificate, installed by com.amazon.venezia, non-debuggable
+and includes all 17 locale configurations plus the expected public evidence key.
+See amazon-code7-delivery.json for the actual delivered APK identity.
+
+The expected dashboard total, garment restrictions and confirmed-label history
+are still accessible after update. Notifications remain off. This is a successful
+normal update and UI preservation check, not a full exported-record equality
+comparison. Both local profile installation flags remain as before the update;
+all encrypted recovery copies remain intact.
+
+The expired tester session required renewed sign-in. Amazon consent for
+Garmentiva Commercial LAT is open on the Fire and awaits direct owner completion.
+No new authenticated session, encrypted Fire evidence export, actual customer
+binding, checkout purchase, owned restore or SDK fulfilment is claimed yet.
+Code 7 still keeps checkout and unvalidated recognition disabled. All 17 launch
+languages and human safety review remain required. Only free services were used.

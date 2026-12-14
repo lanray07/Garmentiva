@@ -1,0 +1,28 @@
+{
+  "verified_at_utc": "2026-12-14T06:22:19.177282+00:00",
+  "app_version": "0.5.0-lat",
+  "version_code": 7,
+  "package": "com.garmentiva.app",
+  "bytes": 13530069,
+  "apk_sha256": "718c47b4f4faf32ba8ae57d3953662a4cb0663fd0bb87190be25d6a410d3c454",
+  "certificate_sha256": "8e35b165d5a1dc14c10820cee25ed2c24e9c543ceb2f059b9f5bc93baa672297",
+  "debuggable": false,
+  "signature_verified": true,
+  "lat_configuration": {
+    "public_client_configured": true,
+    "public_client_registration": "store/commercial-lat-client-proposal.json",
+    "host": "https://garmentiva-billing-lat.lanraybanks.workers.dev",
+    "configured": true,
+    "checkout_enabled": false
+  },
+  "installer": "com.amazon.venezia",
+  "owner_only_installation_verified": true,
+  "both_profiles_preserved": true,
+  "all_17_locale_configurations_present": true,
+  "evidence_recipient_matches_local_public_key": true,
+  "uninstall_or_clear_used": false,
+  "owner_records_post_update_checked": true,
+  "binding_created": false,
+  "live_purchase_tested": false,
+  "validation_scope": "Dashboard and sample garment/history UI checks only"
+}

@@ -24,7 +24,7 @@
   "cloud_binding_count_at_readonly_check": 0,
   "cloud_grant_count_at_readonly_check": 0,
   "private_recipient_key_committed": false,
-  "actual_fire_update_performed": false,
+  "actual_fire_update_performed": true,
   "trusted_customer_binding_created": false,
   "live_purchase_attempted": false,
   "owned_restore_verified": false,
@@ -39,13 +39,20 @@
     "selected_fire_tablets": 12,
     "selected_fire_tv": 0,
     "selected_automotive": 0,
-    "submitted": false,
-    "export_declaration_action_time_approval_pending": true
+    "submitted": true,
+    "export_declaration_action_time_approval_pending": false,
+    "owner_export_declaration_approved": true,
+    "active_state": "Test in-progress",
+    "activation_date": "2026-12-14"
   },
   "ci": {
     "source_commit": "189e1d17201ad4cdfc4f5b8d966f70df47a30fea",
     "url": "https://github.com/lanray07/Garmentiva/actions/runs/49166934627",
     "cloudflare": "success",
-    "android": "in_progress"
-  }
+    "android": "success"
+  },
+  "actual_fire_code7_signature_origin_and_recipient_verified": true,
+  "owner_records_post_update_ui_checked": true,
+  "owner_records_validation_scope": "Expected dashboard total, garment restrictions and confirmed history retained; no full exported-record equality claim",
+  "fresh_code7_authentication": "Amazon consent reached; owner completion pending"
 }
